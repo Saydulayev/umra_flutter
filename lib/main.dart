@@ -20,6 +20,7 @@ import 'repositories/preferences_repository.dart';
 import 'screens/home_screen.dart';
 import 'screens/language_selection_screen.dart';
 import 'models/app_theme.dart';
+import 'constants/app_constants.dart';
 import 'services/app_usage_tracker.dart';
 import 'services/crashlytics_backend.dart';
 import 'services/error_reporter.dart';
@@ -55,6 +56,13 @@ void main() {
 
       await AppUsageTracker().initialize();
       await NotificationService.init();
+
+      // Android: без liquid glass вообще — ни прогрева шейдеров, ни wrap()
+      // с бенчмарком качества (причина ANR — см. useLiquidGlass).
+      if (!useLiquidGlass) {
+        runApp(const MyApp());
+        return;
+      }
 
       // Прогрев шейдеров liquid glass (убирает белую вспышку при первом кадре).
       await LiquidGlassWidgets.initialize();

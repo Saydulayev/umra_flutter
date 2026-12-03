@@ -13,6 +13,12 @@ that are not yet available in an upstream release.
 
 ## liquid_glass_widgets 0.18.4 — привязанные workaround'ы (не форк)
 
+Пакет используется **только на iOS** (`useLiquidGlass` в
+`lib/constants/app_constants.dart`): на Android компиляция его шейдеров в
+драйвере MediaTek давала ANR, там вместо `GlassTabBar` — своя плавающая
+пилюля без шейдеров (`_PillTabBar` в `home_screen.dart`). Хаки ниже касаются
+только iOS-бара.
+
 Пакет не форкнут, но в коде есть два хака, завязанных на баги ровно этой
 версии. Оба места помечены greppable-меткой — найти их:
 

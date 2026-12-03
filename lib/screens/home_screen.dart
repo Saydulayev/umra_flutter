@@ -21,8 +21,7 @@ import '../screens/dua_book_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
-
-const double _kBottomTabBarReservedSpace = 88.0;
+import '../constants/app_constants.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -117,6 +116,54 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
 
+    // Каждая вкладка — самостоятельный экран со своим Scaffold/AppBar
+    // (как в Instagram: состояние каждой вкладки сохраняется).
+    final tabs = IndexedStack(
+      index: _selectedTab,
+      children: [
+        _StepsScaffold(
+          theme: theme,
+          body: _UmraTabBody(theme: theme, l10n: l10n),
+        ),
+        _StepsScaffold(
+          theme: theme,
+          body: _HajjTabBody(theme: theme, l10n: l10n),
+        ),
+        const DuaBookScreen(embedded: true),
+        const PrayerTimeScreen(embedded: true),
+      ],
+    );
+    void onTabSelected(int i) => setState(() => _selectedTab = i);
+
+    // Android: та же плавающая пилюля поверх контента, что и GlassScaffold на
+    // iOS, но без шейдеров (причина — см. useLiquidGlass). Контент вкладок
+    // резервирует снизу kBottomTabBarReservedSpace, как и на iOS.
+    if (!useLiquidGlass) {
+      return Scaffold(
+        backgroundColor: theme.backgroundColor,
+        body: Stack(
+          children: [
+            Positioned.fill(child: tabs),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              // SafeArea поднимает пилюлю над системной навигацией Android.
+              child: SafeArea(
+                top: false,
+                child: _PillTabBar(
+                  theme: theme,
+                  selectedIndex: _selectedTab,
+                  l10n: l10n,
+                  onTap: onTabSelected,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     // GlassScaffold (iOS 26): сам выставляет z-order бара над контентом,
     // изоляцию бэкдропа (GlassIsolationScope → premium-качество для бара),
     // edge-fade у краёв и content-aware brightness (иконки бара адаптируют
@@ -135,27 +182,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // без обоев), пользы ноль, а scope пересэмплит яркость только после
       // layout-события — из-за чего при смене темы цвет иконок бара «залипал»
       // до первого касания/скролла. Цвет иконок ведём явно по теме (см. ниже).
-      // Каждая вкладка — самостоятельный экран со своим Scaffold/AppBar
-      // (как в Instagram: состояние каждой вкладки сохраняется).
-      body: IndexedStack(
-        index: _selectedTab,
-        children: [
-          _StepsScaffold(
-            theme: theme,
-            body: _UmraTabBody(theme: theme, l10n: l10n),
-          ),
-          _StepsScaffold(
-            theme: theme,
-            body: _HajjTabBody(theme: theme, l10n: l10n),
-          ),
-          const DuaBookScreen(embedded: true),
-          const PrayerTimeScreen(embedded: true),
-        ],
-      ),
+      body: tabs,
       bottomBar: _BottomTabBar(
         selectedIndex: _selectedTab,
         l10n: l10n,
-        onTap: (i) => setState(() => _selectedTab = i),
+        onTap: onTabSelected,
       ),
     );
   }
@@ -217,7 +248,7 @@ class _UmraTabBody extends StatelessWidget {
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
-        bottom: bottomPadding + _kBottomTabBarReservedSpace,
+        bottom: bottomPadding + kBottomTabBarReservedSpace,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -337,7 +368,7 @@ class _HajjTabBody extends StatelessWidget {
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
-        bottom: bottomPadding + _kBottomTabBarReservedSpace,
+        bottom: bottomPadding + kBottomTabBarReservedSpace,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -648,6 +679,192 @@ class _InfoBadge extends StatelessWidget {
   }
 }
 
+// Кааба-иконка, унифицированная с остальными (шрифтовыми) вкладками:
+// размер и цвет берутся из IconTheme, который таб-бар выставляет под текущее
+// состояние. [fallbackColor] используется, если IconTheme.color не задан
+// (чтобы active/inactive всё равно различались).
+Widget _kaabaIcon(Color fallbackColor) {
+  return Builder(
+    builder: (context) {
+      final iconTheme = IconTheme.of(context);
+      final double size = iconTheme.size ?? 24;
+      return SvgPicture.asset(
+        'assets/icons/kaaba.svg',
+        width: size,
+        height: size,
+        colorFilter: ColorFilter.mode(
+          iconTheme.color ?? fallbackColor,
+          BlendMode.srcIn,
+        ),
+      );
+    },
+  );
+}
+
+// ─── Bottom tab bar — Android (плавающая пилюля без шейдеров) ────────────────
+//
+// Повторяет форму и поведение iOS-бара (GlassTabBar): компактная пилюля по
+// центру, только иконки, полупрозрачная «линза» под активной вкладкой плавно
+// переезжает при переключении. Стекла (шейдеров и размытия) нет — сплошной фон
+// с тонкой кромкой и «парящей» тенью. Причина — см. useLiquidGlass.
+
+class _PillTabBar extends StatelessWidget {
+  final AppTheme theme;
+  final int selectedIndex;
+  final AppLocalizations l10n;
+  final ValueChanged<int> onTap;
+
+  const _PillTabBar({
+    required this.theme,
+    required this.selectedIndex,
+    required this.l10n,
+    required this.onTap,
+  });
+
+  // Размеры как у iOS-бара: tabWidth 72, barHeight 64, отступ снизу 20.
+  static const double _tabWidth = 72;
+  static const double _barHeight = 64;
+  static const double _inset = 4;
+  static const double _bottomGap = 20;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = theme.isDark;
+    // Цвета — как у iOS-бара: иконки чёрные/белые по теме, линза под
+    // активной — полупрозрачная. Никакого акцента цветом.
+    final Color iconColor = isDark ? Colors.white : Colors.black;
+    final Color indicatorColor = isDark
+        ? Colors.white.withValues(alpha: 0.16)
+        : Colors.black.withValues(alpha: 0.08);
+    final Color barColor = isDark
+        ? const Color(0xFF1E1F21)
+        : const Color(0xFFFFFFFF);
+    final Color borderColor = isDark
+        ? Colors.white.withValues(alpha: 0.10)
+        // Светлая тема: белая пилюля над белой карточкой сливалась — кромка
+        // плотнее, чтобы граница читалась.
+        : Colors.black.withValues(alpha: 0.10);
+
+    final tabs = <({Widget icon, Widget activeIcon, String label})>[
+      (
+        icon: Icon(PlatformIcons.home),
+        activeIcon: Icon(PlatformIcons.homeFill),
+        label: l10n.umra,
+      ),
+      (
+        icon: _kaabaIcon(iconColor),
+        activeIcon: _kaabaIcon(iconColor),
+        label: l10n.hajj,
+      ),
+      (
+        icon: Icon(PlatformIcons.book),
+        activeIcon: Icon(PlatformIcons.bookFill),
+        label: l10n.duaBookNavTitle,
+      ),
+      (
+        icon: Icon(PlatformIcons.clock),
+        activeIcon: Icon(PlatformIcons.clockFill),
+        label: l10n.prayerTimesTitle,
+      ),
+    ];
+
+    const radius = BorderRadius.all(Radius.circular(_barHeight / 2));
+    const indicatorRadius = BorderRadius.all(
+      Radius.circular((_barHeight - _inset * 2) / 2),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: _bottomGap),
+      child: Center(
+        // Порядок вкладок фиксирован (как на iOS) — в RTL не зеркалим.
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Container(
+            key: const ValueKey('android_tab_bar'),
+            width: _tabWidth * tabs.length + _inset * 2,
+            height: _barHeight,
+            // Кромка — в foregroundDecoration: Border в decoration сжимал бы
+            // содержимое и ряд иконок переполнялся бы на 1 px.
+            foregroundDecoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(color: borderColor, width: 0.5),
+            ),
+            decoration: BoxDecoration(
+              color: barColor,
+              borderRadius: radius,
+              boxShadow: [
+                BoxShadow(
+                  // «Парящая» тень; в светлой теме плотнее и шире, как у
+                  // iOS-бара (shadowElevation 2.2).
+                  color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.15),
+                  blurRadius: isDark ? 20 : 24,
+                  offset: const Offset(0, 6),
+                ),
+                // Светлая тема: узкий ореол по всему контуру — без него
+                // верхний край пилюли над белой карточкой терялся.
+                if (!isDark)
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.10),
+                    blurRadius: 6,
+                  ),
+              ],
+            ),
+            child: IconTheme(
+              data: IconThemeData(color: iconColor, size: 24),
+              child: Stack(
+                children: [
+                  AnimatedPositioned(
+                    duration: const Duration(milliseconds: 280),
+                    curve: Curves.easeOutCubic,
+                    left: _inset + selectedIndex * _tabWidth,
+                    top: _inset,
+                    width: _tabWidth,
+                    height: _barHeight - _inset * 2,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: indicatorColor,
+                        borderRadius: indicatorRadius,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: _inset),
+                    child: Row(
+                      children: [
+                        for (var i = 0; i < tabs.length; i++)
+                          Semantics(
+                            key: ValueKey('android_tab_$i'),
+                            container: true,
+                            button: true,
+                            selected: i == selectedIndex,
+                            label: tabs[i].label,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => onTap(i),
+                              child: SizedBox(
+                                width: _tabWidth,
+                                height: _barHeight,
+                                child: Center(
+                                  child: i == selectedIndex
+                                      ? tabs[i].activeIcon
+                                      : tabs[i].icon,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 // ─── Bottom tab bar — iOS 26 Liquid Glass (liquid_glass_widgets) ─────────────
 
 class _BottomTabBar extends StatelessWidget {
@@ -669,28 +886,6 @@ class _BottomTabBar extends StatelessWidget {
   static const double _horizontalPadding = 20;
   static const double _pillTotalWidth =
       _tabWidth * _tabCount + _horizontalPadding * 2;
-
-  // Кааба-иконка, унифицированная с остальными (шрифтовыми) вкладками:
-  // размер и цвет берутся из IconTheme, который GlassTabBar выставляет под
-  // текущее состояние. [fallbackColor] используется, если IconTheme.color
-  // не задан (чтобы active/inactive всё равно различались).
-  Widget _kaabaIcon(Color fallbackColor) {
-    return Builder(
-      builder: (context) {
-        final iconTheme = IconTheme.of(context);
-        final double size = iconTheme.size ?? 24;
-        return SvgPicture.asset(
-          'assets/icons/kaaba.svg',
-          width: size,
-          height: size,
-          colorFilter: ColorFilter.mode(
-            iconTheme.color ?? fallbackColor,
-            BlendMode.srcIn,
-          ),
-        );
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {

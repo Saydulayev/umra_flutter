@@ -1,7 +1,21 @@
+import 'package:flutter/foundation.dart';
+
 /// Константы приложения Umra Flutter
 class AppConstants {
   AppConstants._(); // Предотвращает создание экземпляра
 }
+
+/// Liquid Glass (liquid_glass_widgets) включаем только на iOS.
+///
+/// На Android Impeller (бэкенд OpenGL ES, Vulkan у нас выключен в манифесте)
+/// компилирует фрагментные шейдеры пакета в raster-потоке, и на драйверах
+/// MediaTek (`libGLESv2_mtk.so` → `glCompileShader`) это занимает больше 5 с.
+/// Если в этот момент приложение уходит в фон, главный поток ждёт raster-поток
+/// в `Shell::OnPlatformViewDestroyed` → ANR (Android Vitals, релиз 4.4.3 (30)).
+/// Поэтому на Android — та же плавающая пилюля, но обычными виджетами, без
+/// единого `FragmentProgram`: не вызываем `LiquidGlassWidgets.initialize()`/
+/// `wrap()` и не строим Glass-виджеты.
+bool get useLiquidGlass => defaultTargetPlatform == TargetPlatform.iOS;
 
 /// Высота, которую плавающий нижний таб-бар «занимает» снизу экрана.
 /// Контент скролл-вью должен резервировать это пространство, чтобы не
