@@ -378,6 +378,9 @@ class _HajjTabBody extends StatelessWidget {
     final steps = HajjSteps.allSteps;
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final metrics = ResponsiveMetrics.of(context);
+    final showIllustrations = context.select<ThemeProvider, bool>(
+      (p) => p.showsIllustrations,
+    );
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
@@ -410,6 +413,8 @@ class _HajjTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(steps.length, (i) {
                   final step = steps[i];
+                  final banner = showIllustrations ? step.bannerAsset : null;
+                  final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
                     badge: _StepBadge(
@@ -420,7 +425,11 @@ class _HajjTabBody extends StatelessWidget {
                     subtitle: step.subtitleKey != null
                         ? _localizedSubtitle(step.subtitleKey!)
                         : null,
-                    stepLabel: step.iconText.replaceAll('\n', ' '),
+                    // Как у Умры: на иллюстрации номер шага в подписи.
+                    stepLabel: banner != null
+                        ? '${step.stepNumber} · $term'
+                        : term,
+                    bannerAsset: banner,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,

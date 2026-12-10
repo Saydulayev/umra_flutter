@@ -25,6 +25,7 @@ class HajjStep {
   final String?
   subtitleKey; // Ключ для локализации подзаголовка (может быть null)
   final int stepNumber;
+  final String? bannerAsset; // иллюстрация для строки на главном экране
 
   const HajjStep({
     required this.id,
@@ -32,6 +33,7 @@ class HajjStep {
     required this.titleKey,
     this.subtitleKey,
     required this.stepNumber,
+    this.bannerAsset,
   });
 }
 
@@ -114,6 +116,7 @@ class HajjSteps {
       titleKey: 'hajjTarwiyahTitle',
       subtitleKey: 'hajjTarwiyahSubtitle',
       stepNumber: 1,
+      bannerAsset: 'assets/images/steps/hajj_step1_tarwiyah.jpg',
     ),
     HajjStep(
       id: 'hajj_arafat',
