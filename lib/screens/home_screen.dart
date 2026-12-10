@@ -280,6 +280,8 @@ class _UmraTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(_numberedSteps.length, (i) {
                   final step = _numberedSteps[i];
+                  final banner = showIllustrations ? step.bannerAsset : null;
+                  final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
                     badge: _StepBadge(
@@ -288,8 +290,12 @@ class _UmraTabBody extends StatelessWidget {
                     ),
                     title: _localizedTitle(step.titleKey),
                     subtitle: null,
-                    stepLabel: step.iconText.replaceAll('\n', ' '),
-                    bannerAsset: showIllustrations ? step.bannerAsset : null,
+                    // На иллюстрации номер шага уходит в подпись вместо
+                    // кружка, чтобы не спорить с картинкой.
+                    stepLabel: banner != null
+                        ? '${step.stepNumber} · $term'
+                        : term,
+                    bannerAsset: banner,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,
@@ -565,8 +571,9 @@ class _StepRowItem extends StatelessWidget {
       ),
       child: Row(
         children: [
-          badge,
-          SizedBox(width: metrics.homeRowGap),
+          // На строке с иллюстрацией кружок не показываем: номер шага
+          // уже есть в подписи над названием.
+          if (!hasBanner) ...[badge, SizedBox(width: metrics.homeRowGap)],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
