@@ -124,6 +124,7 @@ class HajjSteps {
       titleKey: 'hajjArafatTitle',
       subtitleKey: 'hajjArafatSubtitle',
       stepNumber: 2,
+      bannerAsset: 'assets/images/steps/hajj_step2_arafat.jpg',
     ),
     HajjStep(
       id: 'hajj_nahr',
@@ -131,6 +132,7 @@ class HajjSteps {
       titleKey: 'hajjNahrTitle',
       subtitleKey: 'hajjNahrSubtitle',
       stepNumber: 3,
+      bannerAsset: 'assets/images/steps/hajj_step3_nahr.jpg',
     ),
     HajjStep(
       id: 'hajj_tashriq',
