@@ -428,7 +428,10 @@ class SettingsScreen extends StatelessWidget {
     AppLocalizations l10n,
     BuildContext context,
   ) {
-    final themeName = _getThemeName(theme, l10n);
+    final themeName = _getThemeName(
+      context.watch<ThemeProvider>().themePreference,
+      l10n,
+    );
     final metrics = ResponsiveMetrics.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -457,14 +460,14 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  String _getThemeName(AppTheme theme, AppLocalizations l10n) {
-    switch (theme) {
-      case AppTheme.nur:
-        return l10n.themeHeavenly; // "Nur"
-      case AppTheme.layl:
-        return l10n.themeOasis; // "Layl"
-      case AppTheme.emerald:
-        return l10n.themeGold; // "Emerald"
+  String _getThemeName(ThemePreference preference, AppLocalizations l10n) {
+    switch (preference) {
+      case ThemePreference.auto:
+        return l10n.themeAuto;
+      case ThemePreference.nur:
+        return l10n.themeHeavenly;
+      case ThemePreference.layl:
+        return l10n.themeOasis;
     }
   }
 

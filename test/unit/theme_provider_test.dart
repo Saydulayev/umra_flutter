@@ -26,6 +26,7 @@ void main() {
       await pumpEventQueue();
 
       expect(provider.themePreference, ThemePreference.auto);
+      expect(provider.showsIllustrations, isTrue);
       expect(provider.selectedTheme, AppTheme.nur);
     });
 
@@ -41,15 +42,15 @@ void main() {
 
   test('сохранённое значение восстанавливается', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
-      PrefsKeys.selectedTheme: 'emerald',
+      PrefsKeys.selectedTheme: 'layl',
     });
     PreferencesRepository().resetCacheForTesting();
 
     final provider = ThemeProvider();
     await pumpEventQueue();
 
-    expect(provider.themePreference, ThemePreference.emerald);
-    expect(provider.selectedTheme, AppTheme.emerald);
+    expect(provider.themePreference, ThemePreference.layl);
+    expect(provider.selectedTheme, AppTheme.layl);
   });
 
   test('мусор в хранилище откатывается на auto (defensive orElse)', () async {
@@ -84,5 +85,40 @@ void main() {
 
     await provider.setTheme(ThemePreference.nur);
     expect(provider.selectedTheme, AppTheme.nur);
+  });
+
+  test('сохранённый emerald (удалённая тема) откатывается на auto', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      PrefsKeys.selectedTheme: 'emerald',
+    });
+    PreferencesRepository().resetCacheForTesting();
+
+    final provider = ThemeProvider();
+    await pumpEventQueue();
+
+    expect(provider.themePreference, ThemePreference.auto);
+  });
+
+  test('картинки по умолчанию включены, выключение сохраняется', () async {
+    final provider = ThemeProvider();
+    await pumpEventQueue();
+    expect(provider.showsIllustrations, isTrue);
+
+    await provider.setShowsIllustrations(false);
+    expect(provider.showsIllustrations, isFalse);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool(PrefsKeys.showStepIllustrations), isFalse);
+  });
+
+  test('сохранённое «картинки выключены» восстанавливается', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      PrefsKeys.showStepIllustrations: false,
+    });
+    PreferencesRepository().resetCacheForTesting();
+
+    final provider = ThemeProvider();
+    await pumpEventQueue();
+
+    expect(provider.showsIllustrations, isFalse);
   });
 }

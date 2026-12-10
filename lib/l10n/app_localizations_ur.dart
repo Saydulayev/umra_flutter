@@ -111,13 +111,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get themeAuto => 'خودکار';
 
   @override
+  String get themeShowIllustrations => 'مراحل کی تصاویر';
+
+  @override
   String get themeHeavenly => 'روشن';
 
   @override
   String get themeOasis => 'گہرا';
-
-  @override
-  String get themeGold => 'زمردی';
 
   @override
   String get themeTurquoise => 'سمندری';

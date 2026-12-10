@@ -25,7 +25,7 @@ import '../helpers/fake_purchase_service.dart';
 /// регрессии: null в локализованной строке, overflow в layout,
 /// необработанное исключение при построении.
 
-const _themes = ['nur', 'layl', 'emerald'];
+const _themes = ['auto', 'nur', 'layl'];
 const _locales = [Locale('en'), Locale('ar'), Locale('ur')];
 
 /// flutter_local_notifications ходит в платформенный канал даже при

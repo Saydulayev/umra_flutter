@@ -628,17 +628,8 @@ class _DialPainter extends CustomPainter {
     final center = size.center(Offset.zero);
     final radius = size.width / 2;
 
-    // Фон диска: поверхность карточки; для emerald — фирменный градиент.
-    final bgPaint = Paint();
-    if (theme.isEmerald) {
-      bgPaint.shader = LinearGradient(
-        begin: Alignment.topRight,
-        end: Alignment.bottomLeft,
-        colors: [const Color(0xFF1A2420), theme.lightBackgroundColor],
-      ).createShader(Offset.zero & size);
-    } else {
-      bgPaint.color = theme.lightBackgroundColor;
-    }
+    // Фон диска: поверхность карточки.
+    final bgPaint = Paint()..color = theme.lightBackgroundColor;
     canvas.drawCircle(center, radius, bgPaint);
     canvas.drawCircle(
       center,

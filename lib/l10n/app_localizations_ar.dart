@@ -111,13 +111,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get themeAuto => 'تلقائي';
 
   @override
+  String get themeShowIllustrations => 'رسومات الخطوات';
+
+  @override
   String get themeHeavenly => 'فاتح';
 
   @override
   String get themeOasis => 'داكن';
-
-  @override
-  String get themeGold => 'زمرد';
 
   @override
   String get themeTurquoise => 'بحر';

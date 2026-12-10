@@ -4,7 +4,7 @@ import '../repositories/preferences_repository.dart';
 import '../constants/app_constants.dart';
 
 /// What the user has chosen in settings (includes Auto).
-enum ThemePreference { auto, nur, layl, emerald }
+enum ThemePreference { auto, nur, layl }
 
 extension ThemePreferenceName on ThemePreference {
   String get prefName {
@@ -15,20 +15,23 @@ extension ThemePreferenceName on ThemePreference {
         return 'nur';
       case ThemePreference.layl:
         return 'layl';
-      case ThemePreference.emerald:
-        return 'emerald';
     }
   }
 }
 
 class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
   ThemePreference _themePreference = ThemePreference.auto;
+  bool _showsIllustrations = true;
   Brightness _systemBrightness =
       WidgetsBinding.instance.platformDispatcher.platformBrightness;
 
   final PreferencesRepository _prefsRepo = PreferencesRepository();
 
   ThemePreference get themePreference => _themePreference;
+
+  /// Показывать ли иллюстрации-баннеры у шагов на главном экране.
+  /// Отдельный переключатель в листе выбора темы, по умолчанию включён.
+  bool get showsIllustrations => _showsIllustrations;
 
   /// The actual resolved theme used throughout the app.
   AppTheme get selectedTheme {
@@ -41,8 +44,6 @@ class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
         return AppTheme.nur;
       case ThemePreference.layl:
         return AppTheme.layl;
-      case ThemePreference.emerald:
-        return AppTheme.emerald;
     }
   }
 
@@ -71,10 +72,13 @@ class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _loadTheme() async {
     final saved = await _prefsRepo.getString(PrefsKeys.selectedTheme) ?? 'auto';
+    // Неизвестные значения (в т.ч. удалённая тема 'emerald') → auto.
     _themePreference = ThemePreference.values.firstWhere(
       (p) => p.prefName == saved,
       orElse: () => ThemePreference.auto,
     );
+    _showsIllustrations =
+        await _prefsRepo.getBool(PrefsKeys.showStepIllustrations) ?? true;
     notifyListeners();
   }
 
@@ -82,5 +86,11 @@ class ThemeProvider extends ChangeNotifier with WidgetsBindingObserver {
     _themePreference = preference;
     await _prefsRepo.setString(PrefsKeys.selectedTheme, preference.prefName);
     notifyListeners();
+  }
+
+  Future<void> setShowsIllustrations(bool value) async {
+    _showsIllustrations = value;
+    notifyListeners();
+    await _prefsRepo.setBool(PrefsKeys.showStepIllustrations, value);
   }
 }

@@ -111,13 +111,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get themeAuto => 'Auto';
 
   @override
+  String get themeShowIllustrations => 'Bilder zu den Schritten';
+
+  @override
   String get themeHeavenly => 'Hell';
 
   @override
   String get themeOasis => 'Dunkel';
-
-  @override
-  String get themeGold => 'Smaragd';
 
   @override
   String get themeTurquoise => 'Meer';
