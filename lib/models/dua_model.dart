@@ -22,11 +22,13 @@ class DuaCategory {
   final String id;
   final String titleKey;
   final List<Dua> duas;
+  final String? bannerAsset; // иллюстрация строки категории в «Книге Дуа»
 
   const DuaCategory({
     required this.id,
     required this.titleKey,
     required this.duas,
+    this.bannerAsset,
   });
 }
 
@@ -40,6 +42,7 @@ abstract class DuaBookData {
   static const umrahCategory = DuaCategory(
     id: 'umrah',
     titleKey: 'duaCategoryUmrah',
+    bannerAsset: 'assets/images/steps/dua_umrah.jpg',
     duas: [
       Dua(
         id: 'niyyah_umrah',
@@ -152,6 +155,7 @@ abstract class DuaBookData {
   static const hajjCategory = DuaCategory(
     id: 'hajj',
     titleKey: 'duaCategoryHajj',
+    bannerAsset: 'assets/images/steps/dua_hajj.jpg',
     duas: [
       Dua(
         id: 'niyyah_hajj',
