@@ -9,10 +9,10 @@
 [![Google Play](https://img.shields.io/badge/Google%20Play-Umra%20Guide-3DDC84?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=saydulayev.wien_gmail.com.umra)
 
 <p align="center">
-  <img src="assets/images/01-hero-1320x2868.png" width="160" alt="Главный экран"/>
-  <img src="assets/images/02-umra-1320x2868.png" width="160" alt="Обряды Умры"/>
-  <img src="assets/images/04-dua-1320x2868.png" width="160" alt="Дуа"/>
-  <img src="assets/images/05-prayer-1320x2868.png" width="160" alt="Время намаза"/>
+  <img src="screenshots/01-hero-1320x2868.png" width="160" alt="Главный экран"/>
+  <img src="screenshots/02-umra-1320x2868.png" width="160" alt="Обряды Умры"/>
+  <img src="screenshots/04-dua-1320x2868.png" width="160" alt="Дуа"/>
+  <img src="screenshots/05-prayer-1320x2868.png" width="160" alt="Время намаза"/>
 </p>
 
 ## Возможности
