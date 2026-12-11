@@ -314,6 +314,12 @@ abstract class AppLocalizations {
   /// **'Auto'**
   String get themeAuto;
 
+  /// No description provided for @themeShowIllustrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Step illustrations'**
+  String get themeShowIllustrations;
+
   /// No description provided for @themeHeavenly.
   ///
   /// In en, this message translates to:
@@ -325,12 +331,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeOasis;
-
-  /// No description provided for @themeGold.
-  ///
-  /// In en, this message translates to:
-  /// **'Emerald'**
-  String get themeGold;
 
   /// No description provided for @themeTurquoise.
   ///

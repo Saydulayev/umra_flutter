@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 enum AppTheme {
   nur, // Light theme (Nur = Light in Arabic)
-  layl, // Dark theme (Layl = Night in Arabic)
-  emerald; // Premium dark emerald theme
+  layl; // Dark theme (Layl = Night in Arabic)
 
   String get name {
     switch (this) {
@@ -11,29 +10,10 @@ enum AppTheme {
         return 'nur';
       case AppTheme.layl:
         return 'layl';
-      case AppTheme.emerald:
-        return 'emerald';
     }
   }
 
-  bool get isDark => this == AppTheme.layl || this == AppTheme.emerald;
-
-  bool get isEmerald => this == AppTheme.emerald;
-
-  // Gradient for emerald card backgrounds (null for nur/layl)
-  LinearGradient? get cardGradient {
-    if (!isEmerald) return null;
-    return LinearGradient(
-      begin: Alignment.topRight,
-      end: Alignment.bottomLeft,
-      colors: [
-        const Color(
-          0xFF1A2420,
-        ), // Dark, desaturated green-black — barely visible
-        lightBackgroundColor, // #161818 neutral dark
-      ],
-    );
-  }
+  bool get isDark => this == AppTheme.layl;
 
   // Primary accent — emerald green
   // #098055 chosen for Nur: contrast 4.63:1 on #F7F7F7 (WCAG AA for text + UI components)
@@ -43,8 +23,6 @@ enum AppTheme {
         return const Color(0xFF098055);
       case AppTheme.layl:
         return const Color(0xFF34D399);
-      case AppTheme.emerald:
-        return const Color(0xFF32C698);
     }
   }
 
@@ -55,8 +33,6 @@ enum AppTheme {
         return const Color(0xFFCFAF5A);
       case AppTheme.layl:
         return const Color(0xFFE6C878);
-      case AppTheme.emerald:
-        return const Color(0xFFD8B565);
     }
   }
 
@@ -67,8 +43,6 @@ enum AppTheme {
         return const Color(0xFFF7F7F7);
       case AppTheme.layl:
         return const Color(0xFF101010);
-      case AppTheme.emerald:
-        return const Color(0xFF0C0F0E);
     }
   }
 
@@ -79,8 +53,6 @@ enum AppTheme {
         return const Color(0xFFFFFFFF);
       case AppTheme.layl:
         return const Color(0xFF1A1A1A);
-      case AppTheme.emerald:
-        return const Color(0xFF161818);
     }
   }
 
@@ -91,8 +63,6 @@ enum AppTheme {
         return const Color(0xFF1C1C1E);
       case AppTheme.layl:
         return const Color(0xFFEAEAEC);
-      case AppTheme.emerald:
-        return const Color(0xFFEEF1EF);
     }
   }
 
@@ -102,8 +72,6 @@ enum AppTheme {
       case AppTheme.nur:
         return const Color(0xFF6B7280);
       case AppTheme.layl:
-        return const Color(0xFF9CA3AF);
-      case AppTheme.emerald:
         return const Color(0xFF9CA3AF);
     }
   }
@@ -115,8 +83,6 @@ enum AppTheme {
         return const Color(0xFFF7F7F7);
       case AppTheme.layl:
         return const Color(0xFF101010);
-      case AppTheme.emerald:
-        return const Color(0xFF0D1110);
     }
   }
 
@@ -127,8 +93,6 @@ enum AppTheme {
         return const Color(0xFF098055);
       case AppTheme.layl:
         return const Color(0xFF34D399);
-      case AppTheme.emerald:
-        return const Color(0xFF32C698);
     }
   }
 
@@ -145,8 +109,6 @@ enum AppTheme {
         return Colors.white; // на #098055 ≈ 5.0:1
       case AppTheme.layl:
         return const Color(0xFF07231A); // на #34D399 ≈ 9:1
-      case AppTheme.emerald:
-        return const Color(0xFF071E17); // на #32C698 ≈ 8:1
     }
   }
 
@@ -162,7 +124,6 @@ enum AppTheme {
       case AppTheme.nur:
         return const Color(0xFF067349); // ≈ 5:1 на тонированной капсуле
       case AppTheme.layl:
-      case AppTheme.emerald:
         return primaryColor; // на тёмной подложке mint читается (≈ 6:1)
     }
   }
@@ -175,7 +136,6 @@ enum AppTheme {
       case AppTheme.nur:
         return const Color(0xFF8C6D1F); // ≈ 4.5:1 на светлом
       case AppTheme.layl:
-      case AppTheme.emerald:
         return secondaryColor; // на тёмной подложке ≈ 6:1
     }
   }
@@ -186,18 +146,6 @@ enum AppTheme {
   // Active button color
   Color get activeButtonColor => primaryColor;
 
-  // Card tint for emerald (subtle green overlay)
-  Color get cardTintColor {
-    switch (this) {
-      case AppTheme.nur:
-        return Colors.white.withValues(alpha: 0.6);
-      case AppTheme.layl:
-        return Colors.white.withValues(alpha: 0.06);
-      case AppTheme.emerald:
-        return const Color(0xFFD4EEE1).withValues(alpha: 0.10);
-    }
-  }
-
   // Border color (theme-appropriate opacity)
   Color get borderColor {
     switch (this) {
@@ -205,8 +153,6 @@ enum AppTheme {
         return Colors.black.withValues(alpha: 0.14);
       case AppTheme.layl:
         return Colors.white.withValues(alpha: 0.12);
-      case AppTheme.emerald:
-        return Colors.white.withValues(alpha: 0.13);
     }
   }
 
@@ -217,8 +163,6 @@ enum AppTheme {
         return Colors.black.withValues(alpha: 0.10);
       case AppTheme.layl:
         return Colors.black.withValues(alpha: 0.45);
-      case AppTheme.emerald:
-        return Colors.black.withValues(alpha: 0.52);
     }
   }
 

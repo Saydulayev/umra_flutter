@@ -468,8 +468,7 @@ class _DonationWidgetState extends State<DonationWidget> {
         return Container(
           constraints: BoxConstraints(maxHeight: maxHeight),
           decoration: BoxDecoration(
-            color: theme.isEmerald ? null : theme.lightBackgroundColor,
-            gradient: theme.cardGradient,
+            color: theme.lightBackgroundColor,
             borderRadius: const BorderRadius.vertical(
               top: Radius.circular(20),
             ),

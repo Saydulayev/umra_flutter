@@ -294,9 +294,19 @@ class _CategoryRow extends StatelessWidget {
     required this.onTap,
   });
 
+  static const _bannerTextShadows = [
+    Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
+    final showIllustrations = context.select<ThemeProvider, bool>(
+      (p) => p.showsIllustrations,
+    );
+    final banner = showIllustrations ? category.bannerAsset : null;
+    if (banner != null) return _buildBanner(context, metrics, banner);
+
     final badgeSize = metrics.duaBadgeSize;
     return Material(
       color: Colors.transparent,
@@ -359,6 +369,99 @@ class _CategoryRow extends StatelessWidget {
                 size: 18,
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Строка категории с иллюстрацией — как строки шагов на главном экране:
+  /// картинка во всю строку, затемнение слева, белый текст, без кружка.
+  Widget _buildBanner(
+    BuildContext context,
+    ResponsiveMetrics metrics,
+    String banner,
+  ) {
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final content = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: metrics.homeRowHorizontalPadding,
+        vertical: metrics.homeRowVerticalPadding + 16,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              _localized(l10n, category.titleKey),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: metrics.stepItemFontSize,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+                shadows: _bannerTextShadows,
+              ),
+            ),
+          ),
+          Text(
+            '${category.duas.length}',
+            style: TextStyle(
+              fontSize: AppType.of(context).caption,
+              fontWeight: FontWeight.w600,
+              color: Colors.white.withValues(alpha: 0.85),
+              shadows: _bannerTextShadows,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            PlatformIcons.chevronRight,
+            color: Colors.white.withValues(alpha: 0.7),
+            size: 20,
+          ),
+        ],
+      ),
+    );
+
+    return Material(
+      color: Colors.transparent,
+      child: Ink(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(banner),
+            fit: BoxFit.cover,
+            alignment: Alignment.centerRight,
+            matchTextDirection: true,
+          ),
+        ),
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+              colors: [
+                Colors.black.withValues(alpha: 0.55),
+                Colors.black.withValues(alpha: 0.30),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.5, 0.8],
+            ),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            // Высота не меньше ширина/4.4 — как у строк шагов, чтобы на iPad
+            // иллюстрация не обрезалась сверху и снизу.
+            child: LayoutBuilder(
+              builder: (context, constraints) => ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxWidth / 4.4,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: 1,
+                  child: content,
+                ),
+              ),
+            ),
           ),
         ),
       ),

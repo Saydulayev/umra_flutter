@@ -5,6 +5,8 @@ class UmraStep {
   final String iconText; // Текст для иконки (например, "IHRAM")
   final String titleKey;
   final int stepNumber;
+  final String?
+  bannerAsset; // Иллюстрация-фон для строки шага на главном экране
 
   const UmraStep({
     required this.id,
@@ -12,6 +14,7 @@ class UmraStep {
     required this.iconText,
     required this.titleKey,
     required this.stepNumber,
+    this.bannerAsset,
   });
 }
 
@@ -22,6 +25,7 @@ class HajjStep {
   final String?
   subtitleKey; // Ключ для локализации подзаголовка (может быть null)
   final int stepNumber;
+  final String? bannerAsset; // иллюстрация для строки на главном экране
 
   const HajjStep({
     required this.id,
@@ -29,6 +33,7 @@ class HajjStep {
     required this.titleKey,
     this.subtitleKey,
     required this.stepNumber,
+    this.bannerAsset,
   });
 }
 
@@ -41,6 +46,7 @@ class UmraSteps {
       iconText: 'IHRAM',
       titleKey: 'titleIhramScreen',
       stepNumber: 1,
+      bannerAsset: 'assets/images/steps/umra_step1_ihram.jpg',
     ),
     UmraStep(
       id: 'step2',
@@ -48,6 +54,7 @@ class UmraSteps {
       iconText: 'TAWAF',
       titleKey: 'titleRoundKaabaScreen',
       stepNumber: 2,
+      bannerAsset: 'assets/images/steps/umra_step2_tawaf.jpg',
     ),
     UmraStep(
       id: 'step3',
@@ -55,6 +62,7 @@ class UmraSteps {
       iconText: 'MAQAM\nIBRAHIM',
       titleKey: 'titlePlaceIbrohimStandScreen',
       stepNumber: 3,
+      bannerAsset: 'assets/images/steps/umra_step3_maqam_ibrahim.jpg',
     ),
     UmraStep(
       id: 'step4',
@@ -62,6 +70,7 @@ class UmraSteps {
       iconText: 'ZAMZAM',
       titleKey: 'titleWaterZamzamScreen',
       stepNumber: 4,
+      bannerAsset: 'assets/images/steps/umra_step4_zamzam.jpg',
     ),
     UmraStep(
       id: 'step5',
@@ -69,6 +78,7 @@ class UmraSteps {
       iconText: 'ISTILAM',
       titleKey: 'titleBlackStoneScreen',
       stepNumber: 5,
+      bannerAsset: 'assets/images/steps/umra_step5_istilam.jpg',
     ),
     UmraStep(
       id: 'step6',
@@ -76,6 +86,7 @@ class UmraSteps {
       iconText: "SA'I",
       titleKey: 'titleSafaAndMarvaScreen',
       stepNumber: 6,
+      bannerAsset: 'assets/images/steps/umra_step6_sai.jpg',
     ),
     UmraStep(
       id: 'step7',
@@ -83,6 +94,7 @@ class UmraSteps {
       iconText: 'HALQ\nTAQSIR',
       titleKey: 'titleShaveHeadScreen',
       stepNumber: 7,
+      bannerAsset: 'assets/images/steps/umra_step7_halq.jpg',
     ),
     UmraStep(
       id: 'useful',
@@ -90,6 +102,7 @@ class UmraSteps {
       iconText: 'INFO',
       titleKey: 'usefulTitle',
       stepNumber: 8,
+      bannerAsset: 'assets/images/steps/umra_step8_useful.jpg',
     ),
   ];
 }
@@ -103,6 +116,7 @@ class HajjSteps {
       titleKey: 'hajjTarwiyahTitle',
       subtitleKey: 'hajjTarwiyahSubtitle',
       stepNumber: 1,
+      bannerAsset: 'assets/images/steps/hajj_step1_tarwiyah.jpg',
     ),
     HajjStep(
       id: 'hajj_arafat',
@@ -110,6 +124,7 @@ class HajjSteps {
       titleKey: 'hajjArafatTitle',
       subtitleKey: 'hajjArafatSubtitle',
       stepNumber: 2,
+      bannerAsset: 'assets/images/steps/hajj_step2_arafat.jpg',
     ),
     HajjStep(
       id: 'hajj_nahr',
@@ -117,6 +132,7 @@ class HajjSteps {
       titleKey: 'hajjNahrTitle',
       subtitleKey: 'hajjNahrSubtitle',
       stepNumber: 3,
+      bannerAsset: 'assets/images/steps/hajj_step3_nahr.jpg',
     ),
     HajjStep(
       id: 'hajj_tashriq',
@@ -124,6 +140,7 @@ class HajjSteps {
       titleKey: 'hajjTashriqTitle',
       subtitleKey: 'hajjTashriqSubtitle',
       stepNumber: 4,
+      bannerAsset: 'assets/images/steps/hajj_step4_tashriq.jpg',
     ),
     HajjStep(
       id: 'hajj_wada',
@@ -131,6 +148,7 @@ class HajjSteps {
       titleKey: 'hajjWadaTitle',
       subtitleKey: null, // Нет подзаголовка для WADA'
       stepNumber: 5,
+      bannerAsset: 'assets/images/steps/hajj_step5_wada.jpg',
     ),
   ];
 }

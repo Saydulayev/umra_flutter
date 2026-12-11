@@ -28,6 +28,7 @@ class PrefsKeys {
 
   // Тема
   static const String selectedTheme = 'selectedTheme';
+  static const String showStepIllustrations = 'showStepIllustrations';
 
   // Локализация
   static const String selectedLanguage = 'selectedLanguage';

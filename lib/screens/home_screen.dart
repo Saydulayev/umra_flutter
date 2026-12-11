@@ -245,6 +245,9 @@ class _UmraTabBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final metrics = ResponsiveMetrics.of(context);
+    final showIllustrations = context.select<ThemeProvider, bool>(
+      (p) => p.showsIllustrations,
+    );
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
@@ -277,6 +280,8 @@ class _UmraTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(_numberedSteps.length, (i) {
                   final step = _numberedSteps[i];
+                  final banner = showIllustrations ? step.bannerAsset : null;
+                  final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
                     badge: _StepBadge(
@@ -285,7 +290,12 @@ class _UmraTabBody extends StatelessWidget {
                     ),
                     title: _localizedTitle(step.titleKey),
                     subtitle: null,
-                    stepLabel: step.iconText.replaceAll('\n', ' '),
+                    // На иллюстрации номер шага уходит в подпись вместо
+                    // кружка, чтобы не спорить с картинкой.
+                    stepLabel: banner != null
+                        ? '${step.stepNumber} · $term'
+                        : term,
+                    bannerAsset: banner,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,
@@ -310,6 +320,9 @@ class _UmraTabBody extends StatelessWidget {
                         badge: _InfoBadge(theme: theme),
                         title: l10n.usefulTitle,
                         subtitle: null,
+                        bannerAsset: showIllustrations
+                            ? _usefulStep!.bannerAsset
+                            : null,
                         theme: theme,
                         onTap: () => Navigator.push(
                           context,
@@ -365,6 +378,9 @@ class _HajjTabBody extends StatelessWidget {
     final steps = HajjSteps.allSteps;
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final metrics = ResponsiveMetrics.of(context);
+    final showIllustrations = context.select<ThemeProvider, bool>(
+      (p) => p.showsIllustrations,
+    );
 
     return SingleChildScrollView(
       padding: EdgeInsets.only(
@@ -397,6 +413,8 @@ class _HajjTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(steps.length, (i) {
                   final step = steps[i];
+                  final banner = showIllustrations ? step.bannerAsset : null;
+                  final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
                     badge: _StepBadge(
@@ -407,7 +425,11 @@ class _HajjTabBody extends StatelessWidget {
                     subtitle: step.subtitleKey != null
                         ? _localizedSubtitle(step.subtitleKey!)
                         : null,
-                    stepLabel: step.iconText.replaceAll('\n', ' '),
+                    // Как у Умры: на иллюстрации номер шага в подписи.
+                    stepLabel: banner != null
+                        ? '${step.stepNumber} · $term'
+                        : term,
+                    bannerAsset: banner,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,
@@ -516,6 +538,7 @@ class _StepRowItem extends StatelessWidget {
   final String title;
   final String? subtitle;
   final String? stepLabel; // e.g. "ШАГ 1" — null for useful info
+  final String? bannerAsset; // иллюстрация-фон строки (если есть)
   final AppTheme theme;
   final VoidCallback onTap;
 
@@ -527,76 +550,141 @@ class _StepRowItem extends StatelessWidget {
     required this.theme,
     required this.onTap,
     this.stepLabel,
+    this.bannerAsset,
   });
+
+  static const _bannerTextShadows = [
+    Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
+    final hasBanner = bannerAsset != null;
 
+    final Color titleColor = hasBanner ? Colors.white : theme.textColor;
+    final Color secondaryColor = hasBanner
+        ? Colors.white.withValues(alpha: 0.85)
+        : theme.secondaryTextColor;
+    final Color chevronColor = hasBanner
+        ? Colors.white.withValues(alpha: 0.7)
+        : theme.textColor.withValues(alpha: 0.25);
+    final List<Shadow>? shadows = hasBanner ? _bannerTextShadows : null;
+
+    final content = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: metrics.homeRowHorizontalPadding,
+        vertical: hasBanner
+            ? metrics.homeRowVerticalPadding + 16
+            : metrics.homeRowVerticalPadding,
+      ),
+      child: Row(
+        children: [
+          // На строке с иллюстрацией кружок не показываем: номер шага
+          // уже есть в подписи над названием.
+          if (!hasBanner) ...[badge, SizedBox(width: metrics.homeRowGap)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // "ШАГ 1" label — like iOS caption with tracking
+                if (stepLabel != null) ...[
+                  Text(
+                    stepLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: AppType(metrics).overline,
+                      fontWeight: hasBanner ? FontWeight.w600 : FontWeight.w500,
+                      letterSpacing: 0.5,
+                      color: secondaryColor,
+                      shadows: shadows,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                ],
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: metrics.stepItemFontSize,
+                    fontWeight: FontWeight.w600,
+                    color: titleColor,
+                    shadows: shadows,
+                  ),
+                ),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: AppType(metrics).caption,
+                      color: secondaryColor,
+                      shadows: shadows,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Icon(PlatformIcons.chevronRight, color: chevronColor, size: 20),
+        ],
+      ),
+    );
+
+    if (!hasBanner) {
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(onTap: onTap, child: content),
+      );
+    }
+
+    // Строка с иллюстрацией: картинка + затемнение слева под текст.
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return Material(
       color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: metrics.homeRowHorizontalPadding,
-            vertical: metrics.homeRowVerticalPadding,
+      child: Ink(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(bannerAsset!),
+            fit: BoxFit.cover,
+            alignment: Alignment.centerRight,
+            matchTextDirection: true,
           ),
-          child: Row(
-            children: [
-              badge,
-              SizedBox(width: metrics.homeRowGap),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // "ШАГ 1" label — like iOS caption with tracking
-                    if (stepLabel != null) ...[
-                      Text(
-                        stepLabel!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: AppType(metrics).overline,
-                          fontWeight: FontWeight.w500,
-                          letterSpacing: 0.5,
-                          color: theme.secondaryTextColor,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                    ],
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: metrics.stepItemFontSize,
-                        fontWeight: FontWeight.w600,
-                        color: theme.textColor,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle!,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: AppType(metrics).caption,
-                          color: theme.secondaryTextColor,
-                        ),
-                      ),
-                    ],
-                  ],
+        ),
+        child: Ink(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+              colors: [
+                Colors.black.withValues(alpha: 0.55),
+                Colors.black.withValues(alpha: 0.30),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.5, 0.8],
+            ),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            // Высота не меньше ширина/4.4 — чтобы на iPad (широкая карточка)
+            // иллюстрация не обрезалась сверху и снизу.
+            child: LayoutBuilder(
+              builder: (context, constraints) => ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxWidth / 4.4,
+                ),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: 1,
+                  child: content,
                 ),
               ),
-              Icon(
-                PlatformIcons.chevronRight,
-                color: theme.textColor.withValues(alpha: 0.25),
-                size: 20,
-              ),
-            ],
+            ),
           ),
         ),
       ),
