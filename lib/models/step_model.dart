@@ -140,6 +140,7 @@ class HajjSteps {
       titleKey: 'hajjTashriqTitle',
       subtitleKey: 'hajjTashriqSubtitle',
       stepNumber: 4,
+      bannerAsset: 'assets/images/steps/hajj_step4_tashriq.jpg',
     ),
     HajjStep(
       id: 'hajj_wada',
@@ -147,6 +148,7 @@ class HajjSteps {
       titleKey: 'hajjWadaTitle',
       subtitleKey: null, // Нет подзаголовка для WADA'
       stepNumber: 5,
+      bannerAsset: 'assets/images/steps/hajj_step5_wada.jpg',
     ),
   ];
 }
