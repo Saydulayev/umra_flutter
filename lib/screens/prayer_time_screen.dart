@@ -171,9 +171,7 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                 tooltip: l10n.qiblaTitle,
                 onPressed: () => Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const QiblaCompassScreen(),
-                  ),
+                  MaterialPageRoute(builder: (_) => const QiblaCompassScreen()),
                 ),
               )
             : null,
@@ -300,6 +298,19 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                                 theme: theme,
                                 l10n: l10n,
                                 type: AppType(metrics),
+                                // Шапка с иллюстрацией выбранного города —
+                                // если иллюстрации включены в настройках темы.
+                                bannerAsset:
+                                    context.select<ThemeProvider, bool>(
+                                      (p) => p.showsIllustrations,
+                                    )
+                                    ? (_currentCityKey == 'medina'
+                                          ? 'assets/images/steps/prayer_medina.jpg'
+                                          : 'assets/images/steps/prayer_mecca.jpg')
+                                    : null,
+                                cityLabel: _currentCityKey == 'medina'
+                                    ? l10n.medina
+                                    : l10n.mecca,
                               ),
                             ),
                             // Список намазов (rowsHorizontalPadding 16pt)
@@ -519,6 +530,8 @@ class _PrayerCountdown extends StatefulWidget {
   final AppTheme theme;
   final AppLocalizations l10n;
   final AppType type;
+  final String? bannerAsset; // иллюстрация города — тогда отсчёт в виде шапки
+  final String cityLabel;
 
   const _PrayerCountdown({
     required this.prayerTimes,
@@ -526,6 +539,8 @@ class _PrayerCountdown extends StatefulWidget {
     required this.theme,
     required this.l10n,
     required this.type,
+    required this.cityLabel,
+    this.bannerAsset,
   });
 
   @override
@@ -571,8 +586,125 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
     super.dispose();
   }
 
+  static const _bannerTextShadows = [
+    Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
+  ];
+
+  /// Шапка: картинка города во всю ширину, слева затемнение и белый текст —
+  /// город, следующий намаз и обратный отсчёт.
+  Widget _buildBanner(BuildContext context, String banner) {
+    final theme = widget.theme;
+    final l10n = widget.l10n;
+    final type = widget.type;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final secondary = Colors.white.withValues(alpha: 0.85);
+    return AppCard(
+      theme: theme,
+      cornerRadius: ResponsiveMetrics.of(context).secondaryCardRadius,
+      margin: const EdgeInsets.symmetric(vertical: 16),
+      shadows: [
+        BoxShadow(
+          color: theme.cardShadowColor,
+          blurRadius: 10,
+          offset: const Offset(0, 4),
+        ),
+      ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(banner),
+            fit: BoxFit.cover,
+            alignment: Alignment.centerRight,
+            matchTextDirection: true,
+          ),
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+              colors: [
+                Colors.black.withValues(alpha: 0.55),
+                Colors.black.withValues(alpha: 0.30),
+                Colors.transparent,
+              ],
+              stops: const [0.0, 0.5, 0.8],
+            ),
+          ),
+          child: LayoutBuilder(
+            builder: (context, constraints) => ConstrainedBox(
+              // Высота не меньше ширина/3.4 — картинка города целиком.
+              constraints: BoxConstraints(
+                minHeight: constraints.maxWidth / 3.4,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                widthFactor: 1,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 14,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        widget.cityLabel.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: type.overline,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.5,
+                          color: secondary,
+                          shadows: _bannerTextShadows,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        _nextPrayerName.isEmpty
+                            ? '—'
+                            : _localizedPrayerName(_nextPrayerName, l10n),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: type.section,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          shadows: _bannerTextShadows,
+                        ),
+                      ),
+                      if (_nextPrayerName.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          '${l10n.prayerTimeIn} ${_formatDuration(_timeUntilNextPrayer)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: type.callout,
+                            fontWeight: FontWeight.w600,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                            color: secondary,
+                            shadows: _bannerTextShadows,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final banner = widget.bannerAsset;
+    if (banner != null) return _buildBanner(context, banner);
     final theme = widget.theme;
     final l10n = widget.l10n;
     return AppCard(
