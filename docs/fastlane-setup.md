@@ -72,6 +72,24 @@ bundle exec fastlane ios beta
 bundle exec fastlane android promote_to_production
 ```
 
+## 5а. «Что нового» сразу на все языки
+
+Тексты лежат в `fastlane/release_notes/<версия>/<язык>.txt` (`ru`, `en`, `ar`, `de`, `fr`, `id`, `tr`, `ur`), версия — как в `pubspec.yaml` без `+build`. Перед релизом создай папку новой версии и заполни файлы.
+
+```bash
+# App Store: создаст версию из pubspec (если её нет) и заполнит «Что нового» во всех её языках
+bundle exec fastlane ios release_notes
+
+# Google Play: «Что нового» для уже загруженной сборки на дорожке internal
+bundle exec fastlane android release_notes
+# …или для сборки, уже переведённой в production
+bundle exec fastlane android release_notes track:production
+```
+
+`ios beta` и `android internal` заливают тексты сами, если папка для текущей версии есть. При промоуте internal → production тексты переносятся вместе с релизом.
+
+Новые языки в магазине не создаются: заполняются только те, что уже есть у приложения. Языкам магазина без своего файла достаётся `en.txt`; про файлы, языка которых в магазине нет, fastlane предупредит. Лимиты: Google Play — 500 символов на язык, App Store — 4000.
+
 ## 6. Включение в CI (когда будешь готов)
 
 `.github/workflows/release.yml` уже в репозитории, но запускается только вручную (кнопка **Run workflow** во вкладке Actions) — пока не добавлены секреты, ничего не сломается.

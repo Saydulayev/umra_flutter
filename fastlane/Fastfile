@@ -5,6 +5,10 @@
 #   bundle exec fastlane android internal
 #   bundle exec fastlane ios beta
 #
+# «Что нового» сразу на все языки (тексты — fastlane/release_notes/<версия>/):
+#   bundle exec fastlane ios release_notes
+#   bundle exec fastlane android release_notes [track:production]
+#
 # Нужные переменные окружения описаны в fastlane/.env.default.
 # Скопируй его в fastlane/.env и заполни реальными значениями — этот файл
 # в .gitignore и никогда не попадёт в git. Подробности: docs/fastlane-setup.md
@@ -14,6 +18,56 @@ default_platform(:ios)
 # Абсолютный путь к корню Flutter-проекта (fastlane/Fastfile -> ..)
 PROJECT_ROOT = File.expand_path("..", __dir__)
 IOS_EXPORT_OPTIONS = File.expand_path("ExportOptions.plist", __dir__)
+RELEASE_NOTES_DIR = File.expand_path("release_notes", __dir__)
+PLAY_RELEASE_NOTES_MAX = 500         # лимит Google Play на язык
+APP_STORE_RELEASE_NOTES_MAX = 4000   # лимит App Store на язык
+
+# ─────────────────────────────────────────────
+# «Что нового» — общие хелперы
+# ─────────────────────────────────────────────
+
+# ["4.4.4", 32] из строки `version: 4.4.4+32` в pubspec.yaml
+def pubspec_version
+  line = File.read(File.join(PROJECT_ROOT, "pubspec.yaml"))[/^version:\s*(\S+)/, 1]
+  UI.user_error!("Не нашёл version: в pubspec.yaml") unless line
+  name, code = line.split("+")
+  [name, code.to_i]
+end
+
+# { "ru" => "...", "en" => "...", ... } из fastlane/release_notes/<версия>/<язык>.txt
+# nil, если папки для этой версии нет.
+def load_release_notes(version_name, max_length:)
+  dir = File.join(RELEASE_NOTES_DIR, version_name)
+  return nil unless File.directory?(dir)
+
+  notes = Dir.glob(File.join(dir, "*.txt")).sort.to_h do |path|
+    [File.basename(path, ".txt"), File.read(path, encoding: "UTF-8").strip]
+  end
+
+  UI.user_error!("В #{dir} нет файлов *.txt") if notes.empty?
+  UI.user_error!("Нужен en.txt — он идёт языкам магазина без своего файла") unless notes.key?("en")
+  notes.each do |lang, text|
+    UI.user_error!("#{lang}.txt пустой") if text.empty?
+    if text.length > max_length
+      UI.user_error!("#{lang}.txt: #{text.length} символов, лимит магазина — #{max_length}")
+    end
+  end
+  notes
+end
+
+# Текст для локали магазина: "en-US" → en.txt, "de-DE" → de.txt, иначе en.txt.
+def release_note_for(notes, store_locale)
+  notes[store_locale] || notes[store_locale.split("-").first] || notes["en"]
+end
+
+# Языки магазина, для которых не было своего файла (получат английский текст),
+# и файлы, языка которых в магазине нет.
+def report_release_notes_coverage(notes, store_locales)
+  fallback = store_locales.reject { |l| notes.key?(l) || notes.key?(l.split("-").first) }
+  unused = notes.keys.reject { |lang| store_locales.any? { |l| l == lang || l.split("-").first == lang } }
+  UI.important("Своего текста нет, ушёл en.txt: #{fallback.join(', ')}") unless fallback.empty?
+  UI.important("Этих языков нет в магазине, файлы пропущены: #{unused.join(', ')}") unless unused.empty?
+end
 
 # ─────────────────────────────────────────────
 # ANDROID — Google Play
@@ -29,18 +83,78 @@ platform :android do
     end
   end
 
-  desc "Собрать AAB и залить в Google Play (дорожка internal testing)"
+  # Коды языков, на которых есть описание приложения в Play Console (ru-RU, en-US, ar, …).
+  private_lane :play_listing_languages do
+    require "supply"
+    Supply.config = FastlaneCore::Configuration.create(
+      Supply::Options.available_options,
+      {
+        package_name: CredentialsManager::AppfileConfig.try_fetch_value(:package_name),
+        json_key: CredentialsManager::AppfileConfig.try_fetch_value(:json_key_file),
+      }
+    )
+    client = Supply::Client.make_from_config
+    client.begin_edit(package_name: Supply.config[:package_name])
+    languages = client.listings.map(&:language)
+    client.abort_current_edit
+    languages
+  end
+
+  # Раскладывает тексты в формат supply: <dir>/<язык Play>/changelogs/<versionCode>.txt
+  # Возвращает путь к папке или nil, если текстов для этой версии нет.
+  private_lane :prepare_play_changelogs do
+    version_name, version_code = pubspec_version
+    notes = load_release_notes(version_name, max_length: PLAY_RELEASE_NOTES_MAX)
+    if notes.nil?
+      UI.important("Нет fastlane/release_notes/#{version_name}/ — «Что нового» в Google Play не заливаю")
+      next nil
+    end
+
+    languages = play_listing_languages
+    report_release_notes_coverage(notes, languages)
+
+    dir = File.join(PROJECT_ROOT, "build/fastlane/play_metadata")
+    FileUtils.rm_rf(dir)
+    languages.each do |lang|
+      changelogs = File.join(dir, lang, "changelogs")
+      FileUtils.mkdir_p(changelogs)
+      File.write(File.join(changelogs, "#{version_code}.txt"), release_note_for(notes, lang))
+    end
+    dir
+  end
+
+  desc "Собрать AAB и залить в Google Play (дорожка internal testing) вместе с «Что нового»"
   lane :internal do
     flutter_build_aab
+    changelogs_dir = prepare_play_changelogs
 
     upload_to_play_store(
       track: "internal",
       aab: File.join(PROJECT_ROOT, "build/app/outputs/bundle/release/app-release.aab"),
-      # Метаданные/скриншоты не трогаем — этим лаунчем управляем только билды.
+      # Описание/скриншоты не трогаем — только сборка и «Что нового».
+      metadata_path: changelogs_dir,
       skip_upload_metadata: true,
       skip_upload_images: true,
       skip_upload_screenshots: true,
-      skip_upload_changelogs: true,
+      skip_upload_changelogs: changelogs_dir.nil?,
+    )
+  end
+
+  desc "Залить «Что нового» на все языки для уже загруженной сборки (версия из pubspec). Опция: track:production"
+  lane :release_notes do |options|
+    changelogs_dir = prepare_play_changelogs
+    UI.user_error!("Добавь тексты в fastlane/release_notes/#{pubspec_version.first}/") unless changelogs_dir
+
+    upload_to_play_store(
+      track: options[:track] || "internal",
+      version_code: pubspec_version.last,
+      metadata_path: changelogs_dir,
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: false,
     )
   end
 
@@ -75,23 +189,66 @@ platform :ios do
     end
   end
 
-  desc "Собрать IPA и залить в TestFlight"
+  private_lane :asc_api_key do
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: File.expand_path(ENV.fetch("ASC_KEY_FILEPATH"), PROJECT_ROOT),
+    )
+  end
+
+  # Записывает «Что нового» во все языки версии в App Store Connect.
+  # Версию (из pubspec) создаёт, если её ещё нет. Новые языки не добавляет —
+  # только заполняет те, что уже есть у приложения.
+  private_lane :upload_app_store_release_notes do |options|
+    version_name, = pubspec_version
+    notes = load_release_notes(version_name, max_length: APP_STORE_RELEASE_NOTES_MAX)
+    if notes.nil?
+      message = "Нет fastlane/release_notes/#{version_name}/ — «Что нового» в App Store не заливаю"
+      options[:required] ? UI.user_error!(message) : UI.important(message)
+      next
+    end
+
+    platform = Spaceship::ConnectAPI::Platform::IOS
+    app = Spaceship::ConnectAPI::App.find(CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier))
+    UI.user_error!("Приложение не найдено в App Store Connect") unless app
+
+    UI.message("Версия #{version_name} в App Store Connect: создана/переименована") if app.ensure_version!(version_name, platform: platform)
+    version = app.get_edit_app_store_version(platform: platform)
+    UI.user_error!("Нет редактируемой версии #{version_name} в App Store Connect") unless version
+    UI.user_error!("Редактируемая версия — #{version.version_string}, а в pubspec #{version_name}") unless version.version_string == version_name
+
+    localizations = version.get_app_store_version_localizations
+    report_release_notes_coverage(notes, localizations.map(&:locale))
+
+    localizations.each do |loc|
+      loc.update(attributes: { whatsNew: release_note_for(notes, loc.locale) })
+      UI.message("✓ #{loc.locale}")
+    end
+    UI.success("«Что нового» для #{version_name} записано в #{localizations.count} языков")
+  end
+
+  desc "Собрать IPA, залить в TestFlight и записать «Что нового» во все языки версии"
   lane :beta do
     flutter_build_ipa
 
     ipa_path = Dir.glob(File.join(PROJECT_ROOT, "build/ios/ipa/*.ipa")).first
     UI.user_error!("IPA не найдена в build/ios/ipa — сборка провалилась") unless ipa_path
 
-    api_key = app_store_connect_api_key(
-      key_id: ENV.fetch("ASC_KEY_ID"),
-      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
-      key_filepath: File.expand_path(ENV.fetch("ASC_KEY_FILEPATH"), PROJECT_ROOT),
-    )
+    api_key = asc_api_key
 
     upload_to_testflight(
       api_key: api_key,
       ipa: ipa_path,
       skip_waiting_for_build_processing: true,
     )
+
+    upload_app_store_release_notes
+  end
+
+  desc "Записать «Что нового» во все языки версии App Store (версия из pubspec), без сборки"
+  lane :release_notes do
+    asc_api_key
+    upload_app_store_release_notes(required: true)
   end
 end
