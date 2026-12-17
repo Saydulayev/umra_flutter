@@ -1,4 +1,6 @@
-• Ilustrasi baru untuk setiap langkah Umrah dan Haji
-• Ilustrasi kategori di Buku Doa
-• Tampilan baru layar Waktu Salat dengan pemandangan kota
+• Ilustrasi baru untuk setiap langkah Umrah dan Haji serta untuk Buku Doa
+• Tampilan baru layar Waktu Shalat dengan pemandangan kota
+• Tanggal Hijriah kini ditampilkan dalam bahasa aplikasi
+• Ilustrasi dapat dimatikan: Pengaturan → Tampilan
+• Lebih nyaman dibaca: titik halaman tidak lagi menutupi teks
 • Perbaikan dan peningkatan kecil

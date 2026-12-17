@@ -1,4 +1,6 @@
-• New illustrations for every step of Umrah and Hajj
-• Category illustrations in the Dua Book
+• New illustrations for every step of Umrah and Hajj and for the Du'a Book
 • Refreshed Prayer Times screen with a city view
+• The Hijri date now appears in your app language
+• Illustrations can be turned off: Settings → Appearance
+• Easier reading: page dots no longer cover the text
 • Minor fixes and improvements

@@ -1,4 +1,6 @@
-• Nouvelles illustrations pour chaque étape de la Omra et du Hajj
-• Illustrations des catégories dans le Livre des douas
-• Écran « Heures de prière » repensé avec une vue de la ville
+• Nouvelles illustrations pour chaque étape de la Omra et du Hajj, et pour le Livre des douas
+• Écran « Horaires de prière » repensé avec une vue de la ville
+• La date de l'Hégire s'affiche désormais dans la langue de l'application
+• Les illustrations peuvent être désactivées : Paramètres → Apparence
+• Lecture plus confortable : les points de pagination ne masquent plus le texte
 • Corrections et améliorations mineures

@@ -1,4 +1,6 @@
-• Neue Illustrationen für jeden Schritt der Umrah und des Hadsch
-• Kategorie-Illustrationen im Dua-Buch
+• Neue Illustrationen für jeden Schritt der Umra und des Haddsch sowie für das Dua-Buch
 • Überarbeiteter Bildschirm „Gebetszeiten“ mit Stadtansicht
+• Das Hidschri-Datum erscheint jetzt in der Sprache der App
+• Illustrationen lassen sich ausschalten: Einstellungen → Darstellung
+• Angenehmeres Lesen: Die Seitenpunkte verdecken den Text nicht mehr
 • Kleinere Fehlerbehebungen und Verbesserungen

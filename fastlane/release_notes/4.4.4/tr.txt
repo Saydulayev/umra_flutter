@@ -1,4 +1,6 @@
-• Umre ve Haccın her adımı için yeni çizimler
-• Dua Kitabı'nda kategori çizimleri
+• Umre ve Haccın her adımı ile Dua Kitabı için yeni çizimler
 • Şehir manzaralı, yenilenmiş Namaz Vakitleri ekranı
+• Hicri tarih artık uygulamanın dilinde gösteriliyor
+• Çizimler kapatılabilir: Ayarlar → Görünüm
+• Daha rahat okuma: sayfa noktaları artık metni kapatmıyor
 • Küçük düzeltmeler ve iyileştirmeler
