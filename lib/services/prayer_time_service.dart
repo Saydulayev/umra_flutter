@@ -1,6 +1,7 @@
 import 'package:adhan_dart/adhan_dart.dart';
 import 'package:intl/intl.dart';
 import 'package:hijri_date/hijri_date.dart';
+import '../utils/hijri_months.dart';
 
 import '../utils/app_logger.dart';
 
@@ -233,18 +234,15 @@ class PrayerTimeService {
     return DateFormat('HH:mm').format(dateTime);
   }
 
-  // Получить исламскую дату по календарю UmmAlQura.
-  // [referenceDate] — только для тестов.
-  static String getIslamicDate([DateTime? referenceDate]) {
+  // Получить исламскую дату («8 раджаба») по календарю UmmAlQura на языке
+  // [languageCode]. [referenceDate] — только для тестов.
+  static String getIslamicDate({
+    DateTime? referenceDate,
+    String languageCode = 'en',
+  }) {
     try {
-      final now = referenceDate ?? DateTime.now();
-
-      // Используем библиотеку hijri_date для конвертации в исламский календарь
-      final hijriDate = HijriDate.fromDate(now);
-
-      // Форматируем дату в формате "d MMMM" (день и месяц)
-      // Используем longMonthName из библиотеки для правильного названия месяца
-      return '${hijriDate.hDay} ${hijriDate.longMonthName}';
+      final hijriDate = HijriDate.fromDate(referenceDate ?? DateTime.now());
+      return '${hijriDate.hDay} ${HijriMonths.name(hijriDate.hMonth, languageCode)}';
     } catch (e) {
       // В случае ошибки возвращаем григорианскую дату
       return DateFormat(

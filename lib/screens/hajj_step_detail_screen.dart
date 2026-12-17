@@ -9,6 +9,7 @@ import '../widgets/custom_toolbar.dart';
 import '../widgets/common/step_title_widget.dart';
 import '../widgets/common/step_text_widget.dart';
 import '../widgets/common/step_arabic_section.dart';
+import '../widgets/common/page_dots_indicator.dart';
 import '../constants/app_constants.dart';
 import '../utils/responsive_metrics.dart';
 
@@ -82,7 +83,7 @@ class _HajjStepDetailScreenState extends State<HajjStepDetailScreen> {
                   return SingleChildScrollView(
                     padding: EdgeInsets.only(
                       top: 10,
-                      bottom: bottomPadding + 48,
+                      bottom: bottomPadding + PageDotsIndicator.reservedHeight,
                     ),
                     child: Center(
                       child: ConstrainedBox(
@@ -105,10 +106,15 @@ class _HajjStepDetailScreenState extends State<HajjStepDetailScreen> {
                   );
                 },
               ),
-              _PageIndicator(
-                count: _pages.length,
-                currentIndex: _currentPage,
-                theme: theme,
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: PageDotsIndicator(
+                  count: _pages.length,
+                  currentIndex: _currentPage,
+                  theme: theme,
+                ),
               ),
             ],
           ),
@@ -426,45 +432,5 @@ class _HajjStepDetailScreenState extends State<HajjStepDetailScreen> {
       default:
         return key;
     }
-  }
-}
-
-// ─── Page indicator dots ──────────────────────────────────────────────────────
-
-class _PageIndicator extends StatelessWidget {
-  final int count;
-  final int currentIndex;
-  final AppTheme theme;
-
-  const _PageIndicator({
-    required this.count,
-    required this.currentIndex,
-    required this.theme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottomPadding + 12),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: List.generate(count, (i) {
-          final isActive = i == currentIndex;
-          return AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: isActive ? 8 : 6,
-            height: isActive ? 8 : 6,
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isActive
-                  ? theme.primaryColor
-                  : theme.textColor.withValues(alpha: 0.30),
-            ),
-          );
-        }),
-      ),
-    );
   }
 }

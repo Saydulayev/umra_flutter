@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../utils/platform_icons.dart';
+import '../widgets/common/banner_chevron.dart';
 import '../providers/user_preferences_provider.dart';
 import '../providers/notification_preferences_provider.dart';
 import '../services/notification_service.dart';
@@ -566,9 +567,7 @@ class _StepRowItem extends StatelessWidget {
     final Color secondaryColor = hasBanner
         ? Colors.white.withValues(alpha: 0.85)
         : theme.secondaryTextColor;
-    final Color chevronColor = hasBanner
-        ? Colors.white.withValues(alpha: 0.7)
-        : theme.textColor.withValues(alpha: 0.25);
+    final Color chevronColor = theme.textColor.withValues(alpha: 0.25);
     final List<Shadow>? shadows = hasBanner ? _bannerTextShadows : null;
 
     final content = Padding(
@@ -631,7 +630,10 @@ class _StepRowItem extends StatelessWidget {
               ],
             ),
           ),
-          Icon(PlatformIcons.chevronRight, color: chevronColor, size: 20),
+          if (hasBanner)
+            const BannerChevron()
+          else
+            Icon(PlatformIcons.chevronRight, color: chevronColor, size: 20),
         ],
       ),
     );

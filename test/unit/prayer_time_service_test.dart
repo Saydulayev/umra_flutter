@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/services/prayer_time_service.dart';
+import 'package:umra_flutter/utils/hijri_months.dart';
 
 /// Фиксированная дата для детерминированных расчётов.
 /// 15 марта 2025 — вдали от границ рамадана/переходов, чтобы тесты
@@ -218,7 +219,7 @@ void main() {
 
   group('getIslamicDate / getIslamicYear', () {
     test('не падают и возвращают непустые строки', () {
-      final date = PrayerTimeService.getIslamicDate(_fixedDate);
+      final date = PrayerTimeService.getIslamicDate(referenceDate: _fixedDate);
       final year = PrayerTimeService.getIslamicYear(_fixedDate);
       expect(date, isNotEmpty);
       expect(year, isNotEmpty);
@@ -234,8 +235,52 @@ void main() {
 
     test('детерминированы для фиксированной даты', () {
       expect(
-        PrayerTimeService.getIslamicDate(_fixedDate),
-        PrayerTimeService.getIslamicDate(_fixedDate),
+        PrayerTimeService.getIslamicDate(referenceDate: _fixedDate),
+        PrayerTimeService.getIslamicDate(referenceDate: _fixedDate),
+      );
+    });
+  });
+
+  group('getIslamicDate — язык месяца', () {
+    // 15.03.2025 — середина рамадана 1446.
+    test('русский — родительный падеж', () {
+      expect(
+        PrayerTimeService.getIslamicDate(
+          referenceDate: _fixedDate,
+          languageCode: 'ru',
+        ),
+        endsWith('рамадана'),
+      );
+    });
+
+    test('все русские месяцы в родительном падеже', () {
+      expect(
+        List.generate(12, (i) => HijriMonths.name(i + 1, 'ru')),
+        [
+          'мухаррама', 'сафара', 'раби аль-авваля', 'раби ас-сани',
+          'джумада аль-уля', 'джумада ас-сани', 'раджаба', 'шаабана',
+          'рамадана', 'шавваля', 'зу-ль-каады', 'зу-ль-хиджжи',
+        ],
+      );
+    });
+
+    test('арабский — арабской графикой', () {
+      expect(
+        PrayerTimeService.getIslamicDate(
+          referenceDate: _fixedDate,
+          languageCode: 'ar',
+        ),
+        endsWith('رمضان'),
+      );
+    });
+
+    test('неизвестный язык — английский', () {
+      expect(
+        PrayerTimeService.getIslamicDate(
+          referenceDate: _fixedDate,
+          languageCode: 'xx',
+        ),
+        endsWith('Ramadan'),
       );
     });
   });

@@ -8,6 +8,8 @@ import '../utils/platform_icons.dart';
 import '../widgets/app_card.dart';
 import '../widgets/arabic_text_widget.dart';
 import '../widgets/player_widget.dart';
+import '../widgets/common/page_dots_indicator.dart';
+import '../widgets/common/banner_chevron.dart';
 import '../screens/settings_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
@@ -298,6 +300,16 @@ class _CategoryRow extends StatelessWidget {
     Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
   ];
 
+  /// Первая буква названия категории на языке интерфейса («У», «Х», «ع»…).
+  /// Арабский артикль «ال» пропускаем: «العمرة» → «ع», а не «ا».
+  static String _badgeLetter(String title) {
+    var text = title.trim();
+    if (text.startsWith('ال') && text.characters.length > 2) {
+      text = text.substring(2);
+    }
+    return text.isEmpty ? '' : text.characters.first.toUpperCase();
+  }
+
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
@@ -332,7 +344,7 @@ class _CategoryRow extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    category.id == 'umrah' ? 'U' : 'H',
+                    _badgeLetter(_localized(l10n, category.titleKey)),
                     style: TextStyle(
                       fontSize: badgeSize * 0.40,
                       fontWeight: FontWeight.bold,
@@ -403,20 +415,9 @@ class _CategoryRow extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            '${category.duas.length}',
-            style: TextStyle(
-              fontSize: AppType.of(context).caption,
-              fontWeight: FontWeight.w600,
-              color: Colors.white.withValues(alpha: 0.85),
-              shadows: _bannerTextShadows,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Icon(
-            PlatformIcons.chevronRight,
-            color: Colors.white.withValues(alpha: 0.7),
-            size: 20,
+          BannerChevron(
+            count: category.duas.length,
+            countStyle: TextStyle(fontSize: AppType.of(context).caption),
           ),
         ],
       ),
@@ -702,52 +703,17 @@ class _DuaPageScreenState extends State<DuaPageScreen> {
           ),
           if (duas.length > 1)
             Positioned(
-              bottom: MediaQuery.of(context).viewPadding.bottom + 16,
               left: 0,
               right: 0,
-              child: _PageIndicator(
+              bottom: 0,
+              child: PageDotsIndicator(
                 count: duas.length,
-                current: _currentIndex,
+                currentIndex: _currentIndex,
                 theme: theme,
               ),
             ),
         ],
       ),
-    );
-  }
-}
-
-class _PageIndicator extends StatelessWidget {
-  final int count;
-  final int current;
-  final AppTheme theme;
-
-  const _PageIndicator({
-    required this.count,
-    required this.current,
-    required this.theme,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(count, (i) {
-        final isActive = i == current;
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeInOut,
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          width: isActive ? 8 : 6,
-          height: isActive ? 8 : 6,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: isActive
-                ? theme.primaryColor
-                : theme.textColor.withValues(alpha: 0.30),
-          ),
-        );
-      }),
     );
   }
 }
@@ -772,7 +738,9 @@ class _DuaSinglePage extends StatelessWidget {
     final metrics = ResponsiveMetrics.of(context);
     return SingleChildScrollView(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewPadding.bottom + 64,
+        bottom:
+            MediaQuery.of(context).viewPadding.bottom +
+            PageDotsIndicator.reservedHeight,
       ),
       child: Center(
         child: ConstrainedBox(

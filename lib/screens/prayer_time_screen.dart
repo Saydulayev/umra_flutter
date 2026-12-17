@@ -14,6 +14,8 @@ import '../services/prayer_time_service.dart';
 import 'qibla_compass_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
+import '../theme/app_fonts.dart';
+import '../utils/hijri_months.dart';
 import '../l10n/app_localizations.dart';
 import '../constants/app_constants.dart';
 
@@ -41,6 +43,8 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
   DateTime? _qiyamTime;
   String _islamicDate = '';
   String _islamicYear = '';
+  // Язык, на котором посчитана _islamicDate: при смене языка дату пересчитываем.
+  String _islamicDateLanguage = '';
 
   // Примечание: разрешение на уведомления здесь НЕ запрашивается. Этот экран
   // встроен в IndexedStack и создаётся при каждом запуске приложения (даже на
@@ -54,10 +58,20 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
     super.didChangeDependencies();
     final prefs = Provider.of<UserPreferencesProvider>(context);
     final cityKey = prefs.prayerCity;
+    final languageCode = Localizations.localeOf(context).languageCode;
     if (_prayerTimes == null || cityKey != _currentCityKey) {
       _currentCityKey = cityKey;
       _recomputePrayerTimes(prayerCityFromString(cityKey));
+    } else if (languageCode != _islamicDateLanguage) {
+      _recomputeIslamicDate();
     }
+  }
+
+  void _recomputeIslamicDate() {
+    _islamicDateLanguage = Localizations.localeOf(context).languageCode;
+    _islamicDate = PrayerTimeService.getIslamicDate(
+      languageCode: _islamicDateLanguage,
+    );
   }
 
   void _recomputePrayerTimes(PrayerCity city) {
@@ -66,7 +80,7 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
       _hasError = _prayerTimes == null;
       if (_prayerTimes != null) {
         _qiyamTime = PrayerTimeService.getQiyamTime(city);
-        _islamicDate = PrayerTimeService.getIslamicDate();
+        _recomputeIslamicDate();
         _islamicYear = PrayerTimeService.getIslamicYear();
       }
     });
@@ -259,12 +273,29 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                               alignment: Alignment.center,
                               child: Text(
                                 '$_islamicDate $_islamicYear',
-                                textDirection: TextDirection.ltr,
+                                // Cinzel — только латиница; кириллице и
+                                // арабской графике — шрифт интерфейса.
                                 style: TextStyle(
-                                  fontFamily: 'Cinzel',
+                                  fontFamily:
+                                      HijriMonths.isLatin(_islamicDateLanguage)
+                                      ? 'Cinzel'
+                                      : AppFonts.forLanguageCode(
+                                          _islamicDateLanguage,
+                                        ),
                                   fontSize: metrics.scaled(22),
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: 1.2,
+                                  // У Lato нет кириллицы: буквы берутся из
+                                  // системного шрифта, и при w500 они жирнее
+                                  // цифр. Обычный вес выравнивает строку.
+                                  fontWeight:
+                                      HijriMonths.isLatin(_islamicDateLanguage)
+                                      ? FontWeight.w500
+                                      : FontWeight.w400,
+                                  // Разрядка — приём для капители Cinzel; в
+                                  // арабской графике она рвёт связки букв.
+                                  letterSpacing:
+                                      HijriMonths.isLatin(_islamicDateLanguage)
+                                      ? 1.2
+                                      : 0,
                                   color: theme.textColor,
                                 ),
                                 textAlign: TextAlign.center,
