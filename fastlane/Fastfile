@@ -90,7 +90,12 @@ platform :android do
       Supply::Options.available_options,
       {
         package_name: CredentialsManager::AppfileConfig.try_fetch_value(:package_name),
-        json_key: CredentialsManager::AppfileConfig.try_fetch_value(:json_key_file),
+        # Код Fastfile выполняется из fastlane/, а действия — из корня
+        # проекта: относительный путь из .env раскрываем от корня сами.
+        json_key: File.expand_path(
+          CredentialsManager::AppfileConfig.try_fetch_value(:json_key_file),
+          PROJECT_ROOT,
+        ),
       }
     )
     client = Supply::Client.make_from_config
@@ -237,13 +242,16 @@ platform :ios do
 
     api_key = asc_api_key
 
+    # Тексты — до загрузки: они от сборки не зависят, а altool иногда пишет
+    # в лог безобидный ERROR (CDUploaderStateInfoResumeFilePath), и fastlane
+    # роняет шаг, хотя сборка загружена («UPLOAD SUCCEEDED»).
+    upload_app_store_release_notes
+
     upload_to_testflight(
       api_key: api_key,
       ipa: ipa_path,
       skip_waiting_for_build_processing: true,
     )
-
-    upload_app_store_release_notes
   end
 
   desc "Записать «Что нового» во все языки версии App Store (версия из pubspec), без сборки"
