@@ -39,6 +39,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Your location is used to calculate the Qibla direction (towards the Kaaba in Mecca). The app only uses location while it is open.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Your location is used to calculate the Qibla direction (towards the Kaaba in Mecca).</string>
 	<key>NSMicrophoneUsageDescription</key>
