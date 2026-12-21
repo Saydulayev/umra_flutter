@@ -68,8 +68,9 @@ fastlane/play-store-credentials.json
 .bundle/
 vendor/bundle/
 
-# Local Claude Code settings
-.claude/settings.local.json
+# Local Claude Code files
+.claude/
+Claude outputs/
 
 # Temporary / backup files
 .fuse_hidden*
