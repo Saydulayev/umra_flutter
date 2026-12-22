@@ -139,6 +139,15 @@ abstract class DuaBookData {
         sources: [DuaSource.abuDawud('466')],
       ),
       Dua(
+        id: 'see_kaaba',
+        arabic:
+            'اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ،\nفَحَيِّنَا رَبَّنَا بِالسَّلَامِ',
+        titleKey: 'duaSeeKaabaTitle',
+        translitKey: 'duaSeeKaabaTranslit',
+        transKey: 'duaSeeKaabaTrans',
+        noteKey: 'duaNoteSeeKaaba',
+      ),
+      Dua(
         id: 'condition',
         arabic: 'اَللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي',
         titleKey: 'duaConditionTitle',
@@ -291,7 +300,8 @@ abstract class DuaBookData {
       ),
       Dua(
         id: 'sacrifice',
-        arabic: 'بِسْمِ اللهِ وَاللهُ أَكْبَرُ،\nاللَّهُمَّ تَقَبَّلْ مِنِّي',
+        arabic:
+            'بِسْمِ اللهِ وَاللهُ أَكْبَرُ،\nاللَّهُمَّ إِنَّ هَذَا مِنْكَ وَلَكَ،\nاللَّهُمَّ تَقَبَّلْ مِنِّي',
         titleKey: 'duaSacrificeTitle',
         translitKey: 'duaSacrificeTranslit',
         transKey: 'duaSacrificeTrans',
@@ -299,6 +309,7 @@ abstract class DuaBookData {
           DuaSource.bukhari('5565'),
           DuaSource.muslim('1966'),
           DuaSource.muslim('1967'),
+          DuaSource.abuDawud('2795'),
         ],
         noteKey: 'duaNoteSacrifice',
       ),
