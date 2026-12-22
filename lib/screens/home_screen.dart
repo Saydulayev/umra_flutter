@@ -22,6 +22,7 @@ import '../screens/dua_book_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
+import '../widgets/hajj_tools_card.dart';
 import '../constants/app_constants.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -406,6 +407,8 @@ class _HajjTabBody extends StatelessWidget {
                   ),
                 ),
               ),
+
+              HajjToolsCard(theme: theme),
 
               // Steps grouped card
               _GroupedCard(

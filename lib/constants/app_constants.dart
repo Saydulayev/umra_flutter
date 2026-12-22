@@ -50,6 +50,10 @@ class PrefsKeys {
   // Город для расчёта времени намаза (mecca / medina)
   static const String prayerCity = 'prayerCity';
 
+  // Хадж: отметки чек-листа и поправка даты хиджры (−1 / 0 / +1)
+  static const String hajjChecklist = 'hajjChecklist';
+  static const String hijriAdjustment = 'hijriAdjustment';
+
   // Настройки уведомлений намаза
   static const String notifAtTime = 'notifAtTime';
   static const String notifBefore = 'notifBefore';

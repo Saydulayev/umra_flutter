@@ -1,0 +1,165 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hijri_date/hijri_date.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:umra_flutter/constants/app_constants.dart';
+import 'package:umra_flutter/l10n/app_localizations.dart';
+import 'package:umra_flutter/models/app_theme.dart';
+import 'package:umra_flutter/models/dua_model.dart';
+import 'package:umra_flutter/models/step_model.dart';
+import 'package:umra_flutter/models/useful_info_model.dart';
+import 'package:umra_flutter/screens/hajj_checklist_screen.dart';
+import 'package:umra_flutter/screens/hajj_step_detail_screen.dart';
+import 'package:umra_flutter/screens/step_detail_screen.dart';
+import 'package:umra_flutter/screens/useful_info_detail_screen.dart';
+import 'package:umra_flutter/screens/useful_info_screen.dart';
+import 'package:umra_flutter/widgets/arabic_text_widget.dart';
+import 'package:umra_flutter/widgets/common/step_note_widget.dart';
+import 'package:umra_flutter/widgets/counter_tap_widget.dart';
+import 'package:umra_flutter/widgets/hajj_tools_card.dart';
+
+import '../helpers/screen_harness.dart';
+
+DateTime _dateOfHajjDay(int day) {
+  var date = DateTime(2027, 4, 1);
+  while (true) {
+    final hijri = HijriDate.fromDate(date);
+    if (hijri.hMonth == 12 && hijri.hDay == day) return date;
+    date = DateTime(date.year, date.month, date.day + 1);
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('новые экраны строятся: $locale, шрифт ×$scale', (
+        tester,
+      ) async {
+        usePhoneViewport(tester);
+        final screens = <Widget>[
+          const HajjChecklistScreen(),
+          const UsefulInfoScreen(),
+          for (final step in HajjSteps.allSteps)
+            HajjStepDetailScreen(step: step),
+          StepDetailScreen(step: UmraSteps.allSteps[1]),
+        ];
+        for (final screen in screens) {
+          await pumpScreen(tester, screen, locale: locale, textScale: scale);
+          expect(tester.takeException(), isNull, reason: '$screen');
+          await unmountScreen(tester);
+        }
+      });
+    }
+
+    testWidgets('новые разделы «Полезного» не показывают ключи: $locale', (
+      tester,
+    ) async {
+      usePhoneViewport(tester);
+      final guides = UsefulInfoChapters.getChapters().where(
+        (c) => c.id.startsWith('guide_'),
+      );
+      expect(guides, hasLength(7));
+      for (final chapter in guides) {
+        await pumpScreen(
+          tester,
+          SubChapterDetailScreen(
+            subChapter: SubChapter(
+              id: chapter.id,
+              titleKey: chapter.titleKey,
+              contentKey: chapter.directContentKey!,
+            ),
+            chapterTitle: '',
+          ),
+          locale: locale,
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text(chapter.titleKey), findsNothing);
+        expect(find.text(chapter.directContentKey!), findsNothing);
+        // Обычный текст не должен попадать в рамку для арабских дуа.
+        expect(find.byType(ArabicTextWidget), findsNothing);
+        await unmountScreen(tester);
+      }
+    });
+  }
+
+  testWidgets('шаги хаджа содержат карточки и счётчики камешков', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    const expected = {
+      'hajj_tarwiyah': (0, 0),
+      'hajj_arafat': (2, 0),
+      'hajj_nahr': (4, 1),
+      'hajj_tashriq': (1, 3),
+      'hajj_wada': (1, 0),
+    };
+    for (final step in HajjSteps.allSteps) {
+      await pumpScreen(
+        tester,
+        HajjStepDetailScreen(step: step),
+        locale: const Locale('ru'),
+      );
+      final (notes, counters) = expected[step.id]!;
+      expect(find.byType(StepNoteWidget), findsNWidgets(notes));
+      expect(find.byType(CounterTapWidget), findsNWidgets(counters));
+      await unmountScreen(tester);
+    }
+  });
+
+  testWidgets('отметка чек-листа сохраняется, сброс её снимает', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      const HajjChecklistScreen(),
+      locale: const Locale('ru'),
+    );
+    await tester.tap(find.byType(CheckboxListTile).at(1));
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PrefsKeys.hajjChecklist), '1:1');
+    expect(find.text('1/6'), findsOneWidget);
+
+    await tester.tap(find.byType(IconButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Сбросить'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString(PrefsKeys.hajjChecklist), '');
+    expect(find.text('1/6'), findsNothing);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('«Сегодня» видна только в дни хаджа', (tester) async {
+    usePhoneViewport(tester);
+    Future<void> pumpOn(int day) => pumpScreen(
+      tester,
+      Scaffold(
+        body: HajjToolsCard(
+          theme: AppTheme.nur,
+          now: () => _dateOfHajjDay(day),
+        ),
+      ),
+      locale: const Locale('ru'),
+    );
+
+    await pumpOn(9);
+    expect(find.text('Сегодня: 9 зу-ль-хиджжа'), findsOneWidget);
+    expect(find.text('День Арафа'), findsOneWidget);
+    await unmountScreen(tester);
+
+    await pumpOn(20);
+    expect(find.textContaining('Сегодня:'), findsNothing);
+    expect(find.text('Чек-лист хаджа'), findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  test('id дуа уникальны внутри категории', () {
+    for (final category in DuaBookData.categories) {
+      final ids = category.duas.map((d) => d.id).toList();
+      expect(ids.toSet(), hasLength(ids.length));
+    }
+  });
+}
