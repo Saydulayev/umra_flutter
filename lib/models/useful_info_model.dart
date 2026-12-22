@@ -30,6 +30,48 @@ class UsefulInfoChapters {
   static List<Chapter> getChapters() {
     return [
       const Chapter(
+        id: 'guide_hajjtypes',
+        titleKey: 'guideHajjTypesTitle',
+        subChapters: [],
+        directContentKey: 'guideHajjTypesText',
+      ),
+      const Chapter(
+        id: 'guide_miqats',
+        titleKey: 'guideMiqatsTitle',
+        subChapters: [],
+        directContentKey: 'guideMiqatsText',
+      ),
+      const Chapter(
+        id: 'guide_ihram',
+        titleKey: 'guideIhramTitle',
+        subChapters: [],
+        directContentKey: 'guideIhramText',
+      ),
+      const Chapter(
+        id: 'guide_women',
+        titleKey: 'guideWomenTitle',
+        subChapters: [],
+        directContentKey: 'guideWomenText',
+      ),
+      const Chapter(
+        id: 'guide_whatif',
+        titleKey: 'guideWhatIfTitle',
+        subChapters: [],
+        directContentKey: 'guideWhatIfText',
+      ),
+      const Chapter(
+        id: 'guide_mistakes',
+        titleKey: 'guideMistakesTitle',
+        subChapters: [],
+        directContentKey: 'guideMistakesText',
+      ),
+      const Chapter(
+        id: 'guide_madinah',
+        titleKey: 'guideMadinahTitle',
+        subChapters: [],
+        directContentKey: 'guideMadinahText',
+      ),
+      const Chapter(
         id: 'etiquette',
         titleKey: 'etiquetteManners',
         subChapters: [

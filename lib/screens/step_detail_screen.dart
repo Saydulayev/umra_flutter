@@ -10,6 +10,7 @@ import '../widgets/counter_tap_widget.dart';
 import '../widgets/custom_toolbar.dart';
 import '../widgets/arabic_text_widget.dart';
 import '../widgets/common/step_title_widget.dart';
+import '../widgets/common/step_note_widget.dart';
 import '../widgets/common/step_text_widget.dart';
 import '../widgets/common/step_arabic_section.dart';
 import '../widgets/common/page_dots_indicator.dart';
@@ -358,6 +359,8 @@ class _StepDetailScreenState extends State<StepDetailScreen> {
             color: theme.textColor,
           ),
         ),
+        const SizedBox(height: AppDimensions.paddingLarge),
+        StepNoteWidget(text: l10n.guideNoteTawaf),
       ],
     );
   }

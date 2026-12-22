@@ -172,6 +172,20 @@ class UsefulInfoScreen extends StatelessWidget {
 
   String _getChapterTitle(String key, AppLocalizations l10n) {
     switch (key) {
+      case 'guideHajjTypesTitle':
+        return l10n.guideHajjTypesTitle;
+      case 'guideMiqatsTitle':
+        return l10n.guideMiqatsTitle;
+      case 'guideIhramTitle':
+        return l10n.guideIhramTitle;
+      case 'guideWomenTitle':
+        return l10n.guideWomenTitle;
+      case 'guideWhatIfTitle':
+        return l10n.guideWhatIfTitle;
+      case 'guideMistakesTitle':
+        return l10n.guideMistakesTitle;
+      case 'guideMadinahTitle':
+        return l10n.guideMadinahTitle;
       case 'etiquetteManners':
         return l10n.etiquetteManners;
       case 'hajjUmrahVirtues':

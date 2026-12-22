@@ -1242,4 +1242,197 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get qiblaLocationError => 'Impossible de déterminer votre position';
+
+  @override
+  String get guideNoteTitle => 'Bon à savoir';
+
+  @override
+  String get guideSourceNote =>
+      'D\'après les livres du cheikh al-Albani « Le Hajj du Prophète ﷺ » et « Les rites du Hajj et de la Omra ». Les savants divergent sur certains points : renseignez-vous auprès d\'une personne de science.';
+
+  @override
+  String get guideIhramTitle => 'Permis et interdit en Ihram';
+
+  @override
+  String get guideIhramText =>
+      '1) Permis\n• Se laver, y compris la tête, et se gratter la tête, même si quelques cheveux tombent.\n• S\'abriter du soleil sous un parapluie, dans une tente ou en voiture.\n• Porter une montre, des lunettes, une bague, une ceinture et une pochette pour l\'argent.\n• Changer de tenue d\'Ihram pour une propre.\n• Retirer un ongle cassé.\n• Pratiquer la hijama.\n• Se protéger des animaux nuisibles : scorpion, souris, chien enragé.\n\n2) Interdit à tous\n• Se raser ou se couper les cheveux et les poils, se couper les ongles.\n• Se parfumer après l\'entrée en Ihram.\n• Chasser.\n• Demander en mariage et se marier.\n• Les rapports intimes et tout ce qui y mène.\n• Se disputer et commettre des péchés.\n\n3) Interdit aux hommes\n• Porter un couvre-chef.\n• Porter des vêtements taillés à la forme du corps : chemise, pantalon, chaussettes. Une couture dans le tissu n\'est pas interdite en soi.\n• Celui qui ne trouve pas d\'izar peut porter un pantalon, et celui qui ne trouve pas de sandales, des chaussettes en cuir.\n\n4) Interdit aux femmes\n• Porter le niqab et des gants. Se couvrir le visage avec un voile descendu de la tête est permis.';
+
+  @override
+  String get guideMiqatsTitle => 'Les miqats : où entrer en Ihram';
+
+  @override
+  String get guideMiqatsText =>
+      '1) Les cinq miqats\n• Dhoul-Houlayfa (Abyar Ali) : pour ceux qui viennent de Médine.\n• Al-Jouhfa : pour ceux qui viennent du Cham, d\'Égypte et de l\'ouest. Aujourd\'hui, on entre en Ihram à proximité, à Rabigh.\n• Qarn al-Manazil (as-Sayl al-Kabir) : pour ceux qui viennent du Najd.\n• Yalamlam : pour ceux qui viennent du Yémen.\n• Dhat Irq : pour ceux qui viennent d\'Irak.\n\n2) Quel est votre miqat\n• Celui par lequel passe votre route, même si vous vivez dans un autre pays.\n• Celui qui habite plus près de La Mecque que le miqat entre en Ihram depuis chez lui.\n\n3) Si vous voyagez en avion\n• Mettez la tenue d\'Ihram à l\'avance : chez vous ou à l\'aéroport.\n• Formulez l\'intention et la Talbiya dans l\'avion, peu avant le miqat.\n• Ne dépassez pas le miqat sans Ihram.\n\n4) Avant le miqat\n• Les grandes ablutions sont recommandées, y compris pour les femmes pendant leurs règles.\n• Les hommes se parfument le corps avant l\'entrée en Ihram, pas après.\n• Il n\'y a pas de prière spéciale pour l\'Ihram. Si l\'heure d\'une prière obligatoire est venue, accomplissez-la puis entrez en Ihram.';
+
+  @override
+  String get guideHajjTypesTitle => 'Quel Hajj est-ce que j\'accomplis ?';
+
+  @override
+  String get guideHajjTypesText =>
+      '1) Tamattou\n• D\'abord une Omra pendant les mois du Hajj, puis sortie de l\'Ihram.\n• Le 8 Dhou al-Hidjdja, un nouvel Ihram, cette fois pour le Hajj.\n• Deux sa\'i : un pour la Omra et un après le Tawaf principal.\n• Le sacrifice est obligatoire.\n• Les étapes du Hajj dans cette application décrivent le Tamattou.\n\n2) Qiran\n• La Omra et le Hajj ensemble, dans un seul Ihram.\n• On reste en Ihram jusqu\'au 10 Dhou al-Hidjdja.\n• Un seul sa\'i suffit.\n• Le sacrifice est obligatoire.\n\n3) Ifrad\n• Le Hajj seul, sans Omra.\n• Un seul sa\'i suffit.\n• Le sacrifice n\'est pas obligatoire.\n\n4) Lequel choisir\n• Le cheikh al-Albani estime que quiconque n\'a pas amené de bête à sacrifier doit accomplir le Tamattou.\n• De nombreux savants permettent les trois. Demandez au responsable de votre groupe quel Hajj vous accomplissez.';
+
+  @override
+  String get guideWomenTitle => 'Conseils pour les femmes';
+
+  @override
+  String get guideWomenText =>
+      '1) Tenue et Talbiya\n• Il n\'y a pas de tenue d\'Ihram particulière pour les femmes. Seuls le niqab et les gants ne se portent pas.\n• La Talbiya se dit à voix haute, sauf si cela attire l\'attention d\'hommes étrangers.\n\n2) Tawaf et sa\'i\n• Tous les tours du Tawaf et tous les trajets du sa\'i se font en marchant normalement, sans courir.\n• Inutile de se bousculer à la Pierre noire : montrez-la de la main et dites « Allahou akbar ».\n\n3) Cheveux\n• On ne se rase pas : on raccourcit les cheveux d\'environ un bout de doigt.\n\n4) Si les règles commencent\n• Elles n\'empêchent pas l\'Ihram : faites les grandes ablutions et entrez en Ihram avec les autres.\n• Vous pouvez faire tout ce que font les pèlerins, sauf la prière et le Tawaf.\n• Si elles commencent avant le Tawaf de la Omra, attendez leur fin puis terminez la Omra.\n• Si elles ne sont pas finies le 8 Dhou al-Hidjdja, entrez en Ihram pour le Hajj et faites le Tawaf après la purification. Vérifiez les détails auprès d\'une personne de science.\n• Le Tawaf principal est obligatoire : il faut attendre pour l\'accomplir. Si c\'est impossible, à cause d\'un vol par exemple, interrogez un savant : beaucoup y voient un allègement.\n• Le Tawaf d\'adieu n\'est pas exigé si le Tawaf principal est déjà accompli.\n\n5) Mouzdalifa\n• Les femmes et les personnes faibles peuvent quitter Mouzdalifa après la moitié de la nuit pour éviter la foule.';
+
+  @override
+  String get guideWhatIfTitle => 'Que faire si…';
+
+  @override
+  String get guideWhatIfText =>
+      '1) Vous ne savez plus combien de tours vous avez faits\n• Retenez le plus petit nombre : si vous hésitez entre 4 et 5, comptez 4.\n• Si le doute vient après le Tawaf, n\'en tenez pas compte.\n\n2) La prière commence pendant le Tawaf\n• Arrêtez-vous, priez, puis reprenez au même endroit.\n\n3) Vos ablutions sont rompues pendant le Tawaf\n• Refaites-les et reprenez au même endroit. Certains savants disent qu\'il faut recommencer le Tawaf.\n\n4) Vous avez interverti les rites du 10\n• Le Prophète ﷺ a dit à ce sujet : « Il n\'y a pas de mal à cela. »\n\n5) Vous n\'avez pas jeté les cailloux avant midi le 10\n• Jetez-les plus tard, avant la nuit. Avec une excuse valable, la nuit aussi.\n\n6) Vous ne trouvez pas de bête ou ne pouvez pas l\'acheter\n• Jeûnez 10 jours : 3 pendant le Hajj et 7 après le retour. Dans ce cas, le jeûne est permis aussi pendant les jours de Tashriq.\n\n7) Vous tombez malade ou êtes empêché de continuer\n• Si vous avez dit la doua de stipulation en entrant en Ihram, vous pouvez en sortir sans sacrifice. Cette doua se trouve dans le Livre des Douas.\n\n8) Vous avez dû vous raser à cause d\'une maladie\n• Une expiation au choix est due : jeûne, aumône ou sacrifice (sourate al-Baqara, 196).';
+
+  @override
+  String get guideMistakesTitle => 'Erreurs fréquentes';
+
+  @override
+  String get guideMistakesText =>
+      '1) Tawaf\n• Bousculer et blesser les gens pour atteindre la Pierre noire.\n• Embrasser l\'angle yéménite ou le montrer de la main : on le touche seulement.\n• Caresser les autres angles, les murs de la Kaaba et la station d\'Ibrahim.\n• Passer entre la Kaaba et le muret en demi-cercle du Hijr : ce tour ne compte pas.\n• Croire qu\'une doua particulière est obligatoire à chaque tour.\n• Garder l\'épaule droite découverte avant ou après le Tawaf.\n• Passer devant ceux qui prient.\n\n2) Sa\'i\n• Faire 14 trajets au lieu de 7 : aller de Safa à Marwa compte déjà pour un trajet.\n• Accomplir une prière spéciale après le sa\'i.\n• Continuer le sa\'i alors que la prière en commun a commencé.\n\n3) Arafat et Mouzdalifa\n• Quitter Arafat avant le coucher du soleil.\n• Croire qu\'il faut gravir le mont Rahma : toute la vallée est un lieu de station.\n• Passer le jour d\'Arafah en silence, sans doua ni évocation d\'Allah.\n• Se presser et bousculer les gens en route vers Mouzdalifa.\n• Retarder la prière à Mouzdalifa pour ramasser des cailloux.\n\n4) Cailloux\n• Laver les cailloux avant de les jeter.\n• Jeter des chaussures ou de grosses pierres.\n\n5) Sacrifice, cheveux et adieu\n• Donner de l\'argent à la place du sacrifice obligatoire.\n• Égorger la bête du Hajj avant le 10.\n• Ne raser qu\'une partie de la tête.\n• Sortir de la mosquée à reculons après le Tawaf d\'adieu.';
+
+  @override
+  String get guideMadinahTitle => 'Visiter Médine';
+
+  @override
+  String get guideMadinahText =>
+      '1) À savoir\n• Visiter Médine est recommandé, mais ne fait pas partie des rites du Hajj ni de la Omra. L\'Ihram n\'est pas nécessaire.\n• On voyage avec l\'intention de visiter la mosquée du Prophète ﷺ. Une prière y vaut mieux que mille prières ailleurs, sauf dans la Mosquée sacrée.\n\n2) Dans la mosquée du Prophète ﷺ\n• Entrez du pied droit avec la doua d\'entrée à la mosquée.\n• Accomplissez deux rak\'at de salutation de la mosquée, dans la Rawda si possible.\n\n3) Saluer le Prophète ﷺ\n• Approchez calmement et dites à voix basse : « As-salamou alayka ya Rasoulallah wa rahmatoullahi wa barakatouh ».\n• Saluez ensuite Abou Bakr et Omar, puis avancez pour ne pas gêner les autres.\n• Ne touchez pas et n\'embrassez pas la grille. N\'invoquez qu\'Allah, tourné vers la Qibla.\n\n4) Autres lieux à visiter\n• La mosquée de Qouba : priez-y.\n• Le cimetière al-Baqi et les tombes des martyrs d\'Ouhoud : saluez les défunts et invoquez Allah pour eux.';
+
+  @override
+  String get guideNoteTawaf =>
+      '• La Kaaba doit être à votre gauche.\n• Passez à l\'extérieur du muret en demi-cercle du Hijr : il fait partie de la Kaaba.\n• S\'il y a foule à la Pierre noire, ne poussez pas : montrez-la de la main et dites « Allahou akbar ».\n• On n\'embrasse pas l\'angle yéménite. Si vous ne pouvez pas le toucher, ne le montrez pas.\n• Aucune doua précise n\'est obligatoire pendant les tours : évoquez Allah et demandez avec vos mots.\n• Si vous perdez le compte, retenez le plus petit nombre.';
+
+  @override
+  String get guideNoteArafat =>
+      '• Le pèlerin ne jeûne pas le jour d\'Arafah.\n• Ne quittez pas Arafat avant le coucher du soleil.';
+
+  @override
+  String get guideNoteMuzdalifah =>
+      '• Les femmes, les personnes faibles et leurs accompagnateurs peuvent partir après la moitié de la nuit.\n• Les autres restent jusqu\'à la prière de l\'aube.';
+
+  @override
+  String get guideNoteStoning =>
+      '• Selon le livre du cheikh al-Albani, on ne jette les cailloux du 10 qu\'après le lever du soleil, même si l\'on a quitté Mouzdalifa de nuit. Certains savants permettent aux personnes faibles de les jeter plus tôt.\n• Il n\'est pas nécessaire de laver les cailloux.';
+
+  @override
+  String get guideNoteSacrifice =>
+      '• Un chameau ou une vache peut être sacrifié pour sept personnes.\n• Sans sacrifice, jeûnez 3 jours pendant le Hajj et 7 jours chez vous.\n• Les paroles à dire lors de l\'abattage sont dans le Livre des Douas.';
+
+  @override
+  String get guideNoteOrder =>
+      'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Il n\'y a pas de mal à cela. »';
+
+  @override
+  String get guideNoteReturnIhram =>
+      'Les savants divergent sur le retour en Ihram lorsque le Tawaf n\'est pas accompli avant le soir. C\'est l\'avis du cheikh al-Albani ; la plupart des savants ne l\'exigent pas. Renseignez-vous auprès d\'une personne de science.';
+
+  @override
+  String get guideNoteTashriq =>
+      '• Vous pouvez partir le 12 après le jet des cailloux : « Quiconque se hâte de partir en deux jours ne commet pas de péché » (sourate al-Baqara, 203). Rester jusqu\'au 13 est meilleur.\n• Si le coucher du soleil du 12 vous trouve à Mina, la plupart des savants disent de rester et de jeter les cailloux le 13.\n• Après la Petite et la Moyenne stèle, écartez-vous pour ne pas gêner les gens et faites des douas.\n• Avec une excuse valable, on peut jeter les cailloux la nuit.';
+
+  @override
+  String get guideNoteFarewell =>
+      '• La femme qui a ses règles n\'a pas besoin du Tawaf d\'adieu si elle a déjà accompli le Tawaf principal.\n• Vous pouvez emporter de l\'eau de Zamzam chez vous.';
+
+  @override
+  String get guideJamarahSmall => 'Petite stèle';
+
+  @override
+  String get guideJamarahMiddle => 'Moyenne stèle';
+
+  @override
+  String get guideJamarahLarge => 'Grande stèle';
+
+  @override
+  String get guidePebbleLabel => 'Caillou :';
+
+  @override
+  String get guidePebbleFinished => 'Sept cailloux jetés';
+
+  @override
+  String get guidePebbleHint =>
+      'Le lendemain, réinitialisez les compteurs et recommencez.';
+
+  @override
+  String get guideToday => 'Aujourd\'hui';
+
+  @override
+  String get guideChecklistTitle => 'Liste du Hajj';
+
+  @override
+  String get guideChecklistSubtitle => 'Cochez les rites jour par jour';
+
+  @override
+  String get guideChecklistResetTitle => 'Effacer toutes les coches ?';
+
+  @override
+  String get guideHijriAdjustTitle => 'Ajustement de la date hégirienne';
+
+  @override
+  String get guideHijriAdjustHint =>
+      'Si la date à La Mecque diffère d\'un jour, décalez-la ici : la carte « Aujourd\'hui » en dépend.';
+
+  @override
+  String get guideChecklist1 =>
+      'Grandes ablutions et parfum (hommes, avant l\'Ihram)\nIhram et intention du Hajj depuis votre lieu de séjour\nTalbiya\nDépart pour Mina\nCinq prières à Mina : raccourcies, non regroupées\nNuit à Mina';
+
+  @override
+  String get guideChecklist2 =>
+      'Départ pour Arafat après le lever du soleil\nDhohr et Asr ensemble, raccourcies\nDoua et évocation d\'Allah jusqu\'au coucher du soleil\nDépart pour Mouzdalifa après le coucher du soleil\nMaghrib et Icha ensemble à Mouzdalifa\nNuit à Mouzdalifa';
+
+  @override
+  String get guideChecklist3 =>
+      'Prière de l\'aube à Mouzdalifa\nDoua à al-Mach\'ar al-Haram ou n\'importe où à Mouzdalifa\nDépart pour Mina avant le lever du soleil\n7 cailloux sur la Grande stèle\nSacrifice\nRasage ou raccourcissement des cheveux\nTawaf principal\nSa\'i\nRetour à Mina';
+
+  @override
+  String get guideChecklist4 =>
+      'Le 11 : cailloux sur les trois stèles après midi\nNuit à Mina\nLe 12 : cailloux sur les trois stèles après midi\nDépart avant le coucher du soleil ou une nuit de plus à Mina\nLe 13 : cailloux sur les trois stèles si vous êtes resté';
+
+  @override
+  String get guideChecklist5 =>
+      'Faire ses bagages et terminer ses affaires à La Mecque\nTawaf d\'adieu juste avant le départ';
+
+  @override
+  String get duaTalbiyah2Title => 'Deuxième Talbiya';
+
+  @override
+  String get duaTalbiyah2Translit => 'Labbayka ilahal-haqq!';
+
+  @override
+  String get duaTalbiyah2Trans =>
+      'Me voici, à Ton service, Dieu de la vérité !';
+
+  @override
+  String get duaMasjidEnter2Title => 'Autre doua à l\'entrée de la mosquée';
+
+  @override
+  String get duaMasjidEnter2Translit =>
+      'A\'oudhou billahil-\'Adhim, wa bi-wajhihil-karim, wa soultanihil-qadim, minach-chaytanir-rajim.';
+
+  @override
+  String get duaMasjidEnter2Trans =>
+      'Je cherche refuge auprès d\'Allah le Très Grand, auprès de Son noble Visage et de Son pouvoir éternel, contre Satan le maudit.';
+
+  @override
+  String get duaSeeKaabaTitle => 'Doua d\'Omar à la vue de la Kaaba';
+
+  @override
+  String get duaSeeKaabaTranslit =>
+      'Allahoumma antas-Salam, wa minkas-salam, fa hayyina Rabbana bis-salam.';
+
+  @override
+  String get duaSeeKaabaTrans =>
+      'Ô Allah, Tu es la Paix et de Toi vient la paix. Fais-nous vivre, notre Seigneur, dans la paix.';
+
+  @override
+  String get duaSacrificeTitle => 'Paroles lors du sacrifice';
+
+  @override
+  String get duaSacrificeTranslit =>
+      'Bismillahi wallahou akbar. Allahoumma inna hadha minka wa lak. Allahoumma taqabbal minni.';
+
+  @override
+  String get duaSacrificeTrans =>
+      'Au nom d\'Allah, et Allah est le Plus Grand. Ô Allah, ceci vient de Toi et est pour Toi. Ô Allah, accepte-le de moi.';
 }

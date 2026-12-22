@@ -70,6 +70,13 @@ abstract class DuaBookData {
         audioFile: '3',
       ),
       Dua(
+        id: 'talbiyah_2',
+        arabic: 'لَبَّيْكَ إِلَهَ الْحَقِّ',
+        titleKey: 'duaTalbiyah2Title',
+        translitKey: 'duaTalbiyah2Translit',
+        transKey: 'duaTalbiyah2Trans',
+      ),
+      Dua(
         id: 'masjid_enter',
         arabic:
             'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَسَلِّمْ،\nاَللَّهُمَّ افْتَحْ لِي اَبْوَابَ رَحْمَتِكَ',
@@ -77,6 +84,22 @@ abstract class DuaBookData {
         translitKey: 'duaMasjidEnterTranslit',
         transKey: 'duaMasjidEnterTrans',
         audioFile: '4',
+      ),
+      Dua(
+        id: 'masjid_enter_2',
+        arabic:
+            'أَعُوذُ بِاللهِ الْعَظِيمِ،\nوَبِوَجْهِهِ الْكَرِيمِ،\nوَسُلْطَانِهِ الْقَدِيمِ،\nمِنَ الشَّيْطَانِ الرَّجِيمِ',
+        titleKey: 'duaMasjidEnter2Title',
+        translitKey: 'duaMasjidEnter2Translit',
+        transKey: 'duaMasjidEnter2Trans',
+      ),
+      Dua(
+        id: 'see_kaaba',
+        arabic:
+            'اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ،\nفَحَيِّنَا رَبَّنَا بِالسَّلَامِ',
+        titleKey: 'duaSeeKaabaTitle',
+        translitKey: 'duaSeeKaabaTranslit',
+        transKey: 'duaSeeKaabaTrans',
       ),
       Dua(
         id: 'condition',
@@ -202,6 +225,14 @@ abstract class DuaBookData {
         translitKey: 'hajj_step2_dua_transliteration',
         transKey: 'hajj_step2_dua_translation',
         audioFile: '16',
+      ),
+      Dua(
+        id: 'sacrifice',
+        arabic:
+            'بِسْمِ اللهِ وَاللهُ أَكْبَرُ،\nاللَّهُمَّ إِنَّ هَذَا مِنْكَ وَلَكَ،\nاللَّهُمَّ تَقَبَّلْ مِنِّي',
+        titleKey: 'duaSacrificeTitle',
+        translitKey: 'duaSacrificeTranslit',
+        transKey: 'duaSacrificeTrans',
       ),
     ],
   );

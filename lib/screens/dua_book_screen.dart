@@ -30,6 +30,30 @@ String _localized(AppLocalizations l10n, String key) {
     case 'duaDetailTransLabel':
       return l10n.duaDetailTransLabel;
     // Titles
+    case 'duaTalbiyah2Title':
+      return l10n.duaTalbiyah2Title;
+    case 'duaTalbiyah2Translit':
+      return l10n.duaTalbiyah2Translit;
+    case 'duaTalbiyah2Trans':
+      return l10n.duaTalbiyah2Trans;
+    case 'duaMasjidEnter2Title':
+      return l10n.duaMasjidEnter2Title;
+    case 'duaMasjidEnter2Translit':
+      return l10n.duaMasjidEnter2Translit;
+    case 'duaMasjidEnter2Trans':
+      return l10n.duaMasjidEnter2Trans;
+    case 'duaSeeKaabaTitle':
+      return l10n.duaSeeKaabaTitle;
+    case 'duaSeeKaabaTranslit':
+      return l10n.duaSeeKaabaTranslit;
+    case 'duaSeeKaabaTrans':
+      return l10n.duaSeeKaabaTrans;
+    case 'duaSacrificeTitle':
+      return l10n.duaSacrificeTitle;
+    case 'duaSacrificeTranslit':
+      return l10n.duaSacrificeTranslit;
+    case 'duaSacrificeTrans':
+      return l10n.duaSacrificeTrans;
     case 'duaNiyyahUmrahTitle':
       return l10n.duaNiyyahUmrahTitle;
     case 'duaIhramUmrahTitle':

@@ -292,6 +292,20 @@ class SubChapterDetailScreen extends StatelessWidget {
 
   String _getSubChapterTitle(String key, AppLocalizations l10n) {
     switch (key) {
+      case 'guideHajjTypesTitle':
+        return l10n.guideHajjTypesTitle;
+      case 'guideMiqatsTitle':
+        return l10n.guideMiqatsTitle;
+      case 'guideIhramTitle':
+        return l10n.guideIhramTitle;
+      case 'guideWomenTitle':
+        return l10n.guideWomenTitle;
+      case 'guideWhatIfTitle':
+        return l10n.guideWhatIfTitle;
+      case 'guideMistakesTitle':
+        return l10n.guideMistakesTitle;
+      case 'guideMadinahTitle':
+        return l10n.guideMadinahTitle;
       case 'safarSunnahsTitle':
         return l10n.safarSunnahsTitle;
       case 'sincerity':
@@ -327,8 +341,27 @@ class SubChapterDetailScreen extends StatelessWidget {
     }
   }
 
+  // Тире в начале — чтобы на арабском строка не распознавалась как дуа и не
+  // попадала в рамку (см. _isLongArabicLine).
+  String _withSource(String text, AppLocalizations l10n) =>
+      '$text\n\n— ${l10n.guideSourceNote}';
+
   String _getSubChapterContent(String key, AppLocalizations l10n) {
     switch (key) {
+      case 'guideHajjTypesText':
+        return _withSource(l10n.guideHajjTypesText, l10n);
+      case 'guideMiqatsText':
+        return _withSource(l10n.guideMiqatsText, l10n);
+      case 'guideIhramText':
+        return _withSource(l10n.guideIhramText, l10n);
+      case 'guideWomenText':
+        return _withSource(l10n.guideWomenText, l10n);
+      case 'guideWhatIfText':
+        return _withSource(l10n.guideWhatIfText, l10n);
+      case 'guideMistakesText':
+        return _withSource(l10n.guideMistakesText, l10n);
+      case 'guideMadinahText':
+        return _withSource(l10n.guideMadinahText, l10n);
       case 'etiquetteMannersText1':
         return l10n.etiquetteMannersText1;
       case 'etiquetteMannersText2':

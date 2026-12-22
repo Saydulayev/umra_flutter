@@ -1245,4 +1245,197 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get qiblaLocationError => 'Ihr Standort konnte nicht ermittelt werden';
+
+  @override
+  String get guideNoteTitle => 'Wichtig zu wissen';
+
+  @override
+  String get guideSourceNote =>
+      'Nach den Büchern von Scheich al-Albani „Die Hadsch des Propheten ﷺ“ und „Die Riten der Hadsch und Umra“. In einigen Fragen sind die Gelehrten unterschiedlicher Meinung – fragen Sie eine kundige Person.';
+
+  @override
+  String get guideIhramTitle => 'Erlaubtes und Verbotenes im Ihram';
+
+  @override
+  String get guideIhramText =>
+      '1) Erlaubt\n• Sich waschen, auch den Kopf, und den Kopf kratzen, selbst wenn einige Haare ausfallen.\n• Sich vor der Sonne schützen: unter einem Schirm, im Zelt, im Auto.\n• Uhr, Brille, Ring, Gürtel und Geldbeutel tragen.\n• Die Ihram-Kleidung gegen saubere wechseln.\n• Einen abgebrochenen Nagel entfernen.\n• Schröpfen (Hidschama).\n• Sich vor gefährlichen Tieren schützen: Skorpion, Maus, tollwütiger Hund.\n\n2) Für alle verboten\n• Haare rasieren oder schneiden, Nägel schneiden.\n• Parfüm nach dem Eintritt in den Ihram.\n• Jagen.\n• Heiratsantrag und Eheschließung.\n• Intimität und alles, was dazu führt.\n• Streiten und Sünden begehen.\n\n3) Für Männer verboten\n• Eine Kopfbedeckung tragen.\n• Kleidung tragen, die nach der Körperform geschnitten ist: Hemd, Hose, Socken. Eine Naht im Stoff ist an sich nicht verboten.\n• Wer keinen Izar findet, darf eine Hose tragen, und wer keine Sandalen findet, Ledersocken.\n\n4) Für Frauen verboten\n• Niqab und Handschuhe tragen. Das Gesicht mit einem vom Kopf herabgelassenen Tuch zu bedecken ist erlaubt.';
+
+  @override
+  String get guideMiqatsTitle => 'Miqat: wo man in den Ihram eintritt';
+
+  @override
+  String get guideMiqatsText =>
+      '1) Die fünf Miqat-Orte\n• Dhul-Hulaifa (Abyar Ali): für Reisende aus Medina.\n• Al-Dschuhfa: für Reisende aus Scham, Ägypten und dem Westen. Heute tritt man in der Nähe, in Rabigh, in den Ihram ein.\n• Qarn al-Manazil (as-Sail al-Kabir): für Reisende aus dem Nadschd.\n• Yalamlam: für Reisende aus dem Jemen.\n• Dhat Irq: für Reisende aus dem Irak.\n\n2) Welcher Miqat gilt für Sie\n• Der, durch den Ihr Weg führt, auch wenn Sie in einem anderen Land leben.\n• Wer näher an Mekka wohnt als der Miqat, tritt von zu Hause aus in den Ihram ein.\n\n3) Wenn Sie fliegen\n• Ziehen Sie die Ihram-Kleidung vorher an: zu Hause oder am Flughafen.\n• Fassen Sie die Absicht und sprechen Sie die Talbiya im Flugzeug kurz vor dem Miqat.\n• Überfliegen Sie den Miqat nicht ohne Ihram.\n\n4) Vor dem Miqat\n• Eine Ganzkörperwaschung ist empfohlen, auch für Frauen während der Menstruation.\n• Männer parfümieren den Körper vor dem Eintritt in den Ihram, nicht danach.\n• Es gibt kein besonderes Gebet für den Ihram. Ist die Zeit eines Pflichtgebets gekommen, verrichten Sie es und treten dann in den Ihram ein.';
+
+  @override
+  String get guideHajjTypesTitle => 'Welche Hadsch vollziehe ich?';
+
+  @override
+  String get guideHajjTypesText =>
+      '1) Tamattu\n• Zuerst eine Umra in den Monaten der Hadsch, dann Verlassen des Ihrams.\n• Am 8. Dhu al-Hiddscha ein neuer Ihram, nun für die Hadsch.\n• Zweimal Sa\'i: einmal für die Umra und einmal nach dem Haupt-Tawaf.\n• Das Opfer ist Pflicht.\n• Die Hadsch-Schritte in dieser App beschreiben den Tamattu.\n\n2) Qiran\n• Umra und Hadsch zusammen in einem Ihram.\n• Man bleibt bis zum 10. Dhu al-Hiddscha im Ihram.\n• Ein Sa\'i genügt.\n• Das Opfer ist Pflicht.\n\n3) Ifrad\n• Nur die Hadsch, ohne Umra.\n• Ein Sa\'i genügt.\n• Das Opfer ist keine Pflicht.\n\n4) Was wählen\n• Scheich al-Albani ist der Ansicht, dass jeder, der kein Opfertier mitgebracht hat, den Tamattu vollziehen soll.\n• Viele Gelehrte erlauben alle drei Arten. Fragen Sie Ihren Gruppenleiter, welche Hadsch Sie vollziehen.';
+
+  @override
+  String get guideWomenTitle => 'Hinweise für Frauen';
+
+  @override
+  String get guideWomenText =>
+      '1) Kleidung und Talbiya\n• Für Frauen gibt es keine besondere Ihram-Kleidung. Nur Niqab und Handschuhe werden nicht getragen.\n• Die Talbiya wird laut gesprochen, sofern sie nicht die Aufmerksamkeit fremder Männer erregt.\n\n2) Tawaf und Sa\'i\n• Alle Runden des Tawaf und alle Strecken des Sa\'i in normalem Schritt, ohne zu laufen.\n• Am Schwarzen Stein muss man nicht drängen: Zeigen Sie auf ihn und sagen Sie „Allahu akbar“.\n\n3) Haare\n• Die Haare werden nicht rasiert, sondern um etwa eine Fingerkuppe gekürzt.\n\n4) Wenn die Menstruation beginnt\n• Sie hindert nicht am Ihram: Nehmen Sie eine Ganzkörperwaschung vor und treten Sie mit den anderen in den Ihram ein.\n• Sie dürfen alles tun, was Pilger tun, außer Gebet und Tawaf.\n• Beginnt sie vor dem Tawaf der Umra, warten Sie das Ende ab und vollenden dann die Umra.\n• Ist sie bis zum 8. Dhu al-Hiddscha nicht beendet, treten Sie für die Hadsch in den Ihram ein und vollziehen den Tawaf nach der Reinigung. Klären Sie Einzelheiten mit einer kundigen Person.\n• Der Haupt-Tawaf ist Pflicht, man muss auf ihn warten. Ist das unmöglich, etwa wegen eines Fluges, fragen Sie einen Gelehrten: Viele sehen hier eine Erleichterung.\n• Der Abschieds-Tawaf entfällt, wenn der Haupt-Tawaf bereits vollzogen ist.\n\n5) Muzdalifa\n• Frauen und Schwache dürfen Muzdalifa nach der Hälfte der Nacht verlassen, um das Gedränge zu vermeiden.';
+
+  @override
+  String get guideWhatIfTitle => 'Was tun, wenn …';
+
+  @override
+  String get guideWhatIfText =>
+      '1) Sie sich bei den Runden verzählt haben\n• Gehen Sie von der kleineren Zahl aus: Sind Sie unsicher, ob es 4 oder 5 waren, zählen Sie 4.\n• Kommt der Zweifel erst nach dem Tawaf, beachten Sie ihn nicht.\n\n2) Während des Tawaf das Gebet beginnt\n• Halten Sie an, beten Sie und machen Sie an derselben Stelle weiter.\n\n3) Während des Tawaf die Gebetswaschung ungültig wird\n• Erneuern Sie sie und machen Sie an derselben Stelle weiter. Einige Gelehrte meinen, der Tawaf sei neu zu beginnen.\n\n4) Sie die Reihenfolge der Riten am 10. vertauscht haben\n• Der Prophet ﷺ sagte dazu: „Das ist keine Sünde.“\n\n5) Sie die Steinchen am 10. nicht vor Mittag geworfen haben\n• Werfen Sie sie später, vor Einbruch der Nacht. Bei triftigem Grund auch nachts.\n\n6) Sie kein Opfertier finden oder bezahlen können\n• Fasten Sie 10 Tage: 3 während der Hadsch und 7 nach der Rückkehr. Dafür ist das Fasten auch an den Tagen von Tashriq erlaubt.\n\n7) Sie erkranken oder nicht weiterkommen\n• Haben Sie beim Eintritt in den Ihram das „Dua der Bedingung“ gesprochen, dürfen Sie den Ihram ohne Opfer verlassen. Dieses Dua steht im Dua-Buch.\n\n8) Sie wegen Krankheit die Haare rasieren mussten\n• Es ist eine Sühne nach Wahl fällig: Fasten, Almosen oder ein Opfer (Sure al-Baqara, 196).';
+
+  @override
+  String get guideMistakesTitle => 'Häufige Fehler';
+
+  @override
+  String get guideMistakesText =>
+      '1) Tawaf\n• Drängen und andere verletzen, um den Schwarzen Stein zu erreichen.\n• Die Jemenitische Ecke küssen oder auf sie zeigen: Man berührt sie nur.\n• Über die anderen Ecken, die Wände der Kaaba und die Stätte Ibrahims streichen.\n• Zwischen der Kaaba und der halbrunden Hidschr-Mauer hindurchgehen: Eine solche Runde zählt nicht.\n• Für jede Runde ein eigenes Dua für verpflichtend halten.\n• Die rechte Schulter vor oder nach dem Tawaf unbedeckt lassen.\n• Vor Betenden hindurchgehen.\n\n2) Sa\'i\n• 14 statt 7 Strecken zurücklegen: Der Weg von Safa nach Marwa ist bereits eine Strecke.\n• Nach dem Sa\'i ein besonderes Gebet verrichten.\n• Den Sa\'i fortsetzen, obwohl das Gemeinschaftsgebet begonnen hat.\n\n3) Arafat und Muzdalifa\n• Arafat vor Sonnenuntergang verlassen.\n• Glauben, man müsse den Berg Rahma besteigen: Das ganze Tal ist Ort des Stehens.\n• Den Tag von Arafah schweigend verbringen, ohne Dua und Gedenken an Allah.\n• Auf dem Weg nach Muzdalifa hetzen und andere bedrängen.\n• Das Gebet in Muzdalifa aufschieben, um Steinchen zu sammeln.\n\n4) Steinchen\n• Die Steinchen vor dem Werfen waschen.\n• Schuhe oder große Steine werfen.\n\n5) Opfer, Haare und Abschied\n• Geld statt des verpflichtenden Opfers geben.\n• Das Opfer der Hadsch vor dem 10. schlachten.\n• Nur einen Teil des Kopfes rasieren.\n• Nach dem Abschieds-Tawaf rückwärts aus der Moschee gehen.';
+
+  @override
+  String get guideMadinahTitle => 'Besuch in Medina';
+
+  @override
+  String get guideMadinahText =>
+      '1) Was man wissen sollte\n• Der Besuch Medinas ist empfohlen, gehört aber nicht zu den Riten der Hadsch oder Umra. Ein Ihram ist nicht nötig.\n• Man reist mit der Absicht, die Moschee des Propheten ﷺ zu besuchen. Ein Gebet dort ist besser als tausend Gebete anderswo, außer in der Heiligen Moschee.\n\n2) In der Moschee des Propheten ﷺ\n• Betreten Sie sie mit dem rechten Fuß und dem Dua zum Betreten der Moschee.\n• Verrichten Sie zwei Rak\'at zur Begrüßung der Moschee, wenn möglich in der Rauda.\n\n3) Gruß an den Propheten ﷺ\n• Treten Sie ruhig heran und sagen Sie leise: „As-salamu alaika ya Rasulallah wa rahmatullahi wa barakatuh“.\n• Grüßen Sie dann Abu Bakr und Umar und gehen Sie weiter, um andere nicht zu behindern.\n• Berühren und küssen Sie die Absperrung nicht. Richten Sie Ihr Bittgebet nur an Allah, zur Qibla gewandt.\n\n4) Was man noch besuchen kann\n• Die Quba-Moschee: Beten Sie dort.\n• Den Friedhof al-Baqi und die Gräber der Märtyrer von Uhud: Grüßen Sie die Verstorbenen und bitten Sie für sie.';
+
+  @override
+  String get guideNoteTawaf =>
+      '• Die Kaaba muss links von Ihnen sein.\n• Gehen Sie außen um die halbrunde Hidschr-Mauer: Sie gehört zur Kaaba.\n• Ist es am Schwarzen Stein eng, drängen Sie nicht: Zeigen Sie auf ihn und sagen Sie „Allahu akbar“.\n• Die Jemenitische Ecke wird nicht geküsst. Können Sie sie nicht berühren, zeigen Sie nicht auf sie.\n• Für die Runden ist kein bestimmtes Dua vorgeschrieben: Gedenken Sie Allahs und bitten Sie mit eigenen Worten.\n• Haben Sie sich verzählt, gilt die kleinere Zahl.';
+
+  @override
+  String get guideNoteArafat =>
+      '• Der Pilger fastet am Tag von Arafah nicht.\n• Verlassen Sie Arafat nicht vor Sonnenuntergang.';
+
+  @override
+  String get guideNoteMuzdalifah =>
+      '• Frauen, Schwache und ihre Begleiter dürfen nach der Hälfte der Nacht aufbrechen.\n• Alle anderen bleiben bis zum Morgengebet.';
+
+  @override
+  String get guideNoteStoning =>
+      '• Nach dem Buch von Scheich al-Albani werden die Steinchen am 10. erst nach Sonnenaufgang geworfen, auch wenn Sie Muzdalifa nachts verlassen haben. Einige Gelehrte erlauben Schwachen, früher zu werfen.\n• Die Steinchen müssen nicht gewaschen werden.';
+
+  @override
+  String get guideNoteSacrifice =>
+      '• Ein Kamel oder eine Kuh kann für sieben Personen geopfert werden.\n• Haben Sie kein Opfertier, fasten Sie 3 Tage während der Hadsch und 7 Tage zu Hause.\n• Die Worte beim Schlachten stehen im Dua-Buch.';
+
+  @override
+  String get guideNoteOrder =>
+      'Empfohlene Reihenfolge am 10.: Steinchen, Opfer, Haare, Tawaf, Sa\'i. Haben Sie etwas früher oder später getan, ist das keine Sünde: Der Prophet ﷺ antwortete auf solche Fragen: „Das ist keine Sünde.“';
+
+  @override
+  String get guideNoteReturnIhram =>
+      'Ob man in den Ihram zurückkehrt, wenn der Tawaf nicht bis zum Abend vollzogen wurde, ist unter Gelehrten umstritten. Dies ist die Ansicht von Scheich al-Albani; die meisten Gelehrten verlangen es nicht. Fragen Sie eine kundige Person.';
+
+  @override
+  String get guideNoteTashriq =>
+      '• Sie dürfen am 12. nach dem Werfen der Steinchen abreisen: „Wer sich in zwei Tagen beeilt, den trifft keine Sünde“ (Sure al-Baqara, 203). Bis zum 13. zu bleiben ist besser.\n• Sind Sie am 12. bei Sonnenuntergang noch in Mina, sollten Sie nach Ansicht der meisten Gelehrten bleiben und am 13. werfen.\n• Treten Sie nach der Kleinen und der Mittleren Säule zur Seite, um niemanden zu behindern, und sprechen Sie Bittgebete.\n• Bei triftigem Grund dürfen die Steinchen nachts geworfen werden.';
+
+  @override
+  String get guideNoteFarewell =>
+      '• Eine Frau während der Menstruation braucht den Abschieds-Tawaf nicht, wenn sie den Haupt-Tawaf bereits vollzogen hat.\n• Zamzam-Wasser darf man mit nach Hause nehmen.';
+
+  @override
+  String get guideJamarahSmall => 'Kleine Säule';
+
+  @override
+  String get guideJamarahMiddle => 'Mittlere Säule';
+
+  @override
+  String get guideJamarahLarge => 'Große Säule';
+
+  @override
+  String get guidePebbleLabel => 'Steinchen:';
+
+  @override
+  String get guidePebbleFinished => 'Sieben Steinchen geworfen';
+
+  @override
+  String get guidePebbleHint =>
+      'Setzen Sie die Zähler am nächsten Tag zurück und beginnen Sie neu.';
+
+  @override
+  String get guideToday => 'Heute';
+
+  @override
+  String get guideChecklistTitle => 'Hadsch-Checkliste';
+
+  @override
+  String get guideChecklistSubtitle => 'Riten Tag für Tag abhaken';
+
+  @override
+  String get guideChecklistResetTitle => 'Alle Häkchen entfernen?';
+
+  @override
+  String get guideHijriAdjustTitle => 'Hidschri-Datum anpassen';
+
+  @override
+  String get guideHijriAdjustHint =>
+      'Weicht das Datum in Mekka um einen Tag ab, verschieben Sie es hier: Davon hängt die Karte „Heute“ ab.';
+
+  @override
+  String get guideChecklist1 =>
+      'Ganzkörperwaschung und Parfüm (Männer, vor dem Ihram)\nIhram und Absicht für die Hadsch an der Unterkunft\nTalbiya\nFahrt nach Mina\nFünf Gebete in Mina: gekürzt, nicht zusammengelegt\nÜbernachtung in Mina';
+
+  @override
+  String get guideChecklist2 =>
+      'Aufbruch nach Arafat nach Sonnenaufgang\nDhuhr und Asr zusammen, gekürzt\nDua und Gedenken an Allah bis Sonnenuntergang\nAufbruch nach Muzdalifa nach Sonnenuntergang\nMaghrib und Ischa zusammen in Muzdalifa\nÜbernachtung in Muzdalifa';
+
+  @override
+  String get guideChecklist3 =>
+      'Morgengebet in Muzdalifa\nDua bei al-Maschʿar al-Haram oder überall in Muzdalifa\nAufbruch nach Mina vor Sonnenaufgang\n7 Steinchen auf die Große Säule\nOpfer\nHaare rasieren oder kürzen\nHaupt-Tawaf\nSa\'i\nRückkehr nach Mina';
+
+  @override
+  String get guideChecklist4 =>
+      '11.: Steinchen auf die drei Säulen nach Mittag\nÜbernachtung in Mina\n12.: Steinchen auf die drei Säulen nach Mittag\nAbreise vor Sonnenuntergang oder noch eine Nacht in Mina\n13.: Steinchen auf die drei Säulen, falls Sie geblieben sind';
+
+  @override
+  String get guideChecklist5 =>
+      'Packen und Angelegenheiten in Mekka abschließen\nAbschieds-Tawaf unmittelbar vor der Abreise';
+
+  @override
+  String get duaTalbiyah2Title => 'Zweite Talbiya';
+
+  @override
+  String get duaTalbiyah2Translit => 'Labbayka ilahal-haqq!';
+
+  @override
+  String get duaTalbiyah2Trans =>
+      'Hier bin ich, Dir zu Diensten, Gott der Wahrheit!';
+
+  @override
+  String get duaMasjidEnter2Title => 'Weiteres Dua beim Betreten der Moschee';
+
+  @override
+  String get duaMasjidEnter2Translit =>
+      'A\'udhu billahil-\'Adhim, wa bi-wadschhihil-karim, wa sultanihil-qadim, minasch-schaytanir-radschim.';
+
+  @override
+  String get duaMasjidEnter2Trans =>
+      'Ich suche Zuflucht bei Allah, dem Gewaltigen, bei Seinem edlen Antlitz und Seiner ewigen Macht vor dem verfluchten Satan.';
+
+  @override
+  String get duaSeeKaabaTitle => 'Dua von Umar beim Anblick der Kaaba';
+
+  @override
+  String get duaSeeKaabaTranslit =>
+      'Allahumma antas-Salam, wa minkas-salam, fa hayyina Rabbana bis-salam.';
+
+  @override
+  String get duaSeeKaabaTrans =>
+      'O Allah, Du bist der Friede, und von Dir kommt der Friede. So lass uns, unser Herr, in Frieden leben.';
+
+  @override
+  String get duaSacrificeTitle => 'Worte beim Opfern';
+
+  @override
+  String get duaSacrificeTranslit =>
+      'Bismillahi wallahu akbar. Allahumma inna hadha minka wa lak. Allahumma taqabbal minni.';
+
+  @override
+  String get duaSacrificeTrans =>
+      'Im Namen Allahs, und Allah ist der Größte. O Allah, dies ist von Dir und für Dich. O Allah, nimm es von mir an.';
 }
