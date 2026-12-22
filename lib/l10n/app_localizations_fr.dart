@@ -977,7 +977,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      'Un hadith demande au pèlerin qui n\'a pas pu accomplir le Tawaf principal de la Kaaba avant le soir du 10 Dhou al-Hidjdja de revenir à l\'état d\'Ihram jusqu\'à ce qu\'il l\'accomplisse. Certains savants suivent ce hadith et jugent ce retour obligatoire. La plupart des savants ne l\'exigent pas, et certains d\'entre eux jugent le hadith faible. Son texte :\n\n« Si le soir vous atteint avant que vous n\'ayez accompli le Tawaf de cette Maison, alors vous retournez au même état d\'Ihram dans lequel vous étiez avant le jet des cailloux, jusqu\'à ce que vous accomplissiez le Tawaf de la Kaaba. » [Abou Dawoud. Sounan. n° 1999 ; Ibn Khouzayma. Sahih. n° 2958 ; al-Hakim. Moustadrak. n° 1800 ; al-Bayhaqi. As-Sounan al-Koubra. n° 9601].';
+      'Le pèlerin qui n\'a pas pu accomplir le Tawaf principal de la Kaaba avant l\'arrivée du soir du 10 Dhou al-Hidjdja doit de nouveau entrer dans l\'état d\'Ihram dans lequel il se trouvait avant le jet des cailloux : il doit retirer ses vêtements ordinaires, revêtir les vêtements de l\'Ihram et demeurer en état d\'Ihram jusqu\'à ce qu\'il accomplisse le Tawaf principal de la Kaaba. Le Prophète ﷺ a dit :\n\n« Si le soir vous atteint avant que vous n\'ayez accompli le Tawaf de cette Maison, alors vous retournez au même état d\'Ihram dans lequel vous étiez avant le jet des cailloux, jusqu\'à ce que vous accomplissiez le Tawaf de la Kaaba. » [Abou Dawoud. Sounan. n° 1999 ; Ibn Khouzayma. Sahih. n° 2958 ; al-Hakim. Moustadrak. n° 1800 ; al-Bayhaqi. As-Sounan al-Koubra. n° 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1325,7 +1325,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Si vous n\'avez pas pu avant le soir, accomplissez le Tawaf principal plus tard : il n\'est pas perdu. La plupart des savants estiment qu\'il n\'est pas nécessaire de revenir en Ihram. Certains sont d\'un autre avis, en s\'appuyant sur le hadith ci-dessus.';
+      'Les savants divergent sur le retour en Ihram lorsque le Tawaf n\'est pas accompli avant le soir. Certains l\'exigent, mais la plupart ne l\'exigent pas. Renseignez-vous auprès d\'une personne de science.';
 
   @override
   String get guideNoteTashriq =>

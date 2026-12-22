@@ -981,7 +981,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      'Es gibt einen Hadith, in dem ein Pilger, der den Haupt-Tawaf der Kaaba nicht vor dem Abend des 10. Dhu al-Hiddscha vollziehen konnte, angewiesen wird, bis zum Tawaf in den Ihram-Zustand zurückzukehren. Einige Gelehrte folgen diesem Hadith und halten die Rückkehr für verpflichtend. Die meisten Gelehrten verlangen das nicht, und einige von ihnen halten den Hadith für schwach. Sein Wortlaut:\n\n\"Wenn euch der Abend erreicht, bevor ihr den Tawaf um dieses Haus vollzogen habt, so kehrt ihr in denselben Ihram-Zustand zurück, in dem ihr euch vor dem Werfen der Steinchen befandet, bis ihr den Tawaf der Kaaba vollzieht.\" [Abu Dawud. Sunan. Nr. 1999; Ibn Chuzaima. Sahih. Nr. 2958; al-Hakim. Mustadrak. Nr. 1800; al-Baihaqi. As-Sunan al-Kubra. Nr. 9601].';
+      'Ein Pilger, der den Haupt-Tawaf der Kaaba nicht vor dem Eintritt des Abends am 10. Dhu al-Hiddscha vollziehen konnte, muss erneut in den Ihram-Zustand eintreten, in dem er sich vor dem Werfen der Steinchen befand: Er hat seine normale Kleidung abzulegen, die Ihram-Gewänder anzulegen und im Ihram-Zustand zu verbleiben, bis er den Haupt-Tawaf der Kaaba vollzogen hat. Der Prophet ﷺ sagte:\n\n\"Wenn euch der Abend erreicht, bevor ihr den Tawaf um dieses Haus vollzogen habt, so kehrt ihr in denselben Ihram-Zustand zurück, in dem ihr euch vor dem Werfen der Steinchen befandet, bis ihr den Tawaf der Kaaba vollzieht.\" [Abu Dawud. Sunan. Nr. 1999; Ibn Chuzaima. Sahih. Nr. 2958; al-Hakim. Mustadrak. Nr. 1800; al-Baihaqi. As-Sunan al-Kubra. Nr. 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1328,7 +1328,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Haben Sie es nicht bis zum Abend geschafft, vollziehen Sie den Haupt-Tawaf später, er entfällt nicht. Die meisten Gelehrten sind der Ansicht, dass man nicht in den Ihram zurückkehren muss. Einige sehen es anders und stützen sich auf den obigen Hadith.';
+      'Ob man in den Ihram zurückkehrt, wenn der Tawaf nicht bis zum Abend vollzogen wurde, ist unter Gelehrten umstritten. Einige Gelehrte verlangen es, die meisten nicht. Fragen Sie eine kundige Person.';
 
   @override
   String get guideNoteTashriq =>

@@ -973,7 +973,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      'Ada hadis yang memerintahkan jemaah haji yang belum sempat melaksanakan tawaf utama Ka\'bah sebelum malam 10 Zulhijah agar kembali ke keadaan ihram sampai ia melaksanakannya. Sebagian ulama mengikuti hadis ini dan mewajibkannya. Kebanyakan ulama tidak mengharuskannya, dan sebagian dari mereka menilai hadis ini lemah. Teksnya:\n\n«Jika malam telah datang sebelum kalian melaksanakan tawaf di Rumah ini, maka kalian kembali ke keadaan ihram sebagaimana sebelum melempar kerikil, hingga kalian melaksanakan tawaf Ka\'bah.» [Abu Dawud. Sunan. No. 1999; Ibn Khuzaimah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Baihaqi. as-Sunan al-Kubra. No. 9601].';
+      'Jemaah haji yang tidak dapat melaksanakan tawaf utama Ka\'bah sebelum datangnya malam pada 10 Zulhijah harus kembali masuk ke dalam keadaan ihram sebagaimana sebelum melempar kerikil: ia harus melepas pakaian biasa, mengenakan pakaian ihram, dan tetap berada dalam keadaan ihram hingga ia melaksanakan tawaf utama Ka\'bah. Nabi ﷺ bersabda:\n\n«Jika malam telah datang sebelum kalian melaksanakan tawaf di Rumah ini, maka kalian kembali ke keadaan ihram sebagaimana sebelum melempar kerikil, hingga kalian melaksanakan tawaf Ka\'bah.» [Abu Dawud. Sunan. No. 1999; Ibn Khuzaimah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Baihaqi. as-Sunan al-Kubra. No. 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1316,7 +1316,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Jika belum sempat sebelum malam, lakukan tawaf utama setelahnya, tawaf ini tidak gugur. Kebanyakan ulama berpendapat bahwa tidak perlu kembali ke ihram. Sebagian berpendapat lain berdasarkan hadis di atas.';
+      'Para ulama berbeda pendapat tentang kembali ke ihram jika tawaf belum dilakukan sebelum malam. Sebagian ulama mengharuskannya, sedangkan kebanyakan tidak. Tanyakan kepada orang yang berilmu.';
 
   @override
   String get guideNoteTashriq =>

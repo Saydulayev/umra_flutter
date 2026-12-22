@@ -966,7 +966,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      '10 Zilhicce günü akşam olmadan ana Kâbe tavafını yapamayan hacının, tavafı yapıncaya kadar ihram durumuna dönmesini bildiren bir hadis vardır. Bazı âlimler bu hadise uyar ve dönüşü gerekli görür. Âlimlerin çoğu bunu gerekli görmez; bazıları da hadisi zayıf sayar. Hadisin metni:\n\n«Eğer bu Ev\'i tavaf etmeden önce akşam olursa, taş atmadan önce bulunduğunuz ihram hâline geri dönersiniz ve Kâbe\'yi tavaf edinceye kadar bu hâlde kalırsınız.» [Ebû Dâvûd, Sünen, No: 1999; İbn Huzeyme, Sahih, No: 2958; el-Hâkim, Müstedrek, No: 1800; el-Beyhakî, es-Sünenü\'l-Kübrâ, No: 9601].';
+      '10 Zilhicce günü akşam olmadan Ana Kâbe tavafını yapamayan hacı, taş atmadan önce bulunduğu ihram durumuna yeniden girmek zorundadır: normal elbiselerini çıkarır, ihram elbiselerini giyer ve Ana Kâbe tavafını yapıncaya kadar ihramlı olarak kalır. Peygamber ﷺ şöyle buyurmuştur:\n\n«Eğer bu Ev\'i tavaf etmeden önce akşam olursa, taş atmadan önce bulunduğunuz ihram hâline geri dönersiniz ve Kâbe\'yi tavaf edinceye kadar bu hâlde kalırsınız.» [Ebû Dâvûd, Sünen, No: 1999; İbn Huzeyme, Sahih, No: 2958; el-Hâkim, Müstedrek, No: 1800; el-Beyhakî, es-Sünenü\'l-Kübrâ, No: 9601].';
 
   @override
   String get hajj_step3_full_exit_title => 'İhramdan tamamen çıkış';
@@ -1307,7 +1307,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Akşama kadar yetişemediyseniz ana tavafı daha sonra yapın, bu tavaf kaçmış sayılmaz. Âlimlerin çoğu ihrama dönmenin gerekmediği görüşündedir. Bazıları yukarıdaki hadise dayanarak farklı düşünür.';
+      'Tavaf akşama kadar yapılmadığında ihrama dönülmesi âlimler arasında ihtilaflıdır. Bazı âlimler bunu gerekli görür, çoğu ise görmez. Bilen birine danışın.';
 
   @override
   String get guideNoteTashriq =>

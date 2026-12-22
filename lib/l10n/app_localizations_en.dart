@@ -974,7 +974,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      'There is a hadith telling a pilgrim who did not manage the main circumambulation of the Kaaba before the evening of the 10th of Dhu al-Hijjah to return to the state of ihram until he performs it. Some scholars follow this hadith and consider returning obligatory. Most scholars do not require it, and some of them consider the hadith weak. Its text:\n\n\"If evening comes upon you before you have circumambulated this House, then you return to the same state of ihram in which you were before throwing the pebbles, until you circumambulate the Kaaba.\" [Abu Dawud. Sunan. No. 1999; Ibn Khuzaymah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Bayhaqi. As-Sunan al-Kubra. No. 9601].';
+      'A pilgrim who was unable to perform the main circumambulation of the Kaaba before the evening of the 10th of Dhu al-Hijjah must re-enter the state of ihram he was in before throwing the pebbles: he must remove his regular clothing, put on the ihram garments, and remain in the state of ihram until he performs the main circumambulation of the Kaaba. The Prophet ﷺ said:\n\n\"If evening comes upon you before you have circumambulated this House, then you return to the same state of ihram in which you were before throwing the pebbles, until you circumambulate the Kaaba.\" [Abu Dawud. Sunan. No. 1999; Ibn Khuzaymah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Bayhaqi. As-Sunan al-Kubra. No. 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1318,7 +1318,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'If you did not manage it before evening, perform the main Tawaf later; it is not lost. Most scholars hold that there is no need to return to Ihram. Some hold otherwise, relying on the hadith above.';
+      'Scholars differ on returning to Ihram if the Tawaf is not done before evening. Some scholars require it, while most do not. Please check with a knowledgeable person.';
 
   @override
   String get guideNoteTashriq =>
