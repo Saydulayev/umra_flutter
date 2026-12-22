@@ -767,7 +767,7 @@ abstract class AppLocalizations {
   /// No description provided for @step1IhramText1.
   ///
   /// In en, this message translates to:
-  /// **'«Allahumma mahilli haysu habastani»\n\n«O Allah, my place of entering into Ihram is wherever You have detained me».\n\nThis hadith is considered sahih (authentic). See also «Sahih Abi Dawud» (1776).\n\nTherefore, if a pilgrim acts in this way and is prevented by something or falls ill, then he is allowed to exit the state of ihram during the performance of hajj or umrah, and he will not have to sacrifice an animal as atonement and repeat the hajj, unless it was his first mandatory hajj, which in this case he would have to repeat again.'**
+  /// **'«Allahumma mahilli haysu habastani»\n\n«O Allah, my place of exiting Ihram is wherever You have detained me».\n\nThis hadith is considered sahih (authentic). See also «Sahih Abi Dawud» (1776).\n\nTherefore, if a pilgrim acts in this way and is prevented by something or falls ill, then he is allowed to exit the state of ihram during the performance of hajj or umrah, and he will not have to sacrifice an animal as atonement and repeat the hajj, unless it was his first mandatory hajj, which in this case he would have to repeat again.'**
   String get step1IhramText1;
 
   /// No description provided for @step1UmrahForParents.
@@ -2009,7 +2009,7 @@ abstract class AppLocalizations {
   /// No description provided for @duaConditionTrans.
   ///
   /// In en, this message translates to:
-  /// **'O Allah, my place of entering into Ihram is wherever You have detained me.'**
+  /// **'O Allah, my place of exiting Ihram is wherever You have detained me.'**
   String get duaConditionTrans;
 
   /// No description provided for @duaRabbanaTitle.

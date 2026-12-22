@@ -365,7 +365,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1IhramText1 =>
-      '«Allahumma mahilli haysu habastani»\n\n«O Allah, mein Eingangsort zur Heiligen Stätte ist dort, wo Du mich aufhältst.».\n\nDiese Hadith ist bestätigt. Siehe auch «Sahih Abi Dawud» (1776).\n\nDeshalb, wenn ein Pilger so handelt und etwas ihn aufhält oder er krank wird, ist es ihm erlaubt, den Zustand des Ihrams zu verlassen, wenn er die Hadsch oder Umra durchführt, und er muss kein Opfertier als Sühne bringen und die Hadsch nicht erneut wiederholen, es sei denn, dies war seine erste verpflichtende Hadsch, die er dann wiederholen müsste.';
+      '«Allahumma mahilli haysu habastani»\n\n«O Allah, der Ort, an dem ich den Ihram verlasse, ist dort, wo Du mich aufhältst.».\n\nDiese Hadith ist bestätigt. Siehe auch «Sahih Abi Dawud» (1776).\n\nDeshalb, wenn ein Pilger so handelt und etwas ihn aufhält oder er krank wird, ist es ihm erlaubt, den Zustand des Ihrams zu verlassen, wenn er die Hadsch oder Umra durchführt, und er muss kein Opfertier als Sühne bringen und die Hadsch nicht erneut wiederholen, es sei denn, dies war seine erste verpflichtende Hadsch, die er dann wiederholen müsste.';
 
   @override
   String get step1UmrahForParents => '\n\nUmrah für Eltern\n';
@@ -1110,7 +1110,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaConditionTrans =>
-      'O Allah, mein Eingangsort zur Heiligen Stätte ist dort, wo Du mich aufhältst.';
+      'O Allah, der Ort, an dem ich den Ihram verlasse, ist dort, wo Du mich aufhältst.';
 
   @override
   String get duaRabbanaTitle => 'Dua zwischen den Ecken';
