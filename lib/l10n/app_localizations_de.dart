@@ -1251,7 +1251,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'Nach den Büchern von Scheich al-Albani „Die Hadsch des Propheten ﷺ“ und „Die Riten der Hadsch und Umra“. In einigen Fragen sind die Gelehrten unterschiedlicher Meinung – fragen Sie eine kundige Person.';
+      'Nach den Büchern „Die Hadsch des Propheten ﷺ“ und „Die Riten der Hadsch und Umra“. In einigen Fragen sind die Gelehrten unterschiedlicher Meinung – fragen Sie eine kundige Person.';
 
   @override
   String get guideIhramTitle => 'Erlaubtes und Verbotenes im Ihram';
@@ -1272,7 +1272,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideHajjTypesText =>
-      '1) Tamattu\n• Zuerst eine Umra in den Monaten der Hadsch, dann Verlassen des Ihrams.\n• Am 8. Dhu al-Hiddscha ein neuer Ihram, nun für die Hadsch.\n• Zweimal Sa\'i: einmal für die Umra und einmal nach dem Haupt-Tawaf.\n• Das Opfer ist Pflicht.\n• Die Hadsch-Schritte in dieser App beschreiben den Tamattu.\n\n2) Qiran\n• Umra und Hadsch zusammen in einem Ihram.\n• Man bleibt bis zum 10. Dhu al-Hiddscha im Ihram.\n• Ein Sa\'i genügt.\n• Das Opfer ist Pflicht.\n\n3) Ifrad\n• Nur die Hadsch, ohne Umra.\n• Ein Sa\'i genügt.\n• Das Opfer ist keine Pflicht.\n\n4) Was wählen\n• Scheich al-Albani ist der Ansicht, dass jeder, der kein Opfertier mitgebracht hat, den Tamattu vollziehen soll.\n• Viele Gelehrte erlauben alle drei Arten. Fragen Sie Ihren Gruppenleiter, welche Hadsch Sie vollziehen.';
+      '1) Tamattu\n• Zuerst eine Umra in den Monaten der Hadsch, dann Verlassen des Ihrams.\n• Am 8. Dhu al-Hiddscha ein neuer Ihram, nun für die Hadsch.\n• Zweimal Sa\'i: einmal für die Umra und einmal nach dem Haupt-Tawaf.\n• Das Opfer ist Pflicht.\n• Die Hadsch-Schritte in dieser App beschreiben den Tamattu.\n\n2) Qiran\n• Umra und Hadsch zusammen in einem Ihram.\n• Man bleibt bis zum 10. Dhu al-Hiddscha im Ihram.\n• Ein Sa\'i genügt.\n• Das Opfer ist Pflicht.\n\n3) Ifrad\n• Nur die Hadsch, ohne Umra.\n• Ein Sa\'i genügt.\n• Das Opfer ist keine Pflicht.\n\n4) Was wählen\n• Einige Gelehrte sind der Ansicht, dass jeder, der kein Opfertier mitgebracht hat, den Tamattu vollziehen soll.\n• Viele Gelehrte erlauben alle drei Arten. Fragen Sie Ihren Gruppenleiter, welche Hadsch Sie vollziehen.';
 
   @override
   String get guideWomenTitle => 'Hinweise für Frauen';
@@ -1316,7 +1316,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteStoning =>
-      '• Nach dem Buch von Scheich al-Albani werden die Steinchen am 10. erst nach Sonnenaufgang geworfen, auch wenn Sie Muzdalifa nachts verlassen haben. Einige Gelehrte erlauben Schwachen, früher zu werfen.\n• Die Steinchen müssen nicht gewaschen werden.';
+      '• Nach Ansicht einiger Gelehrter werden die Steinchen am 10. erst nach Sonnenaufgang geworfen, auch wenn Sie Muzdalifa nachts verlassen haben. Andere erlauben Schwachen, früher zu werfen.\n• Die Steinchen müssen nicht gewaschen werden.';
 
   @override
   String get guideNoteSacrifice =>
@@ -1328,7 +1328,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Ob man in den Ihram zurückkehrt, wenn der Tawaf nicht bis zum Abend vollzogen wurde, ist unter Gelehrten umstritten. Dies ist die Ansicht von Scheich al-Albani; die meisten Gelehrten verlangen es nicht. Fragen Sie eine kundige Person.';
+      'Ob man in den Ihram zurückkehrt, wenn der Tawaf nicht bis zum Abend vollzogen wurde, ist unter Gelehrten umstritten. Einige Gelehrte verlangen es, die meisten nicht. Fragen Sie eine kundige Person.';
 
   @override
   String get guideNoteTashriq =>

@@ -1239,7 +1239,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'Disusun dari buku Syaikh al-Albani \"Haji Nabi ﷺ\" dan \"Manasik Haji dan Umrah\". Dalam beberapa hal para ulama berbeda pendapat, tanyakan kepada orang yang berilmu.';
+      'Disusun dari buku \"Haji Nabi ﷺ\" dan \"Manasik Haji dan Umrah\". Dalam beberapa hal para ulama berbeda pendapat, tanyakan kepada orang yang berilmu.';
 
   @override
   String get guideIhramTitle => 'Yang boleh dan dilarang saat ihram';
@@ -1260,7 +1260,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideHajjTypesText =>
-      '1) Tamattu\n• Umrah lebih dahulu pada bulan-bulan haji, lalu keluar dari ihram.\n• Pada 8 Zulhijah berihram lagi, kali ini untuk haji.\n• Dua sa\'i: satu untuk umrah dan satu setelah tawaf utama.\n• Wajib menyembelih hadyu.\n• Langkah haji di aplikasi ini menjelaskan haji tamattu.\n\n2) Qiran\n• Umrah dan haji sekaligus dalam satu ihram.\n• Tetap berihram sampai 10 Zulhijah.\n• Cukup satu sa\'i.\n• Wajib menyembelih hadyu.\n\n3) Ifrad\n• Haji saja, tanpa umrah.\n• Cukup satu sa\'i.\n• Tidak wajib menyembelih hadyu.\n\n4) Mana yang dipilih\n• Syaikh al-Albani berpendapat bahwa siapa pun yang tidak membawa hewan hadyu hendaknya mengerjakan tamattu.\n• Banyak ulama membolehkan ketiganya. Tanyakan kepada pembimbing Anda haji apa yang Anda kerjakan.';
+      '1) Tamattu\n• Umrah lebih dahulu pada bulan-bulan haji, lalu keluar dari ihram.\n• Pada 8 Zulhijah berihram lagi, kali ini untuk haji.\n• Dua sa\'i: satu untuk umrah dan satu setelah tawaf utama.\n• Wajib menyembelih hadyu.\n• Langkah haji di aplikasi ini menjelaskan haji tamattu.\n\n2) Qiran\n• Umrah dan haji sekaligus dalam satu ihram.\n• Tetap berihram sampai 10 Zulhijah.\n• Cukup satu sa\'i.\n• Wajib menyembelih hadyu.\n\n3) Ifrad\n• Haji saja, tanpa umrah.\n• Cukup satu sa\'i.\n• Tidak wajib menyembelih hadyu.\n\n4) Mana yang dipilih\n• Sebagian ulama berpendapat bahwa siapa pun yang tidak membawa hewan hadyu hendaknya mengerjakan tamattu.\n• Banyak ulama membolehkan ketiganya. Tanyakan kepada pembimbing Anda haji apa yang Anda kerjakan.';
 
   @override
   String get guideWomenTitle => 'Panduan untuk perempuan';
@@ -1304,7 +1304,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteStoning =>
-      '• Menurut buku Syaikh al-Albani, kerikil tanggal 10 dilempar hanya setelah matahari terbit, meskipun Anda meninggalkan Muzdalifah pada malam hari. Sebagian ulama membolehkan orang lemah melempar lebih awal.\n• Kerikil tidak perlu dicuci.';
+      '• Menurut sebagian ulama, kerikil tanggal 10 dilempar hanya setelah matahari terbit, meskipun Anda meninggalkan Muzdalifah pada malam hari. Ulama lain membolehkan orang lemah melempar lebih awal.\n• Kerikil tidak perlu dicuci.';
 
   @override
   String get guideNoteSacrifice =>
@@ -1316,7 +1316,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Para ulama berbeda pendapat tentang kembali ke ihram jika tawaf belum dilakukan sebelum malam. Ini pendapat Syaikh al-Albani, sedangkan kebanyakan ulama tidak mengharuskannya. Tanyakan kepada orang yang berilmu.';
+      'Para ulama berbeda pendapat tentang kembali ke ihram jika tawaf belum dilakukan sebelum malam. Sebagian ulama mengharuskannya, sedangkan kebanyakan tidak. Tanyakan kepada orang yang berilmu.';
 
   @override
   String get guideNoteTashriq =>

@@ -1230,7 +1230,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'Şeyh el-Elbânî\'nin \"Peygamber ﷺ\'in Haccı\" ve \"Hac ve Umre Menâsiki\" kitaplarına göre hazırlanmıştır. Bazı konularda âlimlerin görüşleri farklıdır; bilen birine danışın.';
+      '\"Peygamber ﷺ\'in Haccı\" ve \"Hac ve Umre Menâsiki\" kitaplarına göre hazırlanmıştır. Bazı konularda âlimlerin görüşleri farklıdır; bilen birine danışın.';
 
   @override
   String get guideIhramTitle => 'İhramda serbest ve yasak olanlar';
@@ -1251,7 +1251,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideHajjTypesText =>
-      '1) Temettu\n• Önce hac aylarında umre yapılır, sonra ihramdan çıkılır.\n• 8 Zilhicce\'de bu kez hac için yeniden ihrama girilir.\n• İki sa\'y vardır: biri umre için, diğeri ana tavaftan sonra.\n• Kurban vaciptir.\n• Bu uygulamadaki hac adımları temettu haccını anlatır.\n\n2) Kıran\n• Umre ve hac tek ihramla birlikte yapılır.\n• 10 Zilhicce\'ye kadar ihramdan çıkılmaz.\n• Tek sa\'y yeterlidir.\n• Kurban vaciptir.\n\n3) İfrad\n• Umresiz, yalnızca hac.\n• Tek sa\'y yeterlidir.\n• Kurban vacip değildir.\n\n4) Hangisini seçmeli\n• Şeyh el-Elbânî\'ye göre yanında kurbanlık getirmeyen herkes temettu yapmalıdır.\n• Birçok âlim üç türe de izin verir. Hangi haccı yaptığınızı kafile başkanınıza sorun.';
+      '1) Temettu\n• Önce hac aylarında umre yapılır, sonra ihramdan çıkılır.\n• 8 Zilhicce\'de bu kez hac için yeniden ihrama girilir.\n• İki sa\'y vardır: biri umre için, diğeri ana tavaftan sonra.\n• Kurban vaciptir.\n• Bu uygulamadaki hac adımları temettu haccını anlatır.\n\n2) Kıran\n• Umre ve hac tek ihramla birlikte yapılır.\n• 10 Zilhicce\'ye kadar ihramdan çıkılmaz.\n• Tek sa\'y yeterlidir.\n• Kurban vaciptir.\n\n3) İfrad\n• Umresiz, yalnızca hac.\n• Tek sa\'y yeterlidir.\n• Kurban vacip değildir.\n\n4) Hangisini seçmeli\n• Bazı âlimlere göre yanında kurbanlık getirmeyen herkes temettu yapmalıdır.\n• Birçok âlim üç türe de izin verir. Hangi haccı yaptığınızı kafile başkanınıza sorun.';
 
   @override
   String get guideWomenTitle => 'Kadınlar için notlar';
@@ -1295,7 +1295,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteStoning =>
-      '• Şeyh el-Elbânî\'nin kitabına göre 10. günün taşları, Müzdelife\'den gece ayrılmış olsanız bile ancak güneş doğduktan sonra atılır. Bazı âlimler zayıfların daha erken atmasına izin verir.\n• Taşları yıkamak gerekmez.';
+      '• Bazı âlimlere göre 10. günün taşları, Müzdelife\'den gece ayrılmış olsanız bile ancak güneş doğduktan sonra atılır. Diğerleri zayıfların daha erken atmasına izin verir.\n• Taşları yıkamak gerekmez.';
 
   @override
   String get guideNoteSacrifice =>
@@ -1307,7 +1307,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Tavaf akşama kadar yapılmadığında ihrama dönülmesi âlimler arasında ihtilaflıdır. Bu, Şeyh el-Elbânî\'nin görüşüdür; âlimlerin çoğu bunu gerekli görmez. Bilen birine danışın.';
+      'Tavaf akşama kadar yapılmadığında ihrama dönülmesi âlimler arasında ihtilaflıdır. Bazı âlimler bunu gerekli görür, çoğu ise görmez. Bilen birine danışın.';
 
   @override
   String get guideNoteTashriq =>

@@ -1248,7 +1248,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'D\'après les livres du cheikh al-Albani « Le Hajj du Prophète ﷺ » et « Les rites du Hajj et de la Omra ». Les savants divergent sur certains points : renseignez-vous auprès d\'une personne de science.';
+      'D\'après les livres « Le Hajj du Prophète ﷺ » et « Les rites du Hajj et de la Omra ». Les savants divergent sur certains points : renseignez-vous auprès d\'une personne de science.';
 
   @override
   String get guideIhramTitle => 'Permis et interdit en Ihram';
@@ -1269,7 +1269,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideHajjTypesText =>
-      '1) Tamattou\n• D\'abord une Omra pendant les mois du Hajj, puis sortie de l\'Ihram.\n• Le 8 Dhou al-Hidjdja, un nouvel Ihram, cette fois pour le Hajj.\n• Deux sa\'i : un pour la Omra et un après le Tawaf principal.\n• Le sacrifice est obligatoire.\n• Les étapes du Hajj dans cette application décrivent le Tamattou.\n\n2) Qiran\n• La Omra et le Hajj ensemble, dans un seul Ihram.\n• On reste en Ihram jusqu\'au 10 Dhou al-Hidjdja.\n• Un seul sa\'i suffit.\n• Le sacrifice est obligatoire.\n\n3) Ifrad\n• Le Hajj seul, sans Omra.\n• Un seul sa\'i suffit.\n• Le sacrifice n\'est pas obligatoire.\n\n4) Lequel choisir\n• Le cheikh al-Albani estime que quiconque n\'a pas amené de bête à sacrifier doit accomplir le Tamattou.\n• De nombreux savants permettent les trois. Demandez au responsable de votre groupe quel Hajj vous accomplissez.';
+      '1) Tamattou\n• D\'abord une Omra pendant les mois du Hajj, puis sortie de l\'Ihram.\n• Le 8 Dhou al-Hidjdja, un nouvel Ihram, cette fois pour le Hajj.\n• Deux sa\'i : un pour la Omra et un après le Tawaf principal.\n• Le sacrifice est obligatoire.\n• Les étapes du Hajj dans cette application décrivent le Tamattou.\n\n2) Qiran\n• La Omra et le Hajj ensemble, dans un seul Ihram.\n• On reste en Ihram jusqu\'au 10 Dhou al-Hidjdja.\n• Un seul sa\'i suffit.\n• Le sacrifice est obligatoire.\n\n3) Ifrad\n• Le Hajj seul, sans Omra.\n• Un seul sa\'i suffit.\n• Le sacrifice n\'est pas obligatoire.\n\n4) Lequel choisir\n• Certains savants estiment que quiconque n\'a pas amené de bête à sacrifier doit accomplir le Tamattou.\n• De nombreux savants permettent les trois. Demandez au responsable de votre groupe quel Hajj vous accomplissez.';
 
   @override
   String get guideWomenTitle => 'Conseils pour les femmes';
@@ -1313,7 +1313,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteStoning =>
-      '• Selon le livre du cheikh al-Albani, on ne jette les cailloux du 10 qu\'après le lever du soleil, même si l\'on a quitté Mouzdalifa de nuit. Certains savants permettent aux personnes faibles de les jeter plus tôt.\n• Il n\'est pas nécessaire de laver les cailloux.';
+      '• Selon certains savants, on ne jette les cailloux du 10 qu\'après le lever du soleil, même si l\'on a quitté Mouzdalifa de nuit. D\'autres permettent aux personnes faibles de les jeter plus tôt.\n• Il n\'est pas nécessaire de laver les cailloux.';
 
   @override
   String get guideNoteSacrifice =>
@@ -1325,7 +1325,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Les savants divergent sur le retour en Ihram lorsque le Tawaf n\'est pas accompli avant le soir. C\'est l\'avis du cheikh al-Albani ; la plupart des savants ne l\'exigent pas. Renseignez-vous auprès d\'une personne de science.';
+      'Les savants divergent sur le retour en Ihram lorsque le Tawaf n\'est pas accompli avant le soir. Certains l\'exigent, mais la plupart ne l\'exigent pas. Renseignez-vous auprès d\'une personne de science.';
 
   @override
   String get guideNoteTashriq =>

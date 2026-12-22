@@ -1241,7 +1241,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'Based on Shaykh al-Albani\'s books \"The Hajj of the Prophet ﷺ\" and \"The Rites of Hajj and Umrah\". Scholars differ on some points, so please check with a knowledgeable person.';
+      'Based on the books \"The Hajj of the Prophet ﷺ\" and \"The Rites of Hajj and Umrah\". Scholars differ on some points, so please check with a knowledgeable person.';
 
   @override
   String get guideIhramTitle => 'Allowed and forbidden in Ihram';
@@ -1262,7 +1262,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideHajjTypesText =>
-      '1) Tamattu\n• First an Umrah in the months of Hajj, then leaving Ihram.\n• On the 8th of Dhu al-Hijjah, a new Ihram, this time for Hajj.\n• Two sa\'is: one for the Umrah and one after the main Tawaf.\n• A sacrifice is obligatory.\n• The Hajj steps in this app describe Tamattu.\n\n2) Qiran\n• Umrah and Hajj together in one Ihram.\n• The pilgrim stays in Ihram until the 10th of Dhu al-Hijjah.\n• One sa\'i is enough.\n• A sacrifice is obligatory.\n\n3) Ifrad\n• Hajj only, without Umrah.\n• One sa\'i is enough.\n• A sacrifice is not obligatory.\n\n4) Which one to choose\n• Shaykh al-Albani holds that everyone who has not brought a sacrificial animal should perform Tamattu.\n• Many scholars allow all three. Ask your group leader which Hajj you are performing.';
+      '1) Tamattu\n• First an Umrah in the months of Hajj, then leaving Ihram.\n• On the 8th of Dhu al-Hijjah, a new Ihram, this time for Hajj.\n• Two sa\'is: one for the Umrah and one after the main Tawaf.\n• A sacrifice is obligatory.\n• The Hajj steps in this app describe Tamattu.\n\n2) Qiran\n• Umrah and Hajj together in one Ihram.\n• The pilgrim stays in Ihram until the 10th of Dhu al-Hijjah.\n• One sa\'i is enough.\n• A sacrifice is obligatory.\n\n3) Ifrad\n• Hajj only, without Umrah.\n• One sa\'i is enough.\n• A sacrifice is not obligatory.\n\n4) Which one to choose\n• Some scholars hold that everyone who has not brought a sacrificial animal should perform Tamattu.\n• Many scholars allow all three. Ask your group leader which Hajj you are performing.';
 
   @override
   String get guideWomenTitle => 'Guide for women';
@@ -1306,7 +1306,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteStoning =>
-      '• According to Shaykh al-Albani\'s book, the pebbles of the 10th are thrown only after sunrise, even if you left Muzdalifah at night. Some scholars allow the weak to throw earlier.\n• The pebbles do not need to be washed.';
+      '• According to some scholars, the pebbles of the 10th are thrown only after sunrise, even if you left Muzdalifah at night. Others allow the weak to throw earlier.\n• The pebbles do not need to be washed.';
 
   @override
   String get guideNoteSacrifice =>
@@ -1318,7 +1318,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteReturnIhram =>
-      'Scholars differ on returning to Ihram if the Tawaf is not done before evening. This is Shaykh al-Albani\'s view, while most scholars do not require it. Please check with a knowledgeable person.';
+      'Scholars differ on returning to Ihram if the Tawaf is not done before evening. Some scholars require it, while most do not. Please check with a knowledgeable person.';
 
   @override
   String get guideNoteTashriq =>
