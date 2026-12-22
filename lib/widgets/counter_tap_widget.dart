@@ -6,6 +6,7 @@ import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../repositories/preferences_repository.dart';
 import '../widgets/app_card.dart';
+import '../widgets/common/confirm_dialog.dart';
 import '../theme/app_type.dart';
 
 /// Счётчик кругов тавафа / проходов сая (0..7).
@@ -74,23 +75,12 @@ class _CounterTapWidgetState extends State<CounterTapWidget> {
   Future<void> _confirmReset() async {
     if (_counter == 0) return;
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.counterResetConfirmTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.feedbackDialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.resetString),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l10n.counterResetConfirmTitle,
+      actionLabel: l10n.resetString,
     );
-    if (confirmed == true) await _reset();
+    if (confirmed) await _reset();
   }
 
   Future<void> _reset() async {
@@ -126,7 +116,7 @@ class _CounterTapWidgetState extends State<CounterTapWidget> {
     final title = widget.titleString;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       // Тап по карточке = +1: во время тавафа проще, чем целиться в кнопку.
       // Из semantics исключён — действие уже озвучивается кнопкой «Добавить»,
       // дублирующий tap-узел без label только мешал бы скринридеру.

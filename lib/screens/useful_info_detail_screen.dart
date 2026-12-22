@@ -3,97 +3,14 @@ import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../models/app_theme.dart';
-import '../utils/platform_icons.dart';
 import '../models/useful_info_model.dart';
-import '../widgets/app_card.dart';
-import '../widgets/arabic_text_widget.dart';
-import '../utils/responsive_metrics.dart';
 import '../utils/guide_texts.dart';
-import '../utils/script_detection.dart';
-import '../theme/app_type.dart';
+import '../utils/responsive_metrics.dart';
+import '../widgets/common/list_row.dart';
+import '../widgets/common/reading_text.dart';
+import '../widgets/custom_toolbar.dart';
 
-// Парсинг контента: блоки, разделённые \n\n; строки вида "1) ..." — заголовок
-List<({bool isHeading, String text})> _parseFormattedContent(String content) {
-  final blocks = content.split('\n\n');
-  final result = <({bool isHeading, String text})>[];
-  final headingRe = RegExp(r'^\d+\)');
-
-  for (final block in blocks) {
-    final trimmed = block.trim();
-    if (trimmed.isEmpty) continue;
-    final lines = trimmed.split('\n');
-    final firstLine = lines.first;
-    if (headingRe.hasMatch(firstLine)) {
-      result.add((isHeading: true, text: firstLine));
-      final rest = lines.skip(1).join('\n').trim();
-      if (rest.isNotEmpty) result.add((isHeading: false, text: rest));
-    } else {
-      result.add((isHeading: false, text: trimmed));
-    }
-  }
-  return result;
-}
-
-Widget _buildArabicCard(String line, BuildContext context) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(vertical: 16),
-    child: ArabicTextWidget(text: line, addHorizontalPadding: false),
-  );
-}
-
-Widget _buildBodyBlock(String text, Color textColor, BuildContext context) {
-  final metrics = ResponsiveMetrics.of(context);
-  final lines = text.split('\n').where((l) => l.trim().isNotEmpty).toList();
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      for (int i = 0; i < lines.length; i++) ...[
-        if (isStandaloneArabicDua(lines[i]))
-          _buildArabicCard(lines[i], context)
-        else
-          Text(
-            lines[i],
-            style: TextStyle(
-              fontSize: metrics.bodyFontSize,
-              color: textColor,
-              height: 1.6,
-            ),
-          ),
-        if (i < lines.length - 1 && !isStandaloneArabicDua(lines[i]))
-          const SizedBox(height: 6),
-      ],
-    ],
-  );
-}
-
-Widget _buildFormattedContent(
-  String content,
-  Color textColor,
-  BuildContext context,
-) {
-  final metrics = ResponsiveMetrics.of(context);
-  final blocks = _parseFormattedContent(content);
-  return Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      for (final block in blocks)
-        Padding(
-          padding: EdgeInsets.only(bottom: block.isHeading ? 8 : 16),
-          child: block.isHeading
-              ? Text(
-                  block.text,
-                  style: TextStyle(
-                    fontSize: metrics.listFontSize,
-                    fontWeight: FontWeight.bold,
-                    color: textColor,
-                  ),
-                )
-              : _buildBodyBlock(block.text, textColor, context),
-        ),
-    ],
-  );
-}
-
+/// Глава из нескольких разделов: список разделов.
 class UsefulInfoDetailScreen extends StatelessWidget {
   final Chapter chapter;
 
@@ -101,174 +18,38 @@ class UsefulInfoDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final theme = themeProvider.selectedTheme;
+    final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
-    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
-    final hPad = isTablet ? 20.0 : 16.0;
-    final cardRadius = ResponsiveMetrics.of(context).primaryCardRadius;
+    final title = guideText(chapter.titleKey, l10n) ?? chapter.titleKey;
 
-    return Scaffold(
-      backgroundColor: theme.backgroundColor,
-      appBar: AppBar(
-        title: Text(
-          _getChapterTitle(chapter.titleKey, l10n),
-          style: TextStyle(fontWeight: FontWeight.bold, color: theme.textColor),
-        ),
-        backgroundColor: theme.backgroundColor,
-        elevation: 0,
-        iconTheme: IconThemeData(color: theme.primaryColor),
-      ),
-      body: Builder(
-        builder: (context) {
-          final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
-          return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(hPad, 8, hPad, bottomPadding + 32),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: ResponsiveMetrics.of(context).contentMaxWidth,
-                ),
-                child: AppCard(
-                  theme: theme,
-                  cornerRadius: cardRadius,
-                  shadows: [
-                    BoxShadow(
-                      color: theme.cardShadowColor,
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: _buildRows(
-                      context,
-                      chapter.subChapters,
-                      theme,
-                      l10n,
-                      hPad,
-                    ),
+    return _InfoScaffold(
+      theme: theme,
+      title: title,
+      child: ListRowsCard(
+        theme: theme,
+        dividerIndent: ListRow.dividerIndent(hasIcon: false),
+        rows: [
+          for (final sub in chapter.subChapters)
+            ListRow(
+              theme: theme,
+              title: guideText(sub.titleKey, l10n) ?? sub.titleKey,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => SubChapterDetailScreen(
+                    subChapter: sub,
+                    chapterTitle: title,
                   ),
                 ),
               ),
             ),
-          );
-        },
+        ],
       ),
     );
   }
-
-  List<Widget> _buildRows(
-    BuildContext context,
-    List<SubChapter> subChapters,
-    AppTheme theme,
-    AppLocalizations l10n,
-    double hPad,
-  ) {
-    final rows = <Widget>[];
-    for (int i = 0; i < subChapters.length; i++) {
-      final sub = subChapters[i];
-      rows.add(
-        GestureDetector(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => SubChapterDetailScreen(
-                subChapter: sub,
-                chapterTitle: _getChapterTitle(chapter.titleKey, l10n),
-              ),
-            ),
-          ),
-          behavior: HitTestBehavior.opaque,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    _getSubChapterTitle(sub.titleKey, l10n),
-                    style: TextStyle(
-                      fontSize: AppType.of(context).callout,
-                      color: theme.textColor,
-                    ),
-                  ),
-                ),
-                Icon(
-                  PlatformIcons.chevronRight,
-                  size: 18,
-                  color: theme.textColor.withValues(alpha: 0.25),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-      if (i < subChapters.length - 1) {
-        rows.add(
-          Divider(
-            height: 1,
-            thickness: 0.5,
-            indent: hPad,
-            endIndent: hPad,
-            color: theme.borderColor,
-          ),
-        );
-      }
-    }
-    return rows;
-  }
-
-  String _getChapterTitle(String key, AppLocalizations l10n) {
-    switch (key) {
-      case 'etiquetteManners':
-        return l10n.etiquetteManners;
-      case 'hajjUmrahVirtues':
-        return l10n.hajjUmrahVirtues;
-      case 'hajjUmrahObligation':
-        return l10n.hajjUmrahObligation;
-      default:
-        return key;
-    }
-  }
-
-  String _getSubChapterTitle(String key, AppLocalizations l10n) {
-    switch (key) {
-      case 'safarSunnahsTitle':
-        return l10n.safarSunnahsTitle;
-      case 'sincerity':
-        return l10n.sincerity;
-      case 'laws':
-        return l10n.laws;
-      case 'choiceOfCompanions':
-        return l10n.choiceOfCompanions;
-      case 'financialIndependence':
-        return l10n.financialIndependence;
-      case 'nobleManners':
-        return l10n.nobleManners;
-      case 'zikrAndPrayers':
-        return l10n.zikrAndPrayers;
-      case 'cautionInRelationships':
-        return l10n.cautionInRelationships;
-      case 'atonementAndRewards':
-        return l10n.atonementAndRewards;
-      case 'hajjForWomen':
-        return l10n.hajjForWomen;
-      case 'perfectHajj':
-        return l10n.perfectHajj;
-      case 'followingTheSunnah':
-        return l10n.followingTheSunnah;
-      case 'hajjObligationEvidence':
-        return l10n.hajjObligationEvidence;
-      case 'umrahObligationEvidence':
-        return l10n.umrahObligationEvidence;
-      case 'conclusion':
-        return l10n.conclusion;
-      default:
-        return key;
-    }
-  }
 }
 
+/// Текст одного раздела.
 class SubChapterDetailScreen extends StatelessWidget {
   final SubChapter subChapter;
   final String chapterTitle;
@@ -279,142 +60,66 @@ class SubChapterDetailScreen extends StatelessWidget {
     required this.chapterTitle,
   });
 
-  String _getSubChapterTitle(String key, AppLocalizations l10n) {
-    switch (key) {
-      case 'safarSunnahsTitle':
-        return l10n.safarSunnahsTitle;
-      case 'sincerity':
-        return l10n.sincerity;
-      case 'laws':
-        return l10n.laws;
-      case 'choiceOfCompanions':
-        return l10n.choiceOfCompanions;
-      case 'financialIndependence':
-        return l10n.financialIndependence;
-      case 'nobleManners':
-        return l10n.nobleManners;
-      case 'zikrAndPrayers':
-        return l10n.zikrAndPrayers;
-      case 'cautionInRelationships':
-        return l10n.cautionInRelationships;
-      case 'atonementAndRewards':
-        return l10n.atonementAndRewards;
-      case 'hajjForWomen':
-        return l10n.hajjForWomen;
-      case 'perfectHajj':
-        return l10n.perfectHajj;
-      case 'followingTheSunnah':
-        return l10n.followingTheSunnah;
-      case 'hajjObligationEvidence':
-        return l10n.hajjObligationEvidence;
-      case 'umrahObligationEvidence':
-        return l10n.umrahObligationEvidence;
-      case 'conclusion':
-        return l10n.conclusion;
-      default:
-        return guideText(key, l10n) ?? key;
-    }
-  }
+  @override
+  Widget build(BuildContext context) {
+    final theme = Provider.of<ThemeProvider>(context).selectedTheme;
+    final l10n = AppLocalizations.of(context)!;
 
-  String _getSubChapterContent(String key, AppLocalizations l10n) {
-    switch (key) {
-      case 'etiquetteMannersText1':
-        return l10n.etiquetteMannersText1;
-      case 'etiquetteMannersText2':
-        return l10n.etiquetteMannersText2;
-      case 'etiquetteMannersText3':
-        return l10n.etiquetteMannersText3;
-      case 'etiquetteMannersText4':
-        return l10n.etiquetteMannersText4;
-      case 'etiquetteMannersText5':
-        return l10n.etiquetteMannersText5;
-      case 'etiquetteMannersText6':
-        return l10n.etiquetteMannersText6;
-      case 'etiquetteMannersText7':
-        return l10n.etiquetteMannersText7;
-      case 'hajjUmrahVirtuesText1':
-        return l10n.hajjUmrahVirtuesText1;
-      case 'hajjUmrahVirtuesText2':
-        return l10n.hajjUmrahVirtuesText2;
-      case 'hajjUmrahVirtuesText3':
-        return l10n.hajjUmrahVirtuesText3;
-      case 'hajjUmrahVirtuesText4':
-        return l10n.hajjUmrahVirtuesText4;
-      case 'hajjUmrahObligationObligationEvidence':
-        return l10n.hajjUmrahObligationObligationEvidence;
-      case 'hajjUmrahObligationEvidenceUmrahObligation':
-        return l10n.hajjUmrahObligationEvidenceUmrahObligation;
-      case 'hajjUmrahObligationConcludingEvidence':
-        return l10n.hajjUmrahObligationConcludingEvidence;
-      case 'safarSunnahsContent':
-        return l10n.safarSunnahsContent;
-      default:
-        return guideText(key, l10n) ?? key;
-    }
+    return _InfoScaffold(
+      theme: theme,
+      title: guideText(subChapter.titleKey, l10n) ?? subChapter.titleKey,
+      actions: const [CustomToolbar()],
+      // Текст можно выделить и скопировать.
+      child: SelectionArea(
+        child: ReadingText(
+          guideText(subChapter.contentKey, l10n) ?? subChapter.contentKey,
+        ),
+      ),
+    );
   }
+}
+
+class _InfoScaffold extends StatelessWidget {
+  final AppTheme theme;
+  final String title;
+  final List<Widget> actions;
+  final Widget child;
+
+  const _InfoScaffold({
+    required this.theme,
+    required this.title,
+    required this.child,
+    this.actions = const [],
+  });
 
   @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final theme = themeProvider.selectedTheme;
-
+    final metrics = ResponsiveMetrics.of(context);
     return Scaffold(
       backgroundColor: theme.backgroundColor,
       appBar: AppBar(
         title: Text(
-          _getSubChapterTitle(
-            subChapter.titleKey,
-            AppLocalizations.of(context)!,
-          ),
-          style: TextStyle(fontWeight: FontWeight.bold, color: theme.textColor),
+          title,
+          style: TextStyle(fontWeight: FontWeight.w600, color: theme.textColor),
         ),
         backgroundColor: theme.backgroundColor,
         elevation: 0,
         iconTheme: IconThemeData(color: theme.primaryColor),
+        actions: actions,
       ),
-      body: Builder(
-        builder: (context) {
-          final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
-          final metrics = ResponsiveMetrics.of(context);
-          return SingleChildScrollView(
-            padding: EdgeInsets.only(top: 16, bottom: bottomPadding + 16),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: metrics.listScreenHPad,
-                  ),
-                  child: Builder(
-                    builder: (context) {
-                      final content = _getSubChapterContent(
-                        subChapter.contentKey,
-                        AppLocalizations.of(context)!,
-                      );
-                      final useFormatted =
-                          content.contains('1) ') || content.startsWith('1)');
-                      if (useFormatted) {
-                        return _buildFormattedContent(
-                          content,
-                          theme.textColor,
-                          context,
-                        );
-                      }
-                      return Text(
-                        content,
-                        style: TextStyle(
-                          fontSize: metrics.bodyFontSize,
-                          color: theme.textColor,
-                          height: 1.5,
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
+      body: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          metrics.listScreenHPad,
+          12,
+          metrics.listScreenHPad,
+          MediaQuery.of(context).viewPadding.bottom + 32,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
+            child: SizedBox(width: double.infinity, child: child),
+          ),
+        ),
       ),
     );
   }

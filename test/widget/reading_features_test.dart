@@ -1,0 +1,111 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:umra_flutter/constants/app_constants.dart';
+import 'package:umra_flutter/models/dua_model.dart';
+import 'package:umra_flutter/models/step_model.dart';
+import 'package:umra_flutter/screens/dua_book_screen.dart';
+import 'package:umra_flutter/screens/step_detail_screen.dart';
+import 'package:umra_flutter/screens/useful_info_screen.dart';
+import 'package:umra_flutter/widgets/common/list_row.dart';
+import 'package:umra_flutter/widgets/custom_toolbar.dart';
+
+import '../helpers/screen_harness.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  const ru = Locale('ru');
+  Future<void> settle(WidgetTester tester) async {
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('дуа добавляется в избранное и убирается из него', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final category = DuaBookData.categories.first;
+    await pumpScreen(
+      tester,
+      DuaPageScreen(category: category, initialIndex: 0),
+      locale: ru,
+    );
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.tap(find.byTooltip('Добавить в избранное'));
+    await settle(tester);
+    expect(prefs.getString(PrefsKeys.favoriteDuas), category.duas.first.id);
+
+    await tester.tap(find.byTooltip('Убрать из избранного'));
+    await settle(tester);
+    expect(prefs.getString(PrefsKeys.favoriteDuas), isEmpty);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('поиск по «Полезному» находит раздел и сообщает о пустом', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(tester, const UsefulInfoScreen(), locale: ru);
+    final all = tester.widgetList(find.byType(ListRow)).length;
+
+    await tester.enterText(find.byType(CupertinoSearchTextField), 'микат');
+    await settle(tester);
+    final found = tester.widgetList(find.byType(ListRow)).length;
+    expect(found, inExclusiveRange(0, all));
+
+    await tester.enterText(find.byType(CupertinoSearchTextField), 'щщщщ');
+    await settle(tester);
+    expect(find.byType(ListRow), findsNothing);
+    expect(find.text('Ничего не найдено'), findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('поиск в «Книге Дуа» понимает арабский без огласовок', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(tester, const DuaBookScreen(), locale: ru);
+    await tester.enterText(find.byType(CupertinoSearchTextField), 'لبيك اللهم');
+    await settle(tester);
+    expect(find.text('Ничего не найдено'), findsNothing);
+    expect(find.textContaining('لَبَّيْكَ', findRichText: true), findsWidgets);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('размер текста меняется и запоминается', (tester) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      StepDetailScreen(step: UmraSteps.allSteps[3]),
+      locale: ru,
+    );
+    await tester.tap(find.byType(CustomToolbar));
+    await settle(tester);
+    final slider = tester.widget<Slider>(find.byType(Slider).last);
+    slider.onChanged!(slider.max);
+    await settle(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getDouble(PrefsKeys.readingScale), 1.5);
+    expect(tester.takeException(), isNull);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('кнопка в конце шага открывает следующий', (tester) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      StepDetailScreen(step: UmraSteps.allSteps[3]),
+      locale: ru,
+    );
+    expect(find.text('Шаг 4/7'), findsOneWidget);
+    await tester.ensureVisible(find.text('Далее'));
+    await tester.pump();
+    await tester.tap(find.text('Далее'));
+    await settle(tester);
+    expect(find.text('Шаг 5/7'), findsOneWidget);
+    await unmountScreen(tester);
+  });
+}

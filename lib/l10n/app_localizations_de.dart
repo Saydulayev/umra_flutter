@@ -1887,4 +1887,43 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'Friede sei mit euch, ihr Bewohner dieser Stätten von den Gläubigen und Muslimen. Wir werden euch, so Allah will, nachfolgen. Ich bitte Allah um Wohlergehen für uns und für euch.';
+
+  @override
+  String get readingTextSize => 'Textgröße';
+
+  @override
+  String get nextString => 'Weiter';
+
+  @override
+  String get previousString => 'Zurück';
+
+  @override
+  String get searchNoResults => 'Keine Ergebnisse';
+
+  @override
+  String get duaFavorites => 'Favoriten';
+
+  @override
+  String get duaFavoriteAdd => 'Zu Favoriten hinzufügen';
+
+  @override
+  String get duaFavoriteRemove => 'Aus Favoriten entfernen';
+
+  @override
+  String get duaCopied => 'Dua kopiert';
+
+  @override
+  String get playerPlay => 'Abspielen';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerRepeat => 'Wiederholen';
+
+  @override
+  String get playerSpeed => 'Geschwindigkeit';
+
+  @override
+  String get checklistDone => 'Erledigt';
 }

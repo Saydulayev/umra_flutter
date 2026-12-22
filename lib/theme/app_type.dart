@@ -33,6 +33,9 @@ class AppType {
   double get callout => m.scaled(ResponsiveMetrics.calloutBase);
   double get caption => m.scaled(ResponsiveMetrics.captionBase);
   double get overline => m.scaled(ResponsiveMetrics.overlineBase);
+
+  /// Размер вне ролей, но в общем масштабе экрана.
+  double scaled(double base) => m.scaled(base);
   double get tabLabel => m.scaled(ResponsiveMetrics.tabLabelBase);
 
   /// Применяет адаптивные размеры ролей к [ThemeData], чтобы системные

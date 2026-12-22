@@ -204,11 +204,8 @@ class ResponsiveMetrics {
   /// Размер иконки-бейджа в списке дуа
   double get duaBadgeSize => isTablet ? 48.0 : 40.0;
 
-  /// Ширина арабского превью в строке списка дуа
-  double get duaArabicPreviewWidth => isTablet ? 120.0 : 80.0;
-
   /// Размер шрифта арабского превью в строке списка дуа
-  double get duaArabicPreviewFontSize => isTablet ? 20.0 : 16.0;
+  double get duaArabicPreviewFontSize => isTablet ? 24.0 : 20.0;
 
   // ── Legacy-обёртки над единым масштабом ────────────────────────────────────
   // Сохранены для обратной совместимости и делегируют в [scaled]. Новый код

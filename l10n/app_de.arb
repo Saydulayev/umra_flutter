@@ -531,5 +531,18 @@
   "duaReturnTrans": "Es gibt keinen Gott außer Allah, dem Einen, Der keinen Teilhaber hat. Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat zu allem die Macht. Wir kehren zurück, bereuen, beten an, werfen uns nieder und lobpreisen unseren Herrn. Allah hat Sein Versprechen erfüllt, Seinem Diener geholfen und allein die verbündeten Stämme besiegt.",
   "duaGravesTitle": "Gruß auf dem Friedhof",
   "duaGravesTranslit": "As-salamu 'alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in scha'allahu lalahiqun, as'alullaha lana wa lakumul-'afiyah.",
-  "duaGravesTrans": "Friede sei mit euch, ihr Bewohner dieser Stätten von den Gläubigen und Muslimen. Wir werden euch, so Allah will, nachfolgen. Ich bitte Allah um Wohlergehen für uns und für euch."
+  "duaGravesTrans": "Friede sei mit euch, ihr Bewohner dieser Stätten von den Gläubigen und Muslimen. Wir werden euch, so Allah will, nachfolgen. Ich bitte Allah um Wohlergehen für uns und für euch.",
+  "readingTextSize": "Textgröße",
+  "nextString": "Weiter",
+  "previousString": "Zurück",
+  "searchNoResults": "Keine Ergebnisse",
+  "duaFavorites": "Favoriten",
+  "duaFavoriteAdd": "Zu Favoriten hinzufügen",
+  "duaFavoriteRemove": "Aus Favoriten entfernen",
+  "duaCopied": "Dua kopiert",
+  "playerPlay": "Abspielen",
+  "playerPause": "Pause",
+  "playerRepeat": "Wiederholen",
+  "playerSpeed": "Geschwindigkeit",
+  "checklistDone": "Erledigt"
 }

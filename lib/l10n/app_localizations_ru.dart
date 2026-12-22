@@ -319,7 +319,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get step1TurnToQiblah =>
-      '\nЛяббайка Аллоhумма би-\'умраh.\nОбратитесь лицом к кибле и скажите:\n';
+      'Ляббайка Аллоhумма би-\'умраh.\n\nОбратитесь лицом к кибле и скажите:';
 
   @override
   String get step1SecondArabic =>
@@ -1869,4 +1869,43 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'Мир вам, обитатели этих жилищ из верующих и мусульман. Мы, если пожелает Аллах, присоединимся к вам. Прошу у Аллаха благополучия для нас и для вас.';
+
+  @override
+  String get readingTextSize => 'Размер текста';
+
+  @override
+  String get nextString => 'Далее';
+
+  @override
+  String get previousString => 'Назад';
+
+  @override
+  String get searchNoResults => 'Ничего не найдено';
+
+  @override
+  String get duaFavorites => 'Избранное';
+
+  @override
+  String get duaFavoriteAdd => 'Добавить в избранное';
+
+  @override
+  String get duaFavoriteRemove => 'Убрать из избранного';
+
+  @override
+  String get duaCopied => 'Дуа скопировано';
+
+  @override
+  String get playerPlay => 'Слушать';
+
+  @override
+  String get playerPause => 'Пауза';
+
+  @override
+  String get playerRepeat => 'Повторять';
+
+  @override
+  String get playerSpeed => 'Скорость';
+
+  @override
+  String get checklistDone => 'Выполнено';
 }

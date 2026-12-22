@@ -70,18 +70,23 @@ class FontProvider extends ChangeNotifier {
     );
   }
 
+  /// Начертание шрифта для списка выбора.
+  TextStyle previewStyle(String font) =>
+      TextStyle(fontFamily: _getGoogleFontName(font));
+
   String _selectedFont = 'Lato';
-  double _selectedFontSize = 20.0;
+  double _readingScale = 1.0;
 
   String get selectedFont => _selectedFont;
-  double get selectedFontSize => _selectedFontSize;
 
-  double get dynamicFontSize {
-    // Определяем размер шрифта на основе устройства
-    // Для планшетов используем больший размер шрифта
-    // Это будет определяться в UI через MediaQuery
-    return _selectedFontSize;
-  }
+  /// Ступени размера текста в шагах, дуа и памятках. Действуют поверх
+  /// системного размера шрифта.
+  static const List<double> readingScales = [0.85, 1.0, 1.15, 1.3, 1.5];
+
+  double get readingScale => _readingScale;
+
+  /// Есть ли выбор шрифта на текущем языке: для арабской графики шрифт один.
+  bool get canChooseFont => !AppFonts.usesArabicScript(_languageCode);
 
   final PreferencesRepository _prefsRepo = PreferencesRepository();
 
@@ -93,8 +98,8 @@ class FontProvider extends ChangeNotifier {
     final saved = await _prefsRepo.getString(PrefsKeys.selectedFont) ?? 'Lato';
     // Guard: if a previously saved font is no longer in the allowed list, reset to Lato
     _selectedFont = fonts.contains(saved) ? saved : 'Lato';
-    _selectedFontSize =
-        await _prefsRepo.getDouble(PrefsKeys.selectedFontSize) ?? 20.0;
+    final scale = await _prefsRepo.getDouble(PrefsKeys.readingScale) ?? 1.0;
+    _readingScale = readingScales.contains(scale) ? scale : 1.0;
     notifyListeners();
   }
 
@@ -104,9 +109,10 @@ class FontProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setFontSize(double size) async {
-    _selectedFontSize = size;
-    await _prefsRepo.setDouble(PrefsKeys.selectedFontSize, size);
+  Future<void> setReadingScale(double scale) async {
+    if (_readingScale == scale) return;
+    _readingScale = scale;
     notifyListeners();
+    await _prefsRepo.setDouble(PrefsKeys.readingScale, scale);
   }
 }

@@ -1792,4 +1792,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'السلام عليكم أهل الديار من المؤمنين والمسلمين، وإنا إن شاء الله للاحقون، أسأل الله لنا ولكم العافية.';
+
+  @override
+  String get readingTextSize => 'حجم النص';
+
+  @override
+  String get nextString => 'التالي';
+
+  @override
+  String get previousString => 'السابق';
+
+  @override
+  String get searchNoResults => 'لا توجد نتائج';
+
+  @override
+  String get duaFavorites => 'المفضلة';
+
+  @override
+  String get duaFavoriteAdd => 'إضافة إلى المفضلة';
+
+  @override
+  String get duaFavoriteRemove => 'إزالة من المفضلة';
+
+  @override
+  String get duaCopied => 'تم نسخ الدعاء';
+
+  @override
+  String get playerPlay => 'تشغيل';
+
+  @override
+  String get playerPause => 'إيقاف مؤقت';
+
+  @override
+  String get playerRepeat => 'تكرار';
+
+  @override
+  String get playerSpeed => 'السرعة';
+
+  @override
+  String get checklistDone => 'تم إنجازه';
 }

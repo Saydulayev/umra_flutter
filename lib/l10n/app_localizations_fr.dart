@@ -475,7 +475,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللهِ ۖ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا ۚ وَمَنْ تَطَوَّعَ خَيْرًا فَإِنَّ اللهَ شَاكِرٌ عَلِيمٌ';
 
   @override
-  String get step6SurahBaqarahVerse => 'Surah Al-Baqarah, verse 158.';
+  String get step6SurahBaqarahVerse =>
+      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakurun \'Alim.\n\n«En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux.» (sourate Al-Baqara, verset 158)\n\nDites ensuite :';
 
   @override
   String get step6SurahBaqarahText =>
@@ -485,11 +486,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get step6WeBeginArabic => 'نَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ';
 
   @override
-  String get step6WeBegin => 'Nous commençons par ce qu\'Allah a commencé';
+  String get step6WeBegin => 'Nabdau bima bada Allohu bihi';
 
   @override
   String get step6WeBeginText =>
-      'Nabdau bima bada Allohu bihi\n\n«Nous commençons par ce qu\'Allah a commencé»\n    \nMontez sur la colline de Safa, tournez-vous vers la Kaaba et dites:\n';
+      '«Nous commençons par ce qu\'Allah a commencé»\n    \nMontez sur la colline de Safa, tournez-vous vers la Kaaba et dites:';
 
   @override
   String get step6RemembranceArabic =>
@@ -1886,4 +1887,43 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'Que la paix soit sur vous, habitants de ces demeures, croyants et musulmans. Nous vous rejoindrons, si Allah le veut. Je demande à Allah le salut pour nous et pour vous.';
+
+  @override
+  String get readingTextSize => 'Taille du texte';
+
+  @override
+  String get nextString => 'Suivant';
+
+  @override
+  String get previousString => 'Précédent';
+
+  @override
+  String get searchNoResults => 'Aucun résultat';
+
+  @override
+  String get duaFavorites => 'Favoris';
+
+  @override
+  String get duaFavoriteAdd => 'Ajouter aux favoris';
+
+  @override
+  String get duaFavoriteRemove => 'Retirer des favoris';
+
+  @override
+  String get duaCopied => 'Doua copiée';
+
+  @override
+  String get playerPlay => 'Écouter';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerRepeat => 'Répéter';
+
+  @override
+  String get playerSpeed => 'Vitesse';
+
+  @override
+  String get checklistDone => 'Accompli';
 }

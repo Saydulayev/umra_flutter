@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/localization_provider.dart';
 import 'providers/user_preferences_provider.dart';
+import 'providers/dua_favorites_provider.dart';
 import 'providers/font_provider.dart';
 import 'providers/purchase_provider.dart';
 import 'providers/notification_preferences_provider.dart';
@@ -128,6 +129,7 @@ class MyApp extends StatelessWidget {
           update: (_, localizationProvider, fontProvider) => fontProvider!
             ..setLanguageCode(localizationProvider.currentLocale.languageCode),
         ),
+        ChangeNotifierProvider(create: (_) => DuaFavoritesProvider()),
         ChangeNotifierProvider(create: (_) => PurchaseProvider()),
         ChangeNotifierProvider(
           create: (_) => NotificationPreferencesProvider(),
@@ -136,27 +138,14 @@ class MyApp extends StatelessWidget {
       child: Consumer2<ThemeProvider, LocalizationProvider>(
         builder: (context, themeProvider, localizationProvider, child) {
           final theme = themeProvider.selectedTheme;
-          final fontFamily = AppFonts.forLanguageCode(
-            localizationProvider.currentLocale.languageCode,
-          );
-
-          final overlayStyle = SystemUiOverlayStyle(
-            statusBarBrightness: theme.isDark
-                ? Brightness.dark
-                : Brightness.light,
-            statusBarIconBrightness: theme.isDark
-                ? Brightness.light
-                : Brightness.dark,
-            systemNavigationBarIconBrightness: theme.isDark
-                ? Brightness.light
-                : Brightness.dark,
-          );
+          final languageCode = localizationProvider.currentLocale.languageCode;
+          final overlayStyle = _overlayStyle(theme);
 
           return MaterialApp(
             title: 'Umra Guide',
             debugShowCheckedModeBanner: false,
 
-            theme: _buildThemeData(theme, overlayStyle, fontFamily),
+            theme: buildThemeData(theme, languageCode),
 
             locale: localizationProvider.currentLocale,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -210,17 +199,27 @@ class MyApp extends StatelessWidget {
     );
   }
 
-  ThemeData _buildThemeData(
-    AppTheme theme,
-    SystemUiOverlayStyle overlayStyle,
-    String fontFamily,
-  ) {
+  static SystemUiOverlayStyle _overlayStyle(AppTheme theme) =>
+      SystemUiOverlayStyle(
+        statusBarBrightness: theme.isDark ? Brightness.dark : Brightness.light,
+        statusBarIconBrightness: theme.isDark
+            ? Brightness.light
+            : Brightness.dark,
+        systemNavigationBarIconBrightness: theme.isDark
+            ? Brightness.light
+            : Brightness.dark,
+      );
+
+  /// Тема Material для выбранной темы приложения и языка интерфейса.
+  static ThemeData buildThemeData(AppTheme theme, String languageCode) {
+    final fontFamily = AppFonts.forLanguageCode(languageCode);
+    final overlayStyle = _overlayStyle(theme);
     final colorScheme = ColorScheme(
       brightness: theme.isDark ? Brightness.dark : Brightness.light,
       primary: theme.primaryColor,
-      onPrimary: Colors.white,
+      onPrimary: theme.onPrimaryColor,
       secondary: theme.secondaryColor,
-      onSecondary: Colors.white,
+      onSecondary: theme.onSecondaryColor,
       error: theme.errorColor,
       onError: Colors.white,
       surface: theme.lightBackgroundColor,
@@ -305,7 +304,7 @@ class MyApp extends StatelessWidget {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: theme.primaryColor,
-          foregroundColor: Colors.white,
+          foregroundColor: theme.onPrimaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
@@ -340,7 +339,12 @@ class MyApp extends StatelessWidget {
         fillColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? theme.primaryColor
-              : theme.borderColor,
+              : Colors.transparent,
+        ),
+        checkColor: WidgetStatePropertyAll(theme.onPrimaryColor),
+        side: BorderSide(
+          color: theme.textColor.withValues(alpha: 0.40),
+          width: 1.5,
         ),
       ),
 

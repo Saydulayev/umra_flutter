@@ -249,7 +249,7 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                         child: Text(
-                          l10n.prayerTimesTitle.toUpperCase(),
+                          l10n.prayerTimesTitle,
                           style: TextStyle(
                             fontSize: metrics.largeTitleFontSize,
                             fontWeight: FontWeight.bold,
@@ -311,11 +311,9 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                             const SizedBox(height: 12),
                             // Переключатель города
                             _buildCitySegmentedControl(
-                              context: context,
                               theme: theme,
                               l10n: l10n,
                               selectedCity: prefs.prayerCity,
-                              onCityChanged: _onCityChanged,
                             ),
                             const SizedBox(height: 12),
                             // Блок обратного отсчёта (cardStyled: vertical 40pt outside).
@@ -342,6 +340,9 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                                 cityLabel: _currentCityKey == 'medina'
                                     ? l10n.medina
                                     : l10n.mecca,
+                                onChanged: () => _recomputePrayerTimes(
+                                  prayerCityFromString(_currentCityKey),
+                                ),
                               ),
                             ),
                             // Список намазов (rowsHorizontalPadding 16pt)
@@ -392,156 +393,144 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
     );
   }
 
-  /// Список намазов. Порядок как в iOS: Fajr → Sunrise (капсула) → Dhuhr → Asr → Maghrib → Isha → Qiyam (капсула).
+  /// Список времён дня. Ближайшее выделено цветом; восход и последняя треть
+  /// ночи бледнее — это не обязательные намазы.
   List<Widget> _buildPrayerRows(
     AppTheme theme,
     AppLocalizations l10n,
     AppType type,
   ) {
+    final times = _prayerTimes!;
     final qiyamTime = _qiyamTime;
-
-    Widget plain(String name, String time) =>
-        _buildPrayerTimeRow(name, time, theme: theme, type: type);
-
-    Widget carded(String name, String time) => _buildCapsuleCard(
-      theme: theme,
-      child: _buildPrayerTimeRow(name, time, theme: theme, type: type),
-    );
-
+    final next = PrayerTimeService.getNextPrayerName(times);
     return [
-      plain(l10n.fajr, _formatTime(_prayerTimes!.fajr)),
-      carded(l10n.sunrise, _formatTime(_prayerTimes!.sunrise)),
-      plain(l10n.dhuhr, _formatTime(_prayerTimes!.dhuhr)),
-      plain(l10n.asr, _formatTime(_prayerTimes!.asr)),
-      plain(l10n.maghrib, _formatTime(_prayerTimes!.maghrib)),
-      plain(l10n.isha, _formatTime(_prayerTimes!.isha)),
-      if (qiyamTime != null) carded(l10n.qiyam, _formatTime(qiyamTime)),
+      for (final (name, time, isPrayer) in [
+        ('Fajr', times.fajr, true),
+        ('Sunrise', times.sunrise, false),
+        ('Dhuhr', times.dhuhr, true),
+        ('Asr', times.asr, true),
+        ('Maghrib', times.maghrib, true),
+        ('Isha', times.isha, true),
+        if (qiyamTime != null) ('Qiyam', qiyamTime, false),
+      ])
+        _buildPrayerTimeRow(
+          _localizedPrayerName(name, l10n),
+          _formatTime(time),
+          theme: theme,
+          type: type,
+          isNext: name == next,
+          isPrayer: isPrayer,
+        ),
     ];
   }
 
-  /// capsuleStyled — standardCardFrame cornerRadius 20
-  Widget _buildCapsuleCard({required AppTheme theme, required Widget child}) {
-    return AppCard(
-      theme: theme,
-      cornerRadius: ResponsiveMetrics.of(context).secondaryCardRadius,
-      margin: EdgeInsets.zero,
-      shadows: [],
-      child: child,
-    );
-  }
-
-  /// Строка намаза — PrayerTimeRow iOS (.callout semibold)
   Widget _buildPrayerTimeRow(
     String prayerName,
     String prayerTime, {
     required AppTheme theme,
     required AppType type,
+    required bool isNext,
+    required bool isPrayer,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              prayerName,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: type.callout,
-                fontWeight: FontWeight.w600,
-                color: theme.isDark ? Colors.white : Colors.black,
+    final color = isNext
+        ? theme.primaryAccentTextColor
+        : theme.textColor.withValues(alpha: isPrayer ? 1 : 0.60);
+    return MergeSemantics(
+      child: Semantics(
+        selected: isNext,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          decoration: BoxDecoration(
+            color: isNext
+                ? theme.primaryColor.withValues(
+                    alpha: theme.isDark ? 0.20 : 0.10,
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  prayerName,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: type.callout,
+                    fontWeight: isPrayer ? FontWeight.w600 : FontWeight.w400,
+                    color: color,
+                  ),
+                ),
               ),
-            ),
+              const SizedBox(width: 12),
+              Text(
+                prayerTime,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: type.callout,
+                  fontWeight: isNext ? FontWeight.w700 : FontWeight.w400,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: color,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Text(
-            prayerTime,
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: type.callout,
-              fontWeight: FontWeight.w400,
-              color: theme.isDark ? Colors.white : Colors.black,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 
   /// Переключатель города
   Widget _buildCitySegmentedControl({
-    required BuildContext context,
     required AppTheme theme,
     required AppLocalizations l10n,
     required String selectedCity,
-    required Future<void> Function(String) onCityChanged,
   }) {
-    final activeBg = theme.primaryColor;
-    final activeText = theme.isDark ? Colors.black : Colors.white;
-    final inactiveText = theme.textColor.withValues(alpha: 0.6);
-
-    return AppCard(
-      theme: theme,
-      cornerRadius: 50,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-      shadows: [
-        BoxShadow(
-          color: theme.cardShadowColor,
-          blurRadius: 6,
-          offset: const Offset(0, 2),
-        ),
-      ],
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: theme.textColor.withValues(alpha: 0.07),
+        borderRadius: BorderRadius.circular(25),
+      ),
       child: Row(
         children: [
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onCityChanged('mecca'),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(50),
-                  color: selectedCity == 'mecca' ? activeBg : null,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  l10n.mecca,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: AppType.of(context).caption,
-                    fontWeight: FontWeight.w600,
-                    color: selectedCity == 'mecca' ? activeText : inactiveText,
+          for (final (key, label) in [
+            ('mecca', l10n.mecca),
+            ('medina', l10n.medina),
+          ])
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: selectedCity == key,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _onCityChanged(key),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(22),
+                      color: selectedCity == key ? theme.primaryColor : null,
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: AppType.of(context).caption,
+                        fontWeight: FontWeight.w600,
+                        color: selectedCity == key
+                            ? theme.onPrimaryColor
+                            : theme.textColor.withValues(alpha: 0.70),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => onCityChanged('medina'),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(50),
-                  color: selectedCity == 'medina' ? activeBg : null,
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  l10n.medina,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: AppType.of(context).caption,
-                    fontWeight: FontWeight.w600,
-                    color: selectedCity == 'medina' ? activeText : inactiveText,
-                  ),
-                ),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -564,6 +553,9 @@ class _PrayerCountdown extends StatefulWidget {
   final String? bannerAsset; // иллюстрация города — тогда отсчёт в виде шапки
   final String cityLabel;
 
+  /// Наступил очередной намаз или новый день: список пора обновить.
+  final VoidCallback onChanged;
+
   const _PrayerCountdown({
     required this.prayerTimes,
     required this.city,
@@ -571,6 +563,7 @@ class _PrayerCountdown extends StatefulWidget {
     required this.l10n,
     required this.type,
     required this.cityLabel,
+    required this.onChanged,
     this.bannerAsset,
   });
 
@@ -582,12 +575,22 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
   Timer? _timer;
   String _nextPrayerName = '';
   Duration _timeUntilNextPrayer = Duration.zero;
+  int _day = 0;
 
   @override
   void initState() {
     super.initState();
     _update();
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _update());
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  void _tick() {
+    final previousName = _nextPrayerName;
+    final previousDay = _day;
+    _update();
+    if (_nextPrayerName != previousName || _day != previousDay) {
+      widget.onChanged();
+    }
   }
 
   @override
@@ -603,6 +606,7 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
   void _update() {
     if (!mounted) return;
     setState(() {
+      _day = DateTime.now().day;
       _nextPrayerName = PrayerTimeService.getNextPrayerName(widget.prayerTimes);
       _timeUntilNextPrayer = PrayerTimeService.getTimeUntilNextPrayer(
         widget.prayerTimes,
@@ -760,7 +764,7 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
           style: TextStyle(
             fontSize: widget.type.callout,
             fontWeight: FontWeight.w600,
-            color: theme.isDark ? Colors.white : Colors.black,
+            color: theme.textColor,
           ),
           textAlign: TextAlign.center,
         ),

@@ -473,7 +473,8 @@ class AppLocalizationsId extends AppLocalizations {
       'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللهِ ۖ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا ۚ وَمَنْ تَطَوَّعَ خَيْرًا فَإِنَّ اللهَ شَاكِرٌ عَلِيمٌ';
 
   @override
-  String get step6SurahBaqarahVerse => 'Surah Al-Baqarah, verse 158.';
+  String get step6SurahBaqarahVerse =>
+      'Innaṣ-ṣafā wal-marwata min sya\'ā`irillāh, faman ḥajja l-baita awi\'-tamara falā junāḥa \'alaihi ay-yaṭṭawwafa bihimā, wa man taṭawwa\'a khairan fa innallāha syākirun \'alīm.\n\n«Sesungguhnya Shafaa dan Marwa adalah sebahagian dari syi\'ar Allah. Maka barangsiapa yang beribadah haji ke Baitullah atau ber\'umrah, maka tidak ada dosa baginya mengerjakan sa\'i antara keduanya. Dan barangsiapa yang mengerjakan suatu kebajikan dengan kerelaan hati, maka sesungguhnya Allah Maha Mensyukuri kebaikan lagi Maha Mengetahui.» (QS. Al-Baqarah: 158)\n\nKemudian ucapkan:';
 
   @override
   String get step6SurahBaqarahText =>
@@ -483,12 +484,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get step6WeBeginArabic => 'نَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ';
 
   @override
-  String get step6WeBegin =>
-      'Kami memulai dengan apa yang telah dimulai oleh Allah.';
+  String get step6WeBegin => 'Nabda`u bimā bada`allāhu bihi.';
 
   @override
   String get step6WeBeginText =>
-      'Nabda`u bimā bada`allāhu bihi.\n\n«Kami memulai dengan apa yang telah dimulai oleh Allah.»\n\nNaiklah ke bukit Safa, lalu menghadaplah ke arah Ka\'bah dan ucapkan:\n';
+      '«Kami memulai dengan apa yang telah dimulai oleh Allah.»\n\nNaiklah ke bukit Safa, lalu menghadaplah ke arah Ka\'bah dan ucapkan:';
 
   @override
   String get step6RemembranceArabic =>
@@ -1876,4 +1876,43 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'Salam sejahtera atas kalian, wahai penghuni tempat ini dari kaum mukminin dan muslimin. Kami, insya Allah, akan menyusul kalian. Aku memohon kepada Allah keselamatan bagi kami dan bagi kalian.';
+
+  @override
+  String get readingTextSize => 'Ukuran teks';
+
+  @override
+  String get nextString => 'Berikutnya';
+
+  @override
+  String get previousString => 'Sebelumnya';
+
+  @override
+  String get searchNoResults => 'Tidak ada hasil';
+
+  @override
+  String get duaFavorites => 'Favorit';
+
+  @override
+  String get duaFavoriteAdd => 'Tambahkan ke favorit';
+
+  @override
+  String get duaFavoriteRemove => 'Hapus dari favorit';
+
+  @override
+  String get duaCopied => 'Doa disalin';
+
+  @override
+  String get playerPlay => 'Putar';
+
+  @override
+  String get playerPause => 'Jeda';
+
+  @override
+  String get playerRepeat => 'Ulangi';
+
+  @override
+  String get playerSpeed => 'Kecepatan';
+
+  @override
+  String get checklistDone => 'Selesai';
 }

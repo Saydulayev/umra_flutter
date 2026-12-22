@@ -19,6 +19,9 @@ class PageDotsIndicator extends StatelessWidget {
   final int currentIndex;
   final AppTheme theme;
 
+  /// Переход на страницу — для скринридера: сами точки касания не ловят.
+  final ValueChanged<int> onSelect;
+
   /// Сколько места снизу (над безопасной зоной) занимает индикатор вместе с
   /// отступом: столько же должен оставлять под последней строкой текст.
   static const double reservedHeight = 56;
@@ -33,6 +36,7 @@ class PageDotsIndicator extends StatelessWidget {
     required this.count,
     required this.currentIndex,
     required this.theme,
+    required this.onSelect,
   });
 
   @override
@@ -92,29 +96,39 @@ class PageDotsIndicator extends StatelessWidget {
       );
     }
 
-    return IgnorePointer(
-      child: Padding(
-        padding: EdgeInsets.only(bottom: bottomPadding + 12),
-        child: Center(
-          // Тень — только у сплошной капсулы: под полупрозрачным стеклом
-          // она просвечивала бы и делала его серым.
-          child: useLiquidGlass
-              ? capsule
-              : DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: _radius,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: isDark ? 0.35 : 0.10,
+    final hasNext = currentIndex < count - 1;
+    final hasPrevious = currentIndex > 0;
+    return Semantics(
+      container: true,
+      value: '${currentIndex + 1}/$count',
+      increasedValue: hasNext ? '${currentIndex + 2}/$count' : null,
+      decreasedValue: hasPrevious ? '$currentIndex/$count' : null,
+      onIncrease: hasNext ? () => onSelect(currentIndex + 1) : null,
+      onDecrease: hasPrevious ? () => onSelect(currentIndex - 1) : null,
+      child: IgnorePointer(
+        child: Padding(
+          padding: EdgeInsets.only(bottom: bottomPadding + 12),
+          child: Center(
+            // Тень — только у сплошной капсулы: под полупрозрачным стеклом
+            // она просвечивала бы и делала его серым.
+            child: useLiquidGlass
+                ? capsule
+                : DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: _radius,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(
+                            alpha: isDark ? 0.35 : 0.10,
+                          ),
+                          blurRadius: 10,
+                          offset: const Offset(0, 3),
                         ),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
+                      ],
+                    ),
+                    child: capsule,
                   ),
-                  child: capsule,
-                ),
+          ),
         ),
       ),
     );

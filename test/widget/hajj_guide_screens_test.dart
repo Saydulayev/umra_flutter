@@ -186,7 +186,7 @@ void main() {
         expect(find.text(section.contentKey), findsNothing, reason: reason);
         final longest = tester
             .widgetList<Text>(find.byType(Text))
-            .map((t) => t.data?.length ?? 0)
+            .map((t) => (t.data ?? t.textSpan?.toPlainText() ?? '').length)
             .fold(0, (a, b) => a > b ? a : b);
         expect(longest, greaterThan(60), reason: reason);
         await unmountScreen(tester);

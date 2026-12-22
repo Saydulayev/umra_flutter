@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../models/dua_model.dart';
 import '../models/app_theme.dart';
@@ -6,14 +7,21 @@ import '../providers/theme_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/platform_icons.dart';
 import '../widgets/app_card.dart';
-import '../widgets/arabic_text_widget.dart';
-import '../widgets/player_widget.dart';
-import '../widgets/common/page_dots_indicator.dart';
 import '../widgets/common/banner_chevron.dart';
 import '../screens/settings_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../constants/app_constants.dart';
+import '../providers/dua_favorites_provider.dart';
+import '../utils/reading_blocks.dart';
+import '../utils/search_text.dart';
+import '../widgets/common/content_pager.dart';
+import '../widgets/common/list_row.dart';
+import '../widgets/common/reading_text.dart';
+import '../widgets/common/search_field.dart';
+import '../widgets/common/step_arabic_section.dart';
+import '../widgets/common/step_title_widget.dart';
+import '../widgets/custom_toolbar.dart';
 
 // ─── Key → localized string helper ──────────────────────────────────────────
 
@@ -297,6 +305,8 @@ String _localized(AppLocalizations l10n, String key) {
       return l10n.duaTravelTitle;
     case 'duaTravelTranslit':
       return l10n.duaTravelTranslit;
+    case 'duaFavorites':
+      return l10n.duaFavorites;
     case 'duaTravelTrans':
       return l10n.duaTravelTrans;
     case 'duaLodgingTitle':
@@ -382,7 +392,7 @@ String? _sourceText(AppLocalizations l10n, Dua dua) {
 
 // ─── DuaBookScreen (category list) ──────────────────────────────────────────
 
-class DuaBookScreen extends StatelessWidget {
+class DuaBookScreen extends StatefulWidget {
   /// Когда экран используется как вкладка нижнего таб-бара (а не открыт через
   /// Navigator.push), скрываем кнопку «назад» и резервируем место под
   /// плавающий бар.
@@ -391,7 +401,54 @@ class DuaBookScreen extends StatelessWidget {
   const DuaBookScreen({super.key, this.embedded = false});
 
   @override
+  State<DuaBookScreen> createState() => _DuaBookScreenState();
+}
+
+class _DuaBookScreenState extends State<DuaBookScreen> {
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  /// Найденные дуа — по названию, переводу, транслитерации и арабскому тексту
+  /// без огласовок.
+  Widget _buildResults(String query, AppTheme theme, AppLocalizations l10n) {
+    final rows = <Widget>[
+      for (final category in DuaBookData.categories)
+        for (int i = 0; i < category.duas.length; i++)
+          if (matchesQuery(query, [
+            _localized(l10n, category.duas[i].titleKey),
+            _localized(l10n, category.duas[i].transKey),
+            _localized(l10n, category.duas[i].translitKey),
+            category.duas[i].arabic,
+          ]))
+            _DuaRow(
+              dua: category.duas[i],
+              theme: theme,
+              l10n: l10n,
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      DuaPageScreen(category: category, initialIndex: i),
+                ),
+              ),
+            ),
+    ];
+    if (rows.isEmpty) {
+      return SearchEmptyState(theme: theme, message: l10n.searchNoResults);
+    }
+    return ListRowsCard(theme: theme, dividerIndent: 20, rows: rows);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final embedded = widget.embedded;
+    final favorites = Provider.of<DuaFavoritesProvider>(context).duas;
+    final query = _search.text.trim();
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
     final dividerColor = theme.textColor.withValues(alpha: 0.10);
@@ -468,6 +525,7 @@ class DuaBookScreen extends StatelessWidget {
           final metrics = ResponsiveMetrics.of(context);
           final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
           return SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             // Горизонтальный отступ задаёт margin самой карточки (как в
             // _GroupedCard у «Умра»/«Хадж»), а НЕ padding скролл-вью. Иначе на
             // планшете карточка тянулась во всю ширину блока 680 без полей и
@@ -489,9 +547,9 @@ class DuaBookScreen extends StatelessWidget {
                     // где у AppBar нет заголовка.
                     if (embedded)
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                        padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
                         child: Text(
-                          l10n.duaBookNavTitle.toUpperCase(),
+                          l10n.duaBookNavTitle,
                           style: TextStyle(
                             fontSize: metrics.largeTitleFontSize,
                             fontWeight: FontWeight.bold,
@@ -500,26 +558,75 @@ class DuaBookScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                    AppCard(
-                      theme: theme,
-                      cornerRadius: metrics.primaryCardRadius,
-                      // Горизонтальные поля карточки — как у _GroupedCard
-                      // в «Умра»/«Хадж».
-                      margin: EdgeInsets.symmetric(
-                        horizontal: metrics.listScreenHPad,
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        metrics.listScreenHPad,
+                        0,
+                        metrics.listScreenHPad,
+                        16,
                       ),
-                      shadows: [
-                        BoxShadow(
-                          color: theme.cardShadowColor,
-                          blurRadius: 18,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: rows,
+                      child: AppSearchField(
+                        theme: theme,
+                        controller: _search,
+                        onChanged: (_) => setState(() {}),
                       ),
                     ),
+                    if (query.isNotEmpty)
+                      Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: metrics.listScreenHPad,
+                        ),
+                        child: _buildResults(query, theme, l10n),
+                      )
+                    else ...[
+                      if (favorites.isNotEmpty)
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            metrics.listScreenHPad,
+                            0,
+                            metrics.listScreenHPad,
+                            16,
+                          ),
+                          child: ListRowsCard(
+                            theme: theme,
+                            dividerIndent: 0,
+                            rows: [
+                              ListRow(
+                                theme: theme,
+                                icon: PlatformIcons.heartFill,
+                                title:
+                                    '${l10n.duaFavorites} · ${favorites.length}',
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const DuaFavoritesScreen(),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      AppCard(
+                        theme: theme,
+                        cornerRadius: metrics.primaryCardRadius,
+                        // Горизонтальные поля карточки — как у _GroupedCard
+                        // в «Умра»/«Хадж».
+                        margin: EdgeInsets.symmetric(
+                          horizontal: metrics.listScreenHPad,
+                        ),
+                        shadows: [
+                          BoxShadow(
+                            color: theme.cardShadowColor,
+                            blurRadius: 18,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: rows,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -548,16 +655,6 @@ class _CategoryRow extends StatelessWidget {
     Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
   ];
 
-  /// Первая буква названия категории на языке интерфейса («У», «Х», «ع»…).
-  /// Арабский артикль «ال» пропускаем: «العمرة» → «ع», а не «ا».
-  static String _badgeLetter(String title) {
-    var text = title.trim();
-    if (text.startsWith('ال') && text.characters.length > 2) {
-      text = text.substring(2);
-    }
-    return text.isEmpty ? '' : text.characters.first.toUpperCase();
-  }
-
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
@@ -581,26 +678,14 @@ class _CategoryRow extends StatelessWidget {
                 height: badgeSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: theme.primaryColor,
-                  boxShadow: [
-                    BoxShadow(
-                      color: theme.primaryColor.withValues(alpha: 0.20),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Center(
-                  child: Text(
-                    _badgeLetter(_localized(l10n, category.titleKey)),
-                    style: TextStyle(
-                      fontSize: badgeSize * 0.40,
-                      fontWeight: FontWeight.bold,
-                      color: theme.isDark ? Colors.black : Colors.white,
-                      height: 1.2,
-                      letterSpacing: -0.3,
-                    ),
+                  color: theme.primaryColor.withValues(
+                    alpha: theme.isDark ? 0.18 : 0.10,
                   ),
+                ),
+                child: Icon(
+                  PlatformIcons.duaCategory(category.id),
+                  size: badgeSize * 0.52,
+                  color: theme.primaryAccentTextColor,
                 ),
               ),
               const SizedBox(width: 14),
@@ -814,6 +899,20 @@ class DuaCategoryScreen extends StatelessWidget {
   }
 }
 
+/// Избранные дуа. Список обновляется, если дуа убрали со страницы дуа.
+class DuaFavoritesScreen extends StatelessWidget {
+  const DuaFavoritesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) => DuaCategoryScreen(
+    category: DuaCategory(
+      id: 'favorites',
+      titleKey: 'duaFavorites',
+      duas: Provider.of<DuaFavoritesProvider>(context).duas,
+    ),
+  );
+}
+
 class _DuaRow extends StatelessWidget {
   final Dua dua;
   final AppTheme theme;
@@ -838,39 +937,51 @@ class _DuaRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           child: Row(
             children: [
-              // Arabic preview (right-aligned, limited width)
-              SizedBox(
-                width: metrics.duaArabicPreviewWidth,
-                child: Text(
-                  dua.arabic.split('\n').first,
-                  maxLines: 1,
-                  overflow: TextOverflow.fade,
-                  softWrap: false,
-                  textAlign: TextAlign.right,
-                  textDirection: TextDirection.rtl,
-                  locale: const Locale('ar'),
-                  style: TextStyle(
-                    fontFamily: 'KFGQPCUthmanTahaNaskh',
-                    fontSize: metrics.duaArabicPreviewFontSize,
-                    color: theme.primaryColor,
-                    height: 1.4,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
               Expanded(
-                child: Text(
-                  _localized(l10n, dua.titleKey),
-                  style: TextStyle(
-                    fontSize: AppType.of(context).callout,
-                    fontWeight: FontWeight.w500,
-                    color: theme.textColor,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _localized(l10n, dua.titleKey),
+                      style: TextStyle(
+                        fontSize: AppType.of(context).callout,
+                        height: 1.3,
+                        fontWeight: FontWeight.w600,
+                        color: theme.textColor,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      dua.arabic.split('\n').first,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textDirection: TextDirection.rtl,
+                      locale: const Locale('ar'),
+                      style: TextStyle(
+                        fontFamily: 'KFGQPCUthmanTahaNaskh',
+                        fontSize: metrics.duaArabicPreviewFontSize,
+                        color: theme.primaryAccentTextColor,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              if (Provider.of<DuaFavoritesProvider>(
+                context,
+              ).contains(dua.id)) ...[
+                const SizedBox(width: 8),
+                Icon(
+                  PlatformIcons.heartFill,
+                  size: 16,
+                  color: theme.primaryAccentTextColor,
+                  semanticLabel: l10n.duaFavorites,
+                ),
+              ],
+              const SizedBox(width: 8),
               Icon(
                 PlatformIcons.chevronRight,
-                color: theme.textColor.withValues(alpha: 0.25),
+                color: theme.textColor.withValues(alpha: 0.30),
                 size: 18,
               ),
             ],
@@ -883,7 +994,7 @@ class _DuaRow extends StatelessWidget {
 
 // ─── DuaPageScreen (horizontal paging) ───────────────────────────────────────
 
-class DuaPageScreen extends StatefulWidget {
+class DuaPageScreen extends StatelessWidget {
   final DuaCategory category;
   final int initialIndex;
 
@@ -893,75 +1004,74 @@ class DuaPageScreen extends StatefulWidget {
     required this.initialIndex,
   });
 
-  @override
-  State<DuaPageScreen> createState() => _DuaPageScreenState();
-}
-
-class _DuaPageScreenState extends State<DuaPageScreen> {
-  late PageController _pageController;
-  late int _currentIndex;
-
-  @override
-  void initState() {
-    super.initState();
-    _currentIndex = widget.initialIndex;
-    _pageController = PageController(initialPage: widget.initialIndex);
+  /// Дуа целиком для буфера обмена: название, арабский текст,
+  /// транслитерация, перевод и источник.
+  static String _plainText(Dua dua, AppLocalizations l10n) {
+    final isArabic = l10n.localeName == 'ar';
+    final hasTranslit = !isArabic && l10n.localeName != 'ur';
+    return [
+      _localized(l10n, dua.titleKey),
+      dua.arabic,
+      if (hasTranslit) _localized(l10n, dua.translitKey),
+      if (!isArabic) _localized(l10n, dua.transKey),
+      ?_sourceText(l10n, dua),
+    ].map((part) => part.trim()).where((part) => part.isNotEmpty).join('\n\n');
   }
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
+  Future<void> _copy(BuildContext context, Dua dua) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(ClipboardData(text: _plainText(dua, l10n)));
+    HapticFeedback.selectionClick();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.duaCopied),
+          duration: const Duration(seconds: 2),
+        ),
+      );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
+    final favorites = Provider.of<DuaFavoritesProvider>(context);
     final l10n = AppLocalizations.of(context)!;
-    final duas = widget.category.duas;
-    final currentDua = duas[_currentIndex];
+    final duas = category.duas;
 
-    return Scaffold(
-      backgroundColor: theme.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: theme.backgroundColor,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: Text(
-          _localized(l10n, currentDua.titleKey),
-          style: TextStyle(
-            color: theme.textColor,
-            fontWeight: FontWeight.w600,
-            fontSize: AppType.of(context).callout,
-          ),
-        ),
-        leading: IconButton(
-          icon: Icon(PlatformIcons.arrowBack, color: theme.primaryColor),
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
-      body: Stack(
-        children: [
-          PageView.builder(
-            controller: _pageController,
-            itemCount: duas.length,
-            onPageChanged: (i) => setState(() => _currentIndex = i),
-            itemBuilder: (_, i) => _DuaSinglePage(dua: duas[i]),
-          ),
-          if (duas.length > 1)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: PageDotsIndicator(
-                count: duas.length,
-                currentIndex: _currentIndex,
-                theme: theme,
-              ),
+    return ContentPager(
+      itemCount: duas.length,
+      initialIndex: initialIndex,
+      titleOf: (i) => _localized(l10n, duas[i].titleKey),
+      // Название дуа стоит крупно на странице; в панели рядом с тремя
+      // кнопками оно бы обрезалось.
+      barTitle: _localized(l10n, category.titleKey),
+      eyebrowOf: (i) => '${i + 1}/${duas.length}',
+      actionsOf: (i) {
+        final dua = duas[i];
+        final isFavorite = favorites.contains(dua.id);
+        return [
+          IconButton(
+            tooltip: isFavorite ? l10n.duaFavoriteRemove : l10n.duaFavoriteAdd,
+            icon: Icon(
+              isFavorite ? PlatformIcons.heartFill : PlatformIcons.heart,
+              color: theme.primaryColor,
             ),
-        ],
-      ),
+            onPressed: () {
+              HapticFeedback.selectionClick();
+              favorites.toggle(dua.id);
+            },
+          ),
+          IconButton(
+            tooltip: l10n.feedbackDialogCopy,
+            icon: Icon(PlatformIcons.copy, color: theme.primaryColor, size: 21),
+            onPressed: () => _copy(context, dua),
+          ),
+          const CustomToolbar(),
+        ];
+      },
+      contentBuilder: (_, i) => _DuaSinglePage(dua: duas[i]),
     );
   }
 }
@@ -977,141 +1087,77 @@ class _DuaSinglePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
+    final style = ReadingStyle.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final showSupportingText = locale != 'ar';
+    final showTranslation = locale != 'ar';
     // Урду читается арабской графикой — транслитерация латиницей не нужна,
     // но перевод показываем.
-    final showTransliteration = showSupportingText && locale != 'ur';
+    final showTransliteration = showTranslation && locale != 'ur';
     final source = _sourceText(l10n, dua);
 
-    final metrics = ResponsiveMetrics.of(context);
-    return SingleChildScrollView(
-      padding: EdgeInsets.only(
-        bottom:
-            MediaQuery.of(context).viewPadding.bottom +
-            PageDotsIndicator.reservedHeight,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Arabic text (reuses existing ArabicTextWidget)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: ArabicTextWidget(text: dua.arabic),
-              ),
+    final sections = [
+      if (showTransliteration)
+        (
+          _localized(l10n, 'duaDetailTranslitLabel'),
+          _localized(l10n, dua.translitKey),
+          style.transliteration,
+        ),
+      if (showTranslation)
+        (
+          _localized(l10n, 'duaDetailTransLabel'),
+          _localized(l10n, dua.transKey),
+          style.body,
+        ),
+      if (source != null) (l10n.duaDetailSourceLabel, source, style.footnote),
+    ];
 
-              // Audio player
-              if (dua.audioFile != null) ...[
-                PlayerWidget(fileName: dua.audioFile!),
-              ],
-
-              if (showSupportingText) ...[
-                if (showTransliteration) ...[
-                  // Transliteration
-                  const SizedBox(height: 16),
-                  _InfoCard(
-                    label: _localized(
-                      l10n,
-                      'duaDetailTranslitLabel',
-                    ).toUpperCase(),
-                    body: _localized(l10n, dua.translitKey),
-                    theme: theme,
-                    italic: true,
-                  ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        StepTitleWidget(text: _localized(l10n, dua.titleKey)),
+        const SizedBox(height: 16),
+        StepArabicSection(arabicText: dua.arabic, audioFileName: dua.audioFile),
+        if (sections.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          // Одна карточка на всё: перевод читается вслед за транслитерацией.
+          AppCard(
+            theme: theme,
+            cornerRadius: ResponsiveMetrics.of(context).secondaryCardRadius,
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (int i = 0; i < sections.length; i++) ...[
+                    if (i > 0) ...[
+                      const SizedBox(height: 16),
+                      Divider(
+                        height: 1,
+                        thickness: 0.5,
+                        color: theme.borderColor,
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    Text(
+                      sections[i].$1,
+                      style: TextStyle(
+                        fontSize: AppType.of(context).scaled(13),
+                        fontWeight: FontWeight.w600,
+                        color: theme.primaryAccentTextColor,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      bindTypography(sections[i].$2.trim()),
+                      style: sections[i].$3,
+                    ),
+                  ],
                 ],
-
-                // Translation
-                SizedBox(height: showTransliteration ? 12 : 16),
-                _InfoCard(
-                  label: _localized(l10n, 'duaDetailTransLabel').toUpperCase(),
-                  body: _localized(l10n, dua.transKey),
-                  theme: theme,
-                  italic: false,
-                ),
-              ],
-
-              if (source != null) ...[
-                const SizedBox(height: 12),
-                _InfoCard(
-                  label: l10n.duaDetailSourceLabel.toUpperCase(),
-                  body: source,
-                  theme: theme,
-                  italic: false,
-                ),
-              ],
-
-              const SizedBox(height: 48),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoCard extends StatelessWidget {
-  final String label;
-  final String body;
-  final AppTheme theme;
-  final bool italic;
-
-  const _InfoCard({
-    required this.label,
-    required this.body,
-    required this.theme,
-    required this.italic,
-  });
-
-  static const _contentPadding = 16.0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: _contentPadding),
-      child: SizedBox(
-        width: double.infinity,
-        child: AppCard(
-          theme: theme,
-          cornerRadius: ResponsiveMetrics.of(context).secondaryCardRadius,
-          shadows: [
-            BoxShadow(
-              color: theme.cardShadowColor,
-              blurRadius: 18,
-              offset: const Offset(0, 8),
-            ),
-          ],
-          child: Padding(
-            padding: const EdgeInsets.all(_contentPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: AppType.of(context).overline,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
-                    color: theme.primaryColor,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  body,
-                  style: TextStyle(
-                    fontSize: AppType.of(context).body,
-                    fontStyle: italic ? FontStyle.italic : FontStyle.normal,
-                    color: theme.textColor.withValues(alpha: 0.85),
-                    height: 1.55,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
+        ],
+      ],
     );
   }
 }

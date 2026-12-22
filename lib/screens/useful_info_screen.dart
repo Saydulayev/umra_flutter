@@ -3,205 +3,212 @@ import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../models/app_theme.dart';
-import '../utils/guide_texts.dart';
-import '../utils/platform_icons.dart';
-import '../widgets/app_card.dart';
-import '../theme/app_type.dart';
-import '../utils/responsive_metrics.dart';
 import '../models/useful_info_model.dart';
+import '../screens/janaza_prayer_screen.dart';
 import '../screens/useful_info_detail_screen.dart'
     show UsefulInfoDetailScreen, SubChapterDetailScreen;
-import '../screens/janaza_prayer_screen.dart';
+import '../theme/app_type.dart';
+import '../utils/guide_texts.dart';
+import '../utils/platform_icons.dart';
+import '../utils/responsive_metrics.dart';
+import '../utils/search_text.dart';
+import '../widgets/common/list_row.dart';
+import '../widgets/common/search_field.dart';
 
-class UsefulInfoScreen extends StatelessWidget {
+class UsefulInfoScreen extends StatefulWidget {
   const UsefulInfoScreen({super.key});
 
   @override
+  State<UsefulInfoScreen> createState() => _UsefulInfoScreenState();
+}
+
+class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _open(Widget screen) =>
+      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+
+  @override
   Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final theme = themeProvider.selectedTheme;
+    final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
-    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
-    final hPad = isTablet ? 20.0 : 16.0;
-    final cardRadius = ResponsiveMetrics.of(context).primaryCardRadius;
-
-    final groups = UsefulInfoChapters.getGroups();
-
-    _InfoItem chapterItem(Chapter chapter) => _InfoItem(
-      title: _getChapterTitle(chapter.titleKey, l10n),
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => chapter.directContentKey == null
-              ? UsefulInfoDetailScreen(chapter: chapter)
-              : SubChapterDetailScreen(
-                  subChapter: SubChapter(
-                    id: chapter.id,
-                    titleKey: chapter.titleKey,
-                    contentKey: chapter.directContentKey!,
-                  ),
-                  chapterTitle: _getChapterTitle(chapter.titleKey, l10n),
-                ),
-        ),
-      ),
-    );
-
-    // Джаназа — отдельный экран; в Мекке и Медине её совершают после многих
-    // обязательных намазов, поэтому она в группе «В Мекке и Медине».
-    final janaza = _InfoItem(
-      title: l10n.janazaPrayerGuide,
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const JanazaPrayerScreen()),
-      ),
-    );
+    final metrics = ResponsiveMetrics.of(context);
+    final query = _search.text.trim();
 
     return Scaffold(
       backgroundColor: theme.backgroundColor,
       appBar: AppBar(
         title: Text(
           l10n.usefulInfoTitle,
-          style: TextStyle(fontWeight: FontWeight.bold, color: theme.textColor),
+          style: TextStyle(fontWeight: FontWeight.w600, color: theme.textColor),
         ),
         backgroundColor: theme.backgroundColor,
         elevation: 0,
         iconTheme: IconThemeData(color: theme.primaryColor),
       ),
-      body: Builder(
-        builder: (context) {
-          final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
-          return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(hPad, 8, hPad, bottomPadding + 32),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: ResponsiveMetrics.of(context).contentMaxWidth,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    for (final group in groups) ...[
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(hPad, 16, hPad, 8),
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            _getChapterTitle(group.titleKey, l10n),
-                            style: TextStyle(
-                              fontSize: AppType.of(context).callout,
-                              fontWeight: FontWeight.w600,
-                              color: theme.primaryColor,
-                            ),
-                          ),
-                        ),
-                      ),
-                      AppCard(
-                        theme: theme,
-                        cornerRadius: cardRadius,
-                        shadows: [
-                          BoxShadow(
-                            color: theme.cardShadowColor,
-                            blurRadius: 16,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: _buildRows(
-                            [
-                              ...group.chapters.map(chapterItem),
-                              if (group.titleKey == 'guideGroupRites') janaza,
-                            ],
-                            theme,
-                            isTablet,
-                            AppType.of(context),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
-
-  List<Widget> _buildRows(
-    List<_InfoItem> items,
-    AppTheme theme,
-    bool isTablet,
-    AppType type,
-  ) {
-    final rows = <Widget>[];
-    final hPad = isTablet ? 20.0 : 16.0;
-
-    for (int i = 0; i < items.length; i++) {
-      final item = items[i];
-      rows.add(
-        GestureDetector(
-          onTap: item.onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 16),
-            child: Row(
+      body: SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          metrics.listScreenHPad,
+          8,
+          metrics.listScreenHPad,
+          MediaQuery.of(context).viewPadding.bottom + 32,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Text(
-                    item.title,
-                    style: TextStyle(
-                      fontSize: type.callout,
-                      color: theme.textColor,
-                    ),
-                  ),
+                AppSearchField(
+                  theme: theme,
+                  controller: _search,
+                  onChanged: (_) => setState(() {}),
                 ),
-                Icon(
-                  PlatformIcons.chevronRight,
-                  size: 18,
-                  color: theme.textColor.withValues(alpha: 0.25),
-                ),
+                if (query.isEmpty)
+                  ..._buildGroups(theme, l10n)
+                else
+                  _buildResults(query, theme, l10n),
               ],
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 
-      if (i < items.length - 1) {
-        rows.add(
-          Divider(
-            height: 1,
-            thickness: 0.5,
-            indent: hPad,
-            endIndent: hPad,
-            color: theme.borderColor,
+  List<Widget> _buildGroups(AppTheme theme, AppLocalizations l10n) => [
+    for (final group in UsefulInfoChapters.getGroups()) ...[
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 26, 16, 10),
+        child: Semantics(
+          header: true,
+          child: Text(
+            _text(group.titleKey, l10n),
+            style: TextStyle(
+              fontSize: AppType.of(context).section,
+              fontWeight: FontWeight.w700,
+              color: theme.textColor,
+            ),
           ),
+        ),
+      ),
+      ListRowsCard(
+        theme: theme,
+        dividerIndent: ListRow.dividerIndent(hasIcon: true),
+        rows: [
+          for (final chapter in group.chapters)
+            ListRow(
+              theme: theme,
+              icon: PlatformIcons.chapter(chapter.id),
+              title: _text(chapter.titleKey, l10n),
+              onTap: () => _open(_chapterScreen(chapter, l10n)),
+            ),
+          // Джаназа — отдельный экран; в Мекке и Медине её совершают после
+          // многих обязательных намазов, поэтому она в этой группе.
+          if (group.titleKey == 'guideGroupRites')
+            ListRow(
+              theme: theme,
+              icon: PlatformIcons.chapter('janaza'),
+              title: l10n.janazaPrayerGuide,
+              onTap: () => _open(const JanazaPrayerScreen()),
+            ),
+        ],
+      ),
+    ],
+  ];
+
+  Widget _chapterScreen(Chapter chapter, AppLocalizations l10n) =>
+      chapter.directContentKey == null
+      ? UsefulInfoDetailScreen(chapter: chapter)
+      : SubChapterDetailScreen(
+          subChapter: SubChapter(
+            id: chapter.id,
+            titleKey: chapter.titleKey,
+            contentKey: chapter.directContentKey!,
+          ),
+          chapterTitle: _text(chapter.titleKey, l10n),
+        );
+
+  /// Поиск по заголовкам и текстам; под заголовком — строка с найденным.
+  Widget _buildResults(String query, AppTheme theme, AppLocalizations l10n) {
+    final rows = <Widget>[];
+    void add(String id, String title, String content, Widget screen) {
+      if (!matchesQuery(query, [title, content])) return;
+      rows.add(
+        ListRow(
+          theme: theme,
+          icon: PlatformIcons.chapter(id),
+          title: title,
+          subtitle: _snippet(query, content),
+          onTap: () => _open(screen),
+        ),
+      );
+    }
+
+    for (final chapter in UsefulInfoChapters.getChapters()) {
+      final title = _text(chapter.titleKey, l10n);
+      final direct = chapter.directContentKey;
+      if (direct != null) {
+        add(
+          chapter.id,
+          title,
+          _text(direct, l10n),
+          _chapterScreen(chapter, l10n),
+        );
+        continue;
+      }
+      for (final sub in chapter.subChapters) {
+        add(
+          chapter.id,
+          _text(sub.titleKey, l10n),
+          _text(sub.contentKey, l10n),
+          SubChapterDetailScreen(subChapter: sub, chapterTitle: title),
         );
       }
     }
+    add(
+      'janaza',
+      l10n.janazaPrayerGuide,
+      [
+        l10n.janazaBasicRules,
+        l10n.firstTakbirText,
+        l10n.secondTakbirText,
+        l10n.thirdTakbirText,
+        l10n.fourthTakbirText,
+        l10n.taslimText,
+      ].join('\n'),
+      const JanazaPrayerScreen(),
+    );
 
-    return rows;
-  }
-
-  String _getChapterTitle(String key, AppLocalizations l10n) {
-    switch (key) {
-      case 'etiquetteManners':
-        return l10n.etiquetteManners;
-      case 'hajjUmrahVirtues':
-        return l10n.hajjUmrahVirtues;
-      case 'hajjUmrahObligation':
-        return l10n.hajjUmrahObligation;
-      case 'safarSunnahsTitle':
-        return l10n.safarSunnahsTitle;
-      default:
-        return guideText(key, l10n) ?? key;
+    if (rows.isEmpty) {
+      return SearchEmptyState(theme: theme, message: l10n.searchNoResults);
     }
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: ListRowsCard(
+        theme: theme,
+        dividerIndent: ListRow.dividerIndent(hasIcon: true),
+        rows: rows,
+      ),
+    );
   }
-}
 
-class _InfoItem {
-  final String title;
-  final VoidCallback onTap;
-  const _InfoItem({required this.title, required this.onTap});
+  static String? _snippet(String query, String content) {
+    for (final line in content.split('\n')) {
+      if (line.trim().isNotEmpty && matchesQuery(query, [line])) {
+        return line.trim().replaceFirst(RegExp(r'^(•|\d+\))\s*'), '');
+      }
+    }
+    return null;
+  }
+
+  static String _text(String key, AppLocalizations l10n) =>
+      guideText(key, l10n) ?? key;
 }

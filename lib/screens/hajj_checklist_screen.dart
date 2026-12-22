@@ -8,7 +8,10 @@ import '../repositories/hajj_guide_repository.dart';
 import '../theme/app_type.dart';
 import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
+import '../models/step_model.dart';
+import '../screens/hajj_step_detail_screen.dart';
 import '../widgets/app_card.dart';
+import '../widgets/common/confirm_dialog.dart';
 
 /// Чек-лист обрядов хаджа по дням. Отметки хранятся на устройстве.
 class HajjChecklistScreen extends StatefulWidget {
@@ -54,23 +57,12 @@ class _HajjChecklistScreenState extends State<HajjChecklistScreen> {
 
   Future<void> _confirmReset() async {
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.guideChecklistResetTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.feedbackDialogCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.resetString),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l10n.guideChecklistResetTitle,
+      actionLabel: l10n.resetString,
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
     setState(() => _checked = {});
     await _repo.saveChecked(_checked);
   }
@@ -83,6 +75,13 @@ class _HajjChecklistScreenState extends State<HajjChecklistScreen> {
     (title: l10n.hajj_step4_title, items: l10n.guideChecklist4.split('\n')),
     (title: l10n.hajj_step5_title, items: l10n.guideChecklist5.split('\n')),
   ];
+
+  /// Отметки, для которых в чек-листе есть пункт.
+  int _doneCount(List<({String title, List<String> items})> days) => [
+    for (int d = 0; d < days.length; d++)
+      for (int i = 0; i < days[d].items.length; i++)
+        if (_checked.contains('${d + 1}:$i')) i,
+  ].length;
 
   @override
   Widget build(BuildContext context) {
@@ -122,6 +121,12 @@ class _HajjChecklistScreenState extends State<HajjChecklistScreen> {
             constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
             child: Column(
               children: [
+                _ProgressHeader(
+                  theme: theme,
+                  done: _doneCount(days),
+                  total: days.fold(0, (sum, day) => sum + day.items.length),
+                ),
+                const SizedBox(height: 16),
                 for (int d = 0; d < days.length; d++) ...[
                   _DayCard(
                     theme: theme,
@@ -129,6 +134,13 @@ class _HajjChecklistScreenState extends State<HajjChecklistScreen> {
                     items: days[d].items,
                     isChecked: (i) => _checked.contains('${d + 1}:$i'),
                     onToggle: (i) => _toggle('${d + 1}:$i'),
+                    onOpenStep: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            HajjStepDetailScreen(step: HajjSteps.allSteps[d]),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 16),
                 ],
@@ -146,12 +158,78 @@ class _HajjChecklistScreenState extends State<HajjChecklistScreen> {
   }
 }
 
+/// Общий итог: сколько пунктов отмечено из всех.
+class _ProgressHeader extends StatelessWidget {
+  final AppTheme theme;
+  final int done;
+  final int total;
+
+  const _ProgressHeader({
+    required this.theme,
+    required this.done,
+    required this.total,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final type = AppType.of(context);
+    return MergeSemantics(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context)!.checklistDone,
+                    style: TextStyle(
+                      fontSize: type.callout,
+                      color: theme.textColor.withValues(alpha: 0.70),
+                    ),
+                  ),
+                ),
+                Text(
+                  '$done/$total',
+                  style: TextStyle(
+                    fontSize: type.callout,
+                    fontWeight: FontWeight.w700,
+                    color: theme.textColor,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ExcludeSemantics(
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: total == 0 ? 0 : done / total),
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOut,
+                builder: (_, value, _) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(4),
+                  color: theme.primaryColor,
+                  backgroundColor: theme.primaryColor.withValues(alpha: 0.15),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _DayCard extends StatelessWidget {
   final AppTheme theme;
   final String title;
   final List<String> items;
   final bool Function(int) isChecked;
   final ValueChanged<int> onToggle;
+  final VoidCallback onOpenStep;
 
   const _DayCard({
     required this.theme,
@@ -159,6 +237,7 @@ class _DayCard extends StatelessWidget {
     required this.items,
     required this.isChecked,
     required this.onToggle,
+    required this.onOpenStep,
   });
 
   @override
@@ -174,33 +253,54 @@ class _DayCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: type.callout,
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
+            // Заголовок дня открывает сам шаг с подробностями.
+            InkWell(
+              onTap: onOpenStep,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 14, 12),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: type.callout,
+                          height: 1.3,
+                          fontWeight: FontWeight.w700,
+                          color: theme.textColor,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    '$done/${items.length}',
-                    style: TextStyle(
-                      fontSize: type.callout,
-                      fontWeight: FontWeight.w600,
-                      color: theme.primaryAccentTextColor,
+                    const SizedBox(width: 12),
+                    if (done == items.length) ...[
+                      Icon(
+                        PlatformIcons.checkCircle,
+                        size: 20,
+                        color: theme.primaryAccentTextColor,
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    Text(
+                      '$done/${items.length}',
+                      style: TextStyle(
+                        fontSize: type.caption,
+                        fontWeight: FontWeight.w600,
+                        color: theme.primaryAccentTextColor,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 4),
+                    Icon(
+                      PlatformIcons.chevronRight,
+                      size: 18,
+                      color: theme.textColor.withValues(alpha: 0.30),
+                    ),
+                  ],
+                ),
               ),
             ),
+            Divider(height: 1, thickness: 0.5, color: theme.borderColor),
+            const SizedBox(height: 6),
             for (int i = 0; i < items.length; i++)
               CheckboxListTile(
                 value: isChecked(i),
@@ -208,15 +308,23 @@ class _DayCard extends StatelessWidget {
                 controlAffinity: ListTileControlAffinity.leading,
                 activeColor: theme.primaryColor,
                 checkColor: theme.onPrimaryColor,
+                checkboxShape: const CircleBorder(),
+                checkboxScaleFactor: 1.2,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                horizontalTitleGap: 6,
                 title: Text(
                   items[i],
                   style: TextStyle(
                     fontSize: type.callout,
-                    color: theme.textColor,
+                    height: 1.35,
+                    // Сделанное отступает на второй план.
+                    color: theme.textColor.withValues(
+                      alpha: isChecked(i) ? 0.55 : 1,
+                    ),
                   ),
                 ),
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
           ],
         ),
       ),

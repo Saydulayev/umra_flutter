@@ -24,6 +24,18 @@ class PlatformIcons {
   );
   static IconData get chevronRight =>
       _isIOS ? _chevronRightCupertinoRtl : Icons.chevron_right;
+  static const IconData _chevronLeftCupertinoRtl = IconData(
+    0xf3d2, // = CupertinoIcons.chevron_left
+    fontFamily: CupertinoIcons.iconFont,
+    fontPackage: CupertinoIcons.iconFontPackage,
+    matchTextDirection: true,
+  );
+  static IconData get chevronLeft =>
+      _isIOS ? _chevronLeftCupertinoRtl : Icons.chevron_left;
+  static IconData get heart =>
+      _isIOS ? CupertinoIcons.heart : Icons.favorite_border;
+  static IconData get heartFill =>
+      _isIOS ? CupertinoIcons.heart_fill : Icons.favorite;
   static IconData get info =>
       _isIOS ? CupertinoIcons.info : Icons.info_outline_rounded;
   static IconData get arrowBack =>
@@ -71,6 +83,63 @@ class PlatformIcons {
       _isIOS ? CupertinoIcons.book : Icons.auto_stories_outlined;
   static IconData get compass =>
       _isIOS ? CupertinoIcons.compass : Icons.explore_outlined;
+
+  // ─── «Книга Дуа»: значок категории ───────────────────────────────────────
+
+  static IconData duaCategory(String id) => switch (id) {
+    'travel' => _isIOS ? CupertinoIcons.airplane : Icons.flight_outlined,
+    'hajj' => _isIOS ? CupertinoIcons.sun_max : Icons.wb_sunny_outlined,
+    'umrah' => _isIOS ? CupertinoIcons.cube : Icons.mosque_outlined,
+    _ => _isIOS ? CupertinoIcons.book : Icons.menu_book_outlined,
+  };
+
+  // ─── «Полезное»: значок раздела ──────────────────────────────────────────
+
+  static IconData chapter(String id) => _isIOS
+      ? switch (id) {
+          'guide_prepare' => CupertinoIcons.bag,
+          'guide_hajjtypes' => CupertinoIcons.square_list,
+          'guide_miqats' => CupertinoIcons.map_pin_ellipse,
+          'guide_pillars' => CupertinoIcons.checkmark_seal,
+          'safar' => CupertinoIcons.airplane,
+          'guide_ihram' => CupertinoIcons.hand_raised,
+          'guide_fidya' => CupertinoIcons.arrow_2_squarepath,
+          'guide_women' => CupertinoIcons.person,
+          'guide_others' => CupertinoIcons.person_2,
+          'guide_duaplaces' => CupertinoIcons.moon_stars,
+          'guide_haram' => CupertinoIcons.building_2_fill,
+          'guide_whatif' => CupertinoIcons.question_circle,
+          'guide_mistakes' => CupertinoIcons.exclamationmark_triangle,
+          'guide_madinah' => CupertinoIcons.location,
+          'janaza' => CupertinoIcons.person_3,
+          'guide_farewell' => CupertinoIcons.clock,
+          'guide_merits' || 'virtues' => CupertinoIcons.star,
+          'obligation' => CupertinoIcons.doc_text,
+          'etiquette' => CupertinoIcons.heart,
+          _ => CupertinoIcons.info,
+        }
+      : switch (id) {
+          'guide_prepare' => Icons.luggage_outlined,
+          'guide_hajjtypes' => Icons.format_list_bulleted,
+          'guide_miqats' => Icons.pin_drop_outlined,
+          'guide_pillars' => Icons.verified_outlined,
+          'safar' => Icons.flight_outlined,
+          'guide_ihram' => Icons.back_hand_outlined,
+          'guide_fidya' => Icons.autorenew,
+          'guide_women' => Icons.person_outline,
+          'guide_others' => Icons.people_outline,
+          'guide_duaplaces' => Icons.nights_stay_outlined,
+          'guide_haram' => Icons.mosque_outlined,
+          'guide_whatif' => Icons.help_outline,
+          'guide_mistakes' => Icons.warning_amber_outlined,
+          'guide_madinah' => Icons.place_outlined,
+          'janaza' => Icons.groups_outlined,
+          'guide_farewell' => Icons.history_edu_outlined,
+          'guide_merits' || 'virtues' => Icons.star_outline,
+          'obligation' => Icons.article_outlined,
+          'etiquette' => Icons.favorite_border,
+          _ => Icons.info_outline,
+        };
 
   // ─── Bottom tab bar: outline (inactive) / filled (active) pairs ─────────────
   static IconData get home =>

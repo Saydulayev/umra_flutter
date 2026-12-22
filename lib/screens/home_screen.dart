@@ -265,7 +265,7 @@ class _UmraTabBody extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 child: Text(
-                  l10n.umra.toUpperCase(),
+                  l10n.umra,
                   style: TextStyle(
                     fontSize: metrics.largeTitleFontSize,
                     fontWeight: FontWeight.bold,
@@ -398,7 +398,7 @@ class _HajjTabBody extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
                 child: Text(
-                  l10n.hajj.toUpperCase(),
+                  l10n.hajj,
                   style: TextStyle(
                     fontSize: metrics.largeTitleFontSize,
                     fontWeight: FontWeight.bold,

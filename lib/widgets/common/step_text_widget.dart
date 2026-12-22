@@ -1,28 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../providers/font_provider.dart';
-import '../../providers/theme_provider.dart';
-import '../../utils/responsive_metrics.dart';
 
-/// Виджет для текста шагов
+import 'reading_text.dart';
+
+/// Текст шага. [lead] задают там, где текст стоит под арабским дуа и
+/// начинается с транслитерации или перевода.
 class StepTextWidget extends StatelessWidget {
   final String text;
+  final ReadingLead lead;
 
-  const StepTextWidget({super.key, required this.text});
+  const StepTextWidget({
+    super.key,
+    required this.text,
+    this.lead = ReadingLead.none,
+  });
 
   @override
-  Widget build(BuildContext context) {
-    final fontProvider = Provider.of<FontProvider>(context);
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final theme = themeProvider.selectedTheme;
-    final metrics = ResponsiveMetrics.of(context);
-
-    return Text(
-      text,
-      style: fontProvider.getTextStyle(
-        fontSize: metrics.bodyFontSize,
-        color: theme.textColor,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ReadingText(text, lead: lead);
 }

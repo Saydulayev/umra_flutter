@@ -1,11 +1,47 @@
 import '../l10n/app_localizations.dart';
 
-/// Заголовки и тексты разделов-памяток «Полезного» по ключу `guide…`.
-/// Возвращает null, если ключ не относится к памяткам.
+/// Заголовки и тексты «Полезного» по ключу перевода.
+/// Возвращает null, если такого ключа в разделе нет.
 String? guideText(String key, AppLocalizations l10n) {
   String withSource(String text) => '$text\n\n— ${l10n.guideSourceNote}';
 
   return switch (key) {
+    'etiquetteManners' => l10n.etiquetteManners,
+    'hajjUmrahVirtues' => l10n.hajjUmrahVirtues,
+    'hajjUmrahObligation' => l10n.hajjUmrahObligation,
+    'safarSunnahsTitle' => l10n.safarSunnahsTitle,
+    'sincerity' => l10n.sincerity,
+    'laws' => l10n.laws,
+    'choiceOfCompanions' => l10n.choiceOfCompanions,
+    'financialIndependence' => l10n.financialIndependence,
+    'nobleManners' => l10n.nobleManners,
+    'zikrAndPrayers' => l10n.zikrAndPrayers,
+    'cautionInRelationships' => l10n.cautionInRelationships,
+    'atonementAndRewards' => l10n.atonementAndRewards,
+    'hajjForWomen' => l10n.hajjForWomen,
+    'perfectHajj' => l10n.perfectHajj,
+    'followingTheSunnah' => l10n.followingTheSunnah,
+    'hajjObligationEvidence' => l10n.hajjObligationEvidence,
+    'umrahObligationEvidence' => l10n.umrahObligationEvidence,
+    'conclusion' => l10n.conclusion,
+    'etiquetteMannersText1' => l10n.etiquetteMannersText1,
+    'etiquetteMannersText2' => l10n.etiquetteMannersText2,
+    'etiquetteMannersText3' => l10n.etiquetteMannersText3,
+    'etiquetteMannersText4' => l10n.etiquetteMannersText4,
+    'etiquetteMannersText5' => l10n.etiquetteMannersText5,
+    'etiquetteMannersText6' => l10n.etiquetteMannersText6,
+    'etiquetteMannersText7' => l10n.etiquetteMannersText7,
+    'hajjUmrahVirtuesText1' => l10n.hajjUmrahVirtuesText1,
+    'hajjUmrahVirtuesText2' => l10n.hajjUmrahVirtuesText2,
+    'hajjUmrahVirtuesText3' => l10n.hajjUmrahVirtuesText3,
+    'hajjUmrahVirtuesText4' => l10n.hajjUmrahVirtuesText4,
+    'hajjUmrahObligationObligationEvidence' =>
+      l10n.hajjUmrahObligationObligationEvidence,
+    'hajjUmrahObligationEvidenceUmrahObligation' =>
+      l10n.hajjUmrahObligationEvidenceUmrahObligation,
+    'hajjUmrahObligationConcludingEvidence' =>
+      l10n.hajjUmrahObligationConcludingEvidence,
+    'safarSunnahsContent' => l10n.safarSunnahsContent,
     'guideGroupPrepare' => l10n.guideGroupPrepare,
     'guideGroupIhram' => l10n.guideGroupIhram,
     'guideGroupRites' => l10n.guideGroupRites,

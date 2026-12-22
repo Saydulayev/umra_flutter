@@ -375,8 +375,7 @@ class SettingsScreen extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                  fontSize: metrics.captionFontSize,
-                  fontWeight: FontWeight.w600,
+                  fontSize: metrics.listFontSize,
                   color: theme.textColor,
                 ),
               ),
@@ -476,6 +475,7 @@ class SettingsScreen extends StatelessWidget {
     LocalizationProvider localizationProvider,
   ) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = context.read<ThemeProvider>().selectedTheme;
     // Захватываем провайдеры из стабильного контекста экрана (внутри showDialog
     // context перекрывается), чтобы перепланировать уведомления при смене языка.
     final notifPrefs = context.read<NotificationPreferencesProvider>();
@@ -495,7 +495,10 @@ class SettingsScreen extends StatelessWidget {
               title: Text(lang.name),
               trailing:
                   localizationProvider.currentLocale.languageCode == lang.code
-                  ? Icon(PlatformIcons.check, color: Colors.green)
+                  ? Icon(
+                      PlatformIcons.check,
+                      color: theme.primaryAccentTextColor,
+                    )
                   : null,
               onTap: () {
                 final code = lang.code;

@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
-import '../../providers/font_provider.dart';
-import '../../providers/theme_provider.dart';
+
 import '../../utils/platform_icons.dart';
-import '../../utils/responsive_metrics.dart';
+import 'reading_text.dart';
 
 /// Карточка «Важно знать» с короткими уточнениями к шагу.
 ///
@@ -17,17 +15,15 @@ class StepNoteWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fontProvider = Provider.of<FontProvider>(context);
-    final theme = Provider.of<ThemeProvider>(context).selectedTheme;
-    final metrics = ResponsiveMetrics.of(context);
+    final style = ReadingStyle.of(context);
+    final theme = style.theme;
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: theme.primaryColor.withValues(alpha: theme.isDark ? 0.14 : 0.08),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.primaryColor.withValues(alpha: 0.25)),
+        borderRadius: BorderRadius.circular(style.metrics.secondaryCardRadius),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,25 +37,21 @@ class StepNoteWidget extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  AppLocalizations.of(context)!.guideNoteTitle,
-                  style: fontProvider.getTextStyle(
-                    fontSize: metrics.bodyFontSize,
-                    fontWeight: FontWeight.bold,
-                    color: theme.primaryAccentTextColor,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    AppLocalizations.of(context)!.guideNoteTitle,
+                    style: style.body.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: theme.primaryAccentTextColor,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            text,
-            style: fontProvider.getTextStyle(
-              fontSize: metrics.bodyFontSize,
-              color: theme.textColor,
-            ),
-          ),
+          const SizedBox(height: 10),
+          ReadingText(text),
         ],
       ),
     );

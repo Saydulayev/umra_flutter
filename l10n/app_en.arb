@@ -555,5 +555,18 @@
   "duaReturnTrans": "There is no deity except Allah alone, Who has no partner. To Him belongs sovereignty and to Him belongs praise, and He has power over all things. We are returning, repenting, worshipping, prostrating and praising our Lord. Allah fulfilled His promise, helped His servant and alone defeated the confederate tribes.",
   "duaGravesTitle": "Greeting at the Cemetery",
   "duaGravesTranslit": "As-salamu 'alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in sha'allahu lalahiqun, as'alullaha lana wa lakumul-'afiyah.",
-  "duaGravesTrans": "Peace be upon you, inhabitants of these dwellings, believers and Muslims. We, if Allah wills, will join you. I ask Allah for well-being for us and for you."
+  "duaGravesTrans": "Peace be upon you, inhabitants of these dwellings, believers and Muslims. We, if Allah wills, will join you. I ask Allah for well-being for us and for you.",
+  "readingTextSize": "Text Size",
+  "nextString": "Next",
+  "previousString": "Previous",
+  "searchNoResults": "No Results",
+  "duaFavorites": "Favorites",
+  "duaFavoriteAdd": "Add to Favorites",
+  "duaFavoriteRemove": "Remove from Favorites",
+  "duaCopied": "Dua copied",
+  "playerPlay": "Play",
+  "playerPause": "Pause",
+  "playerRepeat": "Repeat",
+  "playerSpeed": "Speed",
+  "checklistDone": "Completed"
 }

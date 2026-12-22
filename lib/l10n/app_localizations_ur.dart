@@ -1826,4 +1826,43 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'تم پر سلام ہو، اے ان گھروں کے رہنے والے مومنو اور مسلمانو! اور ہم بھی اگر اللہ نے چاہا تو تم سے ملنے والے ہیں۔ میں اللہ سے اپنے لیے اور تمہارے لیے عافیت مانگتا ہوں۔';
+
+  @override
+  String get readingTextSize => 'متن کا سائز';
+
+  @override
+  String get nextString => 'اگلا';
+
+  @override
+  String get previousString => 'پچھلا';
+
+  @override
+  String get searchNoResults => 'کوئی نتیجہ نہیں ملا';
+
+  @override
+  String get duaFavorites => 'پسندیدہ';
+
+  @override
+  String get duaFavoriteAdd => 'پسندیدہ میں شامل کریں';
+
+  @override
+  String get duaFavoriteRemove => 'پسندیدہ سے ہٹائیں';
+
+  @override
+  String get duaCopied => 'دعا کاپی ہو گئی';
+
+  @override
+  String get playerPlay => 'چلائیں';
+
+  @override
+  String get playerPause => 'روکیں';
+
+  @override
+  String get playerRepeat => 'دہرائیں';
+
+  @override
+  String get playerSpeed => 'رفتار';
+
+  @override
+  String get checklistDone => 'مکمل';
 }

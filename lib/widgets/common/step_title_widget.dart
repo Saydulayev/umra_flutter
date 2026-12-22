@@ -1,29 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../providers/font_provider.dart';
-import '../../providers/theme_provider.dart';
-import '../../utils/responsive_metrics.dart';
 
-/// Виджет для заголовков шагов
+import 'reading_text.dart';
+
+/// Заголовок шага; [StepTitleWidget.section] — заголовок раздела внутри него.
 class StepTitleWidget extends StatelessWidget {
   final String text;
+  final bool isSection;
 
-  const StepTitleWidget({super.key, required this.text});
+  const StepTitleWidget({super.key, required this.text}) : isSection = false;
+
+  const StepTitleWidget.section({super.key, required this.text})
+    : isSection = true;
 
   @override
   Widget build(BuildContext context) {
-    final fontProvider = Provider.of<FontProvider>(context);
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    final theme = themeProvider.selectedTheme;
-    final metrics = ResponsiveMetrics.of(context);
-
-    return Text(
-      text.trim(),
-      style: fontProvider.getTextStyle(
-        fontSize: metrics.stepTitleFontSize,
-        fontWeight: FontWeight.bold,
-        color: theme.textColor,
-      ),
+    final style = ReadingStyle.of(context);
+    return Semantics(
+      header: true,
+      child: Text(text.trim(), style: isSection ? style.section : style.title),
     );
   }
 }

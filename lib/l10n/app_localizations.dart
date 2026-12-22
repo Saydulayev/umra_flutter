@@ -3301,6 +3301,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Peace be upon you, inhabitants of these dwellings, believers and Muslims. We, if Allah wills, will join you. I ask Allah for well-being for us and for you.'**
   String get duaGravesTrans;
+
+  /// No description provided for @readingTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text Size'**
+  String get readingTextSize;
+
+  /// No description provided for @nextString.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextString;
+
+  /// No description provided for @previousString.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousString;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No Results'**
+  String get searchNoResults;
+
+  /// No description provided for @duaFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get duaFavorites;
+
+  /// No description provided for @duaFavoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Favorites'**
+  String get duaFavoriteAdd;
+
+  /// No description provided for @duaFavoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Favorites'**
+  String get duaFavoriteRemove;
+
+  /// No description provided for @duaCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Dua copied'**
+  String get duaCopied;
+
+  /// No description provided for @playerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get playerRepeat;
+
+  /// No description provided for @playerSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get playerSpeed;
+
+  /// No description provided for @checklistDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get checklistDone;
 }
 
 class _AppLocalizationsDelegate

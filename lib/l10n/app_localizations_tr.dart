@@ -470,7 +470,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللهِ ۖ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَنْ يَطَّوَّفَ بِهِمَا ۚ وَمَنْ تَطَوَّعَ خَيْرًا فَإِنَّ اللهَ شَاكِرٌ عَلِيمٌ';
 
   @override
-  String get step6SurahBaqarahVerse => 'Surah Al-Baqarah, verse 158.';
+  String get step6SurahBaqarahVerse =>
+      'Inna Ssofaa wal-Marwata min sha\'aaa\'iril laah, faman hajjal Baita awi\'tamaro falaa junaaha \'alaihi ayyatt´owwafa bihimaa, wa man tat´owwa\'a hoyron fa-inna-LLAha Shakirun ´alim.\n\n«Şüphesiz Safa ile Merve Allah\'ın nişanelerindendir. Kim Kâbe\'yi hacceder veya umre yaparsa, bu ikisini de tavaf etmesinde bir beis yoktur. Kim gönülden iyilik yaparsa, karşılığını görür. Doğrusu Allah şükrün karşılığını verendir ve bilendir.» (Bakara Suresi, 158. ayet)\n\nArdından şunu söyleyin:';
 
   @override
   String get step6SurahBaqarahText =>
@@ -480,11 +481,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get step6WeBeginArabic => 'نَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ';
 
   @override
-  String get step6WeBegin => 'Biz, Allah\'ın başladığı ile başlıyoruz.';
+  String get step6WeBegin => 'Nabdau bima badaa-Llahu bihi';
 
   @override
   String get step6WeBeginText =>
-      'Nabdau bima badaa-Llahu bihi\n\n«Biz, Allah\'ın başladığı ile başlıyoruz.»\n    \nSafa tepesine çıkın, yüzünüzü Kâbe\'ye çevirin ve şu zikri okuyun:\n';
+      '«Biz, Allah\'ın başladığı ile başlıyoruz.»\n    \nSafa tepesine çıkın, yüzünüzü Kâbe\'ye çevirin ve şu zikri okuyun:';
 
   @override
   String get step6RemembranceArabic =>
@@ -1865,4 +1866,43 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get duaGravesTrans =>
       'Selam size, ey bu diyarın mümin ve Müslüman sakinleri. İnşallah biz de size katılacağız. Allah\'tan bizim için ve sizin için afiyet dilerim.';
+
+  @override
+  String get readingTextSize => 'Metin boyutu';
+
+  @override
+  String get nextString => 'Sonraki';
+
+  @override
+  String get previousString => 'Önceki';
+
+  @override
+  String get searchNoResults => 'Sonuç bulunamadı';
+
+  @override
+  String get duaFavorites => 'Favoriler';
+
+  @override
+  String get duaFavoriteAdd => 'Favorilere ekle';
+
+  @override
+  String get duaFavoriteRemove => 'Favorilerden çıkar';
+
+  @override
+  String get duaCopied => 'Dua kopyalandı';
+
+  @override
+  String get playerPlay => 'Oynat';
+
+  @override
+  String get playerPause => 'Duraklat';
+
+  @override
+  String get playerRepeat => 'Tekrarla';
+
+  @override
+  String get playerSpeed => 'Hız';
+
+  @override
+  String get checklistDone => 'Tamamlandı';
 }

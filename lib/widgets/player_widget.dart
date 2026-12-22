@@ -255,145 +255,107 @@ class _PlayerWidgetState extends State<PlayerWidget> {
     final theme = themeProvider.selectedTheme;
     final metrics = ResponsiveMetrics.of(context);
 
-    if (_isLoading) {
-      return const Padding(
-        padding: EdgeInsets.all(16.0),
-        child: CircularProgressIndicator(),
-      );
-    }
+    final l10n = AppLocalizations.of(context)!;
+    final playSize = metrics.isTablet ? 56.0 : 48.0;
+    final iconColor = theme.textColor.withValues(alpha: 0.65);
 
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildControlButton(
-                context,
-                icon: PlatformIcons.repeat,
-                isActive: _isRepeating,
-                color: Colors.red,
-                onTap: _toggleRepeat,
-                theme: theme,
-                size: metrics.playerControlSize,
+    return Row(
+      children: [
+        // Кнопка на месте и во время загрузки: вёрстка не прыгает.
+        Tooltip(
+          message: _isPlaying ? l10n.playerPause : l10n.playerPlay,
+          child: Material(
+            color: theme.primaryColor,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: _audioReady ? _togglePlayPause : null,
+              child: SizedBox.square(
+                dimension: playSize,
+                child: _isLoading
+                    ? Padding(
+                        padding: EdgeInsets.all(playSize * 0.3),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: theme.onPrimaryColor,
+                        ),
+                      )
+                    : Icon(
+                        _isPlaying
+                            ? PlatformIcons.pause
+                            : PlatformIcons.playArrow,
+                        color: theme.onPrimaryColor,
+                        size: playSize * 0.46,
+                      ),
               ),
-              SizedBox(width: metrics.playerControlGap),
-              _buildControlButton(
-                context,
-                icon: _isPlaying
-                    ? PlatformIcons.pause
-                    : PlatformIcons.playArrow,
-                isActive: _isPlaying,
-                color: Colors.green,
-                onTap: _togglePlayPause,
-                theme: theme,
-                size: metrics.playerControlSize,
-              ),
-              SizedBox(width: metrics.playerControlGap),
-              _buildRateButton(
-                context,
-                rate: _playbackRate,
-                onTap: _cyclePlaybackRate,
-                theme: theme,
-                size: metrics.playerControlSize,
-              ),
-            ],
+            ),
           ),
-          const SizedBox(height: 16),
-          Slider(
-            value: _clampPosition(
-              _dragValue ?? _position.inMilliseconds.toDouble(),
-              _duration.inMilliseconds.toDouble(),
+        ),
+        Expanded(
+          child: SliderTheme(
+            data: SliderThemeData(
+              trackHeight: 4,
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 18),
+              activeTrackColor: theme.primaryColor,
+              inactiveTrackColor: theme.primaryColor.withValues(alpha: 0.20),
+              disabledActiveTrackColor: theme.borderColor,
+              disabledInactiveTrackColor: theme.borderColor,
+              disabledThumbColor: theme.secondaryTextColor,
+              thumbColor: theme.primaryColor,
+              overlayColor: theme.primaryColor.withValues(alpha: 0.12),
             ),
-            min: 0,
-            max: _duration.inMilliseconds > 0
-                ? _duration.inMilliseconds.toDouble()
-                : 1.0,
-            // Если загрузка аудио упала, _audioPlayer не инициализирован —
-            // слайдер отключаем (onChanged: null), иначе LateInitializationError.
-            onChanged: _audioReady
-                ? (value) => setState(() => _dragValue = value)
-                : null,
-            onChangeEnd: _audioReady ? _seekTo : null,
-            activeColor: theme.primaryColor,
-            inactiveColor: theme.primaryColor.withValues(alpha: 0.3),
+            child: Slider(
+              value: _clampPosition(
+                _dragValue ?? _position.inMilliseconds.toDouble(),
+                _duration.inMilliseconds.toDouble(),
+              ),
+              min: 0,
+              max: _duration.inMilliseconds > 0
+                  ? _duration.inMilliseconds.toDouble()
+                  : 1.0,
+              semanticFormatterCallback: (value) =>
+                  _clock(Duration(milliseconds: value.toInt())),
+              // Если загрузка аудио упала, _audioPlayer не инициализирован —
+              // слайдер отключаем (onChanged: null), иначе
+              // LateInitializationError.
+              onChanged: _audioReady
+                  ? (value) => setState(() => _dragValue = value)
+                  : null,
+              onChangeEnd: _audioReady ? _seekTo : null,
+            ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildControlButton(
-    BuildContext context, {
-    required IconData icon,
-    required bool isActive,
-    required Color color,
-    required VoidCallback onTap,
-    required theme,
-    required double size,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: theme.lightBackgroundColor,
-          boxShadow: [
-            BoxShadow(
-              color: theme.cardShadowColor,
-              blurRadius: 16,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
-        child: Icon(
-          icon,
-          color: isActive ? theme.primaryColor : theme.textColor,
-          size: size * 0.38,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildRateButton(
-    BuildContext context, {
-    required double rate,
-    required VoidCallback onTap,
-    required theme,
-    required double size,
-  }) {
-    final isActive = rate > 1.0;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: theme.lightBackgroundColor,
-          boxShadow: [
-            BoxShadow(
-              color: theme.cardShadowColor,
-              blurRadius: 16,
-              offset: const Offset(0, 8),
-            ),
-          ],
-        ),
-        child: Center(
-          child: Text(
-            '${rate}x',
+        IconButton(
+          tooltip: l10n.playerSpeed,
+          onPressed: _audioReady ? _cyclePlaybackRate : null,
+          icon: Text(
+            '${_playbackRate == _playbackRate.roundToDouble() ? _playbackRate.toInt() : _playbackRate}×',
+            textDirection: TextDirection.ltr,
             textScaler: TextScaler.noScaling,
             style: TextStyle(
-              color: isActive ? theme.primaryColor : theme.textColor,
-              fontSize: size * 0.23,
-              fontWeight: FontWeight.bold,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: _playbackRate > 1.0
+                  ? theme.primaryAccentTextColor
+                  : iconColor,
             ),
           ),
         ),
-      ),
+        IconButton(
+          tooltip: l10n.playerRepeat,
+          isSelected: _isRepeating,
+          onPressed: _audioReady ? _toggleRepeat : null,
+          icon: Icon(
+            PlatformIcons.repeat,
+            size: 20,
+            color: _isRepeating ? theme.primaryAccentTextColor : iconColor,
+          ),
+        ),
+      ],
     );
   }
+
+  static String _clock(Duration d) =>
+      '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 }
