@@ -25,3 +25,22 @@ const Set<int> _urduOnlyLetters = {
 };
 
 bool containsUrduLetters(String s) => s.runes.any(_urduOnlyLetters.contains);
+
+final RegExp _arabicLetter = RegExp('[\u0621-\u064A]');
+final RegExp _arabicVowelMark = RegExp('[\u064B-\u0652\u0670]');
+
+/// Строка — самостоятельное дуа или аят, а не арабская проза.
+///
+/// Дуа в текстах приложения огласованы почти полностью (от 0,7 знака на
+/// букву), а в прозе огласовок почти нет. Хадисы внутри прозы тоже
+/// огласованы, но стоят в «ёлочках» после слов передатчика.
+bool isStandaloneArabicDua(String s) {
+  final trimmed = s.trim();
+  if (trimmed.length < 40 || trimmed.contains('«')) return false;
+  if (!_arabicLetter.hasMatch(trimmed[0]) || containsUrduLetters(trimmed)) {
+    return false;
+  }
+  final letters = _arabicLetter.allMatches(trimmed).length;
+  final marks = _arabicVowelMark.allMatches(trimmed).length;
+  return marks >= letters * 0.6;
+}

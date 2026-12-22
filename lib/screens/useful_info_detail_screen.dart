@@ -8,20 +8,9 @@ import '../models/useful_info_model.dart';
 import '../widgets/app_card.dart';
 import '../widgets/arabic_text_widget.dart';
 import '../utils/responsive_metrics.dart';
+import '../utils/guide_texts.dart';
 import '../utils/script_detection.dart';
 import '../theme/app_type.dart';
-
-bool _isLongArabicLine(String s) {
-  final trimmed = s.trim();
-  if (trimmed.length < 40) return false;
-  final first = trimmed.runes.firstOrNull;
-  if (first == null) return false;
-  final isArabicScript =
-      (first >= 0x0600 && first <= 0x06FF) ||
-      (first >= 0x0750 && first <= 0x077F);
-  // Проза на урду тоже в диапазоне U+0600 — это не дуа.
-  return isArabicScript && !containsUrduLetters(trimmed);
-}
 
 // Парсинг контента: блоки, разделённые \n\n; строки вида "1) ..." — заголовок
 List<({bool isHeading, String text})> _parseFormattedContent(String content) {
@@ -59,7 +48,7 @@ Widget _buildBodyBlock(String text, Color textColor, BuildContext context) {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       for (int i = 0; i < lines.length; i++) ...[
-        if (_isLongArabicLine(lines[i]))
+        if (isStandaloneArabicDua(lines[i]))
           _buildArabicCard(lines[i], context)
         else
           Text(
@@ -70,7 +59,7 @@ Widget _buildBodyBlock(String text, Color textColor, BuildContext context) {
               height: 1.6,
             ),
           ),
-        if (i < lines.length - 1 && !_isLongArabicLine(lines[i]))
+        if (i < lines.length - 1 && !isStandaloneArabicDua(lines[i]))
           const SizedBox(height: 6),
       ],
     ],
@@ -292,20 +281,6 @@ class SubChapterDetailScreen extends StatelessWidget {
 
   String _getSubChapterTitle(String key, AppLocalizations l10n) {
     switch (key) {
-      case 'guideHajjTypesTitle':
-        return l10n.guideHajjTypesTitle;
-      case 'guideMiqatsTitle':
-        return l10n.guideMiqatsTitle;
-      case 'guideIhramTitle':
-        return l10n.guideIhramTitle;
-      case 'guideWomenTitle':
-        return l10n.guideWomenTitle;
-      case 'guideWhatIfTitle':
-        return l10n.guideWhatIfTitle;
-      case 'guideMistakesTitle':
-        return l10n.guideMistakesTitle;
-      case 'guideMadinahTitle':
-        return l10n.guideMadinahTitle;
       case 'safarSunnahsTitle':
         return l10n.safarSunnahsTitle;
       case 'sincerity':
@@ -337,31 +312,12 @@ class SubChapterDetailScreen extends StatelessWidget {
       case 'conclusion':
         return l10n.conclusion;
       default:
-        return key;
+        return guideText(key, l10n) ?? key;
     }
   }
 
-  // Тире в начале — чтобы на арабском строка не распознавалась как дуа и не
-  // попадала в рамку (см. _isLongArabicLine).
-  String _withSource(String text, AppLocalizations l10n) =>
-      '$text\n\n— ${l10n.guideSourceNote}';
-
   String _getSubChapterContent(String key, AppLocalizations l10n) {
     switch (key) {
-      case 'guideHajjTypesText':
-        return _withSource(l10n.guideHajjTypesText, l10n);
-      case 'guideMiqatsText':
-        return _withSource(l10n.guideMiqatsText, l10n);
-      case 'guideIhramText':
-        return _withSource(l10n.guideIhramText, l10n);
-      case 'guideWomenText':
-        return _withSource(l10n.guideWomenText, l10n);
-      case 'guideWhatIfText':
-        return _withSource(l10n.guideWhatIfText, l10n);
-      case 'guideMistakesText':
-        return _withSource(l10n.guideMistakesText, l10n);
-      case 'guideMadinahText':
-        return _withSource(l10n.guideMadinahText, l10n);
       case 'etiquetteMannersText1':
         return l10n.etiquetteMannersText1;
       case 'etiquetteMannersText2':
@@ -393,7 +349,7 @@ class SubChapterDetailScreen extends StatelessWidget {
       case 'safarSunnahsContent':
         return l10n.safarSunnahsContent;
       default:
-        return key;
+        return guideText(key, l10n) ?? key;
     }
   }
 

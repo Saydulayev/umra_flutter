@@ -472,6 +472,8 @@ class _StepDetailScreenState extends State<StepDetailScreen> {
           ),
         ),
         const SizedBox(height: AppDimensions.paddingLarge),
+        StepNoteWidget(text: l10n.guideNoteSai),
+        const SizedBox(height: AppDimensions.paddingLarge),
         StepArabicSection(
           arabicText: l10n.step6SurahBaqarahArabic,
           audioFileName: '8',

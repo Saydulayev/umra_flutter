@@ -317,7 +317,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lors de l\'entrée en état d\'Ihram, dites:';
 
   @override
-  String get step1FirstArabic => 'لَبَّيْكَ اللَّهُمَّ بِعُمْرَةَ';
+  String get step1FirstArabic => 'لَبَّيْكَ اللَّهُمَّ بِعُمْرَةٍ';
 
   @override
   String get step1TurnToQiblah =>
@@ -345,7 +345,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1EnteringSacredMosqueDuaArabic =>
-      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ،اَللَّهُمَّ افْتَحْ لِي اَبْوَابَ رَحْمَتِكَ';
+      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ،اَللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ';
 
   @override
   String get step1EnteringSacredMosqueDua =>
@@ -357,7 +357,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1ConditioningHajj =>
-      '\n    \nCondition pour le Hajj ou l\'\'Umrah.\n';
+      '\n    \nCondition pour le Hajj ou l\'Umrah.\n';
 
   @override
   String get step1ConditioningHajjText =>
@@ -365,7 +365,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1IhramText1 =>
-      '«Allahumma mahilli haythu habastani»\n    \n«Ô Allah, mon lieu de sortie de l\'Ihram est là où Tu m\'as retenu».\n    \nCe hadith est unanimement rapporté. Voir également «Sahih Abi Dawud» (1776).\n    \nAinsi, si le pèlerin agit ainsi et que quelque chose le retient ou s\'il tombe malade, il lui est permis de sortir de l\'état d\'Ihram pour le Hajj ou l\'\'Umrah, et il n\'aura pas besoin de sacrifier un animal en expiation ni de refaire le Hajj, sauf si c\'était son premier Hajj obligatoire, qu\'il devra alors accomplir de nouveau.';
+      '«Allahumma mahilli haythu habastani»\n    \n«Ô Allah, mon lieu de sortie de l\'Ihram est là où Tu m\'as retenu».\n    \nCe hadith est unanimement rapporté. Voir également «Sahih Abi Dawud» (1776).\n    \nAinsi, si le pèlerin agit ainsi et que quelque chose le retient ou s\'il tombe malade, il lui est permis de sortir de l\'état d\'Ihram pour le Hajj ou l\'Umrah, et il n\'aura pas besoin de sacrifier un animal en expiation ni de refaire le Hajj, sauf si c\'était son premier Hajj obligatoire, qu\'il devra alors accomplir de nouveau.';
 
   @override
   String get step1UmrahForParents => '\n\nOmra pour les parents\n';
@@ -404,7 +404,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1UmrahForParentsExplanation =>
-      'Si vous voulez accomplir l\'omra pour vos parents ou une autre personne, au lieu de la talbiyah habituelle, récitez l\'une des formules données, en ajoutant après les mots «abi» (père), «ummi» (mère) ou simplement après le mot «\'an» le nom de la personne pour qui l\'omra est accomplie. Après avoir prononcé l\'intention et la talbiyah avec la mention du nom, toutes les autres actions, supplications (dua) et rappel d\'Allah (dhikr) sont accomplies comme d\'habitude, comme si vous faisiez l\'omra pour vous-même. La seule différence est l\'intention.';
+      'Si vous voulez accomplir l\'omra pour vos parents ou une autre personne, au lieu de la talbiyah habituelle, récitez l\'une des formules données, en ajoutant après les mots «abi» (père), «ummi» (mère) ou simplement après le mot «\'an» le nom de la personne pour qui l\'omra est accomplie. L\'intention se formule dans le cœur, et la talbiyah avec le nom se dit à voix haute. Ensuite, toutes les autres actions, supplications (dua) et rappel d\'Allah (dhikr) sont accomplies comme d\'habitude, comme si vous faisiez l\'omra pour vous-même. La seule différence est l\'intention.';
 
   @override
   String get step2KaabaText1 => '\nLa Tawaf (Sept tours autour de la Kaaba).\n';
@@ -415,7 +415,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step2KaabaText3 =>
-      'Commencez sept tours autour de la Kaaba (tawaf) à partir de la Pierre Noire.\nLe trajet de la Pierre Noire à la Pierre Noire compte pour un tour. En débutant un nouveau tour, pointez la Pierre Noire de la main droite et récitez le takbir. Durant les trois premiers tours, les hommes doivent marcher d\'un pas rapide (ramal) — de la Pierre Noire à l\'angle yéménite. Entre l\'angle yéménite et la Pierre Noire, marchez à un pas normal et calme. Les quatre tours restants se font entièrement à un pas normal. Si possible, touchez l\'angle yéménite pendant chaque tour. Chaque fois que vous passez entre l\'angle yéménite et la Pierre Noire, dites :';
+      'Commencez sept tours autour de la Kaaba (tawaf) à partir de la Pierre Noire.\nLe trajet de la Pierre Noire à la Pierre Noire compte pour un tour. En débutant un nouveau tour, pointez la Pierre Noire de la main droite et récitez le takbir. Durant les trois premiers tours, les hommes marchent d\'un pas rapide (ramal), s\'il n\'y a pas foule — de la Pierre Noire à la Pierre Noire (Muslim, 1262). Les quatre tours restants se font entièrement à un pas normal. Si possible, touchez l\'angle yéménite pendant chaque tour. Chaque fois que vous passez entre l\'angle yéménite et la Pierre Noire, dites :';
 
   @override
   String get step2KaabaText4 =>
@@ -437,7 +437,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step3ArabicText =>
-      'وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّ';
+      'وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى';
 
   @override
   String get step3PlaceOfStanding =>
@@ -493,7 +493,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step6RemembranceArabic =>
-      'اَلله أَكْبَرُ الله أَكْبَرُ الله اَكْبَرُ، لٰا إِلَهَ إِلَّا اللهُ وَحْدَهُ لٰا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، يُحْيِي وَ يُمِيتُ ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.';
+      'اَلله أَكْبَرُ الله أَكْبَرُ الله أَكْبَرُ، لٰا إِلَهَ إِلَّا اللهُ وَحْدَهُ لٰا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، يُحْيِي وَ يُمِيتُ ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.';
 
   @override
   String get step6RemembranceTitle =>
@@ -544,7 +544,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step7MenShortenHair =>
-      'Ensuite, l\'homme égalise la longueur de ses cheveux ou rase sa tête, tandis que la femme coupe une mèche de la taille d\'un tiers de doigt.\n\nRemarque:\nPour ceux venus pour le Hajj, il est préférable de couper les cheveux s\'ils n\'ont pas le temps de repousser entre la \'Umra et le Hajj, car le rasage de la tête se fait pendant le Hajj.\nPour ceux qui viennent uniquement pour la \'Umra (sans Hajj), il est préférable de se raser la tête.\n    \nSortie complète de l\'état d\'Ihram.\nÀ ce stade, la \'Umra est terminée. L\'homme enlève le vêtement Ihram. Les restrictions imposées en état d\'Ihram sont levées.';
+      'Ensuite, l\'homme égalise la longueur de ses cheveux ou rase sa tête, tandis que la femme raccourcit ses cheveux d\'environ un bout de doigt.\n\nRemarque:\nPour ceux venus pour le Hajj, il est préférable de couper les cheveux s\'ils n\'ont pas le temps de repousser entre la \'Umra et le Hajj, car le rasage de la tête se fait pendant le Hajj.\nPour ceux qui viennent uniquement pour la \'Umra (sans Hajj), il est préférable de se raser la tête.\n    \nSortie complète de l\'état d\'Ihram.\nÀ ce stade, la \'Umra est terminée. L\'homme enlève le vêtement Ihram. Les restrictions imposées en état d\'Ihram sont levées.';
 
   @override
   String get step7DuaAtEnd =>
@@ -962,7 +962,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hajj_step3_shaving_text =>
-      'Après le sacrifice, l\'homme se rase la tête (ce qui est préférable) ou raccourcit uniformément ses cheveux (ce qui est moins préférable), tandis que la femme coupe une mèche de cheveux d\'une longueur équivalente au tiers d\'un doigt.';
+      'Après le sacrifice, l\'homme se rase la tête (ce qui est préférable) ou raccourcit uniformément ses cheveux (ce qui est moins préférable), tandis que la femme raccourcit ses cheveux d\'environ un bout de doigt.';
 
   @override
   String get hajj_step3_tawaf_title => 'Tawaf principal de la Kaaba';
@@ -977,7 +977,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hajj_step3_attention_text =>
-      'Le pèlerin qui n\'a pas pu accomplir le Tawaf principal de la Kaaba avant l\'arrivée du soir du 10 Dhou al-Hidjdja doit de nouveau entrer dans l\'état d\'Ihram dans lequel il se trouvait avant le jet des cailloux : il doit retirer ses vêtements ordinaires, revêtir les vêtements de l\'Ihram et demeurer en état d\'Ihram jusqu\'à ce qu\'il accomplisse le Tawaf principal de la Kaaba. Le Prophète ﷺ a dit :\n\n« Si le soir vous atteint avant que vous n\'ayez accompli le Tawaf de cette Maison, alors vous retournez au même état d\'Ihram dans lequel vous étiez avant le jet des cailloux, jusqu\'à ce que vous accomplissiez le Tawaf de la Kaaba. » [Abou Dawoud. Sounan. n° 1999 ; Ibn Khouzayma. Sahih. n° 2958 ; al-Hakim. Moustadrak. n° 1800 ; al-Bayhaqi. As-Sounan al-Koubra. n° 9601].';
+      'Un hadith demande au pèlerin qui n\'a pas pu accomplir le Tawaf principal de la Kaaba avant le soir du 10 Dhou al-Hidjdja de revenir à l\'état d\'Ihram jusqu\'à ce qu\'il l\'accomplisse. Certains savants suivent ce hadith et jugent ce retour obligatoire. La plupart des savants ne l\'exigent pas, et certains d\'entre eux jugent le hadith faible. Son texte :\n\n« Si le soir vous atteint avant que vous n\'ayez accompli le Tawaf de cette Maison, alors vous retournez au même état d\'Ihram dans lequel vous étiez avant le jet des cailloux, jusqu\'à ce que vous accomplissiez le Tawaf de la Kaaba. » [Abou Dawoud. Sounan. n° 1999 ; Ibn Khouzayma. Sahih. n° 2958 ; al-Hakim. Moustadrak. n° 1800 ; al-Bayhaqi. As-Sounan al-Koubra. n° 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1025,7 +1025,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get safarSunnahsContent =>
-      'Quelques Sunnahs liées au départ en voyage :\n\n1) Invoquer Allah avant de partir en voyage\nIl est rapporté d\'après Ibn \'Umar (qu\'Allah soit satisfait de lui et de son père) que lorsque le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) montait sur sa monture pour partir en voyage, il prononçait trois fois : « Allah est le Plus Grand, Allahu Akbar », puis disait : « Gloire à Celui qui a assujetti cela pour nous, alors que nous n\'en aurions pas été capables par nous-mêmes. Et certes, c\'est vers notre Seigneur que nous retournerons. Ô Allah, nous Te demandons dans ce voyage la piété et la crainte d\'Allah, ainsi que des œuvres qui Te satisfont. Ô Allah, facilite-nous ce voyage et abrège-en la distance pour nous. Ô Allah, Tu es le Compagnon durant ce voyage et le Protecteur de la famille. Ô Allah, je cherche refuge auprès de Toi contre les difficultés du voyage, contre la tristesse causée par ce que l\'on peut voir, et contre tout mal qui peut toucher les biens et la famille ! »\nسُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ\n\nSubhana-llazi sakhkhara lana haza, wa ma kunna lahu muqrinin, wa inna ila Rabbina la-munqalibun!\nاللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنْ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلِبِ فِي الْمَالِ وَالْأَهْلِ\n\nAllahumma, inna nas\'aluka fi safarina hazal-birra, wat-taqwa, wa minal-\'amali ma tarda! Allahumma, hawwin \'alayna safarana haza, watwi \'anna bu\'dahu! Allahumma, Antas-sahibu fis-safari wal-khalifatu fil-ahli, Allahumma, inni a\'uzu bika min wa\'tha\'is-safari, wa kaabatil-manzari, wa su\'il-munqalabi fil-mali wal-ahli!\nAu retour, il répétait ces paroles et ajoutait :\nآيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ\n\nAyibuna, taibuna, \'abiduna li-Rabbina hamidun\n« Nous revenons, nous nous repentons, nous adorons et nous louons notre Seigneur ». (Sahih Muslim, 1342)\n\nIl est rapporté que \'Ali ibn Rabi\'a a dit : « J\'ai vu un jour qu\'on amena à \'Ali ibn Abi Talib une monture afin qu\'il la monte. Quand il posa son pied dans l\'étrier, il dit :\nبِسْمِ اللَّهِ\n\n« Au nom d\'Allah » (Bismi-LLAH), et lorsqu\'il se redressa en selle, il dit :\nسُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ\n« Gloire à Celui qui a assujetti cela pour nous, alors que nous n\'en aurions pas été capables, et certes, c\'est vers notre Seigneur que nous retournerons. » Ensuite, il dit trois fois : « Louange à Allah » (الْحَمْدُ لِلَّهِ) et « Allah est le Plus Grand » (الله أكبر), puis dit :\n« Gloire à Toi ! Certes, je me suis fait du tort à moi-même, alors pardonne-moi, car nul ne pardonne les péchés en dehors de Toi ! »\nسُبْحَانَكَ إِنِّي قَدْ ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ\n\nSubhana-ka! Inni zalamtu nafsi, faghfir li, fa-innahu la yaghfiru adh-dhunuba illa Ant!\nPuis il se mit à rire. On lui demanda : « Ô Commandeur des croyants, pourquoi ris-tu ? » Il répondit : « J\'ai vu le Prophète (qu\'Allah le bénisse et lui accorde la paix) faire exactement ce que je viens de faire, puis il a ri. Je lui ai donc demandé : “Ô Messager d\'Allah, pourquoi ris-tu ?” Il dit : “Certes, ton Seigneur aime quand Son serviteur dit :\nرَبِّ اغْفِرْ لِي ذُنُوبِي إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ غَيْرُك\n\n‘Mon Seigneur, pardonne-moi mes péchés, car nul ne pardonne les péchés en dehors de Toi !’\nRabbi ighfir li dhunubi, innahu la yaghfiru adh-dhunuba ghayruk!\n- et Il dit : ‘Il sait que nul ne pardonne les péchés en dehors de Moi’.” » (Sunan at-Tirmidhi, 3446 ; déclaré sahih par Shaykh al-Albani)\n\n2) Partir en voyage le jeudi ; voyager la nuit\nIl est rapporté de Ka\'b ibn Malik (qu\'Allah soit satisfait de lui) que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) partit pour Tabuk un jeudi et qu\'il aimait généralement partir en voyage le jeudi ». (Sahih al-Bukhari, 2949)\nIl est rapporté d\'Anas que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Vous devriez voyager la nuit, car la terre est comme raccourcie pendant la nuit. » (Sahih al-Jami\', 4064)\n\n3) Rechercher des compagnons de voyage et désigner l\'un d\'eux comme responsable\nIl est rapporté d\'Ibn \'Umar que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Si les gens savaient ce que je sais au sujet du voyage en solitaire, aucun cavalier ne partirait seul la nuit. » (Al-Bukhari, 2998)\nIl est rapporté d\'Abu Sa\'id et d\'Abu Hurayrah que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Si trois personnes partent en voyage, qu\'elles désignent l\'une d\'elles comme responsable. » (Sahih al-Jami\', 500)\n\n4) Exalter Allah en montant et Le glorifier en descendant dans les vallées et les gorges\nIl est rapporté que Jabir ibn \'Abdullah (qu\'Allah soit satisfait d\'eux deux) a dit : « Quand nous montions, nous disions : ‘Allah est le Plus Grand’, et quand nous descendions, nous disions : ‘Gloire à Allah’. » (Sahih al-Bukhari, 2993)\n\n5) Regrouper et raccourcir les prières\nIl est rapporté d\'Anas (qu\'Allah soit satisfait de lui) : « Le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) regroupait les prières du Maghrib et du \'Isha lorsqu\'il était en voyage. » (Sahih al-Bukhari, 1108)\nIl est aussi rapporté d\'Anas (qu\'Allah soit satisfait de lui) : « Nous sommes partis avec le Prophète (qu\'Allah le bénisse et lui accorde la paix) de Médine vers La Mecque, et il priait deux rak\'ah jusqu\'à ce que nous revenions à Médine. » (Sahih al-Bukhari, 1081)\n\n6) Délaisser les prières surérogatoires, sauf le Witr, le Duha et 2 rak\'ah avant le Fajr\nAbu Qatadah a rapporté que « le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage deux rak\'ah avant la prière obligatoire du Fajr ». (Muslim, 680)\nUmm Hani a également rapporté que « le jour de la conquête de La Mecque, le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplit 8 rak\'ah de prière Duha ». À ce moment-là, il était voyageur. (Al-Bukhari, 357 ; Muslim, 336)\nIbn \'Umar a aussi rapporté que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage la prière du Witr assis sur sa monture ». (Al-Bukhari, 1000)\n\n7) Accomplir les prières surérogatoires assis sur une monture ou un moyen de transport\nIbn \'Umar a rapporté que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage la prière du Witr assis sur sa monture ». (Al-Bukhari, 1000)\n\n8) Multiplier les invocations à Allah durant le voyage\nLe Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Trois invocations sont exaucées : l\'invocation de l\'opprimé, l\'invocation du voyageur et l\'invocation d\'un parent contre son enfant. » (Al-Bukhari, 481)\n\n9) Enlever du chemin ce qui nuit aux voyageurs\nIl est rapporté d\'Abu Hurayrah (qu\'Allah soit satisfait de lui) que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « La foi comporte plus de soixante-dix (ou soixante) branches. La meilleure est la parole : ‘Il n\'y a de divinité digne d\'adoration qu\'Allah’, et la moindre est d\'enlever du chemin ce qui nuit aux gens. La pudeur (haya\') est aussi une branche de la foi. » (Mukhtasar Sahih Muslim, 31)\n\n10) Invocation lors d\'un arrêt en un lieu\nIl est rapporté que Khawlah bint Hakim a dit : « J\'ai entendu le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) dire : ‘Si une personne s\'arrête dans un endroit et dit :\n‘Je cherche protection dans les paroles parfaites d\'Allah contre le mal de ce qu\'Il a créé !’\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ\nA\'uzu bikalimati-LLahi-t-tammati min sharri ma khalaq! - rien ne lui nuira jusqu\'à ce qu\'elle quitte cet endroit.’ » (Muslim, 2708)\n\n11) Revenir rapidement après avoir atteint l\'objectif du voyage\nIl est rapporté d\'Abu Hurayrah que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Le voyage fait partie de la peine : il prive l\'un de vous du plein confort dans sa nourriture, sa boisson et son sommeil. Lorsque l\'un de vous a accompli le but de son voyage, qu\'il se hâte de retourner auprès de sa famille. » (Al-Bukhari, 1804 ; Muslim, 1927)\n\n12) Revenir auprès de sa famille de jour\nIl est rapporté qu\'Anas a dit : « Le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) ne rentrait pas auprès de sa famille la nuit ; il rentrait habituellement le matin ou le soir. » (Al-Bukhari, 1800 ; Muslim, 1928)\n\n13) Accomplir 2 rak\'ah après le retour du voyage\nIl est rapporté que Ka\'b ibn Malik (qu\'Allah soit satisfait de lui) a dit : « Lorsque le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) revenait (à Médine) d\'un voyage, il se rendait d\'abord à la mosquée et y accomplissait deux rak\'ah, puis il restait assis un moment avec les gens ». (Sahih al-Bukhari, 4418)\n';
+      'Quelques Sunnahs liées au départ en voyage :\n\n1) Invoquer Allah avant de partir en voyage\nIl est rapporté d\'après Ibn \'Umar (qu\'Allah soit satisfait de lui et de son père) que lorsque le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) montait sur sa monture pour partir en voyage, il prononçait trois fois : « Allah est le Plus Grand, Allahu Akbar », puis disait : « Gloire à Celui qui a assujetti cela pour nous, alors que nous n\'en aurions pas été capables par nous-mêmes. Et certes, c\'est vers notre Seigneur que nous retournerons. Ô Allah, nous Te demandons dans ce voyage la piété et la crainte d\'Allah, ainsi que des œuvres qui Te satisfont. Ô Allah, facilite-nous ce voyage et abrège-en la distance pour nous. Ô Allah, Tu es le Compagnon durant ce voyage et le Protecteur de la famille. Ô Allah, je cherche refuge auprès de Toi contre les difficultés du voyage, contre la tristesse causée par ce que l\'on peut voir, et contre tout mal qui peut toucher les biens et la famille ! »\nسُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ\n\nSubhana-llazi sakhkhara lana haza, wa ma kunna lahu muqrinin, wa inna ila Rabbina la-munqalibun!\nاللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنْ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلِبِ فِي الْمَالِ وَالْأَهْلِ\n\nAllahumma, inna nas\'aluka fi safarina hazal-birra, wat-taqwa, wa minal-\'amali ma tarda! Allahumma, hawwin \'alayna safarana haza, watwi \'anna bu\'dahu! Allahumma, Antas-sahibu fis-safari wal-khalifatu fil-ahli, Allahumma, inni a\'uzu bika min wa\'tha\'is-safari, wa kaabatil-manzari, wa su\'il-munqalabi fil-mali wal-ahli!\nAu retour, il répétait ces paroles et ajoutait :\nآيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ\n\nAyibuna, taibuna, \'abiduna li-Rabbina hamidun\n« Nous revenons, nous nous repentons, nous adorons et nous louons notre Seigneur ». (Sahih Muslim, 1342)\n\nIl est rapporté que \'Ali ibn Rabi\'a a dit : « J\'ai vu un jour qu\'on amena à \'Ali ibn Abi Talib une monture afin qu\'il la monte. Quand il posa son pied dans l\'étrier, il dit :\nبِسْمِ اللَّهِ\n\n« Au nom d\'Allah » (Bismi-LLAH), et lorsqu\'il se redressa en selle, il dit :\nسُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ\n« Gloire à Celui qui a assujetti cela pour nous, alors que nous n\'en aurions pas été capables, et certes, c\'est vers notre Seigneur que nous retournerons. » Ensuite, il dit trois fois : « Louange à Allah » (الْحَمْدُ لِلَّهِ) et « Allah est le Plus Grand » (الله أكبر), puis dit :\n« Gloire à Toi ! Certes, je me suis fait du tort à moi-même, alors pardonne-moi, car nul ne pardonne les péchés en dehors de Toi ! »\nسُبْحَانَكَ إِنِّي قَدْ ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ\n\nSubhana-ka! Inni zalamtu nafsi, faghfir li, fa-innahu la yaghfiru adh-dhunuba illa Ant!\nPuis il se mit à rire. On lui demanda : « Ô Commandeur des croyants, pourquoi ris-tu ? » Il répondit : « J\'ai vu le Prophète (qu\'Allah le bénisse et lui accorde la paix) faire exactement ce que je viens de faire, puis il a ri. Je lui ai donc demandé : “Ô Messager d\'Allah, pourquoi ris-tu ?” Il dit : “Certes, ton Seigneur aime quand Son serviteur dit :\nرَبِّ اغْفِرْ لِي ذُنُوبِي إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ غَيْرُك\n\n‘Mon Seigneur, pardonne-moi mes péchés, car nul ne pardonne les péchés en dehors de Toi !’\nRabbi ighfir li dhunubi, innahu la yaghfiru adh-dhunuba ghayruk!\n- et Il dit : ‘Il sait que nul ne pardonne les péchés en dehors de Moi’.” » (Sunan at-Tirmidhi, 3446 ; Abu Dawud, 2602 ; déclaré sahih par Shaykh al-Albani)\n\n2) Partir en voyage le jeudi ; voyager la nuit\nIl est rapporté de Ka\'b ibn Malik (qu\'Allah soit satisfait de lui) que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) partit pour Tabuk un jeudi et qu\'il aimait généralement partir en voyage le jeudi ». (Sahih al-Bukhari, 2950)\nIl est rapporté d\'Anas que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Vous devriez voyager la nuit, car la terre est comme raccourcie pendant la nuit. » (Sahih al-Jami\', 4064)\n\n3) Rechercher des compagnons de voyage et désigner l\'un d\'eux comme responsable\nIl est rapporté d\'Ibn \'Umar que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Si les gens savaient ce que je sais au sujet du voyage en solitaire, aucun cavalier ne partirait seul la nuit. » (Al-Bukhari, 2998)\nIl est rapporté d\'Abu Sa\'id et d\'Abu Hurayrah que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Si trois personnes partent en voyage, qu\'elles désignent l\'une d\'elles comme responsable. » (Sahih al-Jami\', 500)\n\n4) Exalter Allah en montant et Le glorifier en descendant dans les vallées et les gorges\nIl est rapporté que Jabir ibn \'Abdullah (qu\'Allah soit satisfait d\'eux deux) a dit : « Quand nous montions, nous disions : ‘Allah est le Plus Grand’, et quand nous descendions, nous disions : ‘Gloire à Allah’. » (Sahih al-Bukhari, 2993)\n\n5) Regrouper et raccourcir les prières\nIl est rapporté d\'Anas (qu\'Allah soit satisfait de lui) : « Le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) regroupait les prières du Maghrib et du \'Isha lorsqu\'il était en voyage. » (Sahih al-Bukhari, 1108)\nIl est aussi rapporté d\'Anas (qu\'Allah soit satisfait de lui) : « Nous sommes partis avec le Prophète (qu\'Allah le bénisse et lui accorde la paix) de Médine vers La Mecque, et il priait deux rak\'ah jusqu\'à ce que nous revenions à Médine. » (Sahih al-Bukhari, 1081)\n\n6) Délaisser les prières surérogatoires, sauf le Witr, le Duha et 2 rak\'ah avant le Fajr\nAbu Qatadah a rapporté que « le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage deux rak\'ah avant la prière obligatoire du Fajr ». (Muslim, 681)\nUmm Hani a également rapporté que « le jour de la conquête de La Mecque, le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplit 8 rak\'ah de prière Duha ». À ce moment-là, il était voyageur. (Al-Bukhari, 357 ; Muslim, 336)\nIbn \'Umar a aussi rapporté que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage la prière du Witr assis sur sa monture ». (Al-Bukhari, 1000)\n\n7) Accomplir les prières surérogatoires assis sur une monture ou un moyen de transport\nIbn \'Umar a rapporté que « le Prophète (qu\'Allah le bénisse et lui accorde la paix) accomplissait en voyage la prière du Witr assis sur sa monture ». (Al-Bukhari, 1000)\n\n8) Multiplier les invocations à Allah durant le voyage\nLe Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Trois invocations sont exaucées : l\'invocation de l\'opprimé, l\'invocation du voyageur et l\'invocation d\'un parent contre son enfant. » (Abu Dawud, 1536 ; at-Tirmidhi, 1905)\n\n9) Enlever du chemin ce qui nuit aux voyageurs\nIl est rapporté d\'Abu Hurayrah (qu\'Allah soit satisfait de lui) que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « La foi comporte plus de soixante-dix (ou soixante) branches. La meilleure est la parole : ‘Il n\'y a de divinité digne d\'adoration qu\'Allah’, et la moindre est d\'enlever du chemin ce qui nuit aux gens. La pudeur (haya\') est aussi une branche de la foi. » (Mukhtasar Sahih Muslim, 31)\n\n10) Invocation lors d\'un arrêt en un lieu\nIl est rapporté que Khawlah bint Hakim a dit : « J\'ai entendu le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) dire : ‘Si une personne s\'arrête dans un endroit et dit :\n‘Je cherche protection dans les paroles parfaites d\'Allah contre le mal de ce qu\'Il a créé !’\nأَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ\nA\'uzu bikalimati-LLahi-t-tammati min sharri ma khalaq! - rien ne lui nuira jusqu\'à ce qu\'elle quitte cet endroit.’ » (Muslim, 2708)\n\n11) Revenir rapidement après avoir atteint l\'objectif du voyage\nIl est rapporté d\'Abu Hurayrah que le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) a dit : « Le voyage fait partie de la peine : il prive l\'un de vous du plein confort dans sa nourriture, sa boisson et son sommeil. Lorsque l\'un de vous a accompli le but de son voyage, qu\'il se hâte de retourner auprès de sa famille. » (Al-Bukhari, 1804 ; Muslim, 1927)\n\n12) Revenir auprès de sa famille de jour\nIl est rapporté qu\'Anas a dit : « Le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) ne rentrait pas auprès de sa famille la nuit ; il rentrait habituellement le matin ou le soir. » (Al-Bukhari, 1800 ; Muslim, 1928)\n\n13) Accomplir 2 rak\'ah après le retour du voyage\nIl est rapporté que Ka\'b ibn Malik (qu\'Allah soit satisfait de lui) a dit : « Lorsque le Messager d\'Allah (qu\'Allah le bénisse et lui accorde la paix) revenait (à Médine) d\'un voyage, il se rendait d\'abord à la mosquée et y accomplissait deux rak\'ah, puis il restait assis un moment avec les gens ». (Sahih al-Bukhari, 4418)\n';
 
   @override
   String get openAndroidNotificationSettings =>
@@ -1248,92 +1248,92 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'D\'après les livres « Le Hajj du Prophète ﷺ » et « Les rites du Hajj et de la Omra ». Les savants divergent sur certains points : renseignez-vous auprès d\'une personne de science.';
+      'Les sources sont indiquées entre parenthèses : sourates du Coran et numéros des hadiths. Parmi les hadiths des « Sounan », seuls sont retenus ceux que des spécialistes du hadith ont jugés authentiques ou bons. Les livres « Le Hajj du Prophète ﷺ » et « Les rites du Hajj et de la Omra » ont aussi été utilisés. Là où les avis des savants divergent, interrogez une personne de science.';
 
   @override
   String get guideIhramTitle => 'Permis et interdit en Ihram';
 
   @override
   String get guideIhramText =>
-      '1) Permis\n• Se laver, y compris la tête, et se gratter la tête, même si quelques cheveux tombent.\n• S\'abriter du soleil sous un parapluie, dans une tente ou en voiture.\n• Porter une montre, des lunettes, une bague, une ceinture et une pochette pour l\'argent.\n• Changer de tenue d\'Ihram pour une propre.\n• Retirer un ongle cassé.\n• Pratiquer la hijama.\n• Se protéger des animaux nuisibles : scorpion, souris, chien enragé.\n\n2) Interdit à tous\n• Se raser ou se couper les cheveux et les poils, se couper les ongles.\n• Se parfumer après l\'entrée en Ihram.\n• Chasser.\n• Demander en mariage et se marier.\n• Les rapports intimes et tout ce qui y mène.\n• Se disputer et commettre des péchés.\n\n3) Interdit aux hommes\n• Porter un couvre-chef.\n• Porter des vêtements taillés à la forme du corps : chemise, pantalon, chaussettes. Une couture dans le tissu n\'est pas interdite en soi.\n• Celui qui ne trouve pas d\'izar peut porter un pantalon, et celui qui ne trouve pas de sandales, des chaussettes en cuir.\n\n4) Interdit aux femmes\n• Porter le niqab et des gants. Se couvrir le visage avec un voile descendu de la tête est permis.';
+      '1) Permis\n• Se laver, y compris la tête : le Prophète ﷺ le faisait en Ihram (al-Boukhari 1840 ; Mouslim 1205). Si quelques cheveux tombent alors sans que vous le vouliez, ce n\'est pas grave.\n• S\'abriter du soleil sous un parapluie, dans une tente ou en voiture. Pendant le Hajj, on abritait le Prophète ﷺ du soleil avec un tissu (Mouslim 1298).\n• Porter une montre, des lunettes, une ceinture et une pochette pour l\'argent. La bague d\'un homme ne doit pas être en or : le Prophète ﷺ a interdit les bagues en or (al-Boukhari 5864 ; Mouslim 2089).\n• Changer de tenue d\'Ihram pour une propre.\n• Pratiquer la hijama (al-Boukhari 1836 ; Mouslim 1203).\n• Tuer les animaux nuisibles : corbeau, milan, scorpion, souris, chien qui mord (al-Boukhari 1828 ; Mouslim 1199).\n\n2) Interdit à tous\n• Se raser ou se couper les cheveux et les poils (sourate al-Baqara, 196). Les savants y rattachent aussi le fait de se couper les ongles.\n• Se parfumer après l\'entrée en Ihram (al-Boukhari 1838 ; Mouslim 1177).\n• Chasser sur terre (sourate al-Ma\'ida, 95–96).\n• Demander en mariage, se marier et marier autrui (Mouslim 1409).\n• Avoir des rapports intimes, commettre des péchés et se disputer (sourate al-Baqara, 197).\n\n3) Interdit aux hommes\n• Porter un couvre-chef, une chemise, un pantalon, des chaussettes et tout autre vêtement taillé à la forme du corps (al-Boukhari 1542 ; Mouslim 1177). Une couture dans le tissu n\'est pas interdite en soi.\n• Celui qui n\'a pas trouvé d\'izar peut porter un pantalon, et celui qui n\'a pas trouvé de sandales, des chaussettes en cuir (al-Boukhari 1841 ; Mouslim 1178). La plupart des savants exigent de les couper au-dessous des chevilles (al-Boukhari 1542).\n\n4) Interdit aux femmes\n• Porter le niqab et des gants (al-Boukhari 1838). Se couvrir le visage devant des hommes étrangers avec un voile descendu de la tête est permis.\n\n5) Quand les interdits sont levés\n• Pour la Omra : après le Tawaf, le sa\'i et le raccourcissement ou le rasage des cheveux.\n• Pour le Hajj : en deux étapes. Après le jet des cailloux du 10 et le rasage, tout est permis sauf les rapports intimes. Le Prophète ﷺ se parfumait avant le Tawaf principal (al-Boukhari 1539 ; Mouslim 1189).\n• Après le Tawaf principal et le sa\'i, tout est permis.';
 
   @override
   String get guideMiqatsTitle => 'Les miqats : où entrer en Ihram';
 
   @override
   String get guideMiqatsText =>
-      '1) Les cinq miqats\n• Dhoul-Houlayfa (Abyar Ali) : pour ceux qui viennent de Médine.\n• Al-Jouhfa : pour ceux qui viennent du Cham, d\'Égypte et de l\'ouest. Aujourd\'hui, on entre en Ihram à proximité, à Rabigh.\n• Qarn al-Manazil (as-Sayl al-Kabir) : pour ceux qui viennent du Najd.\n• Yalamlam : pour ceux qui viennent du Yémen.\n• Dhat Irq : pour ceux qui viennent d\'Irak.\n\n2) Quel est votre miqat\n• Celui par lequel passe votre route, même si vous vivez dans un autre pays.\n• Celui qui habite plus près de La Mecque que le miqat entre en Ihram depuis chez lui.\n\n3) Si vous voyagez en avion\n• Mettez la tenue d\'Ihram à l\'avance : chez vous ou à l\'aéroport.\n• Formulez l\'intention et la Talbiya dans l\'avion, peu avant le miqat.\n• Ne dépassez pas le miqat sans Ihram.\n\n4) Avant le miqat\n• Les grandes ablutions sont recommandées, y compris pour les femmes pendant leurs règles.\n• Les hommes se parfument le corps avant l\'entrée en Ihram, pas après.\n• Il n\'y a pas de prière spéciale pour l\'Ihram. Si l\'heure d\'une prière obligatoire est venue, accomplissez-la puis entrez en Ihram.';
+      '1) Les cinq miqats\n• Dhoul-Houlayfa (Abyar Ali) : pour ceux qui viennent de Médine.\n• Al-Jouhfa : pour ceux qui viennent du Cham, d\'Égypte et de l\'ouest. Aujourd\'hui, on entre en Ihram à proximité, à Rabigh.\n• Qarn al-Manazil (as-Sayl al-Kabir) : pour ceux qui viennent du Najd.\n• Yalamlam : pour ceux qui viennent du Yémen.\n• Dhat Irq : pour ceux qui viennent d\'Irak.\n• Les quatre premiers ont été fixés par le Prophète ﷺ (al-Boukhari 1524 ; Mouslim 1181). Le cinquième, selon un hadith, a aussi été fixé par lui (Abou Dawoud 1739) ; selon un autre, c\'est Omar qui l\'a déterminé pour les habitants d\'Irak (al-Boukhari 1531).\n\n2) Quel est votre miqat\n• Celui par lequel passe votre route, même si vous vivez dans un autre pays (al-Boukhari 1524).\n• Celui qui habite plus près de La Mecque que le miqat entre en Ihram depuis chez lui, et les habitants de La Mecque, pour le Hajj, depuis La Mecque (al-Boukhari 1524).\n• Pour la Omra, celui qui se trouve à La Mecque sort des limites du territoire sacré. C\'est ainsi qu\'Aïcha a accompli la Omra depuis at-Tan\'im (al-Boukhari 1785).\n\n3) Si vous voyagez en avion\n• Mettez la tenue d\'Ihram à l\'avance : chez vous ou à l\'aéroport.\n• Entrez en Ihram peu avant le miqat : l\'intention est dans le cœur, et l\'on dit à voix haute « Labbayka Allahoumma bi-\'oumra » ou « Labbayka Allahoumma bi-hajj ».\n• Ne dépassez pas le miqat sans Ihram. Si cela arrive, revenez au miqat et entrez-y en Ihram. Celui qui est entré en Ihram après avoir dépassé le miqat doit, selon la plupart des savants, offrir un sacrifice.\n\n4) Avant le miqat\n• Les grandes ablutions sont recommandées, y compris pour les femmes pendant leurs règles et après un accouchement (Mouslim 1209 ; Mouslim 1218).\n• Les hommes se parfument le corps avant l\'entrée en Ihram, mais pas après (al-Boukhari 1539 ; Mouslim 1189). On ne parfume pas la tenue d\'Ihram.\n• Si l\'heure d\'une prière obligatoire est venue, accomplissez-la puis entrez en Ihram. La plupart des savants jugent recommandées deux rak\'at avant l\'Ihram (al-Boukhari 1534) ; certains savants disent qu\'il n\'y a pas de prière spéciale pour l\'Ihram. L\'Ihram est valable aussi sans elle.\n• Les hommes prononcent la Talbiya à voix haute (at-Tirmidhi 829 ; Abou Dawoud 1814).';
 
   @override
   String get guideHajjTypesTitle => 'Quel Hajj est-ce que j\'accomplis ?';
 
   @override
   String get guideHajjTypesText =>
-      '1) Tamattou\n• D\'abord une Omra pendant les mois du Hajj, puis sortie de l\'Ihram.\n• Le 8 Dhou al-Hidjdja, un nouvel Ihram, cette fois pour le Hajj.\n• Deux sa\'i : un pour la Omra et un après le Tawaf principal.\n• Le sacrifice est obligatoire.\n• Les étapes du Hajj dans cette application décrivent le Tamattou.\n\n2) Qiran\n• La Omra et le Hajj ensemble, dans un seul Ihram.\n• On reste en Ihram jusqu\'au 10 Dhou al-Hidjdja.\n• Un seul sa\'i suffit.\n• Le sacrifice est obligatoire.\n\n3) Ifrad\n• Le Hajj seul, sans Omra.\n• Un seul sa\'i suffit.\n• Le sacrifice n\'est pas obligatoire.\n\n4) Lequel choisir\n• Certains savants estiment que quiconque n\'a pas amené de bête à sacrifier doit accomplir le Tamattou.\n• De nombreux savants permettent les trois. Demandez au responsable de votre groupe quel Hajj vous accomplissez.';
+      '1) Les trois types sont connus par la Sunna\n• Lors du Hajj d\'adieu, certains compagnons sont entrés en Ihram pour la Omra, d\'autres pour le Hajj et la Omra ensemble, d\'autres encore pour le Hajj seul (al-Boukhari 1562 ; Mouslim 1211).\n\n2) Tamattou\n• D\'abord une Omra pendant les mois du Hajj, puis la sortie de l\'Ihram. Les mois du Hajj : Chawwal, Dhou al-Qi\'da et le début de Dhou al-Hidjdja.\n• Le 8 Dhou al-Hidjdja, un nouvel Ihram, cette fois pour le Hajj (Mouslim 1218).\n• Deux sa\'i : un pour la Omra, le second après le Tawaf principal (al-Boukhari 1572). Certains savants estiment qu\'un seul suffit.\n• Un sacrifice est nécessaire (sourate al-Baqara, 196). Cela ne concerne pas les habitants de La Mecque.\n• Les étapes du Hajj dans cette application décrivent précisément le Tamattou.\n\n3) Qiran\n• La Omra et le Hajj ensemble, dans un seul Ihram. En entrant en Ihram, on dit : « Labbayka \'oumratan wa hajjan » (Mouslim 1232).\n• On ne sort pas de l\'Ihram avant le 10 Dhou al-Hidjdja.\n• Un seul sa\'i suffit (Mouslim 1213 ; Mouslim 1215). C\'est l\'avis de la plupart des savants ; selon les hanafites, il en faut deux.\n• Un sacrifice est nécessaire.\n\n4) Ifrad\n• Le Hajj seul, sans Omra.\n• Un seul sa\'i suffit.\n• Le sacrifice n\'est pas obligatoire.\n\n5) Lequel choisir\n• Le Prophète ﷺ a ordonné aux compagnons qui n\'avaient pas amené de bêtes à sacrifier de faire de leur Hajj un Tamattou, et il a dit qu\'il aurait fait de même s\'il n\'avait pas amené de bêtes (al-Boukhari 1785 ; Mouslim 1218).\n• C\'est pourquoi certains savants jugent le Tamattou obligatoire pour ceux qui n\'ont pas de bête à sacrifier. La plupart permettent les trois types.\n• Demandez au responsable de votre groupe quel Hajj vous accomplissez.';
 
   @override
   String get guideWomenTitle => 'Conseils pour les femmes';
 
   @override
   String get guideWomenText =>
-      '1) Tenue et Talbiya\n• Il n\'y a pas de tenue d\'Ihram particulière pour les femmes. Seuls le niqab et les gants ne se portent pas.\n• La Talbiya se dit à voix haute, sauf si cela attire l\'attention d\'hommes étrangers.\n\n2) Tawaf et sa\'i\n• Tous les tours du Tawaf et tous les trajets du sa\'i se font en marchant normalement, sans courir.\n• Inutile de se bousculer à la Pierre noire : montrez-la de la main et dites « Allahou akbar ».\n\n3) Cheveux\n• On ne se rase pas : on raccourcit les cheveux d\'environ un bout de doigt.\n\n4) Si les règles commencent\n• Elles n\'empêchent pas l\'Ihram : faites les grandes ablutions et entrez en Ihram avec les autres.\n• Vous pouvez faire tout ce que font les pèlerins, sauf la prière et le Tawaf.\n• Si elles commencent avant le Tawaf de la Omra, attendez leur fin puis terminez la Omra.\n• Si elles ne sont pas finies le 8 Dhou al-Hidjdja, entrez en Ihram pour le Hajj et faites le Tawaf après la purification. Vérifiez les détails auprès d\'une personne de science.\n• Le Tawaf principal est obligatoire : il faut attendre pour l\'accomplir. Si c\'est impossible, à cause d\'un vol par exemple, interrogez un savant : beaucoup y voient un allègement.\n• Le Tawaf d\'adieu n\'est pas exigé si le Tawaf principal est déjà accompli.\n\n5) Mouzdalifa\n• Les femmes et les personnes faibles peuvent quitter Mouzdalifa après la moitié de la nuit pour éviter la foule.';
+      '1) Tenue et Talbiya\n• Il n\'y a pas de tenue d\'Ihram particulière pour les femmes. Il est interdit de porter le niqab, des gants et des vêtements parfumés (al-Boukhari 1838).\n• La femme prononce la Talbiya pour elle-même, à voix basse si des hommes étrangers sont à proximité.\n\n2) Tawaf et sa\'i\n• Tous les tours du Tawaf et tous les trajets du sa\'i se font en marchant normalement, sans courir.\n• Inutile de se bousculer à la Pierre noire : il suffit de la montrer de la main et de dire « Allahou akbar » (al-Boukhari 1613).\n• Aïcha tournait autour de la Kaaba à l\'écart des hommes (al-Boukhari 1618).\n\n3) Cheveux\n• Les femmes ne se rasent pas la tête, elles raccourcissent seulement leurs cheveux (Abou Dawoud 1985), d\'environ un bout de doigt.\n\n4) Règles et saignements après l\'accouchement\n• Ils n\'empêchent pas d\'entrer en Ihram. À Asma, qui avait accouché en chemin, le Prophète ﷺ a ordonné de faire les grandes ablutions et d\'entrer en Ihram (Mouslim 1209 ; Mouslim 1218).\n• « Fais tout ce que fait le pèlerin, mais ne tourne pas autour de la Kaaba avant d\'être purifiée » (al-Boukhari 305 ; Mouslim 1211). La prière ne s\'accomplit pas non plus.\n• S\'ils commencent avant le Tawaf de la Omra, attendez la purification puis terminez la Omra.\n• S\'ils ne sont pas finis au moment du Hajj, entrez en Ihram pour le Hajj et faites le Tawaf après la purification. C\'est ce que le Prophète ﷺ a ordonné à Aïcha (al-Boukhari 1556 ; Mouslim 1213).\n• Le Tawaf principal est obligatoire : il faut attendre pour l\'accomplir. S\'il est impossible d\'attendre, à cause d\'un vol par exemple, interrogez un savant : certains savants y voient un allègement.\n• Le Tawaf d\'adieu n\'est pas exigé si le Tawaf principal est déjà accompli (al-Boukhari 1755 ; Mouslim 1328).\n\n5) Mouzdalifa\n• Les femmes et les personnes faibles peuvent quitter Mouzdalifa avant l\'aube, dans la seconde moitié de la nuit, pour éviter la foule (al-Boukhari 1681 ; Mouslim 1290). Asma attendit le coucher de la lune (al-Boukhari 1679 ; Mouslim 1291).\n\n6) Mérite\n• Aïcha a interrogé le Prophète ﷺ sur le djihad, et il a répondu que le meilleur djihad pour les femmes est un Hajj irréprochable (al-Boukhari 1520).';
 
   @override
   String get guideWhatIfTitle => 'Que faire si…';
 
   @override
   String get guideWhatIfText =>
-      '1) Vous ne savez plus combien de tours vous avez faits\n• Retenez le plus petit nombre : si vous hésitez entre 4 et 5, comptez 4.\n• Si le doute vient après le Tawaf, n\'en tenez pas compte.\n\n2) La prière commence pendant le Tawaf\n• Arrêtez-vous, priez, puis reprenez au même endroit.\n\n3) Vos ablutions sont rompues pendant le Tawaf\n• Refaites-les et reprenez au même endroit. Certains savants disent qu\'il faut recommencer le Tawaf.\n\n4) Vous avez interverti les rites du 10\n• Le Prophète ﷺ a dit à ce sujet : « Il n\'y a pas de mal à cela. »\n\n5) Vous n\'avez pas jeté les cailloux avant midi le 10\n• Jetez-les plus tard, avant la nuit. Avec une excuse valable, la nuit aussi.\n\n6) Vous ne trouvez pas de bête ou ne pouvez pas l\'acheter\n• Jeûnez 10 jours : 3 pendant le Hajj et 7 après le retour. Dans ce cas, le jeûne est permis aussi pendant les jours de Tashriq.\n\n7) Vous tombez malade ou êtes empêché de continuer\n• Si vous avez dit la doua de stipulation en entrant en Ihram, vous pouvez en sortir sans sacrifice. Cette doua se trouve dans le Livre des Douas.\n\n8) Vous avez dû vous raser à cause d\'une maladie\n• Une expiation au choix est due : jeûne, aumône ou sacrifice (sourate al-Baqara, 196).';
+      '1) Vous ne savez plus combien de tours vous avez faits\n• Retenez le plus petit nombre : si vous hésitez entre 4 et 5, comptez 4. C\'est ainsi que le Prophète ﷺ a enseigné d\'agir en cas de doute dans la prière (Mouslim 571).\n• Si le doute apparaît après la fin du Tawaf, n\'en tenez pas compte.\n\n2) La prière commence pendant le Tawaf ou le sa\'i\n• Arrêtez-vous, priez, puis reprenez au même endroit.\n\n3) Vos ablutions sont rompues pendant le Tawaf\n• Refaites vos ablutions et revenez. La plupart des savants considèrent les ablutions comme une condition du Tawaf : le Prophète ﷺ les a faites avant ses tours (al-Boukhari 1614 ; Mouslim 1235). Les uns reprennent au même endroit, les autres recommencent le Tawaf.\n• Pour le sa\'i, les ablutions sont recommandées, mais pas obligatoires.\n\n4) Vous avez interverti les rites du 10\n• À toutes les questions de ce genre, le Prophète ﷺ répondait : « Fais-le, il n\'y a pas de mal à cela » (al-Boukhari 1736 ; Mouslim 1306).\n\n5) Vous n\'avez pas jeté les cailloux avant midi le 10\n• Jetez-les plus tard. À un homme qui avait jeté les cailloux le soir, le Prophète ﷺ a dit : « Il n\'y a pas de mal » (al-Boukhari 1723 ; al-Boukhari 1735).\n\n6) Vous n\'êtes pas sûr du nombre de cailloux jetés\n• Jetez ceux qui manquent. Si le caillou est tombé à côté de la stèle, mais dans le bassin, il est compté.\n\n7) Vous ne trouvez pas de bête à sacrifier ou ne pouvez pas l\'acheter\n• Jeûnez 10 jours : 3 pendant le Hajj et 7 après le retour à la maison (sourate al-Baqara, 196). Pour cela, le jeûne est permis aussi pendant les jours de Tashriq (al-Boukhari 1997).\n\n8) Vous tombez malade ou on ne vous laisse pas continuer\n• Si vous avez prononcé la « Doua de stipulation » en entrant en Ihram, vous pouvez sortir de l\'Ihram (al-Boukhari 5089 ; Mouslim 1207). Selon certains savants, aucun sacrifice n\'est alors nécessaire. Cette doua se trouve dans le « Livre des Douas ».\n• Si vous ne l\'avez pas prononcée, ne quittez pas l\'Ihram de vous-même : celui qui est empêché offre un sacrifice (sourate al-Baqara, 196). Interrogez une personne de science.\n\n9) Vous avez dû vous raser à cause d\'une maladie\n• Une expiation au choix est due : 3 jours de jeûne, de la nourriture pour 6 pauvres ou un sacrifice (sourate al-Baqara, 196 ; Mouslim 1201).\n\n10) Vous n\'êtes pas arrivé à Arafat de jour\n• Venez de nuit. Celui qui a été à Arafat, même un court moment, avant l\'aube du 10 n\'a pas manqué le Hajj (Abou Dawoud 1949 ; at-Tirmidhi 889).\n\n11) Vous avez perdu votre groupe\n• Poursuivez les rites seul : suivez les étapes et la liste du Hajj dans l\'application. Notez à l\'avance l\'adresse de l\'hôtel, le numéro du camp à Mina et le téléphone du responsable.';
 
   @override
   String get guideMistakesTitle => 'Erreurs fréquentes';
 
   @override
   String get guideMistakesText =>
-      '1) Tawaf\n• Bousculer et blesser les gens pour atteindre la Pierre noire.\n• Embrasser l\'angle yéménite ou le montrer de la main : on le touche seulement.\n• Caresser les autres angles, les murs de la Kaaba et la station d\'Ibrahim.\n• Passer entre la Kaaba et le muret en demi-cercle du Hijr : ce tour ne compte pas.\n• Croire qu\'une doua particulière est obligatoire à chaque tour.\n• Garder l\'épaule droite découverte avant ou après le Tawaf.\n• Passer devant ceux qui prient.\n\n2) Sa\'i\n• Faire 14 trajets au lieu de 7 : aller de Safa à Marwa compte déjà pour un trajet.\n• Accomplir une prière spéciale après le sa\'i.\n• Continuer le sa\'i alors que la prière en commun a commencé.\n\n3) Arafat et Mouzdalifa\n• Quitter Arafat avant le coucher du soleil.\n• Croire qu\'il faut gravir le mont Rahma : toute la vallée est un lieu de station.\n• Passer le jour d\'Arafah en silence, sans doua ni évocation d\'Allah.\n• Se presser et bousculer les gens en route vers Mouzdalifa.\n• Retarder la prière à Mouzdalifa pour ramasser des cailloux.\n\n4) Cailloux\n• Laver les cailloux avant de les jeter.\n• Jeter des chaussures ou de grosses pierres.\n\n5) Sacrifice, cheveux et adieu\n• Donner de l\'argent à la place du sacrifice obligatoire.\n• Égorger la bête du Hajj avant le 10.\n• Ne raser qu\'une partie de la tête.\n• Sortir de la mosquée à reculons après le Tawaf d\'adieu.';
+      '1) Ihram\n• Dépasser le miqat sans Ihram alors que l\'on se rend au Hajj ou à la Omra.\n• Croire que l\'Ihram a sa propre prière obligatoire.\n• Garder l\'épaule droite découverte tout le temps. On ne découvre l\'épaule que pendant le Tawaf d\'arrivée.\n\n2) Tawaf\n• Bousculer les gens et leur faire mal pour atteindre la Pierre noire.\n• Embrasser l\'angle yéménite ou le montrer de la main : on le touche seulement.\n• Caresser les autres angles de la Kaaba et la station d\'Ibrahim pour en tirer une bénédiction : parmi les angles, le Prophète ﷺ n\'en touchait que deux (al-Boukhari 1609 ; Mouslim 1267).\n• Passer entre la Kaaba et le muret en demi-cercle du Hijr : il fait partie de la Kaaba (al-Boukhari 1584 ; Mouslim 1333), et ce tour ne compte pas.\n• Croire qu\'une doua particulière est obligatoire à chaque tour.\n\n3) Sa\'i\n• Faire 14 trajets au lieu de 7 : aller de Safa à Marwa compte déjà pour un trajet.\n• Accomplir une prière spéciale après le sa\'i.\n\n4) Arafat et Mouzdalifa\n• Se trouver hors des limites d\'Arafat : vérifiez les panneaux.\n• Quitter Arafat avant le coucher du soleil. Le Prophète ﷺ y est resté jusqu\'au coucher (Mouslim 1218).\n• Croire qu\'il faut gravir le mont Rahma : « Tout Arafat est un lieu de station » (Mouslim 1218).\n• Croire que le Hajj dont le jour d\'Arafah tombe un vendredi en vaut soixante-douze : il n\'y a pas de hadith authentique à ce sujet.\n• Se presser et bousculer les gens : « Du calme ! La piété n\'est pas dans la précipitation » (al-Boukhari 1671).\n• Retarder la prière à Mouzdalifa pour ramasser des cailloux. On peut les ramasser n\'importe où.\n\n5) Cailloux\n• Laver les cailloux, jeter des chaussures et de grosses pierres. Le Prophète ﷺ en jetait de petits et a mis en garde contre l\'excès (an-Nassa\'i 3057 ; Ibn Majah 3029).\n• Jeter les sept à la fois : on les jette un par un, en disant « Allahou akbar » (al-Boukhari 1751).\n• Penser que Satan se trouve dans les stèles. Ce rite est une évocation d\'Allah et une application de la Sunna.\n• Jeter les cailloux avant midi le 11, le 12 et le 13 : les compagnons attendaient que le soleil passe le zénith (al-Boukhari 1746). C\'est l\'avis de la plupart des savants.\n\n6) Sacrifice et cheveux\n• Distribuer de l\'argent aux pauvres à la place du sacrifice obligatoire. Payer le sacrifice lui-même par une organisation fiable est permis.\n• Égorger la bête du Hajj avant le 10 : selon la plupart des savants, ce sacrifice n\'est pas valable.\n• Ne raser qu\'une partie de la tête. On commence par le côté droit (Mouslim 1305).\n\n7) Adieu à La Mecque\n• Faire le Tawaf d\'adieu, puis encore jeter des cailloux : le Tawaf doit être le dernier acte (Mouslim 1327).\n• Sortir de la mosquée à reculons.';
 
   @override
   String get guideMadinahTitle => 'Visiter Médine';
 
   @override
   String get guideMadinahText =>
-      '1) À savoir\n• Visiter Médine est recommandé, mais ne fait pas partie des rites du Hajj ni de la Omra. L\'Ihram n\'est pas nécessaire.\n• On voyage avec l\'intention de visiter la mosquée du Prophète ﷺ. Une prière y vaut mieux que mille prières ailleurs, sauf dans la Mosquée sacrée.\n\n2) Dans la mosquée du Prophète ﷺ\n• Entrez du pied droit avec la doua d\'entrée à la mosquée.\n• Accomplissez deux rak\'at de salutation de la mosquée, dans la Rawda si possible.\n\n3) Saluer le Prophète ﷺ\n• Approchez calmement et dites à voix basse : « As-salamou alayka ya Rasoulallah ».\n• Saluez ensuite Abou Bakr et Omar : « As-salamou alayka ya Aba Bakr », « As-salamou alayka ya Omar ». Avancez ensuite pour ne pas gêner les autres.\n• Ne touchez pas et n\'embrassez pas la grille. N\'invoquez qu\'Allah, tourné vers la Qibla.\n\n4) Autres lieux à visiter\n• La mosquée de Qouba : priez-y.\n• Le cimetière al-Baqi et les tombes des martyrs d\'Ouhoud : saluez les défunts et invoquez Allah pour eux.';
+      '1) À savoir\n• Le voyage à Médine est recommandé, mais ne fait pas partie des rites du Hajj ni de la Omra. L\'Ihram n\'est pas nécessaire.\n• On part avec l\'intention de visiter la mosquée du Prophète ﷺ : c\'est l\'une des trois mosquées pour lesquelles on entreprend un voyage (al-Boukhari 1189 ; Mouslim 1397).\n• Une prière y vaut mieux que mille prières dans les autres mosquées, sauf la Mosquée sacrée (al-Boukhari 1190 ; Mouslim 1394).\n• Médine est une terre sacrée, comme La Mecque (al-Boukhari 2129 ; Mouslim 1360).\n\n2) Dans la mosquée du Prophète ﷺ\n• Entrez avec la doua d\'entrée à la mosquée et accomplissez deux rak\'at de salutation de la mosquée.\n• Si possible, priez dans la Rawda : « Entre ma maison et mon minbar, il y a un jardin parmi les jardins du Paradis » (al-Boukhari 1196 ; Mouslim 1391).\n\n3) Saluer le Prophète ﷺ\n• Approchez calmement et dites à voix basse : « As-salamou alayka ya Rasoulallah ».\n• Saluez ensuite Abou Bakr et Omar : « As-salamou alayka ya Aba Bakr », « As-salamou alayka ya Omar ». Éloignez-vous ensuite pour ne pas gêner les autres.\n• Allah rend au Prophète ﷺ son âme pour qu\'il réponde au salut (Abou Dawoud 2041).\n• Ne touchez pas et n\'embrassez pas la grille. N\'invoquez qu\'Allah, tourné vers la Qibla.\n\n4) Autres lieux à visiter\n• La mosquée de Qouba : le Prophète ﷺ s\'y rendait chaque samedi (al-Boukhari 1193 ; Mouslim 1399). Celui qui fait ses ablutions chez lui et y prie reçoit une récompense comme celle d\'une Omra (Ibn Majah 1412 ; at-Tirmidhi 324).\n• Le cimetière al-Baqi : le Prophète ﷺ s\'y rendait et demandait pardon pour les défunts (Mouslim 974). Les paroles de salutation se trouvent dans le « Livre des Douas ».\n• Ouhoud et les tombes de ceux qui y sont tombés : « Ouhoud est une montagne qui nous aime et que nous aimons » (al-Boukhari 1481 ; Mouslim 1393).\n\n5) Erreurs fréquentes\n• Croire que quarante prières à Médine sont obligatoires. De nombreux spécialistes du hadith ont jugé faible le hadith à ce sujet. Partez quand il le faut.\n• Demander de l\'aide aux défunts. On ne demande qu\'à Allah.\n• Venir saluer après chaque prière et réciter en chœur à voix haute. La prière sur le Prophète ﷺ lui parvient de partout : « …votre prière sur moi me parviendra où que vous soyez » (Abou Dawoud 2042).\n• Croire que le salut au Prophète ﷺ doit être transmis par les pèlerins : chacun peut prier sur lui là où il se trouve.';
 
   @override
   String get guideNoteTawaf =>
-      '• La Kaaba doit être à votre gauche.\n• Passez à l\'extérieur du muret en demi-cercle du Hijr : il fait partie de la Kaaba.\n• S\'il y a foule à la Pierre noire, ne poussez pas : montrez-la de la main et dites « Allahou akbar ».\n• On n\'embrasse pas l\'angle yéménite. Si vous ne pouvez pas le toucher, ne le montrez pas.\n• Aucune doua précise n\'est obligatoire pendant les tours : évoquez Allah et demandez avec vos mots.\n• Si vous perdez le compte, retenez le plus petit nombre.';
+      '• La Kaaba doit être à votre gauche.\n• Passez à l\'extérieur du muret en demi-cercle du Hijr : il fait partie de la Kaaba (al-Boukhari 1584 ; Mouslim 1333).\n• S\'il y a foule à la Pierre noire, ne poussez pas : montrez-la de la main et dites « Allahou akbar » (al-Boukhari 1613).\n• Le pas rapide concerne uniquement le premier Tawaf à l\'arrivée, uniquement les hommes, et s\'il n\'y a pas foule. Lors de la Omra de l\'an 7 de l\'Hégire, les compagnons marchaient d\'un pas normal entre les deux angles (al-Boukhari 1602) ; plus tard, le Prophète ﷺ a parcouru d\'un pas rapide les trois tours en entier (Mouslim 1262 ; Mouslim 1263).\n• On n\'embrasse pas l\'angle yéménite. Si vous n\'avez pas pu le toucher, il ne faut pas le montrer de la main.\n• Il n\'y a pas de douas obligatoires pour les tours : évoquez Allah et demandez avec vos propres mots.\n• Si vous perdez le compte, retenez le plus petit nombre.';
 
   @override
   String get guideNoteArafat =>
-      '• Le pèlerin ne jeûne pas le jour d\'Arafah.\n• Ne quittez pas Arafat avant le coucher du soleil.';
+      '• Le pèlerin ne jeûne pas le jour d\'Arafah (al-Boukhari 1658 ; Mouslim 1123).\n• Tout Arafat est un lieu de station (Mouslim 1218). Assurez-vous d\'être à l\'intérieur de ses limites.\n• Ne quittez pas Arafat avant le coucher du soleil.';
 
   @override
   String get guideNoteMuzdalifah =>
-      '• Les femmes, les personnes faibles et leurs accompagnateurs peuvent partir après la moitié de la nuit.\n• Les autres restent jusqu\'à la prière de l\'aube.';
+      '• Les femmes, les personnes faibles et ceux qui les accompagnent peuvent partir de nuit (al-Boukhari 1676 ; Mouslim 1295). Asma attendait le coucher de la lune (al-Boukhari 1679 ; Mouslim 1291).\n• Les autres restent jusqu\'à la prière de l\'aube et aux douas qui la suivent (Mouslim 1218).';
 
   @override
   String get guideNoteStoning =>
-      '• Selon certains savants, on ne jette les cailloux du 10 qu\'après le lever du soleil, même si l\'on a quitté Mouzdalifa de nuit. D\'autres permettent aux personnes faibles de les jeter plus tôt.\n• Il n\'est pas nécessaire de laver les cailloux.';
+      '• Le Prophète ﷺ a jeté les cailloux du 10 le matin, après le lever du soleil (Mouslim 1299). À ceux qui sont partis de nuit, certains savants permettent de les jeter plus tôt : c\'est ce qu\'a fait Asma (al-Boukhari 1679).\n• Le Prophète ﷺ prononça la Talbiya jusqu\'à ce qu\'il eût lapidé la Grande stèle (al-Boukhari 1685 ; Mouslim 1281).\n• Les cailloux sont petits, à peine plus gros qu\'un pois. Il n\'est pas nécessaire de les laver.';
 
   @override
   String get guideNoteSacrifice =>
-      '• Un chameau ou une vache peut être sacrifié pour sept personnes.\n• Sans sacrifice, jeûnez 3 jours pendant le Hajj et 7 jours chez vous.\n• Les paroles à dire lors de l\'abattage sont dans le Livre des Douas.';
+      '• Un chameau ou une vache peut être sacrifié pour sept personnes (Mouslim 1318).\n• Si vous n\'avez pas de bête à sacrifier, jeûnez 3 jours pendant le Hajj et 7 jours chez vous (sourate al-Baqara, 196).\n• On peut manger de son sacrifice, et l\'on en distribue une partie aux pauvres (sourate al-Hajj, 28).\n• Les paroles à dire lors de l\'abattage sont dans le « Livre des Douas ».';
 
   @override
   String get guideNoteOrder =>
-      'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Il n\'y a pas de mal à cela. »';
+      'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Fais-le, il n\'y a pas de mal à cela » (al-Boukhari 1736 ; Mouslim 1306).';
 
   @override
   String get guideNoteReturnIhram =>
-      'Les savants divergent sur le retour en Ihram lorsque le Tawaf n\'est pas accompli avant le soir. Certains l\'exigent, mais la plupart ne l\'exigent pas. Renseignez-vous auprès d\'une personne de science.';
+      'Si vous n\'avez pas pu avant le soir, accomplissez le Tawaf principal plus tard : il n\'est pas perdu. La plupart des savants estiment qu\'il n\'est pas nécessaire de revenir en Ihram. Certains sont d\'un autre avis, en s\'appuyant sur le hadith ci-dessus.';
 
   @override
   String get guideNoteTashriq =>
-      '• Vous pouvez partir le 12 après le jet des cailloux : « Quiconque se hâte de partir en deux jours ne commet pas de péché » (sourate al-Baqara, 203). Rester jusqu\'au 13 est meilleur.\n• Si le coucher du soleil du 12 vous trouve à Mina, la plupart des savants disent de rester et de jeter les cailloux le 13.\n• Après la Petite et la Moyenne stèle, écartez-vous pour ne pas gêner les gens et faites des douas.\n• Avec une excuse valable, on peut jeter les cailloux la nuit.';
+      '• Vous pouvez partir le 12 après le jet des cailloux : « il n\'y a pas de péché, pour qui se comporte en piété, à partir au bout de deux jours » (sourate al-Baqara, 203). Rester jusqu\'au 13 est meilleur.\n• Si le coucher du soleil du 12 vous trouve à Mina, il faut, selon la plupart des savants, rester et jeter les cailloux le 13.\n• Après la Petite et la Moyenne stèle, écartez-vous et faites longuement des douas, face à la Qibla (al-Boukhari 1751).\n• Avec une excuse valable, on peut ne pas passer la nuit à Mina : cela a été permis à al-Abbas pour qu\'il donne à boire aux pèlerins (al-Boukhari 1634 ; Mouslim 1315).';
 
   @override
   String get guideNoteFarewell =>
-      '• La femme qui a ses règles n\'a pas besoin du Tawaf d\'adieu si elle a déjà accompli le Tawaf principal.\n• Vous pouvez emporter de l\'eau de Zamzam chez vous.';
+      '• « Que personne ne parte avant que son dernier acte ne soit le Tawaf autour de la Maison » (Mouslim 1327).\n• La femme qui a ses règles n\'a pas besoin du Tawaf d\'adieu si elle a déjà accompli le Tawaf principal (al-Boukhari 1755 ; Mouslim 1328).\n• On peut emporter de l\'eau de Zamzam chez soi (at-Tirmidhi 963).';
 
   @override
   String get guideToday => 'Aujourd\'hui';
@@ -1396,24 +1396,479 @@ class AppLocalizationsFr extends AppLocalizations {
       'Je cherche refuge auprès d\'Allah le Très Grand, auprès de Son noble Visage et de Son pouvoir éternel, contre Satan le maudit.';
 
   @override
-  String get duaSeeKaabaTitle => 'Doua d\'Omar à la vue de la Kaaba';
-
-  @override
-  String get duaSeeKaabaTranslit =>
-      'Allahoumma antas-Salam, wa minkas-salam, fa hayyina Rabbana bis-salam.';
-
-  @override
-  String get duaSeeKaabaTrans =>
-      'Ô Allah, Tu es la Paix et de Toi vient la paix. Fais-nous vivre, notre Seigneur, dans la paix.';
-
-  @override
   String get duaSacrificeTitle => 'Paroles lors du sacrifice';
 
   @override
   String get duaSacrificeTranslit =>
-      'Bismillahi wallahou akbar. Allahoumma inna hadha minka wa lak. Allahoumma taqabbal minni.';
+      'Bismillahi wallahou akbar. Allahoumma taqabbal minni.';
 
   @override
   String get duaSacrificeTrans =>
-      'Au nom d\'Allah, et Allah est le Plus Grand. Ô Allah, ceci vient de Toi et est pour Toi. Ô Allah, accepte-le de moi.';
+      'Au nom d\'Allah, et Allah est le Plus Grand. Ô Allah, accepte-le de moi.';
+
+  @override
+  String get guideGroupPrepare => 'Avant le voyage';
+
+  @override
+  String get guideGroupIhram => 'Ihram';
+
+  @override
+  String get guideGroupRites => 'À La Mecque et à Médine';
+
+  @override
+  String get guideGroupKnowledge => 'Connaissances et mérites';
+
+  @override
+  String get guidePrepareTitle => 'Préparer le voyage';
+
+  @override
+  String get guidePrepareText =>
+      '1) Sincérité et repentir\n• Partez uniquement pour Allah : « Et accomplissez pour Allah le pèlerinage et l\'Umra » (sourate al-Baqara, 196).\n• Les actes ne valent que par les intentions (al-Boukhari 1 ; Mouslim 1907).\n• Repentez-vous, rendez aux gens ce que vous leur avez pris injustement et demandez-leur pardon (al-Boukhari 2449).\n\n2) Argent et dettes\n• Le Hajj est obligatoire pour ceux qui ont la capacité de faire ce voyage (sourate Al Imran, 97).\n• Payez le voyage avec de l\'argent licite : Allah est bon et n\'accepte que ce qui est bon (Mouslim 1015).\n• Remboursez vos dettes ou convenez d\'un délai. Même à celui qui tombe sur la voie d\'Allah, tout est pardonné, sauf les dettes (Mouslim 1886).\n• Prenez assez d\'argent pour ne pas avoir à demander aux gens : « Et prenez vos provisions ; mais vraiment la meilleure provision est la piété » (sourate al-Baqara, 197 ; al-Boukhari 1523).\n\n3) Compagnons de voyage\n• La femme voyage avec son mari ou un mahram, c\'est-à-dire un homme avec qui le mariage lui est interdit pour toujours : père, fils, frère, oncle et autres (al-Boukhari 1862 ; Mouslim 1341). Certains savants lui permettent le Hajj obligatoire avec un groupe sûr.\n• Ne voyagez pas seul la nuit (al-Boukhari 2998).\n• Si vous êtes trois ou plus, choisissez un responsable (Abou Dawoud 2608).\n\n4) Avant le départ\n• Apprenez les rites. Le Prophète ﷺ a dit : « Prenez de moi vos rites » (Mouslim 1297).\n• Rédigez votre testament si vous avez quelque chose à léguer (al-Boukhari 2738 ; Mouslim 1627).\n• Faites vos adieux à vos proches. Les paroles d\'adieu et la doua du voyage se trouvent dans le « Livre des Douas », dans la partie « En voyage et à Médine ».\n\n5) Retour à la maison\n• Une fois vos affaires terminées, ne vous attardez pas et rentrez auprès de votre famille (al-Boukhari 1804 ; Mouslim 1927).\n• Sur le chemin du retour, le Prophète ﷺ disait une doua particulière (al-Boukhari 1797). Elle se trouve dans le « Livre des Douas ».\n• À son retour, il se rendait d\'abord à la mosquée et accomplissait deux rak\'at (al-Boukhari 3088).';
+
+  @override
+  String get guidePillarsTitle => 'Piliers et actes obligatoires';
+
+  @override
+  String get guidePillarsText =>
+      '1) Pourquoi le savoir\n• Les savants répartissent les rites en piliers, actes obligatoires et sunna. De cela dépend ce qu\'il faut faire si vous avez manqué quelque chose.\n• La répartition ci-dessous est l\'avis de la plupart des savants. Les écoles juridiques divergent sur certains points, par exemple le sa\'i et la nuit à Mouzdalifa.\n\n2) Piliers : sans eux, le rite n\'est pas valable\n• Omra : Ihram (intention), Tawaf, sa\'i.\n• Hajj : Ihram (intention), station à Arafat, Tawaf principal, sa\'i.\n• « Le Hajj, c\'est Arafat » : celui qui n\'y est pas arrivé avant l\'aube du 10 a manqué le Hajj (Abou Dawoud 1949 ; at-Tirmidhi 889).\n• Au sujet du Tawaf principal, il est dit : « et qu\'ils fassent les circuits autour de l\'Antique Maison » (sourate al-Hajj, 29).\n• Au sujet du sa\'i, Aïcha a dit : Allah ne considère pas comme complet le Hajj de celui qui n\'est pas passé entre Safa et Marwa (al-Boukhari 1790 ; Mouslim 1277).\n\n3) Actes obligatoires\n• Omra : Ihram depuis le miqat, rasage ou raccourcissement des cheveux.\n• Hajj : Ihram depuis le miqat, présence à Arafat jusqu\'au coucher du soleil, Mouzdalifa, jet des cailloux, rasage ou raccourcissement des cheveux, nuits à Mina pendant les jours de Tashriq, Tawaf d\'adieu.\n\n4) Si quelque chose a été manqué\n• Un pilier doit être accompli en personne ; un sacrifice ne le remplace pas.\n• Pour un acte obligatoire manqué, la plupart des savants imposent un sacrifice, même en cas d\'oubli. Font exception les allègements donnés par la Sunna, par exemple pour le Tawaf d\'adieu en cas de règles. Ibn Abbas a dit : que celui qui a oublié ou délaissé quelque chose des rites offre un sacrifice (Malik, « al-Mouwatta »).\n• Pour une sunna manquée, il n\'y a pas d\'expiation.\n\n5) Délais\n• Arafat : le 9, de midi jusqu\'à l\'aube du 10.\n• Tawaf principal : de préférence le 10, comme l\'a fait le Prophète ﷺ (Mouslim 1308), mais il est possible plus tard. Selon les hanafites, au plus tard au coucher du soleil du 12.\n• Sacrifice : à partir du 10. Pour la plupart des savants, le dernier jour est le 12 ; certains savants permettent aussi le 13.\n• Cailloux du 11, du 12 et du 13 : après midi (al-Boukhari 1746 ; Mouslim 1299).';
+
+  @override
+  String get guideFidyaTitle => 'Infractions et expiation';
+
+  @override
+  String get guideFidyaText =>
+      '1) Par ignorance ou par oubli\n• « Seigneur, ne nous châtie pas s\'il nous arrive d\'oublier ou de commettre une erreur » (sourate al-Baqara, 286).\n• À un homme qui avait mis, en Ihram, un vêtement parfumé, le Prophète ﷺ a ordonné de l\'enlever et de laver le parfum (al-Boukhari 1536 ; Mouslim 1180). Le hadith ne mentionne pas d\'expiation.\n• Dès que vous vous souvenez de l\'interdit ou que vous l\'apprenez, cessez l\'infraction.\n• Les écoles juridiques divergent : celui qui a oublié doit-il une expiation ? Renseignez-vous auprès d\'une personne de science.\n\n2) Expiation au choix\n• Celui qui a dû se raser à cause d\'une maladie choisit l\'une de ces trois choses : jeûner 3 jours, nourrir 6 pauvres ou égorger un mouton (sourate al-Baqara, 196 ; al-Boukhari 1816 ; Mouslim 1201).\n• À chaque pauvre, on donne un demi-sa\' de nourriture, soit environ un kilo et demi.\n• Les savants appliquent aussi cette règle aux autres infractions volontaires : vêtements, couvre-chef, parfum, ongles.\n\n3) Chasse\n• Pour le gibier tué : une offrande équivalente, ou de la nourriture pour les pauvres, ou un jeûne (sourate al-Ma\'ida, 95).\n\n4) Rapports intimes\n• C\'est l\'infraction la plus grave : avant la première sortie de l\'Ihram, elle invalide le Hajj. Adressez-vous immédiatement à un savant.\n\n5) Pas de moyens pour le sacrifice du Tamattou ou du Qiran\n• Jeûnez 3 jours pendant le Hajj et 7 jours après le retour (sourate al-Baqara, 196). Si vous n\'avez pas pu le faire plus tôt, ces 3 jours de jeûne peuvent se faire pendant les jours de Tashriq (al-Boukhari 1997).\n\n6) Impossible d\'arriver jusqu\'au bout\n• « Si vous en êtes empêchés, alors faites un sacrifice qui vous soit facile » (sourate al-Baqara, 196).\n• Celui qui a prononcé la « Doua de stipulation » en entrant en Ihram (al-Boukhari 5089 ; Mouslim 1207) et n\'a pas pu continuer sort de l\'Ihram. Selon certains savants, il n\'a pas à offrir de sacrifice.\n\n7) À qui revient l\'expiation\n• Le sacrifice pour un acte obligatoire manqué est égorgé sur le territoire sacré et donné aux pauvres. On n\'en mange pas soi-même.\n• L\'expiation au choix se donne là aussi ou sur le lieu de l\'infraction.\n• Le jeûne peut se faire n\'importe où.';
+
+  @override
+  String get guideOthersTitle => 'Enfants, personnes âgées et Hajj pour autrui';
+
+  @override
+  String get guideOthersText =>
+      '1) Enfants\n• Une femme a soulevé un enfant et a demandé : « Y a-t-il un Hajj pour lui ? » Le Prophète ﷺ a répondu : « Oui, et tu en as une récompense » (Mouslim 1336).\n• Un tel Hajj est surérogatoire. Selon les savants, une fois adulte, la personne accomplit le Hajj obligatoire.\n• Pour un petit enfant, c\'est un adulte qui formule l\'intention. On le porte ou on le transporte pendant le Tawaf et le sa\'i, et un adulte jette les cailloux pour lui : d\'abord pour soi-même, puis pour l\'enfant.\n\n2) Personnes âgées et malades\n• Le Tawaf et le sa\'i peuvent se faire en fauteuil roulant. À Oumm Salama, malade, le Prophète ﷺ a permis de tourner autour de la Kaaba sur une monture (al-Boukhari 1619 ; Mouslim 1276).\n• Les personnes faibles peuvent quitter Mouzdalifa dans la seconde moitié de la nuit (al-Boukhari 1676 ; Mouslim 1295).\n• Celui qui n\'a pas la force de jeter lui-même les cailloux en charge un autre pèlerin. C\'est l\'avis des savants.\n• Si vous êtes malade et craignez de ne pas pouvoir terminer les rites, prononcez la « Doua de stipulation » en entrant en Ihram (al-Boukhari 5089 ; Mouslim 1207).\n\n3) Hajj pour une autre personne\n• On peut accomplir le Hajj pour une personne vivante qui n\'a pas la force de partir à cause de la vieillesse ou d\'une maladie incurable (al-Boukhari 1513 ; Mouslim 1334).\n• On le peut aussi pour un défunt : « Accomplis le Hajj pour elle. Si ta mère avait eu une dette, ne l\'aurais-tu pas remboursée ? » (al-Boukhari 1852).\n• La Omra aussi peut être accomplie pour autrui (at-Tirmidhi 930).\n• Accomplissez d\'abord le Hajj pour vous-même (Abou Dawoud 1811 ; Ibn Majah 2903). Certains savants y voient une condition obligatoire, d\'autres le meilleur ordre.\n• En entrant en Ihram, nommez la personne : « Labbayka \'an… ». Les autres rites sont les mêmes.';
+
+  @override
+  String get guideDuaPlacesTitle => 'Quand et où faire des douas';
+
+  @override
+  String get guideDuaPlacesText =>
+      '1) Comment faire une doua\n• « La doua, c\'est l\'adoration même » (Abou Dawoud 1479). Demandez dans n\'importe quelle langue, avec vos propres mots.\n• Commencez par louer Allah et prier sur le Prophète ﷺ, puis demandez (Abou Dawoud 1481).\n• Levez les mains : Allah ne les laisse pas vides (Abou Dawoud 1488).\n• Ne soyez pas pressé d\'être exaucé et ne dites pas : « J\'ai demandé, mais je n\'ai pas été exaucé » (al-Boukhari 6340 ; Mouslim 2735).\n\n2) Pendant le Tawaf et le sa\'i\n• Entre l\'angle yéménite et la Pierre noire : « Rabbana atina… » (Abou Dawoud 1892).\n• Le reste du temps : toute doua, l\'évocation d\'Allah, la lecture du Coran.\n• Sur Safa et Marwa, face à la Kaaba : le dhikr trois fois et, entre les répétitions, vos propres douas (Mouslim 1218).\n\n3) À Arafat\n• Après la prière et jusqu\'au coucher du soleil, face à la Qibla (Mouslim 1218), les mains levées (an-Nassa\'i 3011).\n• « La meilleure doua est la doua du jour d\'Arafah » (at-Tirmidhi 3585).\n\n4) À Mouzdalifa et à Mina\n• Après la prière de l\'aube, face à la Qibla, jusqu\'à ce qu\'il fasse tout à fait clair (Mouslim 1218). « Invoquez Allah, à Al-Mach\'ar-al-haram » (sourate al-Baqara, 198).\n• Pendant les jours de Tashriq, après la Petite et après la Moyenne stèle : écartez-vous et invoquez longuement, les mains levées. Après la Grande, on ne s\'arrête pas (al-Boukhari 1751).\n\n5) N\'importe quel jour\n• En prosternation (Mouslim 482).\n• Dans le dernier tiers de la nuit (al-Boukhari 1145 ; Mouslim 758).\n• Entre l\'adhan et l\'iqama (Abou Dawoud 521).\n• En voyage : la doua du voyageur est exaucée (Abou Dawoud 1536).';
+
+  @override
+  String get guideHaramTitle => 'La Mecque et la Mosquée sacrée';
+
+  @override
+  String get guideHaramText =>
+      '1) Le territoire sacré\n• Allah a rendu La Mecque sacrée. Ici, il est interdit de chasser et d\'effrayer le gibier, de couper les arbres et l\'herbe sauvages, de s\'approprier les objets trouvés (al-Boukhari 1834 ; Mouslim 1353).\n• On ne ramasse l\'objet d\'autrui que pour le rendre à son propriétaire. Remettez-le au service des objets trouvés.\n• Gardez-vous des péchés : Allah a mis en garde ceux qui veulent commettre ici une injustice (sourate al-Hajj, 25).\n\n2) Prière\n• Une prière dans la Mosquée sacrée vaut mieux que cent mille prières dans les autres mosquées (Ibn Majah 1406).\n• Le Tawaf et la prière qui le suit sont permis par de nombreux savants à toute heure du jour et de la nuit (Abou Dawoud 1894 ; at-Tirmidhi 868).\n• Prier à l\'intérieur du muret en demi-cercle du Hijr, c\'est comme prier à l\'intérieur de la Kaaba (Abou Dawoud 2028 ; at-Tirmidhi 876).\n• Le voyageur raccourcit la prière quand il prie seul, mais derrière l\'imam local il l\'accomplit en entier (Mouslim 688 ; Mouslim 694). Si vous restez à La Mecque plus de quelques jours, interrogez une personne de science : les savants divergent sur la durée.\n\n3) Respect des gens\n• « Le musulman est celui dont les autres musulmans sont à l\'abri de la langue et des mains » (al-Boukhari 10).\n• Ne passez pas devant une personne qui prie (al-Boukhari 510 ; Mouslim 507). En cas de forte affluence, de nombreux savants accordent un allègement, mais essayez de contourner.\n• Ne vous asseyez pas pour vous reposer là où les gens font le Tawaf.\n\n4) Entrer dans la mosquée\n• Celui qui vient pour la Omra commence par le Tawaf : c\'est ce qu\'a fait le Prophète ﷺ (al-Boukhari 1614 ; Mouslim 1235). Une prière séparée de salutation de la mosquée avant le Tawaf n\'est pas nécessaire.\n• Si vous ne faites pas le Tawaf, accomplissez deux rak\'at de salutation de la mosquée (al-Boukhari 444 ; Mouslim 714).\n\n5) Zamzam\n• Buvez-en à volonté : c\'est une eau bénie et une nourriture qui rassasie (Mouslim 2473). Le Prophète ﷺ en a bu debout (al-Boukhari 1637).\n• On peut en emporter chez soi : c\'est ce que faisait Aïcha (at-Tirmidhi 963).\n\n6) Temps libre à La Mecque\n• Faites souvent le Tawaf, lisez le Coran, évoquez Allah.\n• De nombreux savants estiment que cela vaut mieux que de sortir plusieurs fois de La Mecque pour une nouvelle Omra : le Prophète ﷺ n\'avait pas cette habitude.';
+
+  @override
+  String get guideMeritsTitle => 'Mérites des rites et des jours';
+
+  @override
+  String get guideMeritsText =>
+      '1) Talbiya\n• Quand le musulman prononce la Talbiya, les pierres, les arbres et la terre à sa droite et à sa gauche la prononcent avec lui (at-Tirmidhi 828 ; Ibn Majah 2921).\n\n2) Tawaf\n• Pour chaque pas du Tawaf, Allah efface un péché et inscrit une bonne action (at-Tirmidhi 959).\n• Celui qui tourne autour de la Kaaba et accomplit deux rak\'at est comme celui qui a affranchi un esclave (Ibn Majah 2956).\n\n3) Pierre noire et angle yéménite\n• Les toucher efface les péchés (at-Tirmidhi 959).\n• Le Jour du Jugement, la Pierre témoignera en faveur de celui qui l\'a touchée avec sincérité (at-Tirmidhi 961 ; Ibn Majah 2944).\n• Omar a dit : « Je sais que tu es une pierre et que tu n\'apportes ni mal ni bien. Si je n\'avais pas vu le Prophète ﷺ t\'embrasser, je ne t\'embrasserais pas » (al-Boukhari 1597 ; Mouslim 1270).\n\n4) Le jour d\'Arafah\n• Il n\'y a pas de jour où Allah affranchisse du Feu plus de serviteurs que le jour d\'Arafah (Mouslim 1348).\n• Pour ceux qui ne sont pas au Hajj, le jeûne de ce jour expie les péchés de deux années : la passée et la suivante (Mouslim 1162).\n• Le pèlerin ne jeûne pas ce jour-là : le Prophète ﷺ a bu du lait à la vue des gens (al-Boukhari 1989 ; Mouslim 1124).\n\n5) Les dix premiers jours de Dhou al-Hidjdja\n• Il n\'y a pas de jours où les bonnes actions soient plus aimées d\'Allah que ces dix jours (al-Boukhari 969 ; Abou Dawoud 2438).\n\n6) Le jour du sacrifice et les jours de Tashriq\n• Le jour le plus grand auprès d\'Allah est le jour du sacrifice (Abou Dawoud 1765).\n• Le Prophète ﷺ a demandé pardon trois fois pour ceux qui se rasent la tête et une fois pour ceux qui raccourcissent leurs cheveux (al-Boukhari 1728 ; Mouslim 1302).\n• « Les jours de Tashriq sont des jours où l\'on mange, où l\'on boit et où l\'on évoque Allah » (Mouslim 1141).\n\n7) La Omra pendant le Ramadan\n• La Omra pendant le Ramadan équivaut en récompense à un Hajj (al-Boukhari 1782). Elle ne remplace pas le Hajj obligatoire.';
+
+  @override
+  String get guideFarewellTitle => 'Le Hajj d\'adieu du Prophète ﷺ';
+
+  @override
+  String get guideFarewellText =>
+      '1) L\'annonce et la route\n• Pendant neuf ans à Médine, le Prophète ﷺ n\'a pas accompli le Hajj. La dixième année, on annonça qu\'il allait partir, et une foule de gens vint à Médine : tous voulaient le suivre.\n• À Dhoul-Houlayfa, Asma bint Oumays mit au monde un fils. Le Prophète ﷺ lui ordonna de faire les grandes ablutions et d\'entrer en Ihram.\n• Il monta sur la chamelle al-Qaswa et commença la Talbiya. Les gens l\'entouraient à perte de vue.\n\n2) À La Mecque\n• Il toucha la Pierre noire et tourna autour de la Kaaba : trois tours d\'un pas rapide et quatre d\'un pas normal.\n• Derrière le Maqam Ibrahim, il accomplit deux rak\'at avec les sourates « Les Mécréants » et « La Pureté de la foi », puis il revint à la Pierre noire.\n• À Safa, il dit : « Je commence par ce par quoi Allah a commencé ». Voyant la Kaaba, il évoqua Allah trois fois et fit des douas entre ces évocations. Au creux de la vallée, il courut ; dans la montée, il marcha.\n• À Marwa, il dit : « Si j\'avais su d\'avance ce que j\'ai su après, je n\'aurais pas amené de bêtes et j\'aurais fait de ceci une Omra ». Ceux qui n\'avaient pas de bêtes à sacrifier sortirent de l\'Ihram.\n\n3) Le 8 Dhou al-Hidjdja\n• Tous partirent pour Mina. Ils y accomplirent cinq prières : du Dhohr jusqu\'à la prière de l\'aube.\n\n4) Le 9 : Arafat\n• Après le lever du soleil, il partit. À Namira, on lui dressa une tente, et il y resta jusqu\'à midi.\n• Dans la vallée, il s\'adressa aux gens : votre sang et vos biens sont sacrés, comme sont sacrés ce jour, ce mois et cette ville. Il abolit la vengeance par le sang et l\'usure de l\'époque de l\'ignorance.\n• Il dit : « Craignez Allah au sujet des femmes », et il rappela les droits des épouses et des maris.\n• « Je vous ai laissé ce par quoi, si vous vous y tenez, vous ne vous égarerez pas : le Livre d\'Allah ». Les gens témoignèrent qu\'il avait transmis le message, et il dit trois fois : « Ô Allah, sois témoin ! »\n• Il accomplit le Dhohr et l\'Asr ensemble, avec un seul adhan et deux iqamas. Puis il resta debout face à la Qibla jusqu\'au coucher du soleil.\n\n5) La nuit à Mouzdalifa\n• En chemin, il faisait signe de la main : « Ô gens, du calme, du calme ! »\n• Il accomplit le Maghrib et l\'Icha ensemble, avec un seul adhan et deux iqamas, puis il se coucha jusqu\'à l\'aube.\n• Après la prière de l\'aube, il se tint à al-Mach\'ar al-Haram, évoquant Allah, jusqu\'à ce qu\'il fasse tout à fait clair, et il partit avant le lever du soleil.\n\n6) Le 10 : le jour du sacrifice\n• À la Grande stèle, il jeta sept petits cailloux, en disant « Allahou akbar » à chacun.\n• Il sacrifia soixante-trois chameaux de sa main, et Ali sacrifia les autres, jusqu\'à cent.\n• Il se rendit ensuite à la Kaaba, accomplit le Tawaf et but de l\'eau de Zamzam.\n\n7) Source\n• Tout cela a été raconté par Jabir ibn Abdallah, qui a participé à ce Hajj (Mouslim 1218).';
+
+  @override
+  String get guideNoteSai =>
+      '• En approchant de Safa, le Prophète ﷺ a récité le début de ce verset : « Inna-s-Safa wal-Marwata min cha\'a\'iri-Llah » (Mouslim 1218).\n• De Safa à Marwa, c\'est un trajet ; le retour en est un deuxième. Le septième se termine à Marwa.\n• Entre les lumières vertes, les hommes courent s\'il n\'y a pas foule (al-Boukhari 1644). Les femmes marchent d\'un pas normal.\n• Le sa\'i peut se faire en fauteuil roulant : le Prophète ﷺ l\'a aussi accompli sur une monture (Mouslim 1273).';
+
+  @override
+  String get duaCategoryQuranSunnah => 'Douas du Coran et de la Sunna';
+
+  @override
+  String get duaCategoryTravel => 'En voyage et à Médine';
+
+  @override
+  String get duaDetailSourceLabel => 'Source';
+
+  @override
+  String get duaSrcQuran => 'Coran';
+
+  @override
+  String get duaSrcBukhari => 'al-Boukhari';
+
+  @override
+  String get duaSrcMuslim => 'Mouslim';
+
+  @override
+  String get duaSrcAbuDawud => 'Abou Dawoud';
+
+  @override
+  String get duaSrcTirmidhi => 'at-Tirmidhi';
+
+  @override
+  String get duaSrcNasai => 'an-Nassa\'i';
+
+  @override
+  String get duaSrcIbnMajah => 'Ibn Majah';
+
+  @override
+  String get duaNoteIhram =>
+      'Dans le hadith, ces paroles sont dites au sujet du Hajj. Certains spécialistes du hadith le jugent authentique, d\'autres le jugent faible.';
+
+  @override
+  String get duaNoteRabbiIghfir =>
+      'Paroles des compagnons Ibn Mas\'oud et Ibn Omar, rapportées par Ibn Abi Chayba.';
+
+  @override
+  String get duaNoteCondition =>
+      'Paroles du Prophète ﷺ à Douba\'a, qui voulait accomplir le Hajj mais était malade.';
+
+  @override
+  String get duaNoteSafaAyah =>
+      'Le Prophète ﷺ a récité près de Safa le début de ce verset (Mouslim 1218).';
+
+  @override
+  String get duaNoteArafat =>
+      '« La meilleure doua est la doua du jour d\'Arafah, et la meilleure parole que j\'aie dite, moi et les prophètes avant moi… »';
+
+  @override
+  String get duaNoteSacrifice =>
+      'Le Prophète ﷺ prononçait le nom d\'Allah et le takbir et, en offrant un sacrifice, il a demandé à Allah de l\'accepter de lui, de sa famille et de sa communauté. « Accepte-le de moi » est dit par celui qui offre le sacrifice.';
+
+  @override
+  String get duaNoteYunus =>
+      'Doua du prophète Younous. Allah exauce tout musulman qui L\'invoque avec elle (at-Tirmidhi 3505).';
+
+  @override
+  String get duaNoteSayyid =>
+      'Le Prophète ﷺ a appelé ces paroles la meilleure demande de pardon.';
+
+  @override
+  String get duaNoteAfuww =>
+      'Aïcha a demandé quoi dire pendant la Nuit du Destin, et le Prophète ﷺ lui a enseigné cette doua.';
+
+  @override
+  String get duaNoteTasbih =>
+      'Deux expressions légères pour la langue, lourdes sur la Balance et aimées du Tout Miséricordieux.';
+
+  @override
+  String get duaNoteLeavingHome =>
+      'Celui qui dit cela en sortant de chez lui reçoit une protection contre Satan.';
+
+  @override
+  String get duaNoteLodging =>
+      'Celui qui dit cela en s\'arrêtant quelque part, rien ne lui nuira jusqu\'à ce qu\'il quitte cet endroit.';
+
+  @override
+  String get duaNoteIbrahim =>
+      'Doua d\'Ibrahim et d\'Ismaïl lorsqu\'ils élevaient la Kaaba.';
+
+  @override
+  String get duaNoteFarewellResident =>
+      'C\'est ainsi que le Prophète ﷺ a fait ses adieux à Abou Hourayra. Celui qui part le dit à ceux qui restent.';
+
+  @override
+  String get duaNoteFarewellTraveler => 'On le dit à celui qui part.';
+
+  @override
+  String get duaNoteReturn =>
+      'Le Prophète ﷺ disait cela en revenant d\'une expédition, du Hajj ou de la Omra, après trois takbirs sur chaque hauteur.';
+
+  @override
+  String get duaNoteTravel =>
+      'Le Prophète ﷺ disait cela une fois monté sur son chameau avant la route, après trois takbirs.';
+
+  @override
+  String get duaPebbleTitle => 'Takbir à chaque caillou';
+
+  @override
+  String get duaPebbleTranslit => 'Allahou akbar';
+
+  @override
+  String get duaPebbleTrans => 'Allah est le Plus Grand';
+
+  @override
+  String get duaIbrahimTitle => 'Doua pour l\'acceptation de l\'adoration';
+
+  @override
+  String get duaIbrahimTranslit =>
+      'Rabbana taqabbal minna, innaka antas-Sami\'oul-\'Alim. Rabbana waj\'alna mouslimayni laka wa min dhourriyyatina oummatan mouslimatan lak, wa arina manasikana wa toub \'alayna, innaka antat-Tawwabour-Rahim.';
+
+  @override
+  String get duaIbrahimTrans =>
+      'Ô notre Seigneur, accepte ceci de notre part ! Car c\'est Toi l\'Audient, l\'Omniscient. Notre Seigneur ! Fais de nous Tes Soumis, et de notre descendance une communauté soumise à Toi. Et montre-nous nos rites et accepte de nous le repentir. Car c\'est Toi certes l\'Accueillant au repentir, le Miséricordieux.';
+
+  @override
+  String get duaPrayerFamilyTitle =>
+      'Doua pour la prière et le pardon des parents';
+
+  @override
+  String get duaPrayerFamilyTranslit =>
+      'Rabbi-j\'alni mouqimas-salati wa min dhourriyyati, Rabbana wa taqabbal dou\'a\'. Rabbana-ghfir li wa li-walidayya wa lil-mou\'minina yawma yaqoumoul-hisab.';
+
+  @override
+  String get duaPrayerFamilyTrans =>
+      'Ô mon Seigneur ! Fais que j\'accomplisse assidûment la Salât ainsi qu\'une partie de ma descendance ; exauce ma prière, ô notre Seigneur ! Ô notre Seigneur ! Pardonne-moi, ainsi qu\'à mes père et mère et aux croyants, le jour de la reddition des comptes.';
+
+  @override
+  String get duaParentsTitle => 'Doua pour les parents';
+
+  @override
+  String get duaParentsTranslit => 'Rabbi-rhamhouma kama rabbayani saghira.';
+
+  @override
+  String get duaParentsTrans =>
+      'Ô mon Seigneur, fais-leur, à tous deux, miséricorde comme ils m\'ont élevé tout petit.';
+
+  @override
+  String get duaHeartsTitle => 'Doua pour la fermeté du cœur';
+
+  @override
+  String get duaHeartsTranslit =>
+      'Rabbana la touzigh qouloubana ba\'da idh hadaytana wa hab lana min ladounka rahma, innaka antal-Wahhab.';
+
+  @override
+  String get duaHeartsTrans =>
+      'Seigneur ! Ne laisse pas dévier nos cœurs après que Tu nous aies guidés ; et accorde-nous Ta miséricorde. C\'est Toi, certes, le Grand Donateur !';
+
+  @override
+  String get duaAdamTitle => 'Doua d\'Adam et Hawwa pour le pardon';
+
+  @override
+  String get duaAdamTranslit =>
+      'Rabbana dhalamna anfousana wa in lam taghfir lana wa tarhamna lanakounanna minal-khasirin.';
+
+  @override
+  String get duaAdamTrans =>
+      'Ô notre Seigneur, nous avons fait du tort à nous-mêmes. Et si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons très certainement du nombre des perdants.';
+
+  @override
+  String get duaYunusTitle => 'Doua de Younous dans l\'épreuve';
+
+  @override
+  String get duaYunusTranslit =>
+      'La ilaha illa anta, soubhanaka inni kountou minadh-dhalimin.';
+
+  @override
+  String get duaYunusTrans =>
+      'Pas de divinité à part Toi ! Pureté à Toi ! J\'ai été vraiment du nombre des injustes.';
+
+  @override
+  String get duaFamilyTitle => 'Doua pour la famille';
+
+  @override
+  String get duaFamilyTranslit =>
+      'Rabbana hab lana min azwajina wa dhourriyyatina qourrata a\'youn, waj\'alna lil-mouttaqina imama.';
+
+  @override
+  String get duaFamilyTrans =>
+      'Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux.';
+
+  @override
+  String get duaBelieversTitle => 'Doua pour les frères dans la foi';
+
+  @override
+  String get duaBelieversTranslit =>
+      'Rabbana-ghfir lana wa li-ikhwaninal-ladhina sabaqouna bil-iman, wa la taj\'al fi qouloubina ghillan lil-ladhina amanou, Rabbana innaka ra\'oufoun rahim.';
+
+  @override
+  String get duaBelieversTrans =>
+      'Seigneur, pardonne-nous, ainsi qu\'à nos frères qui nous ont précédés dans la foi ; et ne mets dans nos cœurs aucune rancœur pour ceux qui ont cru. Seigneur, Tu es Compatissant et Très Miséricordieux.';
+
+  @override
+  String get duaBurdenTitle => 'Doua pour le pardon et l\'allègement';
+
+  @override
+  String get duaBurdenTranslit =>
+      'Rabbana la tou\'akhidhna in nasina aw akhta\'na, Rabbana wa la tahmil \'alayna isran kama hamaltahou \'alal-ladhina min qablina, Rabbana wa la touhammilna ma la taqata lana bih, wa\'fou \'anna, waghfir lana, warhamna, anta mawlana fansourna \'alal-qawmil-kafirin.';
+
+  @override
+  String get duaBurdenTrans =>
+      'Seigneur, ne nous châtie pas s\'il nous arrive d\'oublier ou de commettre une erreur. Seigneur ! Ne nous charge pas d\'un fardeau lourd comme Tu as chargé ceux qui vécurent avant nous. Seigneur ! Ne nous impose pas ce que nous ne pouvons supporter, efface nos fautes, pardonne-nous et fais-nous miséricorde. Tu es Notre Maître, accorde-nous donc la victoire sur les peuples infidèles.';
+
+  @override
+  String get duaSayyidTitle => 'La meilleure demande de pardon';
+
+  @override
+  String get duaSayyidTranslit =>
+      'Allahoumma anta Rabbi, la ilaha illa ant, khalaqtani wa ana \'abdouk, wa ana \'ala \'ahdika wa wa\'dika mastata\'t. A\'oudhou bika min charri ma sana\'t, abou\'ou laka bi-ni\'matika \'alayya, wa abou\'ou laka bi-dhanbi, faghfir li, fa-innahou la yaghfiroudh-dhounouba illa ant.';
+
+  @override
+  String get duaSayyidTrans =>
+      'Ô Allah, Tu es mon Seigneur, il n\'y a de divinité que Toi. Tu m\'as créé et je suis Ton serviteur. Je suis fidèle à mon engagement et à ma promesse envers Toi autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j\'ai commis. Je reconnais Ton bienfait envers moi et je reconnais mon péché. Pardonne-moi donc, car nul ne pardonne les péchés sauf Toi.';
+
+  @override
+  String get duaAbuBakrTitle =>
+      'Doua que le Prophète ﷺ a enseignée à Abou Bakr';
+
+  @override
+  String get duaAbuBakrTranslit =>
+      'Allahoumma inni dhalamtou nafsi dhoulman kathira, wa la yaghfiroudh-dhounouba illa ant, faghfir li maghfiratan min \'indik, warhamni, innaka antal-Ghafourour-Rahim.';
+
+  @override
+  String get duaAbuBakrTrans =>
+      'Ô Allah, j\'ai été maintes fois injuste envers moi-même, et nul ne pardonne les péchés sauf Toi. Accorde-moi donc un pardon venant de Toi et fais-moi miséricorde. C\'est Toi, certes, le Pardonneur, le Miséricordieux.';
+
+  @override
+  String get duaReligionTitle => 'Doua pour la religion et la vie';
+
+  @override
+  String get duaReligionTranslit =>
+      'Allahoumma aslih li diniyal-ladhi houwa \'ismatou amri, wa aslih li dounyayal-lati fiha ma\'achi, wa aslih li akhiratil-lati fiha ma\'adi, waj\'alil-hayata ziyadatan li fi koulli khayr, waj\'alil-mawta rahatan li min koulli charr.';
+
+  @override
+  String get duaReligionTrans =>
+      'Ô Allah, améliore ma religion, qui me préserve, améliore ma vie d\'ici-bas, dans laquelle se trouve ma subsistance, et améliore ma vie dernière, vers laquelle je retournerai. Fais que la vie soit pour moi un surcroît de tout bien et que la mort soit pour moi une délivrance de tout mal.';
+
+  @override
+  String get duaGuidanceTitle => 'Doua pour la guidée et la suffisance';
+
+  @override
+  String get duaGuidanceTranslit =>
+      'Allahoumma inni as\'aloukal-houda wat-touqa wal-\'afafa wal-ghina.';
+
+  @override
+  String get duaGuidanceTrans =>
+      'Ô Allah, je Te demande la guidée, la piété, la chasteté et la suffisance.';
+
+  @override
+  String get duaMercyTitle => 'Courte doua pour tout ce dont on a besoin';
+
+  @override
+  String get duaMercyTranslit =>
+      'Allahoumma-ghfir li, warhamni, wahdini, warzouqni.';
+
+  @override
+  String get duaMercyTrans =>
+      'Ô Allah, pardonne-moi, fais-moi miséricorde, guide-moi et accorde-moi ma subsistance.';
+
+  @override
+  String get duaMuqallibTitle => 'Doua pour la fermeté dans la foi';
+
+  @override
+  String get duaMuqallibTranslit =>
+      'Ya mouqallibal-qouloub, thabbit qalbi \'ala dinik.';
+
+  @override
+  String get duaMuqallibTrans =>
+      'Ô Toi qui retournes les cœurs, affermis mon cœur dans Ta religion.';
+
+  @override
+  String get duaWorryTitle =>
+      'Doua contre l\'angoisse, la tristesse et les dettes';
+
+  @override
+  String get duaWorryTranslit =>
+      'Allahoumma inni a\'oudhou bika minal-hammi wal-hazan, wal-\'ajzi wal-kasal, wal-joubni wal-boukhl, wa dala\'id-dayn, wa ghalabatir-rijal.';
+
+  @override
+  String get duaWorryTrans =>
+      'Ô Allah, je cherche refuge auprès de Toi contre l\'angoisse et la tristesse, contre l\'incapacité et la paresse, contre la lâcheté et l\'avarice, contre le poids de la dette et l\'oppression des hommes.';
+
+  @override
+  String get duaBlessingLossTitle => 'Doua pour préserver les bienfaits';
+
+  @override
+  String get duaBlessingLossTranslit =>
+      'Allahoumma inni a\'oudhou bika min zawali ni\'matik, wa tahawwouli \'afiyatik, wa fouja\'ati niqmatik, wa jami\'i sakhatik.';
+
+  @override
+  String get duaBlessingLossTrans =>
+      'Ô Allah, je cherche refuge auprès de Toi contre la perte de Ton bienfait, contre le changement du bien-être que Tu m\'as accordé, contre la soudaineté de Ton châtiment et contre tout ce qui provoque Ta colère.';
+
+  @override
+  String get duaAfuwwTitle => 'Doua pour le pardon';
+
+  @override
+  String get duaAfuwwTranslit =>
+      'Allahoumma innaka \'afouwwoun touhibboul-\'afwa fa\'fou \'anni.';
+
+  @override
+  String get duaAfuwwTrans =>
+      'Ô Allah, Tu es Celui qui pardonne et Tu aimes pardonner, pardonne-moi donc.';
+
+  @override
+  String get duaTasbihTitle => 'Paroles aimées d\'Allah';
+
+  @override
+  String get duaTasbihTranslit =>
+      'Soubhanallahil-\'Adhim, soubhanallahi wa bi-hamdih.';
+
+  @override
+  String get duaTasbihTrans =>
+      'Gloire à Allah le Très Grand, gloire et louange à Allah.';
+
+  @override
+  String get duaLeavingHomeTitle => 'En sortant de chez soi';
+
+  @override
+  String get duaLeavingHomeTranslit =>
+      'Bismillah, tawakkaltou \'alallah, la hawla wa la qouwwata illa billah.';
+
+  @override
+  String get duaLeavingHomeTrans =>
+      'Au nom d\'Allah, je place ma confiance en Allah. Il n\'y a de force ni de puissance que par Allah.';
+
+  @override
+  String get duaFarewellResidentTitle => 'Adieux à ceux qui restent';
+
+  @override
+  String get duaFarewellResidentTranslit =>
+      'Astawdi\'oukallahal-ladhi la tadi\'ou wada\'i\'ouh.';
+
+  @override
+  String get duaFarewellResidentTrans =>
+      'Je te confie à Allah, auprès de Qui ce qui est confié ne se perd pas.';
+
+  @override
+  String get duaFarewellTravelerTitle => 'Adieux à celui qui part';
+
+  @override
+  String get duaFarewellTravelerTranslit =>
+      'Astawdi\'oullaha dinaka wa amanataka wa khawatima \'amalik.';
+
+  @override
+  String get duaFarewellTravelerTrans =>
+      'Je confie à Allah ta religion, ta loyauté et l\'issue de tes actes.';
+
+  @override
+  String get duaTravelTitle => 'Doua au début du voyage';
+
+  @override
+  String get duaTravelTranslit =>
+      'Soubhanal-ladhi sakhkhara lana hadha wa ma kounna lahou mouqrinin, wa inna ila Rabbina lamounqaliboun. Allahoumma inna nas\'alouka fi safarina hadhal-birra wat-taqwa, wa minal-\'amali ma tarda. Allahoumma hawwin \'alayna safarana hadha watwi \'anna bou\'dah. Allahoumma antas-sahibou fis-safar, wal-khalifatou fil-ahl. Allahoumma inni a\'oudhou bika min wa\'tha\'is-safar, wa ka\'abatil-mandhar, wa sou\'il-mounqalabi fil-mali wal-ahl.';
+
+  @override
+  String get duaTravelTrans =>
+      'Gloire à Celui qui a mis ceci à notre service, alors que nous n\'en étions pas capables par nous-mêmes. Et certes, c\'est vers notre Seigneur que nous retournerons. Ô Allah, nous Te demandons dans ce voyage la bonté, la piété et des œuvres qui Te satisfont. Ô Allah, facilite-nous ce voyage et abrège-en la distance. Ô Allah, Tu es le Compagnon dans le voyage et le Protecteur de la famille. Ô Allah, je cherche refuge auprès de Toi contre les difficultés du voyage, contre un spectacle affligeant et contre un changement malheureux dans les biens et la famille.';
+
+  @override
+  String get duaLodgingTitle => 'En s\'arrêtant dans un nouvel endroit';
+
+  @override
+  String get duaLodgingTranslit =>
+      'A\'oudhou bi-kalimatillahit-tammati min charri ma khalaq.';
+
+  @override
+  String get duaLodgingTrans =>
+      'Je cherche refuge dans les paroles parfaites d\'Allah contre le mal de ce qu\'Il a créé.';
+
+  @override
+  String get duaReturnTitle => 'Au retour à la maison';
+
+  @override
+  String get duaReturnTranslit =>
+      'La ilaha illallahou wahdahou la charika lah, lahoul-moulkou wa lahoul-hamd, wa houwa \'ala koulli chay\'in qadir. Ayibouna ta\'ibouna \'abidouna sajidouna li-Rabbina hamidoun. Sadaqallahou wa\'dah, wa nasara \'abdah, wa hazamal-ahzaba wahdah.';
+
+  @override
+  String get duaReturnTrans =>
+      'Il n\'y a de divinité qu\'Allah, Seul, sans associé. À Lui appartient la royauté, à Lui la louange, et Il est capable de toute chose. Nous revenons, nous nous repentons, nous adorons, nous nous prosternons et nous louons notre Seigneur. Allah a tenu Sa promesse, a secouru Son serviteur et a vaincu, Lui Seul, les coalisés.';
+
+  @override
+  String get duaGravesTitle => 'Salutation au cimetière';
+
+  @override
+  String get duaGravesTranslit =>
+      'As-salamou \'alaykoum ahlad-diyari minal-mou\'minina wal-mouslimin, wa inna in cha\'allahou lalahiqoun, as\'aloullaha lana wa lakoumoul-\'afiya.';
+
+  @override
+  String get duaGravesTrans =>
+      'Que la paix soit sur vous, habitants de ces demeures, croyants et musulmans. Nous vous rejoindrons, si Allah le veut. Je demande à Allah le salut pour nous et pour vous.';
 }

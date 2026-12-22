@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../models/app_theme.dart';
+import '../utils/guide_texts.dart';
 import '../utils/platform_icons.dart';
 import '../widgets/app_card.dart';
 import '../theme/app_type.dart';
@@ -24,47 +25,36 @@ class UsefulInfoScreen extends StatelessWidget {
     final hPad = isTablet ? 20.0 : 16.0;
     final cardRadius = ResponsiveMetrics.of(context).primaryCardRadius;
 
-    final chapters = UsefulInfoChapters.getChapters();
+    final groups = UsefulInfoChapters.getGroups();
 
-    final items = <_InfoItem>[
-      ...chapters.map(
-        (chapter) => _InfoItem(
-          title: _getChapterTitle(chapter.titleKey, l10n),
-          onTap: () {
-            if (chapter.directContentKey != null) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SubChapterDetailScreen(
-                    subChapter: SubChapter(
-                      id: chapter.id,
-                      titleKey: chapter.titleKey,
-                      contentKey: chapter.directContentKey!,
-                    ),
-                    chapterTitle: _getChapterTitle(chapter.titleKey, l10n),
+    _InfoItem chapterItem(Chapter chapter) => _InfoItem(
+      title: _getChapterTitle(chapter.titleKey, l10n),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => chapter.directContentKey == null
+              ? UsefulInfoDetailScreen(chapter: chapter)
+              : SubChapterDetailScreen(
+                  subChapter: SubChapter(
+                    id: chapter.id,
+                    titleKey: chapter.titleKey,
+                    contentKey: chapter.directContentKey!,
                   ),
+                  chapterTitle: _getChapterTitle(chapter.titleKey, l10n),
                 ),
-              );
-            } else {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      UsefulInfoDetailScreen(chapter: chapter),
-                ),
-              );
-            }
-          },
         ),
       ),
-      _InfoItem(
-        title: l10n.janazaPrayerGuide,
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const JanazaPrayerScreen()),
-        ),
+    );
+
+    // Джаназа — отдельный экран; в Мекке и Медине её совершают после многих
+    // обязательных намазов, поэтому она в группе «В Мекке и Медине».
+    final janaza = _InfoItem(
+      title: l10n.janazaPrayerGuide,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const JanazaPrayerScreen()),
       ),
-    ];
+    );
 
     return Scaffold(
       backgroundColor: theme.backgroundColor,
@@ -87,25 +77,49 @@ class UsefulInfoScreen extends StatelessWidget {
                 constraints: BoxConstraints(
                   maxWidth: ResponsiveMetrics.of(context).contentMaxWidth,
                 ),
-                child: AppCard(
-                  theme: theme,
-                  cornerRadius: cardRadius,
-                  shadows: [
-                    BoxShadow(
-                      color: theme.cardShadowColor,
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final group in groups) ...[
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(hPad, 16, hPad, 8),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            _getChapterTitle(group.titleKey, l10n),
+                            style: TextStyle(
+                              fontSize: AppType.of(context).callout,
+                              fontWeight: FontWeight.w600,
+                              color: theme.primaryColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                      AppCard(
+                        theme: theme,
+                        cornerRadius: cardRadius,
+                        shadows: [
+                          BoxShadow(
+                            color: theme.cardShadowColor,
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: _buildRows(
+                            [
+                              ...group.chapters.map(chapterItem),
+                              if (group.titleKey == 'guideGroupRites') janaza,
+                            ],
+                            theme,
+                            isTablet,
+                            AppType.of(context),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: _buildRows(
-                      items,
-                      theme,
-                      isTablet,
-                      AppType.of(context),
-                    ),
-                  ),
                 ),
               ),
             ),
@@ -172,20 +186,6 @@ class UsefulInfoScreen extends StatelessWidget {
 
   String _getChapterTitle(String key, AppLocalizations l10n) {
     switch (key) {
-      case 'guideHajjTypesTitle':
-        return l10n.guideHajjTypesTitle;
-      case 'guideMiqatsTitle':
-        return l10n.guideMiqatsTitle;
-      case 'guideIhramTitle':
-        return l10n.guideIhramTitle;
-      case 'guideWomenTitle':
-        return l10n.guideWomenTitle;
-      case 'guideWhatIfTitle':
-        return l10n.guideWhatIfTitle;
-      case 'guideMistakesTitle':
-        return l10n.guideMistakesTitle;
-      case 'guideMadinahTitle':
-        return l10n.guideMadinahTitle;
       case 'etiquetteManners':
         return l10n.etiquetteManners;
       case 'hajjUmrahVirtues':
@@ -195,7 +195,7 @@ class UsefulInfoScreen extends StatelessWidget {
       case 'safarSunnahsTitle':
         return l10n.safarSunnahsTitle;
       default:
-        return key;
+        return guideText(key, l10n) ?? key;
     }
   }
 }

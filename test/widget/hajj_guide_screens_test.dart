@@ -8,6 +8,7 @@ import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/dua_model.dart';
 import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/models/useful_info_model.dart';
+import 'package:umra_flutter/screens/dua_book_screen.dart';
 import 'package:umra_flutter/screens/hajj_checklist_screen.dart';
 import 'package:umra_flutter/screens/hajj_step_detail_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
@@ -43,6 +44,9 @@ void main() {
           for (final step in HajjSteps.allSteps)
             HajjStepDetailScreen(step: step),
           StepDetailScreen(step: UmraSteps.allSteps[1]),
+          StepDetailScreen(step: UmraSteps.allSteps[5]),
+          for (final category in DuaBookData.categories)
+            DuaCategoryScreen(category: category),
         ];
         for (final screen in screens) {
           await pumpScreen(tester, screen, locale: locale, textScale: scale);
@@ -59,7 +63,7 @@ void main() {
       final guides = UsefulInfoChapters.getChapters().where(
         (c) => c.id.startsWith('guide_'),
       );
-      expect(guides, hasLength(7));
+      expect(guides, hasLength(15));
       for (final chapter in guides) {
         await pumpScreen(
           tester,
@@ -150,6 +154,82 @@ void main() {
     expect(find.textContaining('Сегодня:'), findsNothing);
     expect(find.text('Чек-лист хаджа'), findsOneWidget);
     await unmountScreen(tester);
+  });
+
+  // Страница, открытая с пустым текстом, выглядит как поломка: так было с
+  // «Этикетом» и «Суннами в пути» на арабском.
+  testWidgets('ни один раздел «Полезного» не пуст и не показывает ключ', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final sections = [
+      for (final chapter in UsefulInfoChapters.getChapters())
+        if (chapter.directContentKey != null)
+          SubChapter(
+            id: chapter.id,
+            titleKey: chapter.titleKey,
+            contentKey: chapter.directContentKey!,
+          )
+        else
+          ...chapter.subChapters,
+    ];
+    for (final locale in AppLocalizations.supportedLocales) {
+      for (final section in sections) {
+        await pumpScreen(
+          tester,
+          SubChapterDetailScreen(subChapter: section, chapterTitle: ''),
+          locale: locale,
+        );
+        final reason = '$locale ${section.contentKey}';
+        expect(tester.takeException(), isNull, reason: reason);
+        expect(find.text(section.titleKey), findsNothing, reason: reason);
+        expect(find.text(section.contentKey), findsNothing, reason: reason);
+        final longest = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((t) => t.data?.length ?? 0)
+            .fold(0, (a, b) => a > b ? a : b);
+        expect(longest, greaterThan(60), reason: reason);
+        await unmountScreen(tester);
+      }
+    }
+  });
+
+  testWidgets('каждая страница дуа открывается без ключей вместо текста', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    for (final locale in AppLocalizations.supportedLocales) {
+      for (final category in DuaBookData.categories) {
+        for (var i = 0; i < category.duas.length; i++) {
+          await pumpScreen(
+            tester,
+            DuaPageScreen(category: category, initialIndex: i),
+            locale: locale,
+          );
+          final reason = '$locale ${category.duas[i].id}';
+          expect(tester.takeException(), isNull, reason: reason);
+          expect(
+            find.textContaining(RegExp(r'^(dua[A-Z]|hajj_step)')),
+            findsNothing,
+            reason: reason,
+          );
+          await unmountScreen(tester);
+        }
+      }
+    }
+  });
+
+  test('у каждого дуа указан источник или пояснение', () {
+    for (final category in DuaBookData.categories) {
+      for (final dua in category.duas) {
+        expect(
+          dua.sources.isNotEmpty || dua.noteKey != null,
+          isTrue,
+          reason: dua.id,
+        );
+        expect(dua.arabic, isNot(contains('\uFFFD')), reason: dua.id);
+      }
+    }
   });
 
   test('id дуа уникальны внутри категории', () {

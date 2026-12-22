@@ -42,12 +42,6 @@ String _localized(AppLocalizations l10n, String key) {
       return l10n.duaMasjidEnter2Translit;
     case 'duaMasjidEnter2Trans':
       return l10n.duaMasjidEnter2Trans;
-    case 'duaSeeKaabaTitle':
-      return l10n.duaSeeKaabaTitle;
-    case 'duaSeeKaabaTranslit':
-      return l10n.duaSeeKaabaTranslit;
-    case 'duaSeeKaabaTrans':
-      return l10n.duaSeeKaabaTrans;
     case 'duaSacrificeTitle':
       return l10n.duaSacrificeTitle;
     case 'duaSacrificeTranslit':
@@ -151,9 +145,231 @@ String _localized(AppLocalizations l10n, String key) {
       return l10n.hajj_step2_dua_transliteration;
     case 'hajj_step2_dua_translation':
       return l10n.hajj_step2_dua_translation;
+    case 'duaCategoryQuranSunnah':
+      return l10n.duaCategoryQuranSunnah;
+    case 'duaCategoryTravel':
+      return l10n.duaCategoryTravel;
+    case 'duaPebbleTitle':
+      return l10n.duaPebbleTitle;
+    case 'duaPebbleTranslit':
+      return l10n.duaPebbleTranslit;
+    case 'duaPebbleTrans':
+      return l10n.duaPebbleTrans;
+    case 'duaIbrahimTitle':
+      return l10n.duaIbrahimTitle;
+    case 'duaIbrahimTranslit':
+      return l10n.duaIbrahimTranslit;
+    case 'duaIbrahimTrans':
+      return l10n.duaIbrahimTrans;
+    case 'duaHeartsTitle':
+      return l10n.duaHeartsTitle;
+    case 'duaHeartsTranslit':
+      return l10n.duaHeartsTranslit;
+    case 'duaHeartsTrans':
+      return l10n.duaHeartsTrans;
+    case 'duaAdamTitle':
+      return l10n.duaAdamTitle;
+    case 'duaAdamTranslit':
+      return l10n.duaAdamTranslit;
+    case 'duaAdamTrans':
+      return l10n.duaAdamTrans;
+    case 'duaBurdenTitle':
+      return l10n.duaBurdenTitle;
+    case 'duaBurdenTranslit':
+      return l10n.duaBurdenTranslit;
+    case 'duaBurdenTrans':
+      return l10n.duaBurdenTrans;
+    case 'duaYunusTitle':
+      return l10n.duaYunusTitle;
+    case 'duaYunusTranslit':
+      return l10n.duaYunusTranslit;
+    case 'duaYunusTrans':
+      return l10n.duaYunusTrans;
+    case 'duaPrayerFamilyTitle':
+      return l10n.duaPrayerFamilyTitle;
+    case 'duaPrayerFamilyTranslit':
+      return l10n.duaPrayerFamilyTranslit;
+    case 'duaPrayerFamilyTrans':
+      return l10n.duaPrayerFamilyTrans;
+    case 'duaParentsTitle':
+      return l10n.duaParentsTitle;
+    case 'duaParentsTranslit':
+      return l10n.duaParentsTranslit;
+    case 'duaParentsTrans':
+      return l10n.duaParentsTrans;
+    case 'duaFamilyTitle':
+      return l10n.duaFamilyTitle;
+    case 'duaFamilyTranslit':
+      return l10n.duaFamilyTranslit;
+    case 'duaFamilyTrans':
+      return l10n.duaFamilyTrans;
+    case 'duaBelieversTitle':
+      return l10n.duaBelieversTitle;
+    case 'duaBelieversTranslit':
+      return l10n.duaBelieversTranslit;
+    case 'duaBelieversTrans':
+      return l10n.duaBelieversTrans;
+    case 'duaSayyidTitle':
+      return l10n.duaSayyidTitle;
+    case 'duaSayyidTranslit':
+      return l10n.duaSayyidTranslit;
+    case 'duaSayyidTrans':
+      return l10n.duaSayyidTrans;
+    case 'duaAbuBakrTitle':
+      return l10n.duaAbuBakrTitle;
+    case 'duaAbuBakrTranslit':
+      return l10n.duaAbuBakrTranslit;
+    case 'duaAbuBakrTrans':
+      return l10n.duaAbuBakrTrans;
+    case 'duaReligionTitle':
+      return l10n.duaReligionTitle;
+    case 'duaReligionTranslit':
+      return l10n.duaReligionTranslit;
+    case 'duaReligionTrans':
+      return l10n.duaReligionTrans;
+    case 'duaGuidanceTitle':
+      return l10n.duaGuidanceTitle;
+    case 'duaGuidanceTranslit':
+      return l10n.duaGuidanceTranslit;
+    case 'duaGuidanceTrans':
+      return l10n.duaGuidanceTrans;
+    case 'duaMercyTitle':
+      return l10n.duaMercyTitle;
+    case 'duaMercyTranslit':
+      return l10n.duaMercyTranslit;
+    case 'duaMercyTrans':
+      return l10n.duaMercyTrans;
+    case 'duaMuqallibTitle':
+      return l10n.duaMuqallibTitle;
+    case 'duaMuqallibTranslit':
+      return l10n.duaMuqallibTranslit;
+    case 'duaMuqallibTrans':
+      return l10n.duaMuqallibTrans;
+    case 'duaWorryTitle':
+      return l10n.duaWorryTitle;
+    case 'duaWorryTranslit':
+      return l10n.duaWorryTranslit;
+    case 'duaWorryTrans':
+      return l10n.duaWorryTrans;
+    case 'duaBlessingLossTitle':
+      return l10n.duaBlessingLossTitle;
+    case 'duaBlessingLossTranslit':
+      return l10n.duaBlessingLossTranslit;
+    case 'duaBlessingLossTrans':
+      return l10n.duaBlessingLossTrans;
+    case 'duaAfuwwTitle':
+      return l10n.duaAfuwwTitle;
+    case 'duaAfuwwTranslit':
+      return l10n.duaAfuwwTranslit;
+    case 'duaAfuwwTrans':
+      return l10n.duaAfuwwTrans;
+    case 'duaTasbihTitle':
+      return l10n.duaTasbihTitle;
+    case 'duaTasbihTranslit':
+      return l10n.duaTasbihTranslit;
+    case 'duaTasbihTrans':
+      return l10n.duaTasbihTrans;
+    case 'duaLeavingHomeTitle':
+      return l10n.duaLeavingHomeTitle;
+    case 'duaLeavingHomeTranslit':
+      return l10n.duaLeavingHomeTranslit;
+    case 'duaLeavingHomeTrans':
+      return l10n.duaLeavingHomeTrans;
+    case 'duaFarewellResidentTitle':
+      return l10n.duaFarewellResidentTitle;
+    case 'duaFarewellResidentTranslit':
+      return l10n.duaFarewellResidentTranslit;
+    case 'duaFarewellResidentTrans':
+      return l10n.duaFarewellResidentTrans;
+    case 'duaFarewellTravelerTitle':
+      return l10n.duaFarewellTravelerTitle;
+    case 'duaFarewellTravelerTranslit':
+      return l10n.duaFarewellTravelerTranslit;
+    case 'duaFarewellTravelerTrans':
+      return l10n.duaFarewellTravelerTrans;
+    case 'duaTravelTitle':
+      return l10n.duaTravelTitle;
+    case 'duaTravelTranslit':
+      return l10n.duaTravelTranslit;
+    case 'duaTravelTrans':
+      return l10n.duaTravelTrans;
+    case 'duaLodgingTitle':
+      return l10n.duaLodgingTitle;
+    case 'duaLodgingTranslit':
+      return l10n.duaLodgingTranslit;
+    case 'duaLodgingTrans':
+      return l10n.duaLodgingTrans;
+    case 'duaGravesTitle':
+      return l10n.duaGravesTitle;
+    case 'duaGravesTranslit':
+      return l10n.duaGravesTranslit;
+    case 'duaGravesTrans':
+      return l10n.duaGravesTrans;
+    case 'duaReturnTitle':
+      return l10n.duaReturnTitle;
+    case 'duaReturnTranslit':
+      return l10n.duaReturnTranslit;
+    case 'duaReturnTrans':
+      return l10n.duaReturnTrans;
+    case 'duaNoteIhram':
+      return l10n.duaNoteIhram;
+    case 'duaNoteRabbiIghfir':
+      return l10n.duaNoteRabbiIghfir;
+    case 'duaNoteCondition':
+      return l10n.duaNoteCondition;
+    case 'duaNoteSafaAyah':
+      return l10n.duaNoteSafaAyah;
+    case 'duaNoteArafat':
+      return l10n.duaNoteArafat;
+    case 'duaNoteSacrifice':
+      return l10n.duaNoteSacrifice;
+    case 'duaNoteIbrahim':
+      return l10n.duaNoteIbrahim;
+    case 'duaNoteYunus':
+      return l10n.duaNoteYunus;
+    case 'duaNoteSayyid':
+      return l10n.duaNoteSayyid;
+    case 'duaNoteAfuww':
+      return l10n.duaNoteAfuww;
+    case 'duaNoteTasbih':
+      return l10n.duaNoteTasbih;
+    case 'duaNoteLeavingHome':
+      return l10n.duaNoteLeavingHome;
+    case 'duaNoteFarewellResident':
+      return l10n.duaNoteFarewellResident;
+    case 'duaNoteFarewellTraveler':
+      return l10n.duaNoteFarewellTraveler;
+    case 'duaNoteTravel':
+      return l10n.duaNoteTravel;
+    case 'duaNoteLodging':
+      return l10n.duaNoteLodging;
+    case 'duaNoteReturn':
+      return l10n.duaNoteReturn;
     default:
       return key;
   }
+}
+
+/// «Коран 2:201 · аль-Бухари 1549» и, если есть, пояснение с новой строки.
+String? _sourceText(AppLocalizations l10n, Dua dua) {
+  String collection(DuaCollection c) => switch (c) {
+    DuaCollection.quran => l10n.duaSrcQuran,
+    DuaCollection.bukhari => l10n.duaSrcBukhari,
+    DuaCollection.muslim => l10n.duaSrcMuslim,
+    DuaCollection.abuDawud => l10n.duaSrcAbuDawud,
+    DuaCollection.tirmidhi => l10n.duaSrcTirmidhi,
+    DuaCollection.nasai => l10n.duaSrcNasai,
+    DuaCollection.ibnMajah => l10n.duaSrcIbnMajah,
+  };
+  final note = dua.noteKey;
+  final lines = [
+    if (dua.sources.isNotEmpty)
+      dua.sources
+          .map((s) => '${collection(s.collection)} ${s.reference}')
+          .join(' · '),
+    if (note != null) _localized(l10n, note),
+  ];
+  return lines.isEmpty ? null : lines.join('\n');
 }
 
 // ─── DuaBookScreen (category list) ──────────────────────────────────────────
@@ -758,6 +974,7 @@ class _DuaSinglePage extends StatelessWidget {
     // Урду читается арабской графикой — транслитерация латиницей не нужна,
     // но перевод показываем.
     final showTransliteration = showSupportingText && locale != 'ur';
+    final source = _sourceText(l10n, dua);
 
     final metrics = ResponsiveMetrics.of(context);
     return SingleChildScrollView(
@@ -803,6 +1020,16 @@ class _DuaSinglePage extends StatelessWidget {
                 _InfoCard(
                   label: _localized(l10n, 'duaDetailTransLabel').toUpperCase(),
                   body: _localized(l10n, dua.transKey),
+                  theme: theme,
+                  italic: false,
+                ),
+              ],
+
+              if (source != null) ...[
+                const SizedBox(height: 12),
+                _InfoCard(
+                  label: l10n.duaDetailSourceLabel.toUpperCase(),
+                  body: source,
                   theme: theme,
                   italic: false,
                 ),

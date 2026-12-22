@@ -46,6 +46,40 @@ void main() {
     });
   });
 
+  group('isStandaloneArabicDua', () {
+    test('дуа попадает в рамку, арабская проза и цитаты — нет', () {
+      expect(
+        isStandaloneArabicDua(
+          'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+        ),
+        isTrue,
+      );
+      expect(
+        isStandaloneArabicDua(
+          'على من يؤدي الحج والعمرة أن يحذر من إيذاء الناس بقوله أو فعله.',
+        ),
+        isFalse,
+      );
+      expect(
+        isStandaloneArabicDua(
+          'وقال النبي ﷺ: «بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ»',
+        ),
+        isFalse,
+      );
+    });
+
+    test('в «Суннах в пути» на каждом языке видны все дуа', () {
+      for (final locale in ['ar', 'en', 'ru', 'de', 'fr', 'tr', 'id', 'ur']) {
+        final lines = _loadArb(locale)['safarSunnahsContent']!.split('\n');
+        expect(
+          lines.where(isStandaloneArabicDua),
+          hasLength(greaterThanOrEqualTo(6)),
+          reason: locale,
+        );
+      }
+    });
+  });
+
   group('AppFonts', () {
     test('ar и ur используют Cairo, остальные — Lato', () {
       expect(AppFonts.forLanguageCode('ar'), AppFonts.arabic);

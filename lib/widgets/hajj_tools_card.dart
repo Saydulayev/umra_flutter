@@ -5,6 +5,7 @@ import '../models/step_model.dart';
 import '../repositories/hajj_guide_repository.dart';
 import '../screens/hajj_checklist_screen.dart';
 import '../screens/hajj_step_detail_screen.dart';
+import '../screens/useful_info_screen.dart';
 import '../services/hajj_day_service.dart';
 import '../theme/app_type.dart';
 import '../utils/hijri_months.dart';
@@ -122,6 +123,17 @@ class _HajjToolsCardState extends State<HajjToolsCard>
             title: l10n.guideChecklistTitle,
             subtitle: l10n.guideChecklistSubtitle,
             onTap: _openChecklist,
+          ),
+          Divider(height: 1, thickness: 0.5, color: theme.borderColor),
+          _ToolRow(
+            theme: theme,
+            icon: PlatformIcons.info,
+            title: l10n.usefulTitle,
+            subtitle: '${l10n.guideHajjTypesTitle} · ${l10n.guideMiqatsTitle}',
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const UsefulInfoScreen()),
+            ),
           ),
         ],
       ),
