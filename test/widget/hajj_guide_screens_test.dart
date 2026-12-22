@@ -228,6 +228,13 @@ void main() {
           reason: dua.id,
         );
         expect(dua.arabic, isNot(contains('\uFFFD')), reason: dua.id);
+        // Кинжальный алиф перед буквой алиф и ташдид над алифом — опечатки
+        // огласовки («لٰا», «إِلَاّ»).
+        expect(
+          dua.arabic,
+          isNot(contains(RegExp('\u0670\u0627|\u0627\u0651'))),
+          reason: dua.id,
+        );
       }
     }
   });
