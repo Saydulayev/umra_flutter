@@ -10,10 +10,8 @@ import '../widgets/common/step_title_widget.dart';
 import '../widgets/common/step_text_widget.dart';
 import '../widgets/common/step_arabic_section.dart';
 import '../widgets/common/step_note_widget.dart';
-import '../widgets/counter_tap_widget.dart';
 import '../widgets/common/page_dots_indicator.dart';
 import '../constants/app_constants.dart';
-import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
 
 class HajjStepDetailScreen extends StatefulWidget {
@@ -349,14 +347,6 @@ class _HajjStepDetailScreenState extends State<HajjStepDetailScreen> {
         const SizedBox(height: AppDimensions.paddingLarge),
         StepTextWidget(text: l10n.hajj_step3_jamarat_text),
         const SizedBox(height: AppDimensions.paddingLarge),
-        CounterTapWidget(
-          prefsKey: 'pebbles_nahr_counter',
-          titleString: l10n.guideJamarahLarge,
-          labelString: l10n.guidePebbleLabel,
-          finishedString: l10n.guidePebbleFinished,
-          icon: PlatformIcons.addCircle,
-        ),
-        const SizedBox(height: AppDimensions.paddingLarge),
         StepNoteWidget(text: l10n.guideNoteStoning),
         const SizedBox(height: AppDimensions.paddingExtraLarge),
         StepTitleWidget(text: l10n.hajj_step3_partial_exit_title),
@@ -411,32 +401,6 @@ class _HajjStepDetailScreenState extends State<HajjStepDetailScreen> {
         StepTitleWidget(text: l10n.hajj_step4_jamarat_title),
         const SizedBox(height: AppDimensions.paddingLarge),
         StepTextWidget(text: l10n.hajj_step4_jamarat_text),
-        const SizedBox(height: AppDimensions.paddingLarge),
-        CounterTapWidget(
-          prefsKey: 'pebbles_small_counter',
-          titleString: l10n.guideJamarahSmall,
-          labelString: l10n.guidePebbleLabel,
-          finishedString: l10n.guidePebbleFinished,
-          icon: PlatformIcons.addCircle,
-        ),
-        const SizedBox(height: AppDimensions.paddingLarge),
-        CounterTapWidget(
-          prefsKey: 'pebbles_middle_counter',
-          titleString: l10n.guideJamarahMiddle,
-          labelString: l10n.guidePebbleLabel,
-          finishedString: l10n.guidePebbleFinished,
-          icon: PlatformIcons.addCircle,
-        ),
-        const SizedBox(height: AppDimensions.paddingLarge),
-        CounterTapWidget(
-          prefsKey: 'pebbles_large_counter',
-          titleString: l10n.guideJamarahLarge,
-          labelString: l10n.guidePebbleLabel,
-          finishedString: l10n.guidePebbleFinished,
-          icon: PlatformIcons.addCircle,
-        ),
-        const SizedBox(height: AppDimensions.paddingLarge),
-        StepTextWidget(text: l10n.guidePebbleHint),
         const SizedBox(height: AppDimensions.paddingLarge),
         StepNoteWidget(text: l10n.guideNoteTashriq),
       ],

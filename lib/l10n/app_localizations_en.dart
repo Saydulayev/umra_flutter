@@ -1329,25 +1329,6 @@ class AppLocalizationsEn extends AppLocalizations {
       '• A menstruating woman does not need the Farewell Tawaf if she has already performed the main one.\n• You may take Zamzam water home with you.';
 
   @override
-  String get guideJamarahSmall => 'Small Pillar';
-
-  @override
-  String get guideJamarahMiddle => 'Middle Pillar';
-
-  @override
-  String get guideJamarahLarge => 'Large Pillar';
-
-  @override
-  String get guidePebbleLabel => 'Pebble:';
-
-  @override
-  String get guidePebbleFinished => 'Seven pebbles thrown';
-
-  @override
-  String get guidePebbleHint =>
-      'The next day, reset the counters and start again.';
-
-  @override
   String get guideToday => 'Today';
 
   @override

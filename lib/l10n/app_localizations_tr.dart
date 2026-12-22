@@ -1318,25 +1318,6 @@ class AppLocalizationsTr extends AppLocalizations {
       '• Âdetli kadın ana tavafı yaptıysa veda tavafı yapması gerekmez.\n• Zemzem suyunu yanınızda eve götürebilirsiniz.';
 
   @override
-  String get guideJamarahSmall => 'Küçük Cemre';
-
-  @override
-  String get guideJamarahMiddle => 'Orta Cemre';
-
-  @override
-  String get guideJamarahLarge => 'Büyük Cemre';
-
-  @override
-  String get guidePebbleLabel => 'Taş:';
-
-  @override
-  String get guidePebbleFinished => 'Yedi taş atıldı';
-
-  @override
-  String get guidePebbleHint =>
-      'Ertesi gün sayaçları sıfırlayıp yeniden başlayın.';
-
-  @override
   String get guideToday => 'Bugün';
 
   @override

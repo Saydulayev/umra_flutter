@@ -1339,25 +1339,6 @@ class AppLocalizationsDe extends AppLocalizations {
       '• Eine Frau während der Menstruation braucht den Abschieds-Tawaf nicht, wenn sie den Haupt-Tawaf bereits vollzogen hat.\n• Zamzam-Wasser darf man mit nach Hause nehmen.';
 
   @override
-  String get guideJamarahSmall => 'Kleine Säule';
-
-  @override
-  String get guideJamarahMiddle => 'Mittlere Säule';
-
-  @override
-  String get guideJamarahLarge => 'Große Säule';
-
-  @override
-  String get guidePebbleLabel => 'Steinchen:';
-
-  @override
-  String get guidePebbleFinished => 'Sieben Steinchen geworfen';
-
-  @override
-  String get guidePebbleHint =>
-      'Setzen Sie die Zähler am nächsten Tag zurück und beginnen Sie neu.';
-
-  @override
   String get guideToday => 'Heute';
 
   @override

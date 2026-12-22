@@ -1336,25 +1336,6 @@ class AppLocalizationsFr extends AppLocalizations {
       '• La femme qui a ses règles n\'a pas besoin du Tawaf d\'adieu si elle a déjà accompli le Tawaf principal.\n• Vous pouvez emporter de l\'eau de Zamzam chez vous.';
 
   @override
-  String get guideJamarahSmall => 'Petite stèle';
-
-  @override
-  String get guideJamarahMiddle => 'Moyenne stèle';
-
-  @override
-  String get guideJamarahLarge => 'Grande stèle';
-
-  @override
-  String get guidePebbleLabel => 'Caillou :';
-
-  @override
-  String get guidePebbleFinished => 'Sept cailloux jetés';
-
-  @override
-  String get guidePebbleHint =>
-      'Le lendemain, réinitialisez les compteurs et recommencez.';
-
-  @override
   String get guideToday => 'Aujourd\'hui';
 
   @override

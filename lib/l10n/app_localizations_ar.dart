@@ -1269,25 +1269,6 @@ class AppLocalizationsAr extends AppLocalizations {
       '• يسقط طواف الوداع عن الحائض إذا طافت طواف الإفاضة.\n• يجوز حمل ماء زمزم معك إلى بلدك.';
 
   @override
-  String get guideJamarahSmall => 'الجمرة الصغرى';
-
-  @override
-  String get guideJamarahMiddle => 'الجمرة الوسطى';
-
-  @override
-  String get guideJamarahLarge => 'الجمرة الكبرى';
-
-  @override
-  String get guidePebbleLabel => 'الحصاة:';
-
-  @override
-  String get guidePebbleFinished => 'اكتمل رمي سبع حصيات';
-
-  @override
-  String get guidePebbleHint =>
-      'في اليوم التالي أعد ضبط العدادات وابدأ من جديد.';
-
-  @override
   String get guideToday => 'اليوم';
 
   @override

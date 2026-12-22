@@ -15,7 +15,6 @@ import 'package:umra_flutter/screens/useful_info_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/widgets/arabic_text_widget.dart';
 import 'package:umra_flutter/widgets/common/step_note_widget.dart';
-import 'package:umra_flutter/widgets/counter_tap_widget.dart';
 import 'package:umra_flutter/widgets/hajj_tools_card.dart';
 
 import '../helpers/screen_harness.dart';
@@ -84,16 +83,14 @@ void main() {
     });
   }
 
-  testWidgets('шаги хаджа содержат карточки и счётчики камешков', (
-    tester,
-  ) async {
+  testWidgets('шаги хаджа содержат карточки «Важно знать»', (tester) async {
     usePhoneViewport(tester);
     const expected = {
-      'hajj_tarwiyah': (0, 0),
-      'hajj_arafat': (2, 0),
-      'hajj_nahr': (4, 1),
-      'hajj_tashriq': (1, 3),
-      'hajj_wada': (1, 0),
+      'hajj_tarwiyah': 0,
+      'hajj_arafat': 2,
+      'hajj_nahr': 4,
+      'hajj_tashriq': 1,
+      'hajj_wada': 1,
     };
     for (final step in HajjSteps.allSteps) {
       await pumpScreen(
@@ -101,9 +98,8 @@ void main() {
         HajjStepDetailScreen(step: step),
         locale: const Locale('ru'),
       );
-      final (notes, counters) = expected[step.id]!;
+      final notes = expected[step.id]!;
       expect(find.byType(StepNoteWidget), findsNWidgets(notes));
-      expect(find.byType(CounterTapWidget), findsNWidgets(counters));
       await unmountScreen(tester);
     }
   });

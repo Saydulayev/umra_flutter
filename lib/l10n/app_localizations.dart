@@ -2384,42 +2384,6 @@ abstract class AppLocalizations {
   /// **'• A menstruating woman does not need the Farewell Tawaf if she has already performed the main one.\n• You may take Zamzam water home with you.'**
   String get guideNoteFarewell;
 
-  /// No description provided for @guideJamarahSmall.
-  ///
-  /// In en, this message translates to:
-  /// **'Small Pillar'**
-  String get guideJamarahSmall;
-
-  /// No description provided for @guideJamarahMiddle.
-  ///
-  /// In en, this message translates to:
-  /// **'Middle Pillar'**
-  String get guideJamarahMiddle;
-
-  /// No description provided for @guideJamarahLarge.
-  ///
-  /// In en, this message translates to:
-  /// **'Large Pillar'**
-  String get guideJamarahLarge;
-
-  /// No description provided for @guidePebbleLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Pebble:'**
-  String get guidePebbleLabel;
-
-  /// No description provided for @guidePebbleFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'Seven pebbles thrown'**
-  String get guidePebbleFinished;
-
-  /// No description provided for @guidePebbleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The next day, reset the counters and start again.'**
-  String get guidePebbleHint;
-
   /// No description provided for @guideToday.
   ///
   /// In en, this message translates to:

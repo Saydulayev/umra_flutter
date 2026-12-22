@@ -1327,25 +1327,6 @@ class AppLocalizationsId extends AppLocalizations {
       '• Perempuan haid tidak perlu tawaf wada\' jika sudah melakukan tawaf utama.\n• Air Zamzam boleh dibawa pulang.';
 
   @override
-  String get guideJamarahSmall => 'Jumrah Kecil';
-
-  @override
-  String get guideJamarahMiddle => 'Jumrah Tengah';
-
-  @override
-  String get guideJamarahLarge => 'Jumrah Besar';
-
-  @override
-  String get guidePebbleLabel => 'Kerikil:';
-
-  @override
-  String get guidePebbleFinished => 'Tujuh kerikil sudah dilempar';
-
-  @override
-  String get guidePebbleHint =>
-      'Keesokan harinya, atur ulang penghitung dan mulai lagi.';
-
-  @override
   String get guideToday => 'Hari ini';
 
   @override

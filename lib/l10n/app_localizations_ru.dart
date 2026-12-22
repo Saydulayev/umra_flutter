@@ -1323,25 +1323,6 @@ class AppLocalizationsRu extends AppLocalizations {
       '• Женщине во время месячных прощальный таваф не нужен, если она уже совершила основной.\n• Воду Замзам можно взять с собой домой.';
 
   @override
-  String get guideJamarahSmall => 'Малый столб';
-
-  @override
-  String get guideJamarahMiddle => 'Средний столб';
-
-  @override
-  String get guideJamarahLarge => 'Большой столб';
-
-  @override
-  String get guidePebbleLabel => 'Камешек:';
-
-  @override
-  String get guidePebbleFinished => 'Семь камешков брошены';
-
-  @override
-  String get guidePebbleHint =>
-      'На следующий день сбросьте счётчики и начните заново.';
-
-  @override
   String get guideToday => 'Сегодня';
 
   @override

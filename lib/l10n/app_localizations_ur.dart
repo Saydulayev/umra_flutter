@@ -1306,24 +1306,6 @@ class AppLocalizationsUr extends AppLocalizations {
       '• حیض والی عورت پر طوافِ وداع لازم نہیں اگر وہ بنیادی طواف کر چکی ہو۔\n• زمزم کا پانی ساتھ گھر لے جا سکتے ہیں۔';
 
   @override
-  String get guideJamarahSmall => 'چھوٹا جمرہ';
-
-  @override
-  String get guideJamarahMiddle => 'درمیانہ جمرہ';
-
-  @override
-  String get guideJamarahLarge => 'بڑا جمرہ';
-
-  @override
-  String get guidePebbleLabel => 'کنکری:';
-
-  @override
-  String get guidePebbleFinished => 'سات کنکریاں مار دی گئیں';
-
-  @override
-  String get guidePebbleHint => 'اگلے دن کاؤنٹر صفر کریں اور دوبارہ شروع کریں۔';
-
-  @override
   String get guideToday => 'آج';
 
   @override
