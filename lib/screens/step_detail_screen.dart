@@ -134,13 +134,6 @@ class StepDetailScreen extends StatelessWidget {
     return StepColumn(
       children: [
         StepTitleWidget(text: l10n.step2KaabaText1),
-        CounterTapWidget(
-          prefsKey: 'tawaf_counter',
-          titleString: l10n.titleRoundKaabaScreen,
-          labelString: l10n.tawafCircleString,
-          finishedString: l10n.tawafFinishedString,
-          icon: PlatformIcons.rotateRight,
-        ),
         StepTextWidget(text: l10n.step2KaabaText2),
         StepArabicSection(
           arabicText: l10n.step2TakbirArabic,
@@ -148,6 +141,15 @@ class StepDetailScreen extends StatelessWidget {
         ),
         StepTextWidget(text: l10n.step2KaabaText3),
         StepArabicSection(arabicText: l10n.step2DuaArabic, audioFileName: '7'),
+        // Счётчик стоит сразу под дуа, которое читают на каждом круге: чтобы
+        // отметить круг, не нужно листать.
+        CounterTapWidget(
+          prefsKey: 'tawaf_counter',
+          titleString: l10n.titleRoundKaabaScreen,
+          labelString: l10n.tawafCircleString,
+          finishedString: l10n.tawafFinishedString,
+          icon: PlatformIcons.rotateRight,
+        ),
         StepTextWidget(
           text: l10n.step2KaabaText4,
           lead: ReadingLead.transliteration,
@@ -204,13 +206,6 @@ class StepDetailScreen extends StatelessWidget {
     return StepColumn(
       children: [
         StepTitleWidget(text: l10n.step6SafaAndMarwa),
-        CounterTapWidget(
-          prefsKey: 'say_counter',
-          titleString: l10n.titleSafaAndMarvaScreen,
-          labelString: l10n.sayPassageString,
-          finishedString: l10n.sayFinishedString,
-          icon: PlatformIcons.walk,
-        ),
         StepTextWidget(text: l10n.step6HeadTowardsSafa),
         StepNoteWidget(text: l10n.guideNoteSai),
         StepArabicSection(
@@ -236,6 +231,14 @@ class StepDetailScreen extends StatelessWidget {
         StepArabicSection(
           arabicText: l10n.step6RemembranceArabic,
           audioFileName: '10',
+        ),
+        // Так же и здесь: эти слова повторяют на каждом холме.
+        CounterTapWidget(
+          prefsKey: 'say_counter',
+          titleString: l10n.titleSafaAndMarvaScreen,
+          labelString: l10n.sayPassageString,
+          finishedString: l10n.sayFinishedString,
+          icon: PlatformIcons.walk,
         ),
         StepTextWidget(
           text: l10n.step6RemembranceText,

@@ -10,6 +10,8 @@ import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
+import 'package:umra_flutter/widgets/common/step_arabic_section.dart';
+import 'package:umra_flutter/widgets/counter_tap_widget.dart';
 import 'package:umra_flutter/widgets/custom_toolbar.dart';
 
 import '../helpers/screen_harness.dart';
@@ -107,5 +109,27 @@ void main() {
     await settle(tester);
     expect(find.text('Шаг 5/7'), findsOneWidget);
     await unmountScreen(tester);
+  });
+
+  // Счётчик нажимают на каждом круге, читая дуа: они должны быть рядом.
+  testWidgets('счётчики стоят сразу под дуа, которое повторяют', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    for (final (step, audio) in const [(1, '7'), (5, '10')]) {
+      await pumpScreen(
+        tester,
+        StepDetailScreen(step: UmraSteps.allSteps[step]),
+        locale: ru,
+      );
+      final dua = find.byWidgetPredicate(
+        (w) => w is StepArabicSection && w.audioFileName == audio,
+      );
+      final gap =
+          tester.getTopLeft(find.byType(CounterTapWidget)).dy -
+          tester.getBottomLeft(dua).dy;
+      expect(gap, inInclusiveRange(0, 40), reason: 'шаг ${step + 1}');
+      await unmountScreen(tester);
+    }
   });
 }
