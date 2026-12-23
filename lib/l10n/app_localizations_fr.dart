@@ -404,7 +404,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1UmrahForParentsExplanation =>
-      'Si vous voulez accomplir l\'omra pour vos parents ou une autre personne, au lieu de la talbiyah habituelle, récitez l\'une des formules données, en ajoutant après les mots «abi» (père), «ummi» (mère) ou simplement après le mot «\'an» le nom de la personne pour qui l\'omra est accomplie. L\'intention se formule dans le cœur, et la talbiyah avec le nom se dit à voix haute. Ensuite, toutes les autres actions, supplications (dua) et rappel d\'Allah (dhikr) sont accomplies comme d\'habitude, comme si vous faisiez l\'omra pour vous-même. La seule différence est l\'intention.';
+      'Si vous voulez accomplir l\'omra pour vos parents ou une autre personne, au lieu de la talbiyah habituelle, récitez l\'une des formules données, en ajoutant après les mots «abi» (père), «ummi» (mère) ou simplement après le mot «\'an» le nom de la personne pour qui l\'omra est accomplie. Après avoir prononcé l\'intention et la talbiyah avec la mention du nom, toutes les autres actions, supplications (dua) et rappel d\'Allah (dhikr) sont accomplies comme d\'habitude, comme si vous faisiez l\'omra pour vous-même. La seule différence est l\'intention.';
 
   @override
   String get step2KaabaText1 => '\nLa Tawaf (Sept tours autour de la Kaaba).\n';

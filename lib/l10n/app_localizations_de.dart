@@ -404,7 +404,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1UmrahForParentsExplanation =>
-      'Wenn Sie Umrah für Ihre Eltern oder eine andere Person vollziehen möchten, sprechen Sie anstelle der üblichen Talbiyah eine der angegebenen Formeln aus und fügen Sie nach den Wörtern «abi» (Vater), «ummi» (Mutter) oder einfach nach dem Wort «\'an» den Namen der Person hinzu, für die die Umrah vollzogen wird. Die Absicht wird im Herzen gefasst, und die Talbiyah mit dem Namen wird laut gesprochen. Danach werden alle anderen Handlungen, Bittgebete (dua) und das Gedenken an Allah (dhikr) wie gewöhnlich durchgeführt, als würden Sie Umrah für sich selbst machen. Der einzige Unterschied ist die Absicht.';
+      'Wenn Sie Umrah für Ihre Eltern oder eine andere Person vollziehen möchten, sprechen Sie anstelle der üblichen Talbiyah eine der angegebenen Formeln aus und fügen Sie nach den Wörtern «abi» (Vater), «ummi» (Mutter) oder einfach nach dem Wort «\'an» den Namen der Person hinzu, für die die Umrah vollzogen wird. Nach der Aussprache der Absicht und Talbiyah mit der Erwähnung des Namens werden alle anderen Handlungen, Bittgebete (dua) und das Gedenken an Allah (dhikr) wie gewöhnlich durchgeführt, als würden Sie Umrah für sich selbst machen. Der einzige Unterschied ist die Absicht.';
 
   @override
   String get step2KaabaText1 => '\nDie Umrundung der Kaaba';

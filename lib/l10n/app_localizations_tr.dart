@@ -399,7 +399,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get step1UmrahForParentsExplanation =>
-      'Eğer ebeveynleriniz veya başka bir kişi için umre yapmak istiyorsanız, normal telbiye yerine verilen formüllerden birini okuyun, «abi» (baba), «ummi» (anne) kelimelerinden sonra veya sadece «\'an» kelimesinden sonra umrenin yapıldığı kişinin adını ekleyin. Niyet kalple yapılır, telbiye ise ad belirtilerek sesli söylenir. Bundan sonra diğer tüm eylemler, dualar (dua) ve Allah\'ı anma (zikir) normal şekilde yapılır, sanki kendiniz için umre yapıyormuş gibi. Tek fark niyettir.';
+      'Eğer ebeveynleriniz veya başka bir kişi için umre yapmak istiyorsanız, normal telbiye yerine verilen formüllerden birini okuyun, «abi» (baba), «ummi» (anne) kelimelerinden sonra veya sadece «\'an» kelimesinden sonra umrenin yapıldığı kişinin adını ekleyin. Adı belirterek niyet ve telbiyeyi söyledikten sonra, diğer tüm eylemler, dualar (dua) ve Allah\'ı anma (zikir) normal şekilde yapılır, sanki kendiniz için umre yapıyormuş gibi. Tek fark niyettir.';
 
   @override
   String get step2KaabaText1 => '\nKâbe\'yi Tavaf';
