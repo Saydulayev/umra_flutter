@@ -973,10 +973,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Then proceed to Mecca to perform the main circumambulation of the Kaaba (tawaf al-ifadah). There is no need to wear the ihram garments.\n\nUpon entering the Sacred Mosque, perform everything you did during \'umrah: the supplication upon entering the mosque, the sevenfold circumambulation of the Kaaba (tawaf), the two rak\'ahs of additional prayer after the tawaf, drinking water from the Zamzam source, the sevenfold walking between the hills of Safa and Marwah, and the supplication upon exiting the mosque.\n\nAttention! This circumambulation of the Kaaba is performed at a normal walking pace from beginning to end.';
 
   @override
-  String get hajj_step3_attention_title =>
-      'Attention for Those Who Were Unable to Perform the Main Circumambulation on the 10th of Dhu al-Hijjah!';
-
-  @override
   String get hajj_step3_attention_text =>
       'A pilgrim who was unable to perform the main circumambulation of the Kaaba before the evening of the 10th of Dhu al-Hijjah must re-enter the state of ihram he was in before throwing the pebbles: he must remove his regular clothing, put on the ihram garments, and remain in the state of ihram until he performs the main circumambulation of the Kaaba. The Prophet ﷺ said:\n\n\"If evening comes upon you before you have circumambulated this House, then you return to the same state of ihram in which you were before throwing the pebbles, until you circumambulate the Kaaba.\" [Abu Dawud. Sunan. No. 1999; Ibn Khuzaymah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Bayhaqi. As-Sunan al-Kubra. No. 9601].';
 
@@ -1319,10 +1315,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideNoteOrder =>
       'The recommended order on the 10th: pebbles, sacrifice, hair, Tawaf, sa\'i. If you did something earlier or later, there is no sin: the Prophet ﷺ answered such questions with \"Do it, there is no harm in it\" (al-Bukhari 1736; Muslim 1306).\n\nThe sa\'i after the main Tawaf is performed in Tamattu. In Qiran and Ifrad the first sa\'i is enough, if you have already performed it.';
-
-  @override
-  String get guideNoteReturnIhram =>
-      'Try to perform the main Tawaf before the evening of the 10th. Whoever does not manage it returns to Ihram and stays in it until he performs the Tawaf: this is what the Prophet ﷺ said (Abu Dawud 1999).';
 
   @override
   String get guideNoteTashriq =>

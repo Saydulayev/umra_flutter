@@ -977,10 +977,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ensuite, rendez-vous à La Mecque pour accomplir le Tawaf principal de la Kaaba (Tawaf al-Ifada). Il n\'est pas nécessaire de revêtir les vêtements de l\'Ihram.\n\nEn entrant dans la Mosquée sacrée, accomplissez tout ce que vous accomplissiez lors de la \'Umra : l\'invocation à l\'entrée de la mosquée, le Tawaf autour de la Kaaba en sept tours, la prière supplémentaire de deux Rak\'a après le Tawaf, la consommation de l\'eau de la source de Zamzam, le parcours en sept passages entre les collines de Safa et Marwa, ainsi que l\'invocation à la sortie de la mosquée.\n\nAttention ! Ce Tawaf est accompli à un rythme de marche normal du début à la fin.';
 
   @override
-  String get hajj_step3_attention_title =>
-      'À l\'attention de ceux qui n\'ont pas pu accomplir le Tawaf principal le 10 Dhou al-Hidjdja !';
-
-  @override
   String get hajj_step3_attention_text =>
       'Le pèlerin qui n\'a pas pu accomplir le Tawaf principal de la Kaaba avant l\'arrivée du soir du 10 Dhou al-Hidjdja doit de nouveau entrer dans l\'état d\'Ihram dans lequel il se trouvait avant le jet des cailloux : il doit retirer ses vêtements ordinaires, revêtir les vêtements de l\'Ihram et demeurer en état d\'Ihram jusqu\'à ce qu\'il accomplisse le Tawaf principal de la Kaaba. Le Prophète ﷺ a dit :\n\n« Si le soir vous atteint avant que vous n\'ayez accompli le Tawaf de cette Maison, alors vous retournez au même état d\'Ihram dans lequel vous étiez avant le jet des cailloux, jusqu\'à ce que vous accomplissiez le Tawaf de la Kaaba. » [Abou Dawoud. Sounan. n° 1999 ; Ibn Khouzayma. Sahih. n° 2958 ; al-Hakim. Moustadrak. n° 1800 ; al-Bayhaqi. As-Sounan al-Koubra. n° 9601].';
 
@@ -1327,10 +1323,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideNoteOrder =>
       'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Fais-le, il n\'y a pas de mal à cela » (al-Boukhari 1736 ; Mouslim 1306).\n\nLe sa\'i après le Tawaf principal s\'accomplit dans le Tamattou. Pour le Qiran et l\'Ifrad, le premier sa\'i suffit, si vous l\'avez déjà accompli.';
-
-  @override
-  String get guideNoteReturnIhram =>
-      'Efforcez-vous d\'accomplir le Tawaf principal avant le soir du 10. Celui qui n\'a pas pu revient à l\'Ihram et y reste jusqu\'à ce qu\'il accomplisse le Tawaf : c\'est ce qu\'a dit le Prophète ﷺ (Abou Dawoud 1999).';
 
   @override
   String get guideNoteTashriq =>

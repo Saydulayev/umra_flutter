@@ -972,10 +972,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Kemudian pergilah ke Mekah untuk melaksanakan tawaf utama Ka\'bah (Tawaf Ifadah). Tidak perlu mengenakan pakaian ihram.\n\nSetelah memasuki Masjidil Haram, lakukan semua yang dahulu Anda lakukan saat \'umrah: membaca doa ketika masuk masjid, melakukan tawaf mengelilingi Ka\'bah sebanyak tujuh putaran, melaksanakan salat sunnah dua rakaat setelah tawaf, meminum air Zamzam, melakukan sa\'i sebanyak tujuh kali antara bukit Safa dan Marwah, serta membaca doa ketika keluar dari masjid.\n\nPerhatian! Tawaf ini dilakukan dengan langkah biasa dari awal hingga akhir.';
 
   @override
-  String get hajj_step3_attention_title =>
-      'Perhatian bagi mereka yang tidak dapat melaksanakan tawaf utama pada 10 Zulhijah!';
-
-  @override
   String get hajj_step3_attention_text =>
       'Jemaah haji yang tidak dapat melaksanakan tawaf utama Ka\'bah sebelum datangnya malam pada 10 Zulhijah harus kembali masuk ke dalam keadaan ihram sebagaimana sebelum melempar kerikil: ia harus melepas pakaian biasa, mengenakan pakaian ihram, dan tetap berada dalam keadaan ihram hingga ia melaksanakan tawaf utama Ka\'bah. Nabi ﷺ bersabda:\n\n«Jika malam telah datang sebelum kalian melaksanakan tawaf di Rumah ini, maka kalian kembali ke keadaan ihram sebagaimana sebelum melempar kerikil, hingga kalian melaksanakan tawaf Ka\'bah.» [Abu Dawud. Sunan. No. 1999; Ibn Khuzaimah. Sahih. No. 2958; al-Hakim. Mustadrak. No. 1800; al-Baihaqi. as-Sunan al-Kubra. No. 9601].';
 
@@ -1317,10 +1313,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get guideNoteOrder =>
       'Urutan yang dianjurkan pada tanggal 10: kerikil, hadyu, rambut, tawaf, sa\'i. Jika Anda mendahulukan atau mengakhirkan sesuatu, tidak ada dosa: Nabi ﷺ menjawab pertanyaan seperti itu: \"Lakukanlah, tidak mengapa\" (al-Bukhari 1736; Muslim 1306).\n\nSa\'i setelah tawaf utama dilakukan pada haji tamattu. Pada qiran dan ifrad cukup sa\'i yang pertama, jika Anda sudah melakukannya.';
-
-  @override
-  String get guideNoteReturnIhram =>
-      'Usahakan melakukan tawaf utama sebelum malam tanggal 10. Siapa yang tidak sempat, kembali ke ihram dan tetap berihram sampai melakukan tawaf: demikianlah sabda Nabi ﷺ (Abu Dawud 1999).';
 
   @override
   String get guideNoteTashriq =>

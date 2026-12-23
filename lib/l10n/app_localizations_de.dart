@@ -980,10 +980,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Begebt euch anschließend nach Mekka, um den Haupt-Tawaf der Kaaba (Tawaf al-Ifada) zu vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umra verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf, das Trinken des Wassers aus der Zamzam-Quelle, das siebenfache Gehen zwischen den Hügeln Safa und Marwa sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung! Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen.';
 
   @override
-  String get hajj_step3_attention_title =>
-      'Hinweis für diejenigen, die den Haupt-Tawaf am 10. Dhu al-Hiddscha nicht vollziehen konnten!';
-
-  @override
   String get hajj_step3_attention_text =>
       'Ein Pilger, der den Haupt-Tawaf der Kaaba nicht vor dem Eintritt des Abends am 10. Dhu al-Hiddscha vollziehen konnte, muss erneut in den Ihram-Zustand eintreten, in dem er sich vor dem Werfen der Steinchen befand: Er hat seine normale Kleidung abzulegen, die Ihram-Gewänder anzulegen und im Ihram-Zustand zu verbleiben, bis er den Haupt-Tawaf der Kaaba vollzogen hat. Der Prophet ﷺ sagte:\n\n\"Wenn euch der Abend erreicht, bevor ihr den Tawaf um dieses Haus vollzogen habt, so kehrt ihr in denselben Ihram-Zustand zurück, in dem ihr euch vor dem Werfen der Steinchen befandet, bis ihr den Tawaf der Kaaba vollzieht.\" [Abu Dawud. Sunan. Nr. 1999; Ibn Chuzaima. Sahih. Nr. 2958; al-Hakim. Mustadrak. Nr. 1800; al-Baihaqi. As-Sunan al-Kubra. Nr. 9601].';
 
@@ -1329,10 +1325,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideNoteOrder =>
       'Empfohlene Reihenfolge am 10.: Steinchen, Opfer, Haare, Tawaf, Sa\'i. Haben Sie etwas früher oder später getan, ist das keine Sünde: Der Prophet ﷺ antwortete auf solche Fragen: „Tu es, das ist keine Sünde“ (al-Bukhari 1736; Muslim 1306).\n\nDer Sa\'i nach dem Haupt-Tawaf wird beim Tamattu vollzogen. Bei Qiran und Ifrad genügt der erste Sa\'i, wenn Sie ihn bereits vollzogen haben.';
-
-  @override
-  String get guideNoteReturnIhram =>
-      'Versuchen Sie, den Haupt-Tawaf vor dem Abend des 10. zu vollziehen. Wer es nicht schafft, kehrt in den Ihram zurück und bleibt darin, bis er den Tawaf vollzogen hat: So sagte es der Prophet ﷺ (Abu Dawud 1999).';
 
   @override
   String get guideNoteTashriq =>

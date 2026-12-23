@@ -966,10 +966,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Daha sonra Ana Kâbe tavafını (Tavaf-ı İfada) yapmak üzere Mekke\'ye gidin. Bu tavaf için ihram elbiselerini giymek gerekmez.\n\nMescid-i Haram\'a girdiğinizde, \'umre sırasında yaptıklarınızın aynısını yapın: mescide girerken dua etmek, Kâbe\'nin etrafında yedi şavt tavaf yapmak, tavaftan sonra iki rekât nafile namaz kılmak, Zemzem suyundan içmek, Safa ile Merve tepeleri arasında yedi defa sa\'y yapmak ve mescidden çıkarken dua etmek.\n\nDikkat! Bu tavaf, başından sonuna kadar normal yürüyüş temposuyla yapılır.';
 
   @override
-  String get hajj_step3_attention_title =>
-      '10 Zilhicce günü ana tavafı yapamayanlar için dikkat!';
-
-  @override
   String get hajj_step3_attention_text =>
       '10 Zilhicce günü akşam olmadan Ana Kâbe tavafını yapamayan hacı, taş atmadan önce bulunduğu ihram durumuna yeniden girmek zorundadır: normal elbiselerini çıkarır, ihram elbiselerini giyer ve Ana Kâbe tavafını yapıncaya kadar ihramlı olarak kalır. Peygamber ﷺ şöyle buyurmuştur:\n\n«Eğer bu Ev\'i tavaf etmeden önce akşam olursa, taş atmadan önce bulunduğunuz ihram hâline geri dönersiniz ve Kâbe\'yi tavaf edinceye kadar bu hâlde kalırsınız.» [Ebû Dâvûd, Sünen, No: 1999; İbn Huzeyme, Sahih, No: 2958; el-Hâkim, Müstedrek, No: 1800; el-Beyhakî, es-Sünenü\'l-Kübrâ, No: 9601].';
 
@@ -1309,10 +1305,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get guideNoteOrder =>
       '10. gün için tavsiye edilen sıra: taş atma, kurban, saç, tavaf, sa\'y. Bir şeyi önce veya sonra yaptıysanız günah yoktur: Peygamber ﷺ bu tür sorulara \"Yap, bunda bir günah yoktur\" diye cevap verirdi (Buhari 1736; Müslim 1306).\n\nAna tavaftan sonraki sa\'y temettu haccında yapılır. Kıran ve ifradda, daha önce yaptıysanız ilk sa\'y yeterlidir.';
-
-  @override
-  String get guideNoteReturnIhram =>
-      'Ana tavafı 10. günün akşamından önce yapmaya çalışın. Yetişemeyen ihrama geri döner ve tavafı yapıncaya kadar ihramda kalır: Peygamber ﷺ böyle buyurdu (Ebû Dâvûd 1999).';
 
   @override
   String get guideNoteTashriq =>

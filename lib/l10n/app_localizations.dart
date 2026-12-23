@@ -1784,12 +1784,6 @@ abstract class AppLocalizations {
   /// **'Then proceed to Mecca to perform the main circumambulation of the Kaaba (tawaf al-ifadah). There is no need to wear the ihram garments.\n\nUpon entering the Sacred Mosque, perform everything you did during \'umrah: the supplication upon entering the mosque, the sevenfold circumambulation of the Kaaba (tawaf), the two rak\'ahs of additional prayer after the tawaf, drinking water from the Zamzam source, the sevenfold walking between the hills of Safa and Marwah, and the supplication upon exiting the mosque.\n\nAttention! This circumambulation of the Kaaba is performed at a normal walking pace from beginning to end.'**
   String get hajj_step3_tawaf_text;
 
-  /// No description provided for @hajj_step3_attention_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Attention for Those Who Were Unable to Perform the Main Circumambulation on the 10th of Dhu al-Hijjah!'**
-  String get hajj_step3_attention_title;
-
   /// No description provided for @hajj_step3_attention_text.
   ///
   /// In en, this message translates to:
@@ -2371,12 +2365,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The recommended order on the 10th: pebbles, sacrifice, hair, Tawaf, sa\'i. If you did something earlier or later, there is no sin: the Prophet ﷺ answered such questions with \"Do it, there is no harm in it\" (al-Bukhari 1736; Muslim 1306).\n\nThe sa\'i after the main Tawaf is performed in Tamattu. In Qiran and Ifrad the first sa\'i is enough, if you have already performed it.'**
   String get guideNoteOrder;
-
-  /// No description provided for @guideNoteReturnIhram.
-  ///
-  /// In en, this message translates to:
-  /// **'Try to perform the main Tawaf before the evening of the 10th. Whoever does not manage it returns to Ihram and stays in it until he performs the Tawaf: this is what the Prophet ﷺ said (Abu Dawud 1999).'**
-  String get guideNoteReturnIhram;
 
   /// No description provided for @guideNoteTashriq.
   ///
