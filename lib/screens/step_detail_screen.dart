@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
-import '../utils/platform_icons.dart';
 import '../models/step_model.dart';
 import '../widgets/counter_tap_widget.dart';
 import '../widgets/custom_toolbar.dart';
@@ -148,7 +147,6 @@ class StepDetailScreen extends StatelessWidget {
           titleString: l10n.titleRoundKaabaScreen,
           labelString: l10n.tawafCircleString,
           finishedString: l10n.tawafFinishedString,
-          icon: PlatformIcons.rotateRight,
         ),
         StepTextWidget(
           text: l10n.step2KaabaText4,
@@ -238,7 +236,6 @@ class StepDetailScreen extends StatelessWidget {
           titleString: l10n.titleSafaAndMarvaScreen,
           labelString: l10n.sayPassageString,
           finishedString: l10n.sayFinishedString,
-          icon: PlatformIcons.walk,
         ),
         StepTextWidget(
           text: l10n.step6RemembranceText,

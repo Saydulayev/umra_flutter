@@ -38,13 +38,10 @@ class PlatformIcons {
       _isIOS ? CupertinoIcons.back : Icons.arrow_back;
   static IconData get refresh =>
       _isIOS ? CupertinoIcons.arrow_clockwise : Icons.refresh;
-  static IconData get rotateRight =>
-      _isIOS ? CupertinoIcons.arrow_clockwise : Icons.rotate_right;
   static IconData get check => _isIOS ? CupertinoIcons.checkmark : Icons.check;
   static IconData get checkCircle =>
       _isIOS ? CupertinoIcons.checkmark_circle_fill : Icons.check_circle;
-  static IconData get addCircle =>
-      _isIOS ? CupertinoIcons.plus_circle_fill : Icons.add_circle;
+  static IconData get plus => _isIOS ? CupertinoIcons.plus : Icons.add;
   static IconData get cancel =>
       _isIOS ? CupertinoIcons.xmark_circle_fill : Icons.cancel;
   static IconData get close => _isIOS ? CupertinoIcons.xmark : Icons.close;
@@ -71,8 +68,6 @@ class PlatformIcons {
   static IconData get donation =>
       _isIOS ? CupertinoIcons.heart : Icons.paid_outlined;
   static IconData get copy => _isIOS ? CupertinoIcons.doc_on_doc : Icons.copy;
-  static IconData get walk =>
-      _isIOS ? CupertinoIcons.arrow_right_circle : Icons.directions_walk;
   static IconData get expandMore =>
       _isIOS ? CupertinoIcons.chevron_down : Icons.expand_more;
   static IconData get book =>

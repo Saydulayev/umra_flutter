@@ -8,6 +8,7 @@ import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/screens/dua_book_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
+import 'package:umra_flutter/utils/platform_icons.dart';
 import 'package:umra_flutter/utils/reading_blocks.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
@@ -152,5 +153,43 @@ void main() {
       expect(gap, inInclusiveRange(0, 40), reason: 'шаг ${step + 1}');
       await unmountScreen(tester);
     }
+  });
+
+  testWidgets('счётчик: одна строка, тап по карточке, финиш и сброс', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      StepDetailScreen(step: UmraSteps.allSteps[1]),
+      locale: ru,
+    );
+    final counter = find.byType(CounterTapWidget);
+    Finder inCounter(Finder f) => find.descendant(of: counter, matching: f);
+    await tester.ensureVisible(counter);
+    await settle(tester);
+    expect(tester.getSize(counter).height, lessThan(100));
+
+    await tester.tap(inCounter(find.byIcon(PlatformIcons.plus)));
+    await settle(tester);
+    expect(inCounter(find.text('1/7', findRichText: true)), findsOneWidget);
+    // Мимо кнопки — по названию: тоже +1; лишние тапы после 7 не считаются.
+    for (var i = 0; i < 8; i++) {
+      await tester.tapAt(tester.getCenter(counter));
+      await settle(tester);
+    }
+    expect(inCounter(find.text('7/7', findRichText: true)), findsOneWidget);
+    expect(inCounter(find.text('Таваф завершён')), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getInt('tawaf_counter'), 7);
+
+    await tester.tap(inCounter(find.byIcon(PlatformIcons.refresh)));
+    await settle(tester);
+    expect(prefs.getInt('tawaf_counter'), 7, reason: 'сначала вопрос');
+    await tester.tap(find.text('Сбросить').last);
+    await settle(tester);
+    expect(inCounter(find.text('0/7', findRichText: true)), findsOneWidget);
+    expect(prefs.getInt('tawaf_counter'), 0);
+    await unmountScreen(tester);
   });
 }
