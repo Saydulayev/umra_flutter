@@ -410,7 +410,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get step2KaabaText3 =>
-      'Kâbe\'nin tavafına Kara Taş\'tan başlayın. Kara Taş\'tan Kara Taş\'a bir tur tamamlanmış sayılır. Her yeni tura başlarken sağ elinizle Kara Taş\'a işaret edin ve tekbir getirin. İlk üç turda erkekler, kalabalık yoksa, Kara Taş\'tan Yemen Köşesi\'ne kadar hızlı adımlarla (remel), Yemen Köşesi ile Kara Taş arasında ise normal, sakin adımlarla yürür (Buhari, 1602). Geri kalan dört tur tamamen normal adımlarla gerçekleştirilir. Mümkünse, her turda Yemen Köşesi\'ne dokunun. Yemen Köşesi ile Kara Taş arasından her geçişinizde şu duayı okuyun:';
+      'Kâbe\'nin tavafına Kara Taş\'tan başlayın. Kara Taş\'tan Kara Taş\'a bir tur tamamlanmış sayılır. Her yeni tura başlarken sağ elinizle Kara Taş\'a işaret edin ve tekbir getirin. İlk üç turda erkekler Kara Taş\'tan Yemen Köşesi\'ne kadar hızlı adımlarla (remel), Yemen Köşesi ile Kara Taş arasında ise normal, sakin adımlarla yürür (Buhari, 1602). Geri kalan dört tur tamamen normal adımlarla gerçekleştirilir. Mümkünse, her turda Yemen Köşesi\'ne dokunun. Yemen Köşesi ile Kara Taş arasından her geçişinizde şu duayı okuyun:';
 
   @override
   String get step2KaabaText4 =>
@@ -1284,7 +1284,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• Kâbe solunuzda olmalıdır.\n• Yarım daire biçimindeki Hicr duvarının dışından dolaşın: orası Kâbe\'ye dâhildir (Buhari 1584; Müslim 1333).\n• Hacerülesved\'in yanı kalabalıksa itişmeyin: elinizle işaret edip \"Allahu ekber\" deyin (Buhari 1613).\n• Hızlı yürüyüş yalnızca varışta yapılan ilk tavafta, yalnızca erkekler için ve kalabalık yoksa yapılır. İlk üç turda Kara Taş\'tan Yemen Köşesi\'ne kadar hızlı, Yemen Köşesi ile Kara Taş arasında ise normal yürünür (Buhari 1602) ve \"Rabbenâ âtinâ…\" duası okunur (Ebû Dâvûd 1892).\n• Rükn-i Yemânî öpülmez. Dokunamadıysanız ona işaret etmeniz gerekmez.\n• Turlar için zorunlu bir dua yoktur: Allah\'ı zikredin ve kendi sözlerinizle isteyin.\n• Sayıyı şaşırırsanız az olanı esas alın.';
+      '• Kâbe solunuzda olmalıdır.\n• Yarım daire biçimindeki Hicr duvarının dışından dolaşın: orası Kâbe\'ye dâhildir (Buhari 1584; Müslim 1333).\n• Hacerülesved\'in yanı kalabalıksa itişmeyin: elinizle işaret edip \"Allahu ekber\" deyin (Buhari 1613).\n• İlk üç turdaki hızlı yürüyüş yalnızca erkekler içindir. Umre tavafında ve haccın Mekke\'ye varışta yapılan ilk tavafında yapılır. Ana tavafta ve veda tavafında yedi turun tamamı normal adımlarla yürünür.\n• Rükn-i Yemânî öpülmez. Dokunamadıysanız ona işaret etmeniz gerekmez.\n• Turlar için zorunlu bir dua yoktur: Allah\'ı zikredin ve kendi sözlerinizle isteyin.\n• Sayıyı şaşırırsanız az olanı esas alın.';
 
   @override
   String get guideNoteArafat =>

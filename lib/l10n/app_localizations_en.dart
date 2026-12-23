@@ -412,7 +412,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get step2KaabaText3 =>
-      'Begin the sevenfold circumambulation (tawaf) of the Kaaba from the Black Stone. Completing a circuit from the Black Stone to the Black Stone is counted as one circuit. At the start of each new circuit, point with your right hand to the Black Stone and say the takbir. For the first three circuits, if it is not crowded, men walk at a quick pace (ramal) from the Black Stone to the Yemeni Corner, and at a normal, calm pace between the Yemeni Corner and the Black Stone (al-Bukhari, 1602). The remaining four circuits are performed at a normal pace throughout. If possible, touch the Yemeni corner during each circuit. Every time you pass between the Yemeni corner and the Black Stone, say:\n';
+      'Begin the sevenfold circumambulation (tawaf) of the Kaaba from the Black Stone. Completing a circuit from the Black Stone to the Black Stone is counted as one circuit. At the start of each new circuit, point with your right hand to the Black Stone and say the takbir. For the first three circuits, men walk at a quick pace (ramal) from the Black Stone to the Yemeni Corner, and at a normal, calm pace between the Yemeni Corner and the Black Stone (al-Bukhari, 1602). The remaining four circuits are performed at a normal pace throughout. If possible, touch the Yemeni corner during each circuit. Every time you pass between the Yemeni corner and the Black Stone, say:\n';
 
   @override
   String get step2KaabaText4 =>
@@ -1294,7 +1294,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• The Kaaba must be on your left.\n• Walk outside the semicircular Hijr wall: it belongs to the Kaaba (al-Bukhari 1584; Muslim 1333).\n• If it is crowded at the Black Stone, do not push: point with your hand and say \"Allahu akbar\" (al-Bukhari 1613).\n• The quick pace is only in the first Tawaf on arrival, only for men and only if it is not crowded. In the first three circuits, walk quickly from the Black Stone to the Yemeni Corner, and at a normal pace between the Yemeni Corner and the Black Stone (al-Bukhari 1602), saying \"Rabbana atina…\" (Abu Dawud 1892).\n• The Yemeni Corner is not kissed. If you cannot touch it, there is no need to point to it.\n• There are no obligatory duas for the circuits: remember Allah and ask in your own words.\n• If you lose count, go by the lower number.';
+      '• The Kaaba must be on your left.\n• Walk outside the semicircular Hijr wall: it belongs to the Kaaba (al-Bukhari 1584; Muslim 1333).\n• If it is crowded at the Black Stone, do not push: point with your hand and say \"Allahu akbar\" (al-Bukhari 1613).\n• The quick pace in the first three circuits is only for men. It is done in the Tawaf of Umrah and in the first Tawaf of Hajj on arrival in Makkah. In the main Tawaf and the Farewell Tawaf, all seven circuits are walked at a normal pace.\n• The Yemeni Corner is not kissed. If you cannot touch it, there is no need to point to it.\n• There are no obligatory duas for the circuits: remember Allah and ask in your own words.\n• If you lose count, go by the lower number.';
 
   @override
   String get guideNoteArafat =>
