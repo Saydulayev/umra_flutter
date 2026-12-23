@@ -457,7 +457,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get step5ReturnReciteTakbir =>
-      '\nKembalilah menuju Hajar Aswad sambil mengucapkan takbir, lalu sentuh dan ciumlah sebagaimana telah dijelaskan sebelumnya. Jika tidak memungkinkan, cukup tunjukkan ke arahnya dengan tangan sambil mengucapkan takbir. Allah Maha Besar.';
+      '\nKembalilah menuju Hajar Aswad sambil mengucapkan takbir, lalu sentuhlah sebagaimana telah dijelaskan sebelumnya. Jika tidak memungkinkan, cukup tunjukkan ke arahnya dengan tangan sambil mengucapkan takbir. Allah Maha Besar.';
 
   @override
   String get step5AllahIsGreat => '\nAllahu Akbar.\n';
