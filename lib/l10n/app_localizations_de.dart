@@ -546,7 +546,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step7MenShortenHair =>
-      '\nDann schneidet der Mann seine Haare auf dem Kopf gleichmäßig ab oder rasiert sie ganz ab, während die Frau ihr Haar um etwa eine Fingerkuppe kürzt.\n\nAnmerkung:\nEs ist besser für diejenigen, die zur Hadsch kommen, ihre Haare zu schneiden, wenn sie nicht genug Zeit haben, um sie zwischen der Umrah und der Hadsch wieder wachsen zu lassen, da das Schneiden der Haare während der Hadsch-Zeremonie erfolgt. Für diejenigen, die nur die Umrah (ohne Hadsch) machen, ist es besser, den Kopf zu rasieren.\n\nVollständiges Beenden des Ihram-Zustands. Damit ist die Umrah abgeschlossen. Der Mann zieht die Ihram-Kleidung aus. Die Beschränkungen, die im Ihram-Zustand galten, sind aufgehoben.';
+      '\nDann schneidet der Mann seine Haare auf dem Kopf gleichmäßig ab oder rasiert sie ganz ab, während die Frau ihr Haar um etwa eine Fingerkuppe kürzt.\n\nAnmerkung:\nEs ist besser für diejenigen, die zur Hadsch kommen, ihre Haare zu schneiden, wenn sie nicht genug Zeit haben, um sie zwischen der Umrah und der Hadsch wieder wachsen zu lassen, da das Rasieren des Kopfes während der Hadsch-Zeremonie erfolgt. Für diejenigen, die nur die Umrah (ohne Hadsch) machen, ist es besser, den Kopf zu rasieren.\n\nVollständiges Beenden des Ihram-Zustands. Damit ist die Umrah abgeschlossen. Der Mann zieht die Ihram-Kleidung aus. Die Beschränkungen, die im Ihram-Zustand galten, sind aufgehoben.';
 
   @override
   String get step7DuaAtEnd =>
