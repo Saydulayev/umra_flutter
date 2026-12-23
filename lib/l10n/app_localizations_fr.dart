@@ -415,7 +415,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step2KaabaText3 =>
-      'Commencez sept tours autour de la Kaaba (tawaf) à partir de la Pierre Noire.\nLe trajet de la Pierre Noire à la Pierre Noire compte pour un tour. En débutant un nouveau tour, pointez la Pierre Noire de la main droite et récitez le takbir. Durant les trois premiers tours, les hommes marchent d\'un pas rapide (ramal), s\'il n\'y a pas foule — de la Pierre Noire à la Pierre Noire (Muslim, 1262). Les quatre tours restants se font entièrement à un pas normal. Si possible, touchez l\'angle yéménite pendant chaque tour. Chaque fois que vous passez entre l\'angle yéménite et la Pierre Noire, dites :';
+      'Commencez sept tours autour de la Kaaba (tawaf) à partir de la Pierre Noire.\nLe trajet de la Pierre Noire à la Pierre Noire compte pour un tour. En débutant un nouveau tour, pointez la Pierre Noire de la main droite et récitez le takbir. Durant les trois premiers tours, s\'il n\'y a pas foule, les hommes marchent d\'un pas rapide (ramal) de la Pierre Noire à l\'angle yéménite, puis d\'un pas normal et calme entre l\'angle yéménite et la Pierre Noire (al-Boukhari, 1602). Les quatre tours restants se font entièrement à un pas normal. Si possible, touchez l\'angle yéménite pendant chaque tour. Chaque fois que vous passez entre l\'angle yéménite et la Pierre Noire, dites :';
 
   @override
   String get step2KaabaText4 =>
@@ -1302,7 +1302,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• La Kaaba doit être à votre gauche.\n• Passez à l\'extérieur du muret en demi-cercle du Hijr : il fait partie de la Kaaba (al-Boukhari 1584 ; Mouslim 1333).\n• S\'il y a foule à la Pierre noire, ne poussez pas : montrez-la de la main et dites « Allahou akbar » (al-Boukhari 1613).\n• Le pas rapide concerne uniquement le premier Tawaf à l\'arrivée, uniquement les hommes, et s\'il n\'y a pas foule. Lors de la Omra de l\'an 7 de l\'Hégire, les compagnons marchaient d\'un pas normal entre les deux angles (al-Boukhari 1602) ; plus tard, le Prophète ﷺ a parcouru d\'un pas rapide les trois tours en entier (Mouslim 1262 ; Mouslim 1263).\n• On n\'embrasse pas l\'angle yéménite. Si vous n\'avez pas pu le toucher, il ne faut pas le montrer de la main.\n• Il n\'y a pas de douas obligatoires pour les tours : évoquez Allah et demandez avec vos propres mots.\n• Si vous perdez le compte, retenez le plus petit nombre.';
+      '• La Kaaba doit être à votre gauche.\n• Passez à l\'extérieur du muret en demi-cercle du Hijr : il fait partie de la Kaaba (al-Boukhari 1584 ; Mouslim 1333).\n• S\'il y a foule à la Pierre noire, ne poussez pas : montrez-la de la main et dites « Allahou akbar » (al-Boukhari 1613).\n• Le pas rapide concerne uniquement le premier Tawaf à l\'arrivée, uniquement les hommes, et s\'il n\'y a pas foule. Durant les trois premiers tours, on marche vite de la Pierre Noire à l\'angle yéménite, puis d\'un pas normal entre l\'angle yéménite et la Pierre Noire (al-Boukhari 1602), en disant « Rabbana atina… » (Abou Dawoud 1892).\n• On n\'embrasse pas l\'angle yéménite. Si vous n\'avez pas pu le toucher, il ne faut pas le montrer de la main.\n• Il n\'y a pas de douas obligatoires pour les tours : évoquez Allah et demandez avec vos propres mots.\n• Si vous perdez le compte, retenez le plus petit nombre.';
 
   @override
   String get guideNoteArafat =>

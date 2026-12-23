@@ -413,7 +413,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get step2KaabaText3 =>
-      'Mulailah tawaf sebanyak tujuh putaran dimulai dari Hajar Aswad.\nSatu putaran dihitung mulai dari Hajar Aswad sampai kembali ke Hajar Aswad. Setiap kali memulai putaran baru, tunjuklah Hajar Aswad dengan tangan kanan sambil mengucapkan takbir. Pada tiga putaran pertama, laki-laki disunnahkan berjalan cepat (ramal) bila tidak berdesakan, dari Hajar Aswad hingga kembali ke Hajar Aswad (Muslim, 1262). Empat putaran sisanya dilakukan sepenuhnya dengan langkah biasa. Usahakan menyentuh Rukun Yamani setiap putaran bila memungkinkan. Setiap kali melewati antara Rukun Yamani dan Hajar Aswad, bacalah doa berikut:';
+      'Mulailah tawaf sebanyak tujuh putaran dimulai dari Hajar Aswad.\nSatu putaran dihitung mulai dari Hajar Aswad sampai kembali ke Hajar Aswad. Setiap kali memulai putaran baru, tunjuklah Hajar Aswad dengan tangan kanan sambil mengucapkan takbir. Pada tiga putaran pertama, bila tidak berdesakan, laki-laki disunnahkan berjalan cepat (ramal) dari Hajar Aswad hingga Rukun Yamani, lalu berjalan biasa dan tenang antara Rukun Yamani dan Hajar Aswad (al-Bukhari, 1602). Empat putaran sisanya dilakukan sepenuhnya dengan langkah biasa. Usahakan menyentuh Rukun Yamani setiap putaran bila memungkinkan. Setiap kali melewati antara Rukun Yamani dan Hajar Aswad, bacalah doa berikut:';
 
   @override
   String get step2KaabaText4 =>
@@ -1292,7 +1292,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• Ka\'bah harus berada di sebelah kiri Anda.\n• Berjalanlah di luar dinding setengah lingkaran Hijr: tempat itu termasuk Ka\'bah (al-Bukhari 1584; Muslim 1333).\n• Jika di Hajar Aswad padat, jangan mendorong: beri isyarat dengan tangan dan ucapkan \"Allahu akbar\" (al-Bukhari 1613).\n• Berjalan cepat hanya pada tawaf pertama saat tiba, hanya bagi laki-laki, dan jika tidak berdesakan. Pada umrah tahun 7 Hijriah para sahabat berjalan biasa di antara dua sudut (al-Bukhari 1602), sedangkan kemudian Nabi ﷺ berjalan cepat pada ketiga putaran itu sepenuhnya (Muslim 1262; Muslim 1263).\n• Rukun Yamani tidak dicium. Jika tidak bisa menyentuhnya, tidak perlu memberi isyarat.\n• Tidak ada doa wajib untuk setiap putaran: berzikirlah kepada Allah dan mintalah dengan kata-kata sendiri.\n• Jika lupa hitungan, ambil jumlah yang lebih sedikit.';
+      '• Ka\'bah harus berada di sebelah kiri Anda.\n• Berjalanlah di luar dinding setengah lingkaran Hijr: tempat itu termasuk Ka\'bah (al-Bukhari 1584; Muslim 1333).\n• Jika di Hajar Aswad padat, jangan mendorong: beri isyarat dengan tangan dan ucapkan \"Allahu akbar\" (al-Bukhari 1613).\n• Berjalan cepat hanya pada tawaf pertama saat tiba, hanya bagi laki-laki, dan jika tidak berdesakan. Pada tiga putaran pertama, berjalanlah cepat dari Hajar Aswad hingga Rukun Yamani, lalu berjalan biasa antara Rukun Yamani dan Hajar Aswad (al-Bukhari 1602) sambil membaca \"Rabbana atina…\" (Abu Dawud 1892).\n• Rukun Yamani tidak dicium. Jika tidak bisa menyentuhnya, tidak perlu memberi isyarat.\n• Tidak ada doa wajib untuk setiap putaran: berzikirlah kepada Allah dan mintalah dengan kata-kata sendiri.\n• Jika lupa hitungan, ambil jumlah yang lebih sedikit.';
 
   @override
   String get guideNoteArafat =>
