@@ -192,10 +192,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get janazaPrayerGuide => 'Prière Janaza';
 
   @override
-  String get janazaPrayerHint =>
-      'À La Mecque et à Médine, elle est accomplie après presque chaque prière obligatoire';
-
-  @override
   String get titleJanazaGuide => 'Prière Janaza';
 
   @override

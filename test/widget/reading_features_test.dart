@@ -47,7 +47,7 @@ void main() {
     await unmountScreen(tester);
   });
 
-  testWidgets('джаназа стоит первой в «Полезном», с подписью и один раз', (
+  testWidgets('джаназа стоит первой в «Полезном», без подписи и один раз', (
     tester,
   ) async {
     usePhoneViewport(tester);
@@ -56,7 +56,7 @@ void main() {
     expect(row.title, 'Молитва Джаназа');
     expect(row.highlighted, isTrue);
     expect(find.text('Молитва Джаназа'), findsOneWidget);
-    expect(find.textContaining('почти после каждого'), findsOneWidget);
+    expect(row.subtitle, isNull);
     await tester.tap(find.text('Молитва Джаназа'));
     await tester.pumpAndSettle();
     expect(find.byType(JanazaPrayerScreen), findsOneWidget);

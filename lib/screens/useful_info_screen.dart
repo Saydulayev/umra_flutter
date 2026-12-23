@@ -101,8 +101,7 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
   );
 
   List<Widget> _buildGroups(AppTheme theme, AppLocalizations l10n) => [
-    // Джаназа — первой и отдельной карточкой: в Мекке и Медине её совершают
-    // почти после каждого обязательного намаза, и найти её нужно быстро.
+    // Джаназа — первой и отдельной карточкой, чтобы её можно было быстро найти.
     Padding(
       padding: const EdgeInsets.only(top: 16),
       child: ListRowsCard(
@@ -115,7 +114,6 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
             highlighted: true,
             icon: PlatformIcons.chapter('janaza'),
             title: l10n.janazaPrayerGuide,
-            subtitle: l10n.janazaPrayerHint,
             onTap: () => _open(const JanazaPrayerScreen()),
           ),
         ],

@@ -191,10 +191,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get janazaPrayerGuide => 'صلاة الجنازة';
 
   @override
-  String get janazaPrayerHint =>
-      'تُصلّى في مكة والمدينة بعد كل صلاة مفروضة تقريبًا';
-
-  @override
   String get titleJanazaGuide => 'صلاة الجنازة';
 
   @override

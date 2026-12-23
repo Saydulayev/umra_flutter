@@ -191,10 +191,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get janazaPrayerGuide => 'نمازِ جنازہ';
 
   @override
-  String get janazaPrayerHint =>
-      'مکہ اور مدینہ میں یہ تقریباً ہر فرض نماز کے بعد ادا کی جاتی ہے';
-
-  @override
   String get titleJanazaGuide => 'نمازِ جنازہ';
 
   @override

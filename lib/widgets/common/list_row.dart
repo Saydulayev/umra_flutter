@@ -14,7 +14,7 @@ class ListRow extends StatelessWidget {
   final String? subtitle;
   final VoidCallback onTap;
 
-  /// Важная строка: залитый значок, полужирный заголовок и подпись целиком.
+  /// Важная строка: залитый значок и полужирный заголовок.
   final bool highlighted;
 
   const ListRow({
@@ -93,8 +93,8 @@ class ListRow extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           subtitle,
-                          maxLines: highlighted ? null : 2,
-                          overflow: highlighted ? null : TextOverflow.ellipsis,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: type.caption,
                             height: 1.3,

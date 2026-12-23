@@ -191,10 +191,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get janazaPrayerGuide => 'Молитва Джаназа';
 
   @override
-  String get janazaPrayerHint =>
-      'В Мекке и Медине её совершают почти после каждого обязательного намаза';
-
-  @override
   String get titleJanazaGuide => 'Молитва Джаназа';
 
   @override

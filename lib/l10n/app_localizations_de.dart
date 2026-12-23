@@ -192,10 +192,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get janazaPrayerGuide => 'Janaza-Gebet';
 
   @override
-  String get janazaPrayerHint =>
-      'In Mekka und Medina wird es nach fast jedem Pflichtgebet verrichtet';
-
-  @override
   String get titleJanazaGuide => 'Janaza-Gebet';
 
   @override
