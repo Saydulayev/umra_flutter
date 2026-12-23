@@ -6,6 +6,7 @@ import 'package:umra_flutter/constants/app_constants.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/screens/dua_book_screen.dart';
+import 'package:umra_flutter/screens/janaza_prayer_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/utils/platform_icons.dart';
@@ -43,6 +44,22 @@ void main() {
     await settle(tester);
     expect(find.byType(ListRow), findsNothing);
     expect(find.text('Ничего не найдено'), findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('джаназа стоит первой в «Полезном», с подписью и один раз', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(tester, const UsefulInfoScreen(), locale: ru);
+    final row = tester.widget<ListRow>(find.byType(ListRow).first);
+    expect(row.title, 'Молитва Джаназа');
+    expect(row.highlighted, isTrue);
+    expect(find.text('Молитва Джаназа'), findsOneWidget);
+    expect(find.textContaining('почти после каждого'), findsOneWidget);
+    await tester.tap(find.text('Молитва Джаназа'));
+    await tester.pumpAndSettle();
+    expect(find.byType(JanazaPrayerScreen), findsOneWidget);
     await unmountScreen(tester);
   });
 

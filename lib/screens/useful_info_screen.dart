@@ -101,6 +101,26 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
   );
 
   List<Widget> _buildGroups(AppTheme theme, AppLocalizations l10n) => [
+    // Джаназа — первой и отдельной карточкой: в Мекке и Медине её совершают
+    // почти после каждого обязательного намаза, и найти её нужно быстро.
+    Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: ListRowsCard(
+        theme: theme,
+        highlighted: true,
+        dividerIndent: ListRow.dividerIndent(hasIcon: true),
+        rows: [
+          ListRow(
+            theme: theme,
+            highlighted: true,
+            icon: PlatformIcons.chapter('janaza'),
+            title: l10n.janazaPrayerGuide,
+            subtitle: l10n.janazaPrayerHint,
+            onTap: () => _open(const JanazaPrayerScreen()),
+          ),
+        ],
+      ),
+    ),
     for (final group in UsefulInfoChapters.getGroups()) ...[
       _groupTitle(_text(group.titleKey, l10n), theme),
       ListRowsCard(
@@ -113,15 +133,6 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
               icon: PlatformIcons.chapter(chapter.id),
               title: _text(chapter.titleKey, l10n),
               onTap: () => _open(_chapterScreen(chapter, l10n)),
-            ),
-          // Джаназа — отдельный экран; в Мекке и Медине её совершают после
-          // многих обязательных намазов, поэтому она в этой группе.
-          if (group.titleKey == 'guideGroupRites')
-            ListRow(
-              theme: theme,
-              icon: PlatformIcons.chapter('janaza'),
-              title: l10n.janazaPrayerGuide,
-              onTap: () => _open(const JanazaPrayerScreen()),
             ),
         ],
       ),

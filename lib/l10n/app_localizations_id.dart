@@ -191,6 +191,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get janazaPrayerGuide => 'Shalat Janazah';
 
   @override
+  String get janazaPrayerHint =>
+      'Di Makkah dan Madinah dikerjakan setelah hampir setiap shalat wajib';
+
+  @override
   String get titleJanazaGuide => 'Panduan Sholat Jenazah';
 
   @override

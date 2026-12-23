@@ -191,6 +191,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get janazaPrayerGuide => 'Cenaze Namazı';
 
   @override
+  String get janazaPrayerHint =>
+      'Mekke ve Medine\'de neredeyse her farz namazdan sonra kılınır';
+
+  @override
   String get titleJanazaGuide => 'Cenaze Namazı';
 
   @override

@@ -14,6 +14,9 @@ class ListRow extends StatelessWidget {
   final String? subtitle;
   final VoidCallback onTap;
 
+  /// Важная строка: залитый значок, полужирный заголовок и подпись целиком.
+  final bool highlighted;
+
   const ListRow({
     super.key,
     required this.theme,
@@ -21,6 +24,7 @@ class ListRow extends StatelessWidget {
     required this.onTap,
     this.icon,
     this.subtitle,
+    this.highlighted = false,
   });
 
   static const double _hPad = 16;
@@ -54,15 +58,19 @@ class ListRow extends StatelessWidget {
                     width: _iconBox,
                     height: _iconBox,
                     decoration: BoxDecoration(
-                      color: theme.primaryColor.withValues(
-                        alpha: theme.isDark ? 0.18 : 0.10,
-                      ),
+                      color: highlighted
+                          ? theme.primaryColor
+                          : theme.primaryColor.withValues(
+                              alpha: theme.isDark ? 0.18 : 0.10,
+                            ),
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: Icon(
                       icon,
                       size: 19,
-                      color: theme.primaryAccentTextColor,
+                      color: highlighted
+                          ? theme.onPrimaryColor
+                          : theme.primaryAccentTextColor,
                     ),
                   ),
                   const SizedBox(width: _iconGap),
@@ -76,6 +84,7 @@ class ListRow extends StatelessWidget {
                         title,
                         style: TextStyle(
                           fontSize: type.callout,
+                          fontWeight: highlighted ? FontWeight.w600 : null,
                           height: 1.3,
                           color: theme.textColor,
                         ),
@@ -84,8 +93,8 @@ class ListRow extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           subtitle,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                          maxLines: highlighted ? null : 2,
+                          overflow: highlighted ? null : TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: type.caption,
                             height: 1.3,
@@ -117,11 +126,15 @@ class ListRowsCard extends StatelessWidget {
   final List<Widget> rows;
   final double dividerIndent;
 
+  /// Подложка акцентного цвета — чтобы карточку было видно среди остальных.
+  final bool highlighted;
+
   const ListRowsCard({
     super.key,
     required this.theme,
     required this.rows,
     required this.dividerIndent,
+    this.highlighted = false,
   });
 
   @override
@@ -137,22 +150,27 @@ class ListRowsCard extends StatelessWidget {
         offset: const Offset(0, 4),
       ),
     ],
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (int i = 0; i < rows.length; i++) ...[
-          if (i > 0)
-            Padding(
-              padding: EdgeInsetsDirectional.only(start: dividerIndent),
-              child: Divider(
-                height: 1,
-                thickness: 0.5,
-                color: theme.borderColor,
+    child: ColoredBox(
+      color: highlighted
+          ? theme.primaryColor.withValues(alpha: theme.isDark ? 0.18 : 0.10)
+          : Colors.transparent,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (int i = 0; i < rows.length; i++) ...[
+            if (i > 0)
+              Padding(
+                padding: EdgeInsetsDirectional.only(start: dividerIndent),
+                child: Divider(
+                  height: 1,
+                  thickness: 0.5,
+                  color: theme.borderColor,
+                ),
               ),
-            ),
-          rows[i],
+            rows[i],
+          ],
         ],
-      ],
+      ),
     ),
   );
 }

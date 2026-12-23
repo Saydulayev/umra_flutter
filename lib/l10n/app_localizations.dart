@@ -470,6 +470,12 @@ abstract class AppLocalizations {
   /// **'Janaza Prayer'**
   String get janazaPrayerGuide;
 
+  /// No description provided for @janazaPrayerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In Makkah and Madinah it is performed after almost every obligatory prayer'**
+  String get janazaPrayerHint;
+
   /// No description provided for @titleJanazaGuide.
   ///
   /// In en, this message translates to:
