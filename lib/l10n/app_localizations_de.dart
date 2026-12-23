@@ -1022,7 +1022,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step5_farewell_text =>
-      'Bevor ihr die Heimreise antretet, sollt ihr den Abschieds-Tawaf der Kaaba vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umra verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung: Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen. Das rituelle Gehen zwischen den Hügeln Safa und Marwa wird nicht durchgeführt.\n\n\nMöge der Erhabene Allah euren Haddsch annehmen!';
+      'Bevor ihr die Heimreise antretet, sollt ihr den Abschieds-Tawaf der Kaaba vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umra verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung: Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen. Das rituelle Gehen zwischen den Hügeln Safa und Marwa wird nicht durchgeführt.\n\n\nMöge der Erhabene Allah euren Haddsch annehmen!';
 
   @override
   String get safarSunnahsTitle => 'Reise';

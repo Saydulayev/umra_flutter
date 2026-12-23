@@ -1853,7 +1853,7 @@ abstract class AppLocalizations {
   /// No description provided for @hajj_step5_farewell_text.
   ///
   /// In en, this message translates to:
-  /// **'Before departing for home, one should perform the farewell circumambulation of the Kaaba. There is no need to wear the ihram garments.\n\nUpon entering the Sacred Mosque, perform everything you did during \'umrah: the supplication upon entering the mosque, the sevenfold circumambulation of the Kaaba (tawaf), and the supplication upon exiting the mosque.\n\nAttention: this circumambulation of the Kaaba is performed at a normal walking pace from beginning to end. The ritual walking between the hills of Safa and Marwah is not performed.\n\n\nMay Almighty Allah accept your Hajj!'**
+  /// **'Before departing for home, one should perform the farewell circumambulation of the Kaaba. There is no need to wear the ihram garments.\n\nUpon entering the Sacred Mosque, perform everything you did during \'umrah: the supplication upon entering the mosque, the sevenfold circumambulation of the Kaaba (tawaf), the two rak\'ahs of additional prayer after the tawaf, and the supplication upon exiting the mosque.\n\nAttention: this circumambulation of the Kaaba is performed at a normal walking pace from beginning to end. The ritual walking between the hills of Safa and Marwah is not performed.\n\n\nMay Almighty Allah accept your Hajj!'**
   String get hajj_step5_farewell_text;
 
   /// No description provided for @safarSunnahsTitle.

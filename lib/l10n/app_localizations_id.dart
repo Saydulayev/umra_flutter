@@ -1012,7 +1012,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hajj_step5_farewell_text =>
-      'Sebelum kembali ke tanah air, hendaknya melaksanakan tawaf perpisahan Ka\'bah. Tidak perlu mengenakan pakaian ihram.\n\nSetelah memasuki Masjidil Haram, lakukan semua yang dahulu Anda lakukan saat \'umrah: membaca doa ketika masuk masjid, melakukan tawaf mengelilingi Ka\'bah sebanyak tujuh putaran, serta membaca doa ketika keluar dari masjid.\n\nPerhatian: tawaf ini dilakukan dengan langkah biasa dari awal hingga akhir. Sa\'i ritual antara bukit Safa dan Marwah tidak dilaksanakan.\n\n\nSemoga Allah Yang Mahatinggi menerima ibadah haji Anda!';
+      'Sebelum kembali ke tanah air, hendaknya melaksanakan tawaf perpisahan Ka\'bah. Tidak perlu mengenakan pakaian ihram.\n\nSetelah memasuki Masjidil Haram, lakukan semua yang dahulu Anda lakukan saat \'umrah: membaca doa ketika masuk masjid, melakukan tawaf mengelilingi Ka\'bah sebanyak tujuh putaran, melaksanakan salat sunnah dua rakaat setelah tawaf, serta membaca doa ketika keluar dari masjid.\n\nPerhatian: tawaf ini dilakukan dengan langkah biasa dari awal hingga akhir. Sa\'i ritual antara bukit Safa dan Marwah tidak dilaksanakan.\n\n\nSemoga Allah Yang Mahatinggi menerima ibadah haji Anda!';
 
   @override
   String get safarSunnahsTitle => 'Perjalanan';

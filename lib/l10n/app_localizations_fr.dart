@@ -1019,7 +1019,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hajj_step5_farewell_text =>
-      'Avant de rentrer chez vous, il convient d\'accomplir le Tawaf d\'adieu de la Kaaba. Il n\'est pas nécessaire de revêtir les vêtements de l\'Ihram.\n\nEn entrant dans la Mosquée sacrée, accomplissez tout ce que vous accomplissiez lors de la \'Umra : l\'invocation à l\'entrée de la mosquée, le Tawaf autour de la Kaaba en sept tours, ainsi que l\'invocation à la sortie de la mosquée.\n\nAttention : ce Tawaf est accompli à un rythme de marche normal du début à la fin. Le parcours rituel entre les collines de Safa et Marwa n\'est pas accompli.\n\n\nQu\'Allah, le Très-Haut, accepte votre Haddj !';
+      'Avant de rentrer chez vous, il convient d\'accomplir le Tawaf d\'adieu de la Kaaba. Il n\'est pas nécessaire de revêtir les vêtements de l\'Ihram.\n\nEn entrant dans la Mosquée sacrée, accomplissez tout ce que vous accomplissiez lors de la \'Umra : l\'invocation à l\'entrée de la mosquée, le Tawaf autour de la Kaaba en sept tours, la prière supplémentaire de deux Rak\'a après le Tawaf, ainsi que l\'invocation à la sortie de la mosquée.\n\nAttention : ce Tawaf est accompli à un rythme de marche normal du début à la fin. Le parcours rituel entre les collines de Safa et Marwa n\'est pas accompli.\n\n\nQu\'Allah, le Très-Haut, accepte votre Haddj !';
 
   @override
   String get safarSunnahsTitle => 'Voyage';

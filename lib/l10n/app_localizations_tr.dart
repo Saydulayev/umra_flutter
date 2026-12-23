@@ -1005,7 +1005,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hajj_step5_farewell_text =>
-      'Eve dönmeden önce Kâbe\'nin Veda Tavafı\'nı yapmak gerekir. Bunun için ihram elbiselerini giymek şart değildir.\n\nMescid-i Haram\'a girdiğinizde, \'umre sırasında yaptıklarınızın aynısını yapın: mescide girerken dua etmek, Kâbe\'nin etrafında yedi şavt tavaf yapmak ve mescidden çıkarken dua etmek.\n\nDikkat: Bu tavaf, başından sonuna kadar normal yürüyüş temposuyla yapılır. Safa ile Merve tepeleri arasında yapılan sa\'y gerçekleştirilmez.\n\n\nYüce Allah haccınızı kabul etsin!';
+      'Eve dönmeden önce Kâbe\'nin Veda Tavafı\'nı yapmak gerekir. Bunun için ihram elbiselerini giymek şart değildir.\n\nMescid-i Haram\'a girdiğinizde, \'umre sırasında yaptıklarınızın aynısını yapın: mescide girerken dua etmek, Kâbe\'nin etrafında yedi şavt tavaf yapmak, tavaftan sonra iki rekât nafile namaz kılmak ve mescidden çıkarken dua etmek.\n\nDikkat: Bu tavaf, başından sonuna kadar normal yürüyüş temposuyla yapılır. Safa ile Merve tepeleri arasında yapılan sa\'y gerçekleştirilmez.\n\n\nYüce Allah haccınızı kabul etsin!';
 
   @override
   String get safarSunnahsTitle => 'Yolculuk';
