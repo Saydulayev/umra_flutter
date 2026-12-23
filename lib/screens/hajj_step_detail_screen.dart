@@ -53,7 +53,7 @@ class HajjStepDetailScreen extends StatelessWidget {
     return StepColumn(
       children: [
         StepTitleWidget(text: l10n.preparation_before_ihram_title),
-        StepTextWidget(text: l10n.preparation_before_ihram_text),
+        StepTextWidget(text: l10n.hajj_step1_preparation_text),
         StepTitleWidget.section(text: l10n.hajj_step1_ihram_title),
         StepTextWidget(text: l10n.hajj_step1_ihram_text),
         StepArabicSection(

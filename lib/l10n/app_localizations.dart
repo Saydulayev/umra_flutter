@@ -677,8 +677,14 @@ abstract class AppLocalizations {
   /// No description provided for @preparation_before_ihram_text.
   ///
   /// In en, this message translates to:
-  /// **'Before entering the state of Ihram (i.e., before the intention and beginning of Talbiyah), it is recommended:\n\nPerform ghusl (full ablution), this is sunnah.\n\nPrepare yourself according to \"fitrah\": trim nails, remove pubic and underarm hair (men should also trim their mustache), so that you don\'t have to do this while in Ihram.\n\nMen should apply perfume to the body after ghusl (not on Ihram clothing).\n\nPut on Ihram clothing (men - izaar and rida; women - regular modest clothing, without niqab and gloves while in Ihram).\n\nIf it is time for obligatory prayer - perform it, then at the Miqat make intention for Umrah/Hajj and recite Talbiyah - from this moment you are in Ihram, and its prohibitions begin to apply.'**
+  /// **'Before entering the state of Ihram (i.e., before the intention and beginning of Talbiyah), it is recommended:\n\nPerform ghusl (full ablution), this is sunnah.\n\nPrepare yourself according to \"fitrah\": trim nails, remove pubic and underarm hair (men should also trim their mustache), so that you don\'t have to do this while in Ihram.\n\nMen should apply perfume to the body after ghusl (not on Ihram clothing).\n\nPut on Ihram clothing (men - izaar and rida; women - regular modest clothing, without niqab and gloves while in Ihram).\n\nIf it is time for obligatory prayer - perform it, then at the Miqat make intention for Umrah and recite Talbiyah - from this moment you are in Ihram, and its prohibitions begin to apply.'**
   String get preparation_before_ihram_text;
+
+  /// No description provided for @hajj_step1_preparation_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Before entering the state of Ihram (i.e., before the intention and beginning of Talbiyah), it is recommended:\n\nPerform ghusl (full ablution), this is sunnah.\n\nPrepare yourself according to \"fitrah\": trim nails, remove pubic and underarm hair (men should also trim their mustache), so that you don\'t have to do this while in Ihram.\n\nMen should apply perfume to the body after ghusl (not on Ihram clothing).\n\nPut on Ihram clothing (men - izaar and rida; women - regular modest clothing, without niqab and gloves while in Ihram).\n\nIf it is time for obligatory prayer - perform it, then make intention for Hajj and recite Talbiyah - from this moment you are in Ihram, and its prohibitions begin to apply.\n\n📌 Where to enter Ihram for Hajj:\n• Tamattu (you have already performed Umrah and left Ihram) — on the 8th of Dhu al-Hijjah, at the place where you are staying in Makkah.\n• Qiran (Umrah and Hajj together) and Ifrad (Hajj only) — at the Miqat. If you are already in Ihram, there is no need to enter it again on the 8th.'**
+  String get hajj_step1_preparation_text;
 
   /// No description provided for @step1EnterIhram.
   ///
