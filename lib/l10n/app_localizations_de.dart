@@ -321,7 +321,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1TurnToQiblah =>
-      '\nLabbayka Allahumma bi-umrah.\n\nWenden Sie Ihr Gesicht in Richtung Qibla und sagen Sie:\n';
+      '\nLabbayka Allahumma bi-umrah.\n\nHier bin ich vor Dir, o Allah, [um] die Umrah [zu vollziehen].\n\nWenden Sie Ihr Gesicht in Richtung Qibla und sagen Sie:\n';
 
   @override
   String get step1SecondArabic =>

@@ -317,7 +317,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get step1TurnToQiblah =>
-      '\nLabbayka Allahumma bi-´umrah.\n\nKıbleye yönelin ve şunu söyleyin:\n';
+      '\nLabbayka Allahumma bi-´umrah.\n\nBuyur, ey Allah\'ım, huzurundayım, [umre yapmak üzere].\n\nKıbleye yönelin ve şunu söyleyin:\n';
 
   @override
   String get step1SecondArabic =>

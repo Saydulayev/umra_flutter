@@ -319,7 +319,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get step1TurnToQiblah =>
-      'Ляббайка Аллоhумма би-\'умраh.\n\nОбратитесь лицом к кибле и скажите:';
+      'Ляббайка Аллоhумма би-\'умраh.\n\nВот я перед Тобой, о Аллах, совершая умру.\n\nОбратитесь лицом к кибле и скажите:';
 
   @override
   String get step1SecondArabic =>
@@ -1053,7 +1053,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get duaNiyyahUmrahTrans =>
-      'Вот я перед Тобой, о, Аллаh, (совершая) \'умру.';
+      'Вот я перед Тобой, о Аллах, совершая умру.';
 
   @override
   String get duaIhramUmrahTitle => 'Дуа ихрама (Умра)';

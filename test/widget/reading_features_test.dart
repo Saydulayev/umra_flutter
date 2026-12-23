@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umra_flutter/constants/app_constants.dart';
+import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/screens/dua_book_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
+import 'package:umra_flutter/utils/reading_blocks.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
 import 'package:umra_flutter/widgets/common/step_arabic_section.dart';
@@ -76,6 +78,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DuaPageScreen), findsOneWidget);
     await unmountScreen(tester);
+  });
+
+  test('у намерения на умру в шаге 1 есть перевод на каждом языке', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      if (locale.languageCode == 'ar') continue;
+      final l10n = lookupAppLocalizations(locale);
+      final quotes = parseReadingBlocks(
+        l10n.step1TurnToQiblah,
+        lead: locale.languageCode == 'ur'
+            ? ReadingLead.none
+            : ReadingLead.transliteration,
+      ).where((b) => b.kind == ReadingBlockKind.quote);
+      expect(quotes, hasLength(1), reason: '$locale');
+      expect(
+        quotes.single.text,
+        contains(l10n.duaNiyyahUmrahTrans),
+        reason: '$locale',
+      );
+    }
   });
 
   testWidgets('размер текста меняется и запоминается', (tester) async {

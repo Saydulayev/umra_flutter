@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// No description provided for @step1TurnToQiblah.
   ///
   /// In en, this message translates to:
-  /// **'\nLabbayka Allahumma bi-´umrah.\n\nTurn your face towards the Qibla and say:\n'**
+  /// **'\nLabbayka Allahumma bi-´umrah.\n\nHere I am before You, O Allah, [performing] Umrah.\n\nTurn your face towards the Qibla and say:\n'**
   String get step1TurnToQiblah;
 
   /// No description provided for @step1SecondArabic.

@@ -319,7 +319,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get step1TurnToQiblah =>
-      '\nLabbayk Allahumma bi \'Umrah.\n\nHadapkanlah wajah ke arah kiblat dan ucapkan:\n';
+      '\nLabbayk Allahumma bi \'Umrah.\n\nAku memenuhi panggilan-Mu, ya Allah, [untuk menunaikan] umrah.\n\nHadapkanlah wajah ke arah kiblat dan ucapkan:\n';
 
   @override
   String get step1SecondArabic =>
