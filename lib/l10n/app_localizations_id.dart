@@ -1481,7 +1481,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Ketika mendekati Safa, Nabi ﷺ membaca awal ayat ini: \"Innash-shafa wal-marwata min sya\'a\'irillah\" (Muslim 1218).\n• Dari Safa ke Marwah satu perjalanan, kembalinya perjalanan kedua. Perjalanan ketujuh berakhir di Marwah.\n• Di antara lampu hijau laki-laki berlari jika tidak berdesakan (al-Bukhari 1644). Perempuan berjalan biasa.\n• Sa\'i boleh dilakukan dengan kursi roda: Nabi ﷺ juga pernah melakukannya dengan berkendara (Muslim 1273).';
+      '• Dari Safa ke Marwah satu perjalanan, kembalinya perjalanan kedua. Perjalanan ketujuh berakhir di Marwah.\n• Di antara lampu hijau laki-laki berlari (al-Bukhari 1644). Perempuan berjalan biasa.\n• Sa\'i boleh dilakukan dengan kursi roda: Nabi ﷺ juga pernah melakukannya dengan berkendara (Muslim 1273).';
 
   @override
   String get duaCategoryQuranSunnah => 'Doa dari Al-Qur\'an dan Sunnah';

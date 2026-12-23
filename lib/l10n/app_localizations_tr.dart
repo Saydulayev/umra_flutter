@@ -1472,7 +1472,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Peygamber ﷺ Safa\'ya yaklaşınca bu ayetin başını okudu: \"İnnes-Safâ vel-Mervete min şeâirillâh\" (Müslim 1218).\n• Safa\'dan Merve\'ye gidiş bir, dönüş ikincidir. Yedincisi Merve\'de biter.\n• Yeşil ışıklar arasında, kalabalık yoksa erkekler koşar (Buhari 1644). Kadınlar normal yürür.\n• Sa\'y tekerlekli sandalyede yapılabilir: Peygamber ﷺ onu binek üzerinde de yaptı (Müslim 1273).';
+      '• Safa\'dan Merve\'ye gidiş bir, dönüş ikincidir. Yedincisi Merve\'de biter.\n• Yeşil ışıklar arasında erkekler koşar (Buhari 1644). Kadınlar normal yürür.\n• Sa\'y tekerlekli sandalyede yapılabilir: Peygamber ﷺ onu binek üzerinde de yaptı (Müslim 1273).';
 
   @override
   String get duaCategoryQuranSunnah => 'Kur\'an ve Sünnet\'ten Dualar';

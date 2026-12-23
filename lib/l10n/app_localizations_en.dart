@@ -1483,7 +1483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• On approaching Safa, the Prophet ﷺ recited the beginning of this verse: \"Inna s-Safa wal-Marwata min sha\'a\'iri-llah\" (Muslim 1218).\n• From Safa to Marwa is one lap, going back is the second. The seventh ends on Marwa.\n• Between the green lights men run if it is not crowded (al-Bukhari 1644). Women walk at a normal pace.\n• Sa\'i may be done in a wheelchair: the Prophet ﷺ also did it riding (Muslim 1273).';
+      '• From Safa to Marwa is one lap, going back is the second. The seventh ends on Marwa.\n• Between the green lights men run (al-Bukhari 1644). Women walk at a normal pace.\n• Sa\'i may be done in a wheelchair: the Prophet ﷺ also did it riding (Muslim 1273).';
 
   @override
   String get duaCategoryQuranSunnah => 'Duas from the Qur\'an and Sunnah';

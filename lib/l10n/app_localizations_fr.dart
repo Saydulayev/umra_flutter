@@ -476,11 +476,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step6SurahBaqarahVerse =>
-      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakurun \'Alim.\n\n«En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux.» (sourate Al-Baqara, verset 158)\n\nDites ensuite :';
+      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakirun \'Alim.\n\n«En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux. Et quiconque fait de son plein gré une bonne action, Allah en est Reconnaissant et Omniscient.» (sourate Al-Baqara, verset 158)\n\nDites ensuite :';
 
   @override
   String get step6SurahBaqarahText =>
-      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakurun \'Alim.\n    \n«En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux. Et quiconque fait de son plein gré une bonne action, Allah en est Reconnaissant et Omniscient.» (Sourate «La Vache», verset 158)';
+      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakirun \'Alim.\n    \n«En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux. Et quiconque fait de son plein gré une bonne action, Allah en est Reconnaissant et Omniscient.» (Sourate «La Vache», verset 158)';
 
   @override
   String get step6WeBeginArabic => 'نَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ';
@@ -1136,11 +1136,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get duaSafaAyahTranslit =>
-      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakurun \'Alim.';
+      'Inna-s-Sofa wal-Marwata min sha\'airi-Llah, fa man hajjal-bayta awi\'tamaro fala junaha \'alayhi ay yatt`owwafa bihima, wa man tatowwa\'a khoyron fa inna-Llaha Shakirun \'Alim.';
 
   @override
   String get duaSafaAyahTrans =>
-      'En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux. (Sourate La Vache, verset 158)';
+      'En vérité, As-Safa et Al-Marwa font partie des rites prescrits par Allah. Celui qui fait le pèlerinage à la Kaaba ou la \'Umra ne commet aucun péché en passant entre eux. Et quiconque fait de son plein gré une bonne action, Allah en est Reconnaissant et Omniscient. (Sourate La Vache, verset 158)';
 
   @override
   String get duaNabdauTitle => 'Nous commençons par ce qu\'Allah a commencé';
@@ -1491,7 +1491,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• En approchant de Safa, le Prophète ﷺ a récité le début de ce verset : « Inna-s-Safa wal-Marwata min cha\'a\'iri-Llah » (Mouslim 1218).\n• De Safa à Marwa, c\'est un trajet ; le retour en est un deuxième. Le septième se termine à Marwa.\n• Entre les lumières vertes, les hommes courent s\'il n\'y a pas foule (al-Boukhari 1644). Les femmes marchent d\'un pas normal.\n• Le sa\'i peut se faire en fauteuil roulant : le Prophète ﷺ l\'a aussi accompli sur une monture (Mouslim 1273).';
+      '• De Safa à Marwa, c\'est un trajet ; le retour en est un deuxième. Le septième se termine à Marwa.\n• Entre les lumières vertes, les hommes courent (al-Boukhari 1644). Les femmes marchent d\'un pas normal.\n• Le sa\'i peut se faire en fauteuil roulant : le Prophète ﷺ l\'a aussi accompli sur une monture (Mouslim 1273).';
 
   @override
   String get duaCategoryQuranSunnah => 'Douas du Coran et de la Sunna';

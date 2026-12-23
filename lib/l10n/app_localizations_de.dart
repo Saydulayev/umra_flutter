@@ -1493,7 +1493,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Als der Prophet ﷺ sich Safa näherte, rezitierte er den Anfang dieses Verses: „Inna s-Safa wal-Marwata min scha\'a\'iri-llah“ (Muslim 1218).\n• Von Safa nach Marwa ist eine Strecke, zurück die zweite. Die siebte endet auf Marwa.\n• Zwischen den grünen Lichtern laufen die Männer, wenn kein Gedränge herrscht (al-Bukhari 1644). Frauen gehen in normalem Schritt.\n• Der Sa\'i kann im Rollstuhl vollzogen werden: Der Prophet ﷺ vollzog ihn auch reitend (Muslim 1273).';
+      '• Von Safa nach Marwa ist eine Strecke, zurück die zweite. Die siebte endet auf Marwa.\n• Zwischen den grünen Lichtern laufen die Männer (al-Bukhari 1644). Frauen gehen in normalem Schritt.\n• Der Sa\'i kann im Rollstuhl vollzogen werden: Der Prophet ﷺ vollzog ihn auch reitend (Muslim 1273).';
 
   @override
   String get duaCategoryQuranSunnah => 'Duas aus Koran und Sunna';
