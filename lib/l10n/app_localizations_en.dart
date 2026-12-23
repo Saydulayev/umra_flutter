@@ -1882,12 +1882,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingTextSize => 'Text Size';
 
   @override
-  String get nextString => 'Next';
-
-  @override
-  String get previousString => 'Previous';
-
-  @override
   String get searchNoResults => 'No Results';
 
   @override

@@ -1797,12 +1797,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get readingTextSize => 'حجم النص';
 
   @override
-  String get nextString => 'التالي';
-
-  @override
-  String get previousString => 'السابق';
-
-  @override
   String get searchNoResults => 'لا توجد نتائج';
 
   @override

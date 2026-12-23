@@ -1831,12 +1831,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get readingTextSize => 'متن کا سائز';
 
   @override
-  String get nextString => 'اگلا';
-
-  @override
-  String get previousString => 'پچھلا';
-
-  @override
   String get searchNoResults => 'کوئی نتیجہ نہیں ملا';
 
   @override

@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:umra_flutter/l10n/app_localizations.dart';
 
 import '../../models/app_theme.dart';
 import '../../providers/theme_provider.dart';
 import '../../theme/app_type.dart';
-import '../../utils/platform_icons.dart';
 import '../../utils/responsive_metrics.dart';
 import 'page_dots_indicator.dart';
 
 /// Экран со страницами, которые листают вбок: шаги умры, дни хаджа, дуа.
 ///
-/// Листать можно тремя способами: свайпом, кнопками в конце страницы и — для
-/// скринридера — жестами «больше/меньше» на точках внизу.
+/// Листают свайпом, а со скринридером — жестами «больше/меньше» на точках внизу.
 class ContentPager extends StatefulWidget {
   final int itemCount;
   final int initialIndex;
@@ -138,166 +135,9 @@ class _ContentPagerState extends State<ContentPager> {
                   const SizedBox(height: 4),
                 ],
                 widget.contentBuilder(context, i),
-                if (widget.itemCount > 1) ...[
-                  const SizedBox(height: 32),
-                  _PageLinks(
-                    theme: theme,
-                    previous: i > 0 ? widget.titleOf(i - 1) : null,
-                    next: i < widget.itemCount - 1
-                        ? widget.titleOf(i + 1)
-                        : null,
-                    onPrevious: () => _goTo(i - 1),
-                    onNext: () => _goTo(i + 1),
-                  ),
-                ],
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Кнопки в конце страницы: назад — стрелка, вперёд — с названием.
-class _PageLinks extends StatelessWidget {
-  final AppTheme theme;
-  final String? previous;
-  final String? next;
-  final VoidCallback onPrevious;
-  final VoidCallback onNext;
-
-  const _PageLinks({
-    required this.theme,
-    required this.previous,
-    required this.next,
-    required this.onPrevious,
-    required this.onNext,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final previous = this.previous;
-    final next = this.next;
-    return Row(
-      children: [
-        // На последней странице «назад» занимает всю ширину.
-        if (previous != null && next != null) ...[
-          Tooltip(
-            message: '${l10n.previousString}: $previous',
-            child: _surface(
-              context,
-              onTap: onPrevious,
-              filled: false,
-              child: SizedBox.square(
-                dimension: 60,
-                child: Icon(
-                  PlatformIcons.chevronLeft,
-                  size: 22,
-                  color: theme.textColor,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-        ],
-        Expanded(
-          child: next != null
-              ? _surface(
-                  context,
-                  onTap: onNext,
-                  filled: true,
-                  child: _label(
-                    context,
-                    caption: l10n.nextString,
-                    title: next,
-                    color: theme.onPrimaryColor,
-                    isNext: true,
-                  ),
-                )
-              : _surface(
-                  context,
-                  onTap: onPrevious,
-                  filled: false,
-                  child: _label(
-                    context,
-                    caption: l10n.previousString,
-                    title: previous!,
-                    color: theme.textColor,
-                    isNext: false,
-                  ),
-                ),
-        ),
-      ],
-    );
-  }
-
-  Widget _surface(
-    BuildContext context, {
-    required VoidCallback onTap,
-    required bool filled,
-    required Widget child,
-  }) {
-    final radius = BorderRadius.circular(18);
-    return Material(
-      color: filled ? theme.primaryColor : theme.lightBackgroundColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: radius,
-        side: filled ? BorderSide.none : BorderSide(color: theme.borderColor),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(onTap: onTap, child: child),
-    );
-  }
-
-  Widget _label(
-    BuildContext context, {
-    required String caption,
-    required String title,
-    required Color color,
-    required bool isNext,
-  }) {
-    final type = AppType.of(context);
-    final chevron = Icon(
-      isNext ? PlatformIcons.chevronRight : PlatformIcons.chevronLeft,
-      size: 20,
-      color: color,
-    );
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 60),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        child: Row(
-          children: [
-            if (!isNext) ...[chevron, const SizedBox(width: 12)],
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    caption,
-                    style: TextStyle(
-                      fontSize: type.scaled(13),
-                      color: color.withValues(alpha: 0.85),
-                    ),
-                  ),
-                  Text(
-                    title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: type.callout,
-                      fontWeight: FontWeight.w600,
-                      color: color,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (isNext) ...[const SizedBox(width: 12), chevron],
-          ],
         ),
       ),
     );

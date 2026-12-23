@@ -1871,12 +1871,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get readingTextSize => 'Metin boyutu';
 
   @override
-  String get nextString => 'Sonraki';
-
-  @override
-  String get previousString => 'Önceki';
-
-  @override
   String get searchNoResults => 'Sonuç bulunamadı';
 
   @override

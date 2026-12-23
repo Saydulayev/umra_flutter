@@ -1881,12 +1881,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get readingTextSize => 'Ukuran teks';
 
   @override
-  String get nextString => 'Berikutnya';
-
-  @override
-  String get previousString => 'Sebelumnya';
-
-  @override
   String get searchNoResults => 'Tidak ada hasil';
 
   @override

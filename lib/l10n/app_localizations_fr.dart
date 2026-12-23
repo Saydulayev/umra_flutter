@@ -1892,12 +1892,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get readingTextSize => 'Taille du texte';
 
   @override
-  String get nextString => 'Suivant';
-
-  @override
-  String get previousString => 'Précédent';
-
-  @override
   String get searchNoResults => 'Aucun résultat';
 
   @override

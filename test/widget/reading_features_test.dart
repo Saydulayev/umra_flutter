@@ -9,6 +9,7 @@ import 'package:umra_flutter/screens/dua_book_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
+import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
 import 'package:umra_flutter/widgets/custom_toolbar.dart';
 
 import '../helpers/screen_harness.dart';
@@ -93,7 +94,7 @@ void main() {
     await unmountScreen(tester);
   });
 
-  testWidgets('кнопка в конце шага открывает следующий', (tester) async {
+  testWidgets('свайп открывает следующий шаг, точки остаются', (tester) async {
     usePhoneViewport(tester);
     await pumpScreen(
       tester,
@@ -101,9 +102,8 @@ void main() {
       locale: ru,
     );
     expect(find.text('Шаг 4/7'), findsOneWidget);
-    await tester.ensureVisible(find.text('Далее'));
-    await tester.pump();
-    await tester.tap(find.text('Далее'));
+    expect(find.byType(PageDotsIndicator), findsOneWidget);
+    await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
     await settle(tester);
     expect(find.text('Шаг 5/7'), findsOneWidget);
     await unmountScreen(tester);

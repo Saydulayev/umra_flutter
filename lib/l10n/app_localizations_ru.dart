@@ -1874,12 +1874,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readingTextSize => 'Размер текста';
 
   @override
-  String get nextString => 'Далее';
-
-  @override
-  String get previousString => 'Назад';
-
-  @override
   String get searchNoResults => 'Ничего не найдено';
 
   @override

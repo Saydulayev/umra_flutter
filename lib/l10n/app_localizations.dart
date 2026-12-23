@@ -3308,18 +3308,6 @@ abstract class AppLocalizations {
   /// **'Text Size'**
   String get readingTextSize;
 
-  /// No description provided for @nextString.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get nextString;
-
-  /// No description provided for @previousString.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get previousString;
-
   /// No description provided for @searchNoResults.
   ///
   /// In en, this message translates to:
