@@ -501,6 +501,9 @@ class _HajjTabBodyState extends State<_HajjTabBody> {
               ),
 
               const SizedBox(height: 16),
+              _UsefulCard(theme: theme),
+
+              const SizedBox(height: 16),
               _GroupedCard(
                 theme: theme,
                 cardRadius: metrics.primaryCardRadius,
@@ -519,9 +522,6 @@ class _HajjTabBodyState extends State<_HajjTabBody> {
                   ),
                 ],
               ),
-
-              const SizedBox(height: 16),
-              _UsefulCard(theme: theme),
 
               const SizedBox(height: 32),
             ],

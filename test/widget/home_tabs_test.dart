@@ -24,7 +24,7 @@ void main() {
       )
       .opacity;
 
-  testWidgets('чек-лист и «Полезное» стоят под шагами хаджа', (tester) async {
+  testWidgets('«Полезное» и чек-лист стоят под шагами хаджа', (tester) async {
     usePhoneViewport(tester);
     stubNotificationsChannel(tester);
     await pumpScreen(tester, const HomeScreen(), locale: ru);
@@ -32,8 +32,8 @@ void main() {
     await tester.pumpAndSettle();
 
     double top(String text) => tester.getTopLeft(find.text(text)).dy;
-    expect(top('Чек-лист хаджа'), greaterThan(top('Прощальный обход Каабы')));
-    expect(top('Полезное'), greaterThan(top('Чек-лист хаджа')));
+    expect(top('Полезное'), greaterThan(top('Прощальный обход Каабы')));
+    expect(top('Чек-лист хаджа'), greaterThan(top('Полезное')));
     await unmountScreen(tester);
   });
 
