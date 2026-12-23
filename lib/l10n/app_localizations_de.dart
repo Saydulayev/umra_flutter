@@ -1493,7 +1493,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Von Safa nach Marwa ist eine Strecke, zurück die zweite. Die siebte endet auf Marwa.\n• Zwischen den grünen Lichtern laufen die Männer (al-Bukhari 1644). Frauen gehen in normalem Schritt.\n• Der Sa\'i kann im Rollstuhl vollzogen werden: Der Prophet ﷺ vollzog ihn auch reitend (Muslim 1273).';
+      '• Von Safa nach Marwa ist eine Strecke, zurück die zweite. Die siebte endet auf Marwa.\n• Zwischen den grünen Lichtern laufen die Männer (al-Bukhari 1644). Frauen gehen in normalem Schritt.\n• Es ist besser, den Sa\'i zu Fuß zu vollziehen, aber er kann auch im Rollstuhl vollzogen werden: Der Prophet ﷺ begann ihn zu Fuß, und als sich viele Menschen versammelten, ritt er (Muslim 1264).';
 
   @override
   String get duaCategoryQuranSunnah => 'Duas aus Koran und Sunna';

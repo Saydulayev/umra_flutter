@@ -1472,7 +1472,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Safa\'dan Merve\'ye gidiş bir, dönüş ikincidir. Yedincisi Merve\'de biter.\n• Yeşil ışıklar arasında erkekler koşar (Buhari 1644). Kadınlar normal yürür.\n• Sa\'y tekerlekli sandalyede yapılabilir: Peygamber ﷺ onu binek üzerinde de yaptı (Müslim 1273).';
+      '• Safa\'dan Merve\'ye gidiş bir, dönüş ikincidir. Yedincisi Merve\'de biter.\n• Yeşil ışıklar arasında erkekler koşar (Buhari 1644). Kadınlar normal yürür.\n• Sa\'yi yürüyerek yapmak daha iyidir, ancak tekerlekli sandalyede de yapılabilir: Peygamber ﷺ ona yürüyerek başladı, çok insan toplanınca bineğe bindi (Müslim 1264).';
 
   @override
   String get duaCategoryQuranSunnah => 'Kur\'an ve Sünnet\'ten Dualar';

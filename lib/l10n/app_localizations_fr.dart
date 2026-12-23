@@ -1491,7 +1491,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• De Safa à Marwa, c\'est un trajet ; le retour en est un deuxième. Le septième se termine à Marwa.\n• Entre les lumières vertes, les hommes courent (al-Boukhari 1644). Les femmes marchent d\'un pas normal.\n• Le sa\'i peut se faire en fauteuil roulant : le Prophète ﷺ l\'a aussi accompli sur une monture (Mouslim 1273).';
+      '• De Safa à Marwa, c\'est un trajet ; le retour en est un deuxième. Le septième se termine à Marwa.\n• Entre les lumières vertes, les hommes courent (al-Boukhari 1644). Les femmes marchent d\'un pas normal.\n• Il est préférable d\'accomplir le sa\'i à pied, mais il peut aussi se faire en fauteuil roulant : le Prophète ﷺ l\'a commencé à pied, puis, quand beaucoup de gens se sont rassemblés, il a pris une monture (Mouslim 1264).';
 
   @override
   String get duaCategoryQuranSunnah => 'Douas du Coran et de la Sunna';

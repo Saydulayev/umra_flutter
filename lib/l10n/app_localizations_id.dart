@@ -1481,7 +1481,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• Dari Safa ke Marwah satu perjalanan, kembalinya perjalanan kedua. Perjalanan ketujuh berakhir di Marwah.\n• Di antara lampu hijau laki-laki berlari (al-Bukhari 1644). Perempuan berjalan biasa.\n• Sa\'i boleh dilakukan dengan kursi roda: Nabi ﷺ juga pernah melakukannya dengan berkendara (Muslim 1273).';
+      '• Dari Safa ke Marwah satu perjalanan, kembalinya perjalanan kedua. Perjalanan ketujuh berakhir di Marwah.\n• Di antara lampu hijau laki-laki berlari (al-Bukhari 1644). Perempuan berjalan biasa.\n• Sa\'i lebih baik dilakukan dengan berjalan kaki, tetapi boleh juga dengan kursi roda: Nabi ﷺ memulainya dengan berjalan kaki, dan ketika banyak orang berkumpul, beliau berkendara (Muslim 1264).';
 
   @override
   String get duaCategoryQuranSunnah => 'Doa dari Al-Qur\'an dan Sunnah';

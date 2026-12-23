@@ -1483,7 +1483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteSai =>
-      '• From Safa to Marwa is one lap, going back is the second. The seventh ends on Marwa.\n• Between the green lights men run (al-Bukhari 1644). Women walk at a normal pace.\n• Sa\'i may be done in a wheelchair: the Prophet ﷺ also did it riding (Muslim 1273).';
+      '• From Safa to Marwa is one lap, going back is the second. The seventh ends on Marwa.\n• Between the green lights men run (al-Bukhari 1644). Women walk at a normal pace.\n• It is better to do Sa\'i on foot, but it may also be done in a wheelchair: the Prophet ﷺ began it on foot, and when many people gathered, he rode (Muslim 1264).';
 
   @override
   String get duaCategoryQuranSunnah => 'Duas from the Qur\'an and Sunnah';
