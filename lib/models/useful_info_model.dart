@@ -57,12 +57,6 @@ class UsefulInfoChapters {
             directContentKey: 'guideMiqatsText',
           ),
           Chapter(
-            id: 'guide_pillars',
-            titleKey: 'guidePillarsTitle',
-            subChapters: [],
-            directContentKey: 'guidePillarsText',
-          ),
-          Chapter(
             id: 'safar',
             titleKey: 'safarSunnahsTitle',
             subChapters: [],
@@ -78,12 +72,6 @@ class UsefulInfoChapters {
             titleKey: 'guideIhramTitle',
             subChapters: [],
             directContentKey: 'guideIhramText',
-          ),
-          Chapter(
-            id: 'guide_fidya',
-            titleKey: 'guideFidyaTitle',
-            subChapters: [],
-            directContentKey: 'guideFidyaText',
           ),
           Chapter(
             id: 'guide_women',

@@ -63,7 +63,7 @@ void main() {
       final guides = UsefulInfoChapters.getChapters().where(
         (c) => c.id.startsWith('guide_'),
       );
-      expect(guides, hasLength(15));
+      expect(guides, hasLength(13));
       for (final chapter in guides) {
         await pumpScreen(
           tester,
