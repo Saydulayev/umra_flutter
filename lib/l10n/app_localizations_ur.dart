@@ -1837,9 +1837,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get searchNoResults => 'کوئی نتیجہ نہیں ملا';
 
   @override
-  String get duaCopied => 'دعا کاپی ہو گئی';
-
-  @override
   String get playerPlay => 'چلائیں';
 
   @override

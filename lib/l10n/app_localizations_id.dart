@@ -1887,9 +1887,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get searchNoResults => 'Tidak ada hasil';
 
   @override
-  String get duaCopied => 'Doa disalin';
-
-  @override
   String get playerPlay => 'Putar';
 
   @override

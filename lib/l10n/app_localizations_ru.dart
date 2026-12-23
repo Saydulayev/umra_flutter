@@ -1880,9 +1880,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchNoResults => 'Ничего не найдено';
 
   @override
-  String get duaCopied => 'Дуа скопировано';
-
-  @override
   String get playerPlay => 'Слушать';
 
   @override

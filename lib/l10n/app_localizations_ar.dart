@@ -1803,9 +1803,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchNoResults => 'لا توجد نتائج';
 
   @override
-  String get duaCopied => 'تم نسخ الدعاء';
-
-  @override
   String get playerPlay => 'تشغيل';
 
   @override

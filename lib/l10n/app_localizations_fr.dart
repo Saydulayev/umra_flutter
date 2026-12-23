@@ -1898,9 +1898,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchNoResults => 'Aucun résultat';
 
   @override
-  String get duaCopied => 'Doua copiée';
-
-  @override
   String get playerPlay => 'Écouter';
 
   @override

@@ -3320,12 +3320,6 @@ abstract class AppLocalizations {
   /// **'No Results'**
   String get searchNoResults;
 
-  /// No description provided for @duaCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Dua copied'**
-  String get duaCopied;
-
   /// No description provided for @playerPlay.
   ///
   /// In en, this message translates to:

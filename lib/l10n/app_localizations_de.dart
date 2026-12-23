@@ -1898,9 +1898,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchNoResults => 'Keine Ergebnisse';
 
   @override
-  String get duaCopied => 'Dua kopiert';
-
-  @override
   String get playerPlay => 'Abspielen';
 
   @override

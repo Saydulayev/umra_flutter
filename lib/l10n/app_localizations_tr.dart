@@ -1877,9 +1877,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get searchNoResults => 'Sonuç bulunamadı';
 
   @override
-  String get duaCopied => 'Dua kopyalandı';
-
-  @override
   String get playerPlay => 'Oynat';
 
   @override

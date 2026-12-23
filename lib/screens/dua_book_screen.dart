@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../models/dua_model.dart';
 import '../models/app_theme.dart';
@@ -960,38 +959,8 @@ class DuaPageScreen extends StatelessWidget {
     required this.initialIndex,
   });
 
-  /// Дуа целиком для буфера обмена: название, арабский текст,
-  /// транслитерация, перевод и источник.
-  static String _plainText(Dua dua, AppLocalizations l10n) {
-    final isArabic = l10n.localeName == 'ar';
-    final hasTranslit = !isArabic && l10n.localeName != 'ur';
-    return [
-      _localized(l10n, dua.titleKey),
-      dua.arabic,
-      if (hasTranslit) _localized(l10n, dua.translitKey),
-      if (!isArabic) _localized(l10n, dua.transKey),
-      ?_sourceText(l10n, dua),
-    ].map((part) => part.trim()).where((part) => part.isNotEmpty).join('\n\n');
-  }
-
-  Future<void> _copy(BuildContext context, Dua dua) async {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    await Clipboard.setData(ClipboardData(text: _plainText(dua, l10n)));
-    HapticFeedback.selectionClick();
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(l10n.duaCopied),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
     final duas = category.duas;
 
@@ -1003,17 +972,7 @@ class DuaPageScreen extends StatelessWidget {
       // кнопками оно бы обрезалось.
       barTitle: _localized(l10n, category.titleKey),
       eyebrowOf: (i) => '${i + 1}/${duas.length}',
-      actionsOf: (i) {
-        final dua = duas[i];
-        return [
-          IconButton(
-            tooltip: l10n.feedbackDialogCopy,
-            icon: Icon(PlatformIcons.copy, color: theme.primaryColor, size: 21),
-            onPressed: () => _copy(context, dua),
-          ),
-          const CustomToolbar(),
-        ];
-      },
+      actionsOf: (_) => const [CustomToolbar()],
       contentBuilder: (_, i) => _DuaSinglePage(dua: duas[i]),
     );
   }
