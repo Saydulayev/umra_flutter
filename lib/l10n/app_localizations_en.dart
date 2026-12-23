@@ -1419,6 +1419,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideGroupRites => 'In Makkah and Madinah';
 
   @override
+  String get guideGroupDuas => 'Duas';
+
+  @override
   String get guideGroupKnowledge => 'Knowledge and virtues';
 
   @override

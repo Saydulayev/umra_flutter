@@ -1393,6 +1393,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get guideGroupRites => 'مکہ اور مدینہ میں';
 
   @override
+  String get guideGroupDuas => 'دعائیں';
+
+  @override
   String get guideGroupKnowledge => 'معلومات اور فضائل';
 
   @override

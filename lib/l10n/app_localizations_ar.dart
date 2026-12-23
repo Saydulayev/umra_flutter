@@ -1371,6 +1371,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guideGroupRites => 'في مكة والمدينة';
 
   @override
+  String get guideGroupDuas => 'الأدعية';
+
+  @override
   String get guideGroupKnowledge => 'معارف وفضائل';
 
   @override

@@ -1409,6 +1409,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideGroupRites => 'Mekke\'de ve Medine\'de';
 
   @override
+  String get guideGroupDuas => 'Dualar';
+
+  @override
   String get guideGroupKnowledge => 'Bilgiler ve faziletler';
 
   @override

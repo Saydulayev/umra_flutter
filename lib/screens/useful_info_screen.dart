@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../models/app_theme.dart';
+import '../models/dua_model.dart';
 import '../models/useful_info_model.dart';
+import '../screens/dua_book_screen.dart';
 import '../screens/janaza_prayer_screen.dart';
 import '../screens/useful_info_detail_screen.dart'
     show UsefulInfoDetailScreen, SubChapterDetailScreen;
@@ -83,22 +85,24 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
     );
   }
 
-  List<Widget> _buildGroups(AppTheme theme, AppLocalizations l10n) => [
-    for (final group in UsefulInfoChapters.getGroups()) ...[
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 26, 16, 10),
-        child: Semantics(
-          header: true,
-          child: Text(
-            _text(group.titleKey, l10n),
-            style: TextStyle(
-              fontSize: AppType.of(context).section,
-              fontWeight: FontWeight.w700,
-              color: theme.textColor,
-            ),
-          ),
+  Widget _groupTitle(String title, AppTheme theme) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 26, 16, 10),
+    child: Semantics(
+      header: true,
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: AppType.of(context).section,
+          fontWeight: FontWeight.w700,
+          color: theme.textColor,
         ),
       ),
+    ),
+  );
+
+  List<Widget> _buildGroups(AppTheme theme, AppLocalizations l10n) => [
+    for (final group in UsefulInfoChapters.getGroups()) ...[
+      _groupTitle(_text(group.titleKey, l10n), theme),
       ListRowsCard(
         theme: theme,
         dividerIndent: ListRow.dividerIndent(hasIcon: true),
@@ -121,6 +125,23 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
             ),
         ],
       ),
+      // Дуа — сразу после обрядов: их читают в тавафе, са'и и на Арафате.
+      if (group.titleKey == 'guideGroupRites') ...[
+        _groupTitle(l10n.guideGroupDuas, theme),
+        ListRowsCard(
+          theme: theme,
+          dividerIndent: ListRow.dividerIndent(hasIcon: true),
+          rows: [
+            for (final category in DuaBookData.usefulCategories)
+              ListRow(
+                theme: theme,
+                icon: PlatformIcons.duaCategory(category.id),
+                title: duaText(l10n, category.titleKey),
+                onTap: () => _open(DuaCategoryScreen(category: category)),
+              ),
+          ],
+        ),
+      ],
     ],
   ];
 
@@ -186,6 +207,27 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
       ].join('\n'),
       const JanazaPrayerScreen(),
     );
+    for (final (category, i) in findDuas(
+      query,
+      l10n,
+      DuaBookData.usefulCategories,
+    )) {
+      final dua = category.duas[i];
+      // На арабском перевода нет — под названием сам текст дуа.
+      final text = l10n.localeName == 'ar'
+          ? dua.arabic
+          : duaText(l10n, dua.transKey);
+      rows.add(
+        ListRow(
+          theme: theme,
+          icon: PlatformIcons.duaCategory(category.id),
+          title: duaText(l10n, dua.titleKey),
+          subtitle: _snippet(query, text) ?? text.split('\n').first,
+          onTap: () =>
+              _open(DuaPageScreen(category: category, initialIndex: i)),
+        ),
+      );
+    }
 
     if (rows.isEmpty) {
       return SearchEmptyState(theme: theme, message: l10n.searchNoResults);

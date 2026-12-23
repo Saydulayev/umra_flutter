@@ -45,7 +45,7 @@ void main() {
             HajjStepDetailScreen(step: step),
           StepDetailScreen(step: UmraSteps.allSteps[1]),
           StepDetailScreen(step: UmraSteps.allSteps[5]),
-          for (final category in DuaBookData.categories)
+          for (final category in DuaBookData.allCategories)
             DuaCategoryScreen(category: category),
         ];
         for (final screen in screens) {
@@ -213,7 +213,7 @@ void main() {
   ) async {
     usePhoneViewport(tester);
     for (final locale in AppLocalizations.supportedLocales) {
-      for (final category in DuaBookData.categories) {
+      for (final category in DuaBookData.allCategories) {
         for (var i = 0; i < category.duas.length; i++) {
           await pumpScreen(
             tester,
@@ -234,7 +234,7 @@ void main() {
   });
 
   test('у каждого дуа указан источник или пояснение', () {
-    for (final category in DuaBookData.categories) {
+    for (final category in DuaBookData.allCategories) {
       for (final dua in category.duas) {
         expect(
           dua.sources.isNotEmpty || dua.noteKey != null,
@@ -254,7 +254,7 @@ void main() {
   });
 
   test('id дуа уникальны внутри категории', () {
-    for (final category in DuaBookData.categories) {
+    for (final category in DuaBookData.allCategories) {
       final ids = category.duas.map((d) => d.id).toList();
       expect(ids.toSet(), hasLength(ids.length));
     }

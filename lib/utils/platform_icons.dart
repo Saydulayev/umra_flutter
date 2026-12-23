@@ -84,10 +84,10 @@ class PlatformIcons {
   static IconData get compass =>
       _isIOS ? CupertinoIcons.compass : Icons.explore_outlined;
 
-  // ─── «Книга Дуа»: значок категории ───────────────────────────────────────
+  // ─── Дуа: значок категории ───────────────────────────────────────
 
   static IconData duaCategory(String id) => switch (id) {
-    'travel' => _isIOS ? CupertinoIcons.airplane : Icons.flight_outlined,
+    'travel' => _isIOS ? CupertinoIcons.map : Icons.map_outlined,
     'hajj' => _isIOS ? CupertinoIcons.sun_max : Icons.wb_sunny_outlined,
     'umrah' => _isIOS ? CupertinoIcons.cube : Icons.mosque_outlined,
     _ => _isIOS ? CupertinoIcons.book : Icons.menu_book_outlined,

@@ -2540,6 +2540,12 @@ abstract class AppLocalizations {
   /// **'In Makkah and Madinah'**
   String get guideGroupRites;
 
+  /// No description provided for @guideGroupDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas'**
+  String get guideGroupDuas;
+
   /// No description provided for @guideGroupKnowledge.
   ///
   /// In en, this message translates to:

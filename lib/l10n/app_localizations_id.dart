@@ -1418,6 +1418,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get guideGroupRites => 'Di Makkah dan Madinah';
 
   @override
+  String get guideGroupDuas => 'Doa';
+
+  @override
   String get guideGroupKnowledge => 'Ilmu dan keutamaan';
 
   @override

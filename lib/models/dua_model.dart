@@ -68,11 +68,18 @@ class DuaCategory {
 // MARK: - Static data
 
 abstract class DuaBookData {
-  static const List<DuaCategory> categories = [
-    umrahCategory,
-    hajjCategory,
+  /// Категории «Книги Дуа».
+  static const List<DuaCategory> categories = [umrahCategory, hajjCategory];
+
+  /// Категории, которые открываются из «Полезного».
+  static const List<DuaCategory> usefulCategories = [
     quranSunnahCategory,
     travelCategory,
+  ];
+
+  static const List<DuaCategory> allCategories = [
+    ...categories,
+    ...usefulCategories,
   ];
 
   // ── Umrah ─────────────────────────────────────────────────────────────────

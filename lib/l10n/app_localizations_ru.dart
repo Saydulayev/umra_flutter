@@ -1413,6 +1413,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get guideGroupRites => 'В Мекке и Медине';
 
   @override
+  String get guideGroupDuas => 'Дуа';
+
+  @override
   String get guideGroupKnowledge => 'Знания и достоинства';
 
   @override

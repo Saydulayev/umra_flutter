@@ -21,16 +21,13 @@ class DuaFavoritesProvider extends ChangeNotifier {
 
   bool contains(String duaId) => _ids.contains(duaId);
 
-  /// Дуа, которых больше нет в книге, пропускаются.
+  /// Дуа из «Книги Дуа» и «Полезного»; те, которых больше нет, пропускаются.
   List<Dua> get duas {
     final byId = {
-      for (final category in DuaBookData.categories)
+      for (final category in DuaBookData.allCategories)
         for (final dua in category.duas) dua.id: dua,
     };
-    return [
-      for (final id in _ids)
-        ?byId[id],
-    ];
+    return [for (final id in _ids) ?byId[id]];
   }
 
   Future<void> toggle(String duaId) async {

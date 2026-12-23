@@ -369,6 +369,27 @@ String _localized(AppLocalizations l10n, String key) {
   }
 }
 
+/// Название категории или текст дуа по ключу перевода.
+String duaText(AppLocalizations l10n, String key) => _localized(l10n, key);
+
+/// Дуа, подходящие под запрос: по названию, переводу, транслитерации и
+/// арабскому тексту без огласовок. Возвращает категорию и номер дуа в ней.
+List<(DuaCategory, int)> findDuas(
+  String query,
+  AppLocalizations l10n,
+  List<DuaCategory> categories,
+) => [
+  for (final category in categories)
+    for (final (i, dua) in category.duas.indexed)
+      if (matchesQuery(query, [
+        _localized(l10n, dua.titleKey),
+        _localized(l10n, dua.transKey),
+        _localized(l10n, dua.translitKey),
+        dua.arabic,
+      ]))
+        (category, i),
+];
+
 /// «Коран 2:201 · аль-Бухари 1549» и, если есть, пояснение с новой строки.
 String? _sourceText(AppLocalizations l10n, Dua dua) {
   String collection(DuaCollection c) => switch (c) {
@@ -414,30 +435,21 @@ class _DuaBookScreenState extends State<DuaBookScreen> {
     super.dispose();
   }
 
-  /// Найденные дуа — по названию, переводу, транслитерации и арабскому тексту
-  /// без огласовок.
   Widget _buildResults(String query, AppTheme theme, AppLocalizations l10n) {
     final rows = <Widget>[
-      for (final category in DuaBookData.categories)
-        for (int i = 0; i < category.duas.length; i++)
-          if (matchesQuery(query, [
-            _localized(l10n, category.duas[i].titleKey),
-            _localized(l10n, category.duas[i].transKey),
-            _localized(l10n, category.duas[i].translitKey),
-            category.duas[i].arabic,
-          ]))
-            _DuaRow(
-              dua: category.duas[i],
-              theme: theme,
-              l10n: l10n,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) =>
-                      DuaPageScreen(category: category, initialIndex: i),
-                ),
-              ),
+      for (final (category, i) in findDuas(query, l10n, DuaBookData.categories))
+        _DuaRow(
+          dua: category.duas[i],
+          theme: theme,
+          l10n: l10n,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  DuaPageScreen(category: category, initialIndex: i),
             ),
+          ),
+        ),
     ];
     if (rows.isEmpty) {
       return SearchEmptyState(theme: theme, message: l10n.searchNoResults);

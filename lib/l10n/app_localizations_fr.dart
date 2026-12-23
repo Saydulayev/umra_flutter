@@ -1428,6 +1428,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideGroupRites => 'À La Mecque et à Médine';
 
   @override
+  String get guideGroupDuas => 'Douas';
+
+  @override
   String get guideGroupKnowledge => 'Connaissances et mérites';
 
   @override
