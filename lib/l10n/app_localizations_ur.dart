@@ -1837,15 +1837,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get searchNoResults => 'کوئی نتیجہ نہیں ملا';
 
   @override
-  String get duaFavorites => 'پسندیدہ';
-
-  @override
-  String get duaFavoriteAdd => 'پسندیدہ میں شامل کریں';
-
-  @override
-  String get duaFavoriteRemove => 'پسندیدہ سے ہٹائیں';
-
-  @override
   String get duaCopied => 'دعا کاپی ہو گئی';
 
   @override

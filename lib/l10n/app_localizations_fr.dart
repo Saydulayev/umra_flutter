@@ -1898,15 +1898,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchNoResults => 'Aucun résultat';
 
   @override
-  String get duaFavorites => 'Favoris';
-
-  @override
-  String get duaFavoriteAdd => 'Ajouter aux favoris';
-
-  @override
-  String get duaFavoriteRemove => 'Retirer des favoris';
-
-  @override
   String get duaCopied => 'Doua copiée';
 
   @override

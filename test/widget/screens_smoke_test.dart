@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umra_flutter/constants/app_constants.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
-import 'package:umra_flutter/providers/dua_favorites_provider.dart';
 import 'package:umra_flutter/providers/font_provider.dart';
 import 'package:umra_flutter/providers/localization_provider.dart';
 import 'package:umra_flutter/providers/notification_preferences_provider.dart';
@@ -72,7 +71,6 @@ Future<void> _pumpScreen(
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LocalizationProvider()),
         ChangeNotifierProvider(create: (_) => UserPreferencesProvider()),
-        ChangeNotifierProvider(create: (_) => DuaFavoritesProvider()),
         ChangeNotifierProvider(
           create: (_) => FontProvider()..setLanguageCode(locale.languageCode),
         ),

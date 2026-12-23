@@ -3320,24 +3320,6 @@ abstract class AppLocalizations {
   /// **'No Results'**
   String get searchNoResults;
 
-  /// No description provided for @duaFavorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get duaFavorites;
-
-  /// No description provided for @duaFavoriteAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to Favorites'**
-  String get duaFavoriteAdd;
-
-  /// No description provided for @duaFavoriteRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from Favorites'**
-  String get duaFavoriteRemove;
-
   /// No description provided for @duaCopied.
   ///
   /// In en, this message translates to:

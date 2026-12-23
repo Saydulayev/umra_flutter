@@ -32,10 +32,6 @@ class PlatformIcons {
   );
   static IconData get chevronLeft =>
       _isIOS ? _chevronLeftCupertinoRtl : Icons.chevron_left;
-  static IconData get heart =>
-      _isIOS ? CupertinoIcons.heart : Icons.favorite_border;
-  static IconData get heartFill =>
-      _isIOS ? CupertinoIcons.heart_fill : Icons.favorite;
   static IconData get info =>
       _isIOS ? CupertinoIcons.info : Icons.info_outline_rounded;
   static IconData get arrowBack =>

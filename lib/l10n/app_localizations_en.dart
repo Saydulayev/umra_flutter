@@ -1888,15 +1888,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchNoResults => 'No Results';
 
   @override
-  String get duaFavorites => 'Favorites';
-
-  @override
-  String get duaFavoriteAdd => 'Add to Favorites';
-
-  @override
-  String get duaFavoriteRemove => 'Remove from Favorites';
-
-  @override
   String get duaCopied => 'Dua copied';
 
   @override

@@ -1,12 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umra_flutter/constants/app_constants.dart';
-import 'package:umra_flutter/models/dua_model.dart';
 import 'package:umra_flutter/models/step_model.dart';
-import 'package:umra_flutter/providers/dua_favorites_provider.dart';
 import 'package:umra_flutter/screens/dua_book_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
@@ -26,28 +23,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
   }
-
-  testWidgets('дуа добавляется в избранное и убирается из него', (
-    tester,
-  ) async {
-    usePhoneViewport(tester);
-    final category = DuaBookData.categories.first;
-    await pumpScreen(
-      tester,
-      DuaPageScreen(category: category, initialIndex: 0),
-      locale: ru,
-    );
-    final prefs = await SharedPreferences.getInstance();
-
-    await tester.tap(find.byTooltip('Добавить в избранное'));
-    await settle(tester);
-    expect(prefs.getString(PrefsKeys.favoriteDuas), category.duas.first.id);
-
-    await tester.tap(find.byTooltip('Убрать из избранного'));
-    await settle(tester);
-    expect(prefs.getString(PrefsKeys.favoriteDuas), isEmpty);
-    await unmountScreen(tester);
-  });
 
   testWidgets('поиск по «Полезному» находит раздел и сообщает о пустом', (
     tester,
@@ -100,27 +75,6 @@ void main() {
     await tester.tap(find.text('Дуа Юнуса в беде'));
     await tester.pumpAndSettle();
     expect(find.byType(DuaPageScreen), findsOneWidget);
-    await unmountScreen(tester);
-  });
-
-  testWidgets('дуа из «Полезного» остаётся в избранном', (tester) async {
-    usePhoneViewport(tester);
-    final dua = DuaBookData.usefulCategories.first.duas.first;
-    await pumpScreen(
-      tester,
-      DuaPageScreen(
-        category: DuaBookData.usefulCategories.first,
-        initialIndex: 0,
-      ),
-      locale: ru,
-    );
-    await tester.tap(find.byTooltip('Добавить в избранное'));
-    await settle(tester);
-    final favorites = Provider.of<DuaFavoritesProvider>(
-      tester.element(find.byType(DuaPageScreen)),
-      listen: false,
-    );
-    expect(favorites.duas.map((d) => d.id), [dua.id]);
     await unmountScreen(tester);
   });
 

@@ -12,7 +12,6 @@ import '../screens/settings_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../constants/app_constants.dart';
-import '../providers/dua_favorites_provider.dart';
 import '../utils/reading_blocks.dart';
 import '../utils/search_text.dart';
 import '../widgets/common/content_pager.dart';
@@ -306,8 +305,6 @@ String _localized(AppLocalizations l10n, String key) {
       return l10n.duaTravelTitle;
     case 'duaTravelTranslit':
       return l10n.duaTravelTranslit;
-    case 'duaFavorites':
-      return l10n.duaFavorites;
     case 'duaTravelTrans':
       return l10n.duaTravelTrans;
     case 'duaLodgingTitle':
@@ -460,7 +457,6 @@ class _DuaBookScreenState extends State<DuaBookScreen> {
   @override
   Widget build(BuildContext context) {
     final embedded = widget.embedded;
-    final favorites = Provider.of<DuaFavoritesProvider>(context).duas;
     final query = _search.text.trim();
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
     final l10n = AppLocalizations.of(context)!;
@@ -591,34 +587,7 @@ class _DuaBookScreenState extends State<DuaBookScreen> {
                         ),
                         child: _buildResults(query, theme, l10n),
                       )
-                    else ...[
-                      if (favorites.isNotEmpty)
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(
-                            metrics.listScreenHPad,
-                            0,
-                            metrics.listScreenHPad,
-                            16,
-                          ),
-                          child: ListRowsCard(
-                            theme: theme,
-                            dividerIndent: 0,
-                            rows: [
-                              ListRow(
-                                theme: theme,
-                                icon: PlatformIcons.heartFill,
-                                title:
-                                    '${l10n.duaFavorites} · ${favorites.length}',
-                                onTap: () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const DuaFavoritesScreen(),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                    else
                       AppCard(
                         theme: theme,
                         cornerRadius: metrics.primaryCardRadius,
@@ -639,7 +608,6 @@ class _DuaBookScreenState extends State<DuaBookScreen> {
                           children: rows,
                         ),
                       ),
-                    ],
                   ],
                 ),
               ),
@@ -912,20 +880,6 @@ class DuaCategoryScreen extends StatelessWidget {
   }
 }
 
-/// Избранные дуа. Список обновляется, если дуа убрали со страницы дуа.
-class DuaFavoritesScreen extends StatelessWidget {
-  const DuaFavoritesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) => DuaCategoryScreen(
-    category: DuaCategory(
-      id: 'favorites',
-      titleKey: 'duaFavorites',
-      duas: Provider.of<DuaFavoritesProvider>(context).duas,
-    ),
-  );
-}
-
 class _DuaRow extends StatelessWidget {
   final Dua dua;
   final AppTheme theme;
@@ -980,17 +934,6 @@ class _DuaRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (Provider.of<DuaFavoritesProvider>(
-                context,
-              ).contains(dua.id)) ...[
-                const SizedBox(width: 8),
-                Icon(
-                  PlatformIcons.heartFill,
-                  size: 16,
-                  color: theme.primaryAccentTextColor,
-                  semanticLabel: l10n.duaFavorites,
-                ),
-              ],
               const SizedBox(width: 8),
               Icon(
                 PlatformIcons.chevronRight,
@@ -1049,7 +992,6 @@ class DuaPageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
-    final favorites = Provider.of<DuaFavoritesProvider>(context);
     final l10n = AppLocalizations.of(context)!;
     final duas = category.duas;
 
@@ -1057,25 +999,13 @@ class DuaPageScreen extends StatelessWidget {
       itemCount: duas.length,
       initialIndex: initialIndex,
       titleOf: (i) => _localized(l10n, duas[i].titleKey),
-      // Название дуа стоит крупно на странице; в панели рядом с тремя
+      // Название дуа стоит крупно на странице; в панели рядом с
       // кнопками оно бы обрезалось.
       barTitle: _localized(l10n, category.titleKey),
       eyebrowOf: (i) => '${i + 1}/${duas.length}',
       actionsOf: (i) {
         final dua = duas[i];
-        final isFavorite = favorites.contains(dua.id);
         return [
-          IconButton(
-            tooltip: isFavorite ? l10n.duaFavoriteRemove : l10n.duaFavoriteAdd,
-            icon: Icon(
-              isFavorite ? PlatformIcons.heartFill : PlatformIcons.heart,
-              color: theme.primaryColor,
-            ),
-            onPressed: () {
-              HapticFeedback.selectionClick();
-              favorites.toggle(dua.id);
-            },
-          ),
           IconButton(
             tooltip: l10n.feedbackDialogCopy,
             icon: Icon(PlatformIcons.copy, color: theme.primaryColor, size: 21),

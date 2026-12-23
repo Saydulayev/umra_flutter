@@ -12,7 +12,6 @@ import 'package:provider/provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/localization_provider.dart';
 import 'providers/user_preferences_provider.dart';
-import 'providers/dua_favorites_provider.dart';
 import 'providers/font_provider.dart';
 import 'providers/purchase_provider.dart';
 import 'providers/notification_preferences_provider.dart';
@@ -129,7 +128,6 @@ class MyApp extends StatelessWidget {
           update: (_, localizationProvider, fontProvider) => fontProvider!
             ..setLanguageCode(localizationProvider.currentLocale.languageCode),
         ),
-        ChangeNotifierProvider(create: (_) => DuaFavoritesProvider()),
         ChangeNotifierProvider(create: (_) => PurchaseProvider()),
         ChangeNotifierProvider(
           create: (_) => NotificationPreferencesProvider(),

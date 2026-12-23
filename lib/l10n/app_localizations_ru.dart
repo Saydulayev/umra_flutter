@@ -1880,15 +1880,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchNoResults => 'Ничего не найдено';
 
   @override
-  String get duaFavorites => 'Избранное';
-
-  @override
-  String get duaFavoriteAdd => 'Добавить в избранное';
-
-  @override
-  String get duaFavoriteRemove => 'Убрать из избранного';
-
-  @override
   String get duaCopied => 'Дуа скопировано';
 
   @override

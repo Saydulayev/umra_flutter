@@ -48,7 +48,6 @@ class PrefsKeys {
   static const String readingScale = 'readingScale';
 
   // Избранные дуа: id через запятую
-  static const String favoriteDuas = 'favoriteDuas';
 
   // Город для расчёта времени намаза (mecca / medina)
   static const String prayerCity = 'prayerCity';

@@ -1803,15 +1803,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchNoResults => 'لا توجد نتائج';
 
   @override
-  String get duaFavorites => 'المفضلة';
-
-  @override
-  String get duaFavoriteAdd => 'إضافة إلى المفضلة';
-
-  @override
-  String get duaFavoriteRemove => 'إزالة من المفضلة';
-
-  @override
   String get duaCopied => 'تم نسخ الدعاء';
 
   @override

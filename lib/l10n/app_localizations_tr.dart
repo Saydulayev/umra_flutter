@@ -1877,15 +1877,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get searchNoResults => 'Sonuç bulunamadı';
 
   @override
-  String get duaFavorites => 'Favoriler';
-
-  @override
-  String get duaFavoriteAdd => 'Favorilere ekle';
-
-  @override
-  String get duaFavoriteRemove => 'Favorilerden çıkar';
-
-  @override
   String get duaCopied => 'Dua kopyalandı';
 
   @override

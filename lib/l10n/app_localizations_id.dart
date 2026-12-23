@@ -1887,15 +1887,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get searchNoResults => 'Tidak ada hasil';
 
   @override
-  String get duaFavorites => 'Favorit';
-
-  @override
-  String get duaFavoriteAdd => 'Tambahkan ke favorit';
-
-  @override
-  String get duaFavoriteRemove => 'Hapus dari favorit';
-
-  @override
   String get duaCopied => 'Doa disalin';
 
   @override
