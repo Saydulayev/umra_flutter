@@ -1328,7 +1328,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteOrder =>
-      'Empfohlene Reihenfolge am 10.: Steinchen, Opfer, Haare, Tawaf, Sa\'i. Haben Sie etwas früher oder später getan, ist das keine Sünde: Der Prophet ﷺ antwortete auf solche Fragen: „Tu es, das ist keine Sünde“ (al-Bukhari 1736; Muslim 1306).';
+      'Empfohlene Reihenfolge am 10.: Steinchen, Opfer, Haare, Tawaf, Sa\'i. Haben Sie etwas früher oder später getan, ist das keine Sünde: Der Prophet ﷺ antwortete auf solche Fragen: „Tu es, das ist keine Sünde“ (al-Bukhari 1736; Muslim 1306).\n\nDer Sa\'i nach dem Haupt-Tawaf wird beim Tamattu vollzogen. Bei Qiran und Ifrad genügt der erste Sa\'i, wenn Sie ihn bereits vollzogen haben.';
 
   @override
   String get guideNoteReturnIhram =>

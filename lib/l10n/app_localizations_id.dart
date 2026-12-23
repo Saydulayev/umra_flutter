@@ -1316,7 +1316,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideNoteOrder =>
-      'Urutan yang dianjurkan pada tanggal 10: kerikil, hadyu, rambut, tawaf, sa\'i. Jika Anda mendahulukan atau mengakhirkan sesuatu, tidak ada dosa: Nabi ﷺ menjawab pertanyaan seperti itu: \"Lakukanlah, tidak mengapa\" (al-Bukhari 1736; Muslim 1306).';
+      'Urutan yang dianjurkan pada tanggal 10: kerikil, hadyu, rambut, tawaf, sa\'i. Jika Anda mendahulukan atau mengakhirkan sesuatu, tidak ada dosa: Nabi ﷺ menjawab pertanyaan seperti itu: \"Lakukanlah, tidak mengapa\" (al-Bukhari 1736; Muslim 1306).\n\nSa\'i setelah tawaf utama dilakukan pada haji tamattu. Pada qiran dan ifrad cukup sa\'i yang pertama, jika Anda sudah melakukannya.';
 
   @override
   String get guideNoteReturnIhram =>

@@ -1308,7 +1308,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteOrder =>
-      '10. gün için tavsiye edilen sıra: taş atma, kurban, saç, tavaf, sa\'y. Bir şeyi önce veya sonra yaptıysanız günah yoktur: Peygamber ﷺ bu tür sorulara \"Yap, bunda bir günah yoktur\" diye cevap verirdi (Buhari 1736; Müslim 1306).';
+      '10. gün için tavsiye edilen sıra: taş atma, kurban, saç, tavaf, sa\'y. Bir şeyi önce veya sonra yaptıysanız günah yoktur: Peygamber ﷺ bu tür sorulara \"Yap, bunda bir günah yoktur\" diye cevap verirdi (Buhari 1736; Müslim 1306).\n\nAna tavaftan sonraki sa\'y temettu haccında yapılır. Kıran ve ifradda, daha önce yaptıysanız ilk sa\'y yeterlidir.';
 
   @override
   String get guideNoteReturnIhram =>

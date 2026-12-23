@@ -1326,7 +1326,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNoteOrder =>
-      'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Fais-le, il n\'y a pas de mal à cela » (al-Boukhari 1736 ; Mouslim 1306).';
+      'Ordre recommandé le 10 : cailloux, sacrifice, cheveux, Tawaf, sa\'i. Si vous avez fait un rite plus tôt ou plus tard, il n\'y a pas de péché : à ces questions, le Prophète ﷺ répondait : « Fais-le, il n\'y a pas de mal à cela » (al-Boukhari 1736 ; Mouslim 1306).\n\nLe sa\'i après le Tawaf principal s\'accomplit dans le Tamattou. Pour le Qiran et l\'Ifrad, le premier sa\'i suffit, si vous l\'avez déjà accompli.';
 
   @override
   String get guideNoteReturnIhram =>

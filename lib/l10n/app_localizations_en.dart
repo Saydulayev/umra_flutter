@@ -1318,7 +1318,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNoteOrder =>
-      'The recommended order on the 10th: pebbles, sacrifice, hair, Tawaf, sa\'i. If you did something earlier or later, there is no sin: the Prophet ﷺ answered such questions with \"Do it, there is no harm in it\" (al-Bukhari 1736; Muslim 1306).';
+      'The recommended order on the 10th: pebbles, sacrifice, hair, Tawaf, sa\'i. If you did something earlier or later, there is no sin: the Prophet ﷺ answered such questions with \"Do it, there is no harm in it\" (al-Bukhari 1736; Muslim 1306).\n\nThe sa\'i after the main Tawaf is performed in Tamattu. In Qiran and Ifrad the first sa\'i is enough, if you have already performed it.';
 
   @override
   String get guideNoteReturnIhram =>
