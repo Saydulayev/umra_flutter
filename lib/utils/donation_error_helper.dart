@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 
 /// Утилита для преобразования кодов ошибок Google Play Billing в локализованные сообщения
@@ -13,7 +14,10 @@ class DonationErrorHelper {
 
     // Проверяем специальные коды ошибок инициализации
     if (errorCode.startsWith('INIT_BILLING_UNAVAILABLE')) {
-      return l10n.donationErrorBillingUnavailableInit;
+      // Текст про Google Play Services на iPhone сбивал бы с толку.
+      return defaultTargetPlatform == TargetPlatform.android
+          ? l10n.donationErrorBillingUnavailableInit
+          : l10n.donationErrorBillingUnavailable;
     } else if (errorCode.startsWith('INIT_ERROR')) {
       return l10n.donationErrorInitializationFailed;
     } else if (errorCode.startsWith('LOAD_PRODUCTS_ERROR')) {
@@ -21,7 +25,9 @@ class DonationErrorHelper {
     } else if (errorCode.startsWith('PURCHASE_START_ERROR')) {
       return l10n.donationErrorPurchaseStartFailed;
     } else if (errorCode.startsWith('PRODUCTS_NOT_FOUND')) {
-      return l10n.donationErrorProductsNotFound;
+      // donationErrorProductsNotFound — подсказка разработчику про Google Play
+      // Console; пользователю она ничего не даёт.
+      return l10n.donationProductsNotAvailable;
     }
 
     // Преобразуем код ошибки в ключ локализации

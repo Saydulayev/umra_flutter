@@ -48,8 +48,7 @@ class _ContentPagerState extends State<ContentPager> {
     super.dispose();
   }
 
-  /// Длинный ряд точек ничего не говорит: там место показывает «3/15».
-  bool get _showsDots => widget.itemCount > 1 && widget.itemCount <= 10;
+  bool get _showsDots => widget.itemCount > 1;
 
   void _goTo(int index) {
     if (index < 0 || index >= widget.itemCount) return;

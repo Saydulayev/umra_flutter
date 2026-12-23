@@ -210,6 +210,20 @@ class MyApp extends StatelessWidget {
             : Brightness.dark,
       );
 
+  /// Material 3 разряжает мелкий текст (до 0.5). Шрифтам приложения это не
+  /// нужно, а арабскую вязь разрядка разрывает.
+  static const _noSpacing = TextStyle(letterSpacing: 0);
+  static const _textTheme = TextTheme(
+    titleMedium: _noSpacing,
+    titleSmall: _noSpacing,
+    bodyLarge: _noSpacing,
+    bodyMedium: _noSpacing,
+    bodySmall: _noSpacing,
+    labelLarge: _noSpacing,
+    labelMedium: _noSpacing,
+    labelSmall: _noSpacing,
+  );
+
   /// Тема Material для выбранной темы приложения и языка интерфейса.
   static ThemeData buildThemeData(AppTheme theme, String languageCode) {
     final fontFamily = AppFonts.forLanguageCode(languageCode);
@@ -232,9 +246,13 @@ class MyApp extends StatelessWidget {
       primaryColor: theme.primaryColor,
       scaffoldBackgroundColor: theme.backgroundColor,
       fontFamily: fontFamily,
+      textTheme: _textTheme,
 
       // AppBar
       appBarTheme: AppBarTheme(
+        // Без этого iOS сдвигает заголовок влево, как только в панели
+        // больше одной кнопки, и он стоит на разных экранах по-разному.
+        centerTitle: defaultTargetPlatform == TargetPlatform.iOS ? true : null,
         systemOverlayStyle: overlayStyle,
         backgroundColor: theme.backgroundColor,
         foregroundColor: theme.textColor,

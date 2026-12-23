@@ -172,33 +172,37 @@ class _DonationWidgetState extends State<DonationWidget> {
                         ),
                         const SizedBox(height: 68),
 
-                        // Выбор суммы
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  l10n.selectTheAmount,
-                                  style: TextStyle(
-                                    fontSize: AppType.of(context).caption,
-                                    color: theme.textColor,
-                                    fontWeight: FontWeight.w600,
+                        // Выбор суммы. Без товаров магазина выбирать нечего.
+                        if (purchaseProvider.isLoading ||
+                            purchaseProvider.availableProducts.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8.0,
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    l10n.selectTheAmount,
+                                    style: TextStyle(
+                                      fontSize: AppType.of(context).caption,
+                                      color: theme.textColor,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 12),
-                              _buildAmountSelector(
-                                context,
-                                purchaseProvider,
-                                theme,
-                                l10n,
-                              ),
-                            ],
+                                const SizedBox(width: 12),
+                                _buildAmountSelector(
+                                  context,
+                                  purchaseProvider,
+                                  theme,
+                                  l10n,
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
                         const SizedBox(height: 24),
 
                         // Сообщение об ошибке
@@ -261,6 +265,10 @@ class _DonationWidgetState extends State<DonationWidget> {
               padding: EdgeInsets.symmetric(vertical: 16.0),
               child: Center(child: CircularProgressIndicator()),
             )
+          // Причина уже написана в сообщении выше — не повторяем её.
+          else if (purchaseProvider.availableProducts.isEmpty &&
+              purchaseProvider.errorCode != null)
+            const SizedBox.shrink()
           else if (purchaseProvider.availableProducts.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -469,9 +477,7 @@ class _DonationWidgetState extends State<DonationWidget> {
           constraints: BoxConstraints(maxHeight: maxHeight),
           decoration: BoxDecoration(
             color: theme.lightBackgroundColor,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(20),
-            ),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

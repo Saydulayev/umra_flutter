@@ -4,7 +4,7 @@ import '../constants/app_constants.dart';
 import '../theme/app_fonts.dart';
 
 class FontProvider extends ChangeNotifier {
-  List<String> fonts = [
+  static const List<String> _allFonts = [
     "Lato", // Default — geometric sans-serif, high legibility
     "Roboto", // Material standard, excellent readability
     "Open Sans", // Neutral, wide character spacing
@@ -12,6 +12,12 @@ class FontProvider extends ChangeNotifier {
     "Lora", // Elegant serif, good for body text
     "Noto Sans", // Broad Unicode coverage including Arabic-adjacent scripts
     "Inter", // Modern sans-serif, optimised for screens
+  ];
+
+  /// Шрифты на выбор: только те, в которых есть все буквы языка интерфейса.
+  List<String> get fonts => [
+    for (final font in _allFonts)
+      if (font != AppFonts.latin || AppFonts.latinCovers(_languageCode)) font,
   ];
 
   // Маппинг имен шрифтов на Google Fonts
@@ -58,7 +64,7 @@ class FontProvider extends ChangeNotifier {
       );
     }
 
-    final googleFontName = _getGoogleFontName(_selectedFont);
+    final googleFontName = _getGoogleFontName(selectedFont);
     // Шрифты забандлены локально в assets/fonts (см. pubspec.yaml),
     // поэтому сетевая загрузка не требуется и не может упасть с ошибкой.
     return TextStyle(
@@ -77,7 +83,10 @@ class FontProvider extends ChangeNotifier {
   String _selectedFont = 'Lato';
   double _readingScale = 1.0;
 
-  String get selectedFont => _selectedFont;
+  /// Выбранный шрифт. Если в нём нет букв языка — основной шрифт интерфейса;
+  /// сам выбор не теряется и вернётся вместе с языком.
+  String get selectedFont =>
+      fonts.contains(_selectedFont) ? _selectedFont : AppFonts.extended;
 
   /// Ступени размера текста в шагах, дуа и памятках. Действуют поверх
   /// системного размера шрифта.
@@ -97,7 +106,7 @@ class FontProvider extends ChangeNotifier {
   Future<void> _loadFontPreferences() async {
     final saved = await _prefsRepo.getString(PrefsKeys.selectedFont) ?? 'Lato';
     // Guard: if a previously saved font is no longer in the allowed list, reset to Lato
-    _selectedFont = fonts.contains(saved) ? saved : 'Lato';
+    _selectedFont = _allFonts.contains(saved) ? saved : 'Lato';
     final scale = await _prefsRepo.getDouble(PrefsKeys.readingScale) ?? 1.0;
     _readingScale = readingScales.contains(scale) ? scale : 1.0;
     notifyListeners();

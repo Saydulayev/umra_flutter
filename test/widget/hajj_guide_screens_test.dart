@@ -16,7 +16,7 @@ import 'package:umra_flutter/screens/useful_info_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/widgets/arabic_text_widget.dart';
 import 'package:umra_flutter/widgets/common/step_note_widget.dart';
-import 'package:umra_flutter/widgets/hajj_tools_card.dart';
+import 'package:umra_flutter/widgets/hajj_today_card.dart';
 
 import '../helpers/screen_harness.dart';
 
@@ -137,7 +137,7 @@ void main() {
     Future<void> pumpOn(int day) => pumpScreen(
       tester,
       Scaffold(
-        body: HajjToolsCard(
+        body: HajjTodayCard(
           theme: AppTheme.nur,
           now: () => _dateOfHajjDay(day),
         ),
@@ -152,7 +152,21 @@ void main() {
 
     await pumpOn(20);
     expect(find.textContaining('Сегодня:'), findsNothing);
-    expect(find.text('Чек-лист хаджа'), findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('чек-лист в дни хаджа открывается на сегодняшнем дне', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      HajjChecklistScreen(now: () => _dateOfHajjDay(12)),
+      locale: const Locale('ru'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Сегодня'), findsOneWidget);
+    expect(tester.getTopLeft(find.text('Сегодня')).dy, lessThan(300));
     await unmountScreen(tester);
   });
 

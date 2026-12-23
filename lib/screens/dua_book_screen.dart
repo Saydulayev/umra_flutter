@@ -16,6 +16,7 @@ import '../providers/dua_favorites_provider.dart';
 import '../utils/reading_blocks.dart';
 import '../utils/search_text.dart';
 import '../widgets/common/content_pager.dart';
+import '../widgets/common/scrolled_title.dart';
 import '../widgets/common/list_row.dart';
 import '../widgets/common/reading_text.dart';
 import '../widgets/common/search_field.dart';
@@ -488,7 +489,7 @@ class _DuaBookScreenState extends State<DuaBookScreen> {
         // текстом слева в теле — как на вкладках «Умра» и «Хадж». В режиме push
         // (открытие через Navigator) остаётся обычный заголовок AppBar.
         title: embedded
-            ? null
+            ? ScrolledTitle(text: l10n.duaBookNavTitle, theme: theme)
             : Text(
                 l10n.duaBookNavTitle,
                 style: TextStyle(

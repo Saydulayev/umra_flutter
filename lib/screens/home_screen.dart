@@ -11,9 +11,12 @@ import '../providers/notification_preferences_provider.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_time_service.dart';
 import '../services/app_usage_tracker.dart';
+import '../models/hajj_checklist.dart';
 import '../models/step_model.dart';
+import '../repositories/hajj_guide_repository.dart';
 import '../models/app_theme.dart';
 import '../screens/step_detail_screen.dart';
+import '../screens/hajj_checklist_screen.dart';
 import '../screens/hajj_step_detail_screen.dart';
 import '../screens/useful_info_screen.dart';
 import '../screens/settings_screen.dart';
@@ -22,7 +25,8 @@ import '../screens/dua_book_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
-import '../widgets/hajj_tools_card.dart';
+import '../widgets/common/scrolled_title.dart';
+import '../widgets/hajj_today_card.dart';
 import '../constants/app_constants.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -35,6 +39,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _isCheckingReview = false;
   int _selectedTab = 0;
+
+  /// У каждой вкладки своя прокрутка: общий контроллер маршрута двигал бы все
+  /// четыре списка сразу.
+  final _tabScrolls = List.generate(4, (_) => ScrollController());
 
   @override
   void initState() {
@@ -71,7 +79,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    for (final scroll in _tabScrolls) {
+      scroll.dispose();
+    }
     super.dispose();
+  }
+
+  /// Повторное нажатие на открытую вкладку возвращает её список к началу.
+  void _onTabSelected(int index) {
+    if (index != _selectedTab) {
+      setState(() => _selectedTab = index);
+      return;
+    }
+    final scroll = _tabScrolls[index];
+    if (!scroll.hasClients) return;
+    if (MediaQuery.of(context).disableAnimations) {
+      scroll.jumpTo(0);
+      return;
+    }
+    scroll.animateTo(
+      0,
+      duration: const Duration(milliseconds: 350),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   @override
@@ -120,22 +150,30 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     // Каждая вкладка — самостоятельный экран со своим Scaffold/AppBar
     // (как в Instagram: состояние каждой вкладки сохраняется).
+    final screens = <Widget>[
+      _StepsScaffold(
+        theme: theme,
+        title: l10n.umra,
+        body: _UmraTabBody(theme: theme, l10n: l10n),
+      ),
+      _StepsScaffold(
+        theme: theme,
+        title: l10n.hajj,
+        body: _HajjTabBody(theme: theme, l10n: l10n),
+      ),
+      const DuaBookScreen(embedded: true),
+      const PrayerTimeScreen(embedded: true),
+    ];
     final tabs = IndexedStack(
       index: _selectedTab,
       children: [
-        _StepsScaffold(
-          theme: theme,
-          body: _UmraTabBody(theme: theme, l10n: l10n),
-        ),
-        _StepsScaffold(
-          theme: theme,
-          body: _HajjTabBody(theme: theme, l10n: l10n),
-        ),
-        const DuaBookScreen(embedded: true),
-        const PrayerTimeScreen(embedded: true),
+        for (int i = 0; i < screens.length; i++)
+          PrimaryScrollController(
+            controller: _tabScrolls[i],
+            child: screens[i],
+          ),
       ],
     );
-    void onTabSelected(int i) => setState(() => _selectedTab = i);
 
     // Android: та же плавающая пилюля поверх контента, что и GlassScaffold на
     // iOS, но без шейдеров (причина — см. useLiquidGlass). Контент вкладок
@@ -157,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   theme: theme,
                   selectedIndex: _selectedTab,
                   l10n: l10n,
-                  onTap: onTabSelected,
+                  onTap: _onTabSelected,
                 ),
               ),
             ),
@@ -188,7 +226,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       bottomBar: _BottomTabBar(
         selectedIndex: _selectedTab,
         l10n: l10n,
-        onTap: onTabSelected,
+        onTap: _onTabSelected,
       ),
     );
   }
@@ -198,9 +236,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
 class _StepsScaffold extends StatelessWidget {
   final AppTheme theme;
+  final String title;
   final Widget body;
 
-  const _StepsScaffold({required this.theme, required this.body});
+  const _StepsScaffold({
+    required this.theme,
+    required this.title,
+    required this.body,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -212,6 +255,7 @@ class _StepsScaffold extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
+        title: ScrolledTitle(text: title, theme: theme),
         actions: [
           IconButton(
             icon: Icon(PlatformIcons.settings, color: theme.textColor),
@@ -239,9 +283,6 @@ class _UmraTabBody extends StatelessWidget {
 
   List<UmraStep> get _numberedSteps =>
       UmraSteps.allSteps.where((s) => s.id != 'useful').toList();
-
-  UmraStep? get _usefulStep =>
-      UmraSteps.allSteps.where((s) => s.id == 'useful').firstOrNull;
 
   @override
   Widget build(BuildContext context) {
@@ -309,33 +350,8 @@ class _UmraTabBody extends StatelessWidget {
                 }),
               ),
 
-              // Useful info — separate card
-              if (_usefulStep != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: _GroupedCard(
-                    theme: theme,
-                    cardRadius: metrics.primaryCardRadius,
-                    padding: metrics.listScreenHPad,
-                    children: [
-                      _StepRowItem(
-                        badge: _InfoBadge(theme: theme),
-                        title: l10n.usefulTitle,
-                        subtitle: null,
-                        bannerAsset: showIllustrations
-                            ? _usefulStep!.bannerAsset
-                            : null,
-                        theme: theme,
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => const UsefulInfoScreen(),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+              const SizedBox(height: 16),
+              _UsefulCard(theme: theme),
 
               const SizedBox(height: 32),
             ],
@@ -369,14 +385,53 @@ class _UmraTabBody extends StatelessWidget {
 
 // ─── Hajj Tab ────────────────────────────────────────────────────────────────
 
-class _HajjTabBody extends StatelessWidget {
+class _HajjTabBody extends StatefulWidget {
   final AppTheme theme;
   final AppLocalizations l10n;
 
   const _HajjTabBody({required this.theme, required this.l10n});
 
   @override
+  State<_HajjTabBody> createState() => _HajjTabBodyState();
+}
+
+class _HajjTabBodyState extends State<_HajjTabBody> {
+  final _repo = HajjGuideRepository();
+  Set<String> _checked = {};
+  int _adjustment = 0;
+
+  AppTheme get theme => widget.theme;
+  AppLocalizations get l10n => widget.l10n;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final checked = await _repo.loadChecked();
+    final adjustment = await _repo.loadHijriAdjustment();
+    if (!mounted) return;
+    setState(() {
+      _checked = checked;
+      _adjustment = adjustment;
+    });
+  }
+
+  Future<void> _openChecklist() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const HajjChecklistScreen()),
+    );
+    // Там могли изменить и отметки, и поправку даты.
+    await _load();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final checklist = HajjChecklist.days(l10n);
+    final done = HajjChecklist.doneCount(checklist, _checked);
     final steps = HajjSteps.allSteps;
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final metrics = ResponsiveMetrics.of(context);
@@ -408,7 +463,7 @@ class _HajjTabBody extends StatelessWidget {
                 ),
               ),
 
-              HajjToolsCard(theme: theme),
+              HajjTodayCard(theme: theme, adjustment: _adjustment),
 
               // Steps grouped card
               _GroupedCard(
@@ -444,6 +499,29 @@ class _HajjTabBody extends StatelessWidget {
                   );
                 }),
               ),
+
+              const SizedBox(height: 16),
+              _GroupedCard(
+                theme: theme,
+                cardRadius: metrics.primaryCardRadius,
+                padding: metrics.listScreenHPad,
+                children: [
+                  _StepRowItem(
+                    badge: _IconBadge(theme: theme, icon: PlatformIcons.check),
+                    title: l10n.guideChecklistTitle,
+                    // Когда отметки уже есть, вместо пояснения — счёт.
+                    subtitle: done == 0 ? l10n.guideChecklistSubtitle : null,
+                    trailing: done > 0
+                        ? '$done/${HajjChecklist.total(checklist)}'
+                        : null,
+                    theme: theme,
+                    onTap: _openChecklist,
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 16),
+              _UsefulCard(theme: theme),
 
               const SizedBox(height: 32),
             ],
@@ -483,6 +561,41 @@ class _HajjTabBody extends StatelessWidget {
       default:
         return key;
     }
+  }
+}
+
+// ─── «Полезное» — отдельная карточка под шагами умры и хаджа ─────────────────
+
+class _UsefulCard extends StatelessWidget {
+  final AppTheme theme;
+
+  const _UsefulCard({required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    final metrics = ResponsiveMetrics.of(context);
+    final showIllustrations = context.select<ThemeProvider, bool>(
+      (p) => p.showsIllustrations,
+    );
+    final step = UmraSteps.allSteps.firstWhere((s) => s.id == 'useful');
+    return _GroupedCard(
+      theme: theme,
+      cardRadius: metrics.primaryCardRadius,
+      padding: metrics.listScreenHPad,
+      children: [
+        _StepRowItem(
+          badge: _IconBadge(theme: theme, icon: PlatformIcons.info),
+          title: AppLocalizations.of(context)!.usefulTitle,
+          subtitle: null,
+          bannerAsset: showIllustrations ? step.bannerAsset : null,
+          theme: theme,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const UsefulInfoScreen()),
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -543,6 +656,7 @@ class _StepRowItem extends StatelessWidget {
   final String? subtitle;
   final String? stepLabel; // e.g. "ШАГ 1" — null for useful info
   final String? bannerAsset; // иллюстрация-фон строки (если есть)
+  final String? trailing; // значение перед стрелкой: «5/28»
   final AppTheme theme;
   final VoidCallback onTap;
 
@@ -555,6 +669,7 @@ class _StepRowItem extends StatelessWidget {
     required this.onTap,
     this.stepLabel,
     this.bannerAsset,
+    this.trailing,
   });
 
   static const _bannerTextShadows = [
@@ -633,6 +748,19 @@ class _StepRowItem extends StatelessWidget {
               ],
             ),
           ),
+          if (trailing != null) ...[
+            const SizedBox(width: 8),
+            Text(
+              trailing!,
+              style: TextStyle(
+                fontSize: AppType(metrics).caption,
+                fontWeight: FontWeight.w600,
+                color: theme.primaryAccentTextColor,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            const SizedBox(width: 4),
+          ],
           if (hasBanner)
             const BannerChevron()
           else
@@ -739,11 +867,12 @@ class _StepBadge extends StatelessWidget {
   }
 }
 
-// ─── Info badge (for Useful Info row) ────────────────────────────────────────
+// ─── Icon badge (чек-лист и «Полезное») ──────────────────────────────────────
 
-class _InfoBadge extends StatelessWidget {
+class _IconBadge extends StatelessWidget {
   final AppTheme theme;
-  const _InfoBadge({required this.theme});
+  final IconData icon;
+  const _IconBadge({required this.theme, required this.icon});
 
   @override
   Widget build(BuildContext context) {
@@ -764,7 +893,7 @@ class _InfoBadge extends StatelessWidget {
         ],
       ),
       child: Icon(
-        PlatformIcons.info,
+        icon,
         color: theme.isDark ? Colors.black : Colors.white,
         size: badgeSize * 0.43,
       ),

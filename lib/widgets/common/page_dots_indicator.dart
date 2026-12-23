@@ -26,6 +26,11 @@ class PageDotsIndicator extends StatelessWidget {
   /// отступом: столько же должен оставлять под последней строкой текст.
   static const double reservedHeight = 56;
 
+  /// Больше точек глаз не считает: длинный ряд показываем окном вокруг
+  /// текущей страницы, а точки у края окна — мельче, как в UIPageControl.
+  static const int _maxDots = 10;
+  static const int _windowSize = 7;
+
   static const double _capsuleHeight = 24;
   static const BorderRadius _radius = BorderRadius.all(
     Radius.circular(_capsuleHeight / 2),
@@ -44,15 +49,22 @@ class PageDotsIndicator extends StatelessWidget {
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final isDark = theme.isDark;
 
+    final visible = count > _maxDots ? _windowSize : count;
+    final first = (currentIndex - visible ~/ 2).clamp(0, count - visible);
+
     final dots = Row(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(count, (i) {
+      children: List.generate(visible, (slot) {
+        final i = first + slot;
         final isActive = i == currentIndex;
+        final hidesMore =
+            (slot == 0 && first > 0) || (slot == visible - 1 && i < count - 1);
+        final double size = isActive ? 8 : (hidesMore ? 4 : 6);
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeInOut,
-          width: isActive ? 8 : 6,
-          height: isActive ? 8 : 6,
+          width: size,
+          height: size,
           margin: const EdgeInsets.symmetric(horizontal: 4),
           decoration: BoxDecoration(
             shape: BoxShape.circle,

@@ -7,6 +7,7 @@ import '../utils/platform_icons.dart';
 import '../providers/user_preferences_provider.dart';
 import '../providers/notification_preferences_provider.dart';
 import '../models/app_theme.dart';
+import '../widgets/common/scrolled_title.dart';
 import '../widgets/app_card.dart';
 import '../widgets/notification_settings_sheet.dart';
 import '../services/notification_service.dart';
@@ -188,6 +189,9 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                   MaterialPageRoute(builder: (_) => const QiblaCompassScreen()),
                 ),
               )
+            : null,
+        title: widget.embedded
+            ? ScrolledTitle(text: l10n.prayerTimesTitle, theme: theme)
             : null,
         actions: [
           // DEBUG-кнопка теста уведомлений: kDebugMode → в release-сборке её нет.

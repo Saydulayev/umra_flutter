@@ -81,10 +81,10 @@ void main() {
   });
 
   group('AppFonts', () {
-    test('ar и ur используют Cairo, остальные — Lato', () {
+    test('ar и ur используют Cairo, остальные — нет', () {
       expect(AppFonts.forLanguageCode('ar'), AppFonts.arabic);
       expect(AppFonts.forLanguageCode('ur'), AppFonts.arabic);
-      expect(AppFonts.forLanguageCode('ru'), AppFonts.latin);
+      expect(AppFonts.forLanguageCode('ru'), AppFonts.extended);
       expect(AppFonts.forLanguageCode('en'), AppFonts.latin);
     });
   });
