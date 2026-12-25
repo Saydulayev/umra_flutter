@@ -1323,9 +1323,6 @@ class AppLocalizationsId extends AppLocalizations {
       '• \"Janganlah seorang pun pergi sampai amalan terakhirnya adalah tawaf di Baitullah\" (Muslim 1327).\n• Perempuan haid tidak perlu tawaf wada\' jika sudah melakukan tawaf utama (al-Bukhari 1755; Muslim 1328).\n• Air Zamzam boleh dibawa pulang (at-Tirmidzi 963).';
 
   @override
-  String get guideToday => 'Hari ini';
-
-  @override
   String get duaTalbiyah2Title => 'Talbiyah Kedua';
 
   @override

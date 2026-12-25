@@ -1325,9 +1325,6 @@ class AppLocalizationsEn extends AppLocalizations {
       '• \"Let no one leave until the last thing he does is Tawaf of the House\" (Muslim 1327).\n• A menstruating woman does not need the Farewell Tawaf if she has already performed the main one (al-Bukhari 1755; Muslim 1328).\n• You may take Zamzam water home with you (at-Tirmidhi 963).';
 
   @override
-  String get guideToday => 'Today';
-
-  @override
   String get duaTalbiyah2Title => 'Second Talbiyah';
 
   @override

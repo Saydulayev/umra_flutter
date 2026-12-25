@@ -23,7 +23,6 @@ import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
 import '../widgets/common/scrolled_title.dart';
-import '../widgets/hajj_today_card.dart';
 import '../constants/app_constants.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -420,8 +419,6 @@ class _HajjTabBody extends StatelessWidget {
                   ),
                 ),
               ),
-
-              HajjTodayCard(theme: theme),
 
               // Steps grouped card
               _GroupedCard(

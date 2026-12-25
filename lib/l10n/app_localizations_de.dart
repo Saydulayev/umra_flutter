@@ -1335,9 +1335,6 @@ class AppLocalizationsDe extends AppLocalizations {
       '• „Niemand soll abreisen, bevor nicht der Umlauf um das Haus das Letzte ist, was er tut“ (Muslim 1327).\n• Eine Frau braucht während der Menstruation keinen Abschieds-Tawaf, wenn sie den Haupt-Tawaf bereits vollzogen hat (al-Bukhari 1755; Muslim 1328).\n• Zamzam-Wasser darf man mit nach Hause nehmen (at-Tirmidhi 963).';
 
   @override
-  String get guideToday => 'Heute';
-
-  @override
   String get duaTalbiyah2Title => 'Zweite Talbiya';
 
   @override

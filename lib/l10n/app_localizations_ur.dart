@@ -1302,9 +1302,6 @@ class AppLocalizationsUr extends AppLocalizations {
       '• «کوئی شخص روانہ نہ ہو جب تک اس کا آخری کام بیت اللہ کا طواف نہ ہو» (مسلم 1327)۔\n• حیض والی عورت پر طوافِ وداع لازم نہیں اگر وہ بنیادی طواف کر چکی ہو (بخاری 1755؛ مسلم 1328)۔\n• زمزم کا پانی اپنے ساتھ گھر لے جا سکتے ہیں (ترمذی 963)۔';
 
   @override
-  String get guideToday => 'آج';
-
-  @override
   String get duaTalbiyah2Title => 'دوسرا تلبیہ';
 
   @override

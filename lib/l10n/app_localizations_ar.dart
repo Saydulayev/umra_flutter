@@ -1280,9 +1280,6 @@ class AppLocalizationsAr extends AppLocalizations {
       '• «لَا يَنْفِرَنَّ أَحَدٌ حَتَّى يَكُونَ آخِرُ عَهْدِهِ بِالْبَيْتِ» (مسلم 1327).\n• يسقط طواف الوداع عن الحائض إذا كانت قد طافت طواف الإفاضة (البخاري 1755؛ مسلم 1328).\n• يجوز حمل ماء زمزم معك إلى بلدك (الترمذي 963).';
 
   @override
-  String get guideToday => 'اليوم';
-
-  @override
   String get duaTalbiyah2Title => 'التلبية الثانية';
 
   @override

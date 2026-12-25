@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hijri_date/hijri_date.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
-import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/dua_model.dart';
 import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/models/useful_info_model.dart';
@@ -13,18 +11,8 @@ import 'package:umra_flutter/screens/useful_info_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_screen.dart';
 import 'package:umra_flutter/widgets/arabic_text_widget.dart';
 import 'package:umra_flutter/widgets/common/step_note_widget.dart';
-import 'package:umra_flutter/widgets/hajj_today_card.dart';
 
 import '../helpers/screen_harness.dart';
-
-DateTime _dateOfHajjDay(int day) {
-  var date = DateTime(2027, 4, 1);
-  while (true) {
-    final hijri = HijriDate.fromDate(date);
-    if (hijri.hMonth == 12 && hijri.hDay == day) return date;
-    date = DateTime(date.year, date.month, date.day + 1);
-  }
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -102,29 +90,6 @@ void main() {
       expect(find.byType(StepNoteWidget), findsNWidgets(notes));
       await unmountScreen(tester);
     }
-  });
-
-  testWidgets('«Сегодня» видна только в дни хаджа', (tester) async {
-    usePhoneViewport(tester);
-    Future<void> pumpOn(int day) => pumpScreen(
-      tester,
-      Scaffold(
-        body: HajjTodayCard(
-          theme: AppTheme.nur,
-          now: () => _dateOfHajjDay(day),
-        ),
-      ),
-      locale: const Locale('ru'),
-    );
-
-    await pumpOn(9);
-    expect(find.text('Сегодня: 9 зу-ль-хиджжа'), findsOneWidget);
-    expect(find.text('День Арафа'), findsOneWidget);
-    await unmountScreen(tester);
-
-    await pumpOn(20);
-    expect(find.textContaining('Сегодня:'), findsNothing);
-    await unmountScreen(tester);
   });
 
   // Страница, открытая с пустым текстом, выглядит как поломка: так было с

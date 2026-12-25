@@ -1315,9 +1315,6 @@ class AppLocalizationsTr extends AppLocalizations {
       '• \"Son işi Beytullah\'ı tavaf etmek olmadıkça kimse ayrılmasın\" (Müslim 1327).\n• Âdetli kadın ana tavafı yaptıysa veda tavafı yapması gerekmez (Buhari 1755; Müslim 1328).\n• Zemzem suyunu yanınızda eve götürebilirsiniz (Tirmizî 963).';
 
   @override
-  String get guideToday => 'Bugün';
-
-  @override
   String get duaTalbiyah2Title => 'İkinci telbiye';
 
   @override

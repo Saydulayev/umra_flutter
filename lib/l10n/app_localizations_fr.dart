@@ -1333,9 +1333,6 @@ class AppLocalizationsFr extends AppLocalizations {
       '• « Que personne ne parte avant que son dernier acte ne soit le Tawaf autour de la Maison » (Mouslim 1327).\n• La femme qui a ses règles n\'a pas besoin du Tawaf d\'adieu si elle a déjà accompli le Tawaf principal (al-Boukhari 1755 ; Mouslim 1328).\n• On peut emporter de l\'eau de Zamzam chez soi (at-Tirmidhi 963).';
 
   @override
-  String get guideToday => 'Aujourd\'hui';
-
-  @override
   String get duaTalbiyah2Title => 'Deuxième Talbiya';
 
   @override
