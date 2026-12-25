@@ -14,6 +14,7 @@ import 'package:umra_flutter/utils/reading_blocks.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
 import 'package:umra_flutter/widgets/common/step_arabic_section.dart';
+import 'package:umra_flutter/widgets/common/step_title_widget.dart';
 import 'package:umra_flutter/widgets/counter_tap_widget.dart';
 import 'package:umra_flutter/widgets/custom_toolbar.dart';
 
@@ -148,6 +149,51 @@ void main() {
     await settle(tester);
     expect(find.widgetWithText(AppBar, 'Черный камень'), findsOneWidget);
     await unmountScreen(tester);
+  });
+
+  // По отзыву паломника: оба места искали не там, где они стояли.
+  testWidgets('дуа входа в мечеть открывает таваф, умра за другого — сразу '
+      'под тальбией', (tester) async {
+    usePhoneViewport(tester);
+    Finder audio(String name) => find.byWidgetPredicate(
+      (w) => w is StepArabicSection && w.audioFileName == name,
+    );
+    double top(Finder f) => tester.getTopLeft(f).dy;
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      Finder title(String text) =>
+          find.byWidgetPredicate((w) => w is StepTitleWidget && w.text == text);
+
+      await pumpScreen(
+        tester,
+        StepDetailScreen(step: UmraSteps.allSteps[0]),
+        locale: locale,
+      );
+      expect(audio('4'), findsNothing, reason: '$locale');
+      final forOther = top(title(l10n.step1UmrahForOtherTitle));
+      expect(forOther, greaterThan(top(audio('3'))), reason: '$locale');
+      expect(
+        forOther,
+        lessThan(top(title(l10n.step1ConditioningHajj))),
+        reason: '$locale',
+      );
+      await unmountScreen(tester);
+
+      await pumpScreen(
+        tester,
+        StepDetailScreen(step: UmraSteps.allSteps[1]),
+        locale: locale,
+      );
+      final enter = top(audio('4'));
+      expect(
+        enter,
+        greaterThan(top(title(l10n.step2KaabaText1))),
+        reason: '$locale',
+      );
+      expect(enter, lessThan(top(audio('6'))), reason: '$locale');
+      await unmountScreen(tester);
+    }
   });
 
   // Счётчик нажимают на каждом круге, читая дуа: они должны быть рядом.

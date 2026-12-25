@@ -372,9 +372,6 @@ class AppLocalizationsDe extends AppLocalizations {
       '«Allahumma mahilli haysu habastani»\n\n«O Allah, der Ort, an dem ich den Ihram verlasse, ist dort, wo Du mich aufhältst.».\n\nDiese Hadith ist bestätigt. Siehe auch «Sahih Abi Dawud» (1776).\n\nDeshalb, wenn ein Pilger so handelt und etwas ihn aufhält oder er krank wird, ist es ihm erlaubt, den Zustand des Ihrams zu verlassen, wenn er die Hadsch oder Umra durchführt, und er muss kein Opfertier als Sühne bringen und die Hadsch nicht erneut wiederholen, es sei denn, dies war seine erste verpflichtende Hadsch, die er dann wiederholen müsste.';
 
   @override
-  String get step1UmrahForParents => '\n\nUmrah für Eltern\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -404,7 +401,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'Umrah für die Mutter:';
 
   @override
-  String get step1UmrahForOtherTitle => 'Umrah für eine andere Person:';
+  String get step1UmrahForOtherTitle => 'Umrah für eine andere Person';
 
   @override
   String get step1UmrahForParentsExplanation =>

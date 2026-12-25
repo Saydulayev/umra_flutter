@@ -369,9 +369,6 @@ class AppLocalizationsUr extends AppLocalizations {
       '«اے اللہ! میرے احرام کھولنے کی جگہ وہی ہے جہاں تو مجھے روک دے۔»\n\nیہ حدیث صحیح ہے۔ دیکھیں «صحیح ابی داؤد» (1776)۔\n\nلہٰذا اگر حاجی ایسا کرے اور پھر کوئی رکاوٹ پیش آ جائے یا وہ بیمار ہو جائے، تو اسے حج یا عمرہ کے دوران احرام کھولنے کی اجازت ہے، اور اس پر نہ کفارے کی قربانی لازم ہوگی اور نہ حج دوبارہ کرنا، سوائے اس کے کہ وہ اس کا پہلا فرض حج ہو، اس صورت میں اسے دوبارہ ادا کرنا ہوگا۔';
 
   @override
-  String get step1UmrahForParents => '\n\nوالدین کی طرف سے عمرہ\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -401,7 +398,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'والدہ کی طرف سے عمرہ:';
 
   @override
-  String get step1UmrahForOtherTitle => 'کسی دوسرے شخص کی طرف سے عمرہ:';
+  String get step1UmrahForOtherTitle => 'کسی دوسرے شخص کی طرف سے عمرہ';
 
   @override
   String get step1UmrahForParentsExplanation =>

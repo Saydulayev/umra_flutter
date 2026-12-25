@@ -364,9 +364,6 @@ class AppLocalizationsAr extends AppLocalizations {
       '\n\nهذا الحديث متفق عليه. وانظر أيضًا «صحيح أبي داود» (1776).\n\nوعليه، إذا فعل الحاج ذلك ثم اعترضه ما يمنعه أو أصابه مرض، جاز له الخروج من الإحرام في الحج أو العمرة، ولا يلزمه ذبح هدي كفدية، ولا يجب عليه إعادة الحج، إلا إذا كان ذلك حجه الأول الواجب، ففي هذه الحالة يجب عليه أداؤه مرة أخرى.';
 
   @override
-  String get step1UmrahForParents => '\n\nالعمرة عن الوالدين\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -393,7 +390,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'العمرة عن الأم:';
 
   @override
-  String get step1UmrahForOtherTitle => 'العمرة عن شخص آخر:';
+  String get step1UmrahForOtherTitle => 'العمرة عن شخص آخر';
 
   @override
   String get step1UmrahForParentsExplanation =>

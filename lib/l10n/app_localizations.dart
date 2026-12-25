@@ -776,12 +776,6 @@ abstract class AppLocalizations {
   /// **'«Allahumma mahilli haysu habastani»\n\n«O Allah, my place of exiting Ihram is wherever You have detained me».\n\nThis hadith is considered sahih (authentic). See also «Sahih Abi Dawud» (1776).\n\nTherefore, if a pilgrim acts in this way and is prevented by something or falls ill, then he is allowed to exit the state of ihram during the performance of hajj or umrah, and he will not have to sacrifice an animal as atonement and repeat the hajj, unless it was his first mandatory hajj, which in this case he would have to repeat again.'**
   String get step1IhramText1;
 
-  /// No description provided for @step1UmrahForParents.
-  ///
-  /// In en, this message translates to:
-  /// **'\n\nUmrah for parents\n'**
-  String get step1UmrahForParents;
-
   /// No description provided for @step1UmrahForFatherArabic.
   ///
   /// In en, this message translates to:
@@ -833,7 +827,7 @@ abstract class AppLocalizations {
   /// No description provided for @step1UmrahForOtherTitle.
   ///
   /// In en, this message translates to:
-  /// **'Umrah for another person:'**
+  /// **'Umrah for another person'**
   String get step1UmrahForOtherTitle;
 
   /// No description provided for @step1UmrahForParentsExplanation.

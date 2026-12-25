@@ -369,9 +369,6 @@ class AppLocalizationsRu extends AppLocalizations {
       '«Аллоhумма махьилли хьайсу хьабастани»\n\n«О Аллах, место моего выхода из ихрама — там, где Ты меня задержал».\n\nЭтот хадис является согласованным. См. также «Сахих Аби Дауд» (1776).\n\nПоэтому, если паломник поступит так, и его что-то задержит или он заболеет, то ему разрешено выйти из состояния ихрама при совершении хаджа или умры, и ему не надо будет приносить в жертву животное в качестве искупления и снова повторять хадж, если только это не был его первый хадж, являющийся обязательным, который в таком случае следует совершить заново.';
 
   @override
-  String get step1UmrahForParents => '\nУмра за родителей\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -401,7 +398,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'Умра за мать:';
 
   @override
-  String get step1UmrahForOtherTitle => 'Умра за другого человека:';
+  String get step1UmrahForOtherTitle => 'Умра за другого человека';
 
   @override
   String get step1UmrahForParentsExplanation =>

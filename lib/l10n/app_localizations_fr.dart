@@ -372,9 +372,6 @@ class AppLocalizationsFr extends AppLocalizations {
       '«Allahumma mahilli haythu habastani»\n    \n«Ô Allah, mon lieu de sortie de l\'Ihram est là où Tu m\'as retenu».\n    \nCe hadith est unanimement rapporté. Voir également «Sahih Abi Dawud» (1776).\n    \nAinsi, si le pèlerin agit ainsi et que quelque chose le retient ou s\'il tombe malade, il lui est permis de sortir de l\'état d\'Ihram pour le Hajj ou l\'Umrah, et il n\'aura pas besoin de sacrifier un animal en expiation ni de refaire le Hajj, sauf si c\'était son premier Hajj obligatoire, qu\'il devra alors accomplir de nouveau.';
 
   @override
-  String get step1UmrahForParents => '\n\nOmra pour les parents\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -404,7 +401,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'Omra pour la mère:';
 
   @override
-  String get step1UmrahForOtherTitle => 'Omra pour une autre personne:';
+  String get step1UmrahForOtherTitle => 'Omra pour une autre personne';
 
   @override
   String get step1UmrahForParentsExplanation =>

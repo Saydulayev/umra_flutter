@@ -370,9 +370,6 @@ class AppLocalizationsId extends AppLocalizations {
       '«Allahumma mahilli haitsu habastani»\n\n«Ya Allah, tempat bertahallul-ku adalah di mana saja Engkau menahanku».\n\nHadis ini muttafaq \'alaih. Lihat juga dalam Shahih Abu Dawud (1776).\n\nJika seseorang melakukan ini, lalu dia tertahan atau sakit, maka ia dibolehkan keluar dari ihram ketika sedang berhaji atau umrah tanpa harus menyembelih hewan dam atau mengulang haji, kecuali jika ini merupakan haji wajib pertamanya, yang dalam kondisi tersebut ia harus mengulanginya di lain waktu.';
 
   @override
-  String get step1UmrahForParents => '\n\nUmrah untuk orang tua\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -402,7 +399,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'Umrah untuk ibu:';
 
   @override
-  String get step1UmrahForOtherTitle => 'Umrah untuk orang lain:';
+  String get step1UmrahForOtherTitle => 'Umrah untuk orang lain';
 
   @override
   String get step1UmrahForParentsExplanation =>

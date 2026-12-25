@@ -88,15 +88,27 @@ class StepDetailScreen extends StatelessWidget {
           text: l10n.step1Labbayka,
           lead: ReadingLead.transliteration,
         ),
-        StepTextWidget(text: l10n.step1EnteringSacredMosque),
-        StepArabicSection(
-          arabicText: l10n.step1EnteringSacredMosqueDuaArabic,
-          audioFileName: '4',
+        // Умра за другого стоит сразу под намерением и тальбией: внизу шага её
+        // не находили.
+        StepTitleWidget.section(text: l10n.step1UmrahForOtherTitle),
+        StepTextWidget(text: l10n.step1UmrahForParentsExplanation),
+        ArabicTextWidget(
+          text: l10n.step1UmrahForOtherArabic,
+          addHorizontalPadding: false,
         ),
-        StepTextWidget(
-          text: l10n.step1EnteringSacredMosqueDua,
-          lead: ReadingLead.transliteration,
+        StepTextWidget(text: l10n.step1UmrahForOther),
+        StepTextWidget(text: '📌 ${l10n.step1UmrahForFatherTitle}'),
+        ArabicTextWidget(
+          text: l10n.step1UmrahForFatherArabic,
+          addHorizontalPadding: false,
         ),
+        StepTextWidget(text: l10n.step1UmrahForFather),
+        StepTextWidget(text: '📌 ${l10n.step1UmrahForMotherTitle}'),
+        ArabicTextWidget(
+          text: l10n.step1UmrahForMotherArabic,
+          addHorizontalPadding: false,
+        ),
+        StepTextWidget(text: l10n.step1UmrahForMother),
         StepTitleWidget.section(text: l10n.step1ConditioningHajj),
         StepTextWidget(text: l10n.step1ConditioningHajjText),
         StepArabicSection(
@@ -107,23 +119,6 @@ class StepDetailScreen extends StatelessWidget {
           text: l10n.step1IhramText1,
           lead: ReadingLead.transliteration,
         ),
-        StepTitleWidget.section(text: l10n.step1UmrahForParents),
-        StepTextWidget(text: l10n.step1UmrahForParentsExplanation),
-        ArabicTextWidget(
-          text: l10n.step1UmrahForFatherArabic,
-          addHorizontalPadding: false,
-        ),
-        StepTextWidget(text: l10n.step1UmrahForFather),
-        ArabicTextWidget(
-          text: l10n.step1UmrahForMotherArabic,
-          addHorizontalPadding: false,
-        ),
-        StepTextWidget(text: l10n.step1UmrahForMother),
-        ArabicTextWidget(
-          text: l10n.step1UmrahForOtherArabic,
-          addHorizontalPadding: false,
-        ),
-        StepTextWidget(text: l10n.step1UmrahForOther),
       ],
     );
   }
@@ -132,6 +127,16 @@ class StepDetailScreen extends StatelessWidget {
     return StepColumn(
       children: [
         StepTitleWidget(text: l10n.step2KaabaText1),
+        // Дуа читают на входе в мечеть, прямо перед тавафом, — здесь его и ищут.
+        StepTextWidget(text: l10n.step1EnteringSacredMosque),
+        StepArabicSection(
+          arabicText: l10n.step1EnteringSacredMosqueDuaArabic,
+          audioFileName: '4',
+        ),
+        StepTextWidget(
+          text: l10n.step1EnteringSacredMosqueDua,
+          lead: ReadingLead.transliteration,
+        ),
         StepTextWidget(text: l10n.step2KaabaText2),
         StepArabicSection(
           arabicText: l10n.step2TakbirArabic,

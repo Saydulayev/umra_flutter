@@ -367,9 +367,6 @@ class AppLocalizationsTr extends AppLocalizations {
       '«Allahumma mahilli haysu habastani»\n\n«Ey Allah\'ım! Eğer beni bir şey engellerse, ihramdan çıkışım burada olsun.»\n\nBu hadis, sahih olarak kabul edilmiştir. Ayrıca bkz. \"Sahîh Ebû Dâvûd\" (1776).\n\nBundan dolayı, eğer hacı bu şekilde niyet eder ve bir engel çıkarsa ya da hastalanırsa, hac veya umre ibadetini tamamlamadan ihramdan çıkabilir. Bu durumda ceza olarak kurban kesmesi gerekmez ve yeniden hac yapmasına da gerek yoktur. Ancak bu onun farz olan ilk haccı ise, bu durumda onu tekrar yapması gerekir.';
 
   @override
-  String get step1UmrahForParents => '\n\nEbeveynler için Umre\n';
-
-  @override
   String get step1UmrahForFatherArabic =>
       'لَبَّيْكَ ٱللّٰهُمَّ بِعُمْرَةٍ عَنْ أَبِي';
 
@@ -399,7 +396,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get step1UmrahForMotherTitle => 'Anne için Umre:';
 
   @override
-  String get step1UmrahForOtherTitle => 'Başka bir kişi için Umre:';
+  String get step1UmrahForOtherTitle => 'Başka bir kişi için Umre';
 
   @override
   String get step1UmrahForParentsExplanation =>
