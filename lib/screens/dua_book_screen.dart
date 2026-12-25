@@ -635,14 +635,31 @@ class _CategoryRow extends StatelessWidget {
     Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
   ];
 
+  // Светлый ореол под тёмный текст — как у строк шагов на главном экране.
+  static const _lightBannerTextShadows = [
+    Shadow(color: Color(0xE6FFFFFF), blurRadius: 4),
+    Shadow(color: Color(0xB3FFFFFF), blurRadius: 12),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
     final showIllustrations = context.select<ThemeProvider, bool>(
       (p) => p.showsIllustrations,
     );
-    final banner = showIllustrations ? category.bannerAsset : null;
-    if (banner != null) return _buildBanner(context, metrics, banner);
+    // В светлой теме — светлый вариант картинки, если он есть.
+    final lightBanner = theme.isDark ? null : category.bannerAssetLight;
+    final banner = showIllustrations
+        ? lightBanner ?? category.bannerAsset
+        : null;
+    if (banner != null) {
+      return _buildBanner(
+        context,
+        metrics,
+        banner,
+        isLight: lightBanner != null,
+      );
+    }
 
     final badgeSize = metrics.duaBadgeSize;
     return Material(
@@ -702,11 +719,13 @@ class _CategoryRow extends StatelessWidget {
 
   /// Строка категории с иллюстрацией — как строки шагов на главном экране:
   /// картинка во всю строку, затемнение слева, белый текст, без кружка.
+  /// У светлой картинки ([isLight]) — тёмный текст и без затемнения.
   Widget _buildBanner(
     BuildContext context,
     ResponsiveMetrics metrics,
-    String banner,
-  ) {
+    String banner, {
+    required bool isLight,
+  }) {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final content = Padding(
       padding: EdgeInsets.symmetric(
@@ -723,8 +742,8 @@ class _CategoryRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: metrics.stepItemFontSize,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
-                shadows: _bannerTextShadows,
+                color: isLight ? theme.textColor : Colors.white,
+                shadows: isLight ? _lightBannerTextShadows : _bannerTextShadows,
               ),
             ),
           ),
@@ -749,16 +768,18 @@ class _CategoryRow extends StatelessWidget {
         ),
         child: Ink(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
-              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
-              colors: [
-                Colors.black.withValues(alpha: 0.55),
-                Colors.black.withValues(alpha: 0.30),
-                Colors.transparent,
-              ],
-              stops: const [0.0, 0.5, 0.8],
-            ),
+            gradient: isLight
+                ? null
+                : LinearGradient(
+                    begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                    end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.55),
+                      Colors.black.withValues(alpha: 0.30),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 0.5, 0.8],
+                  ),
           ),
           child: InkWell(
             onTap: onTap,

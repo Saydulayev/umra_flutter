@@ -337,9 +337,10 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                                     context.select<ThemeProvider, bool>(
                                       (p) => p.showsIllustrations,
                                     )
-                                    ? (_currentCityKey == 'medina'
-                                          ? 'assets/images/steps/prayer_medina.jpg'
-                                          : 'assets/images/steps/prayer_mecca.jpg')
+                                    ? _cityBanner(
+                                        _currentCityKey,
+                                        isDark: theme.isDark,
+                                      )
                                     : null,
                                 cityLabel: _currentCityKey == 'medina'
                                     ? l10n.medina
@@ -629,14 +630,24 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
     Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
   ];
 
+  // Светлый ореол под тёмный текст — как у строк шагов на главном экране.
+  static const _lightBannerTextShadows = [
+    Shadow(color: Color(0xE6FFFFFF), blurRadius: 4),
+    Shadow(color: Color(0xB3FFFFFF), blurRadius: 12),
+  ];
+
   /// Шапка: картинка города во всю ширину, слева затемнение и белый текст —
-  /// город, следующий намаз и обратный отсчёт.
+  /// город, следующий намаз и обратный отсчёт. В светлой теме картинка
+  /// светлая: текст тёмный, затемнения нет.
   Widget _buildBanner(BuildContext context, String banner) {
     final theme = widget.theme;
     final l10n = widget.l10n;
     final type = widget.type;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final secondary = Colors.white.withValues(alpha: 0.85);
+    final isLight = !theme.isDark;
+    final primary = isLight ? theme.textColor : Colors.white;
+    final secondary = primary.withValues(alpha: isLight ? 0.75 : 0.85);
+    final shadows = isLight ? _lightBannerTextShadows : _bannerTextShadows;
     return AppCard(
       theme: theme,
       cornerRadius: ResponsiveMetrics.of(context).secondaryCardRadius,
@@ -659,16 +670,18 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
-              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
-              colors: [
-                Colors.black.withValues(alpha: 0.55),
-                Colors.black.withValues(alpha: 0.30),
-                Colors.transparent,
-              ],
-              stops: const [0.0, 0.5, 0.8],
-            ),
+            gradient: isLight
+                ? null
+                : LinearGradient(
+                    begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                    end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.55),
+                      Colors.black.withValues(alpha: 0.30),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 0.5, 0.8],
+                  ),
           ),
           child: LayoutBuilder(
             builder: (context, constraints) => ConstrainedBox(
@@ -697,7 +710,7 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.5,
                           color: secondary,
-                          shadows: _bannerTextShadows,
+                          shadows: shadows,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -710,8 +723,8 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
                         style: TextStyle(
                           fontSize: type.section,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                          shadows: _bannerTextShadows,
+                          color: primary,
+                          shadows: shadows,
                         ),
                       ),
                       if (_nextPrayerName.isNotEmpty) ...[
@@ -725,7 +738,7 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
                             fontWeight: FontWeight.w600,
                             fontFeatures: const [FontFeature.tabularFigures()],
                             color: secondary,
-                            shadows: _bannerTextShadows,
+                            shadows: shadows,
                           ),
                         ),
                       ],
@@ -775,6 +788,12 @@ class _PrayerCountdownState extends State<_PrayerCountdown> {
       ),
     );
   }
+}
+
+/// Иллюстрация города: для светлой темы — светлый вариант.
+String _cityBanner(String cityKey, {required bool isDark}) {
+  final city = cityKey == 'medina' ? 'medina' : 'mecca';
+  return 'assets/images/steps/prayer_$city${isDark ? '' : '_light'}.jpg';
 }
 
 String _formatDuration(Duration duration) {

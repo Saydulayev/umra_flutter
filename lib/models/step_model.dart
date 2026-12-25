@@ -29,6 +29,8 @@ class HajjStep {
   subtitleKey; // Ключ для локализации подзаголовка (может быть null)
   final int stepNumber;
   final String? bannerAsset; // иллюстрация для строки на главном экране
+  final String?
+  bannerAssetLight; // Светлый вариант для светлой темы (если нарисован)
 
   const HajjStep({
     required this.id,
@@ -37,6 +39,7 @@ class HajjStep {
     this.subtitleKey,
     required this.stepNumber,
     this.bannerAsset,
+    this.bannerAssetLight,
   });
 }
 
@@ -129,6 +132,7 @@ class HajjSteps {
       subtitleKey: 'hajjTarwiyahSubtitle',
       stepNumber: 1,
       bannerAsset: 'assets/images/steps/hajj_step1_tarwiyah.jpg',
+      bannerAssetLight: 'assets/images/steps/hajj_step1_tarwiyah_light.jpg',
     ),
     HajjStep(
       id: 'hajj_arafat',
@@ -137,6 +141,7 @@ class HajjSteps {
       subtitleKey: 'hajjArafatSubtitle',
       stepNumber: 2,
       bannerAsset: 'assets/images/steps/hajj_step2_arafat.jpg',
+      bannerAssetLight: 'assets/images/steps/hajj_step2_arafat_light.jpg',
     ),
     HajjStep(
       id: 'hajj_nahr',
@@ -145,6 +150,7 @@ class HajjSteps {
       subtitleKey: 'hajjNahrSubtitle',
       stepNumber: 3,
       bannerAsset: 'assets/images/steps/hajj_step3_nahr.jpg',
+      bannerAssetLight: 'assets/images/steps/hajj_step3_nahr_light.jpg',
     ),
     HajjStep(
       id: 'hajj_tashriq',
@@ -153,6 +159,7 @@ class HajjSteps {
       subtitleKey: 'hajjTashriqSubtitle',
       stepNumber: 4,
       bannerAsset: 'assets/images/steps/hajj_step4_tashriq.jpg',
+      bannerAssetLight: 'assets/images/steps/hajj_step4_tashriq_light.jpg',
     ),
     HajjStep(
       id: 'hajj_wada',
@@ -161,6 +168,7 @@ class HajjSteps {
       subtitleKey: null, // Нет подзаголовка для WADA'
       stepNumber: 5,
       bannerAsset: 'assets/images/steps/hajj_step5_wada.jpg',
+      bannerAssetLight: 'assets/images/steps/hajj_step5_wada_light.jpg',
     ),
   ];
 }

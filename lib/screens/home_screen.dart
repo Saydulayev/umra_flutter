@@ -434,7 +434,13 @@ class _HajjTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(steps.length, (i) {
                   final step = steps[i];
-                  final banner = showIllustrations ? step.bannerAsset : null;
+                  // Как у Умры: в светлой теме — светлый вариант картинки.
+                  final lightBanner = theme.isDark
+                      ? null
+                      : step.bannerAssetLight;
+                  final banner = showIllustrations
+                      ? lightBanner ?? step.bannerAsset
+                      : null;
                   final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
@@ -451,6 +457,7 @@ class _HajjTabBody extends StatelessWidget {
                         ? '${step.stepNumber} · $term'
                         : term,
                     bannerAsset: banner,
+                    isLightBanner: lightBanner != null,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,
@@ -622,6 +629,12 @@ class _StepRowItem extends StatelessWidget {
     Shadow(color: Color(0x8C000000), blurRadius: 4, offset: Offset(0, 1)),
   ];
 
+  // Светлый ореол: длинные названия заходят на саму картинку.
+  static const _lightBannerTextShadows = [
+    Shadow(color: Color(0xE6FFFFFF), blurRadius: 4),
+    Shadow(color: Color(0xB3FFFFFF), blurRadius: 12),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final metrics = ResponsiveMetrics.of(context);
@@ -636,7 +649,11 @@ class _StepRowItem extends StatelessWidget {
         ? theme.textColor.withValues(alpha: 0.75)
         : theme.secondaryTextColor;
     final Color chevronColor = theme.textColor.withValues(alpha: 0.25);
-    final List<Shadow>? shadows = isDarkBanner ? _bannerTextShadows : null;
+    final List<Shadow>? shadows = isDarkBanner
+        ? _bannerTextShadows
+        : hasBanner
+        ? _lightBannerTextShadows
+        : null;
 
     final content = Padding(
       padding: EdgeInsets.symmetric(
