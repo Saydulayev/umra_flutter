@@ -415,7 +415,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step2KaabaText2 =>
-      '\nBeginnen Sie mit der siebenfachen Umrundung der Kaaba (Tawaf).\nWährend der gesamten Umrundung des Kaaba, angefangen von ihrem Anfang bis zu ihrem Abschluss, sollten Männer ihre rechte Schulter entblößen.\n\nDanach berührt der Pilger den Schwarzen Stein mit seiner Hand und küsst ihn.\n\nWenn es nicht möglich ist, den Schwarzen Stein zu küssen, sollten Sie ihn mit Ihrer Hand berühren.\n\nWenn es nicht möglich ist, den Schwarzen Stein zu berühren oder zu küssen, dann richten Sie Ihr Gesicht darauf, zeigen Sie mit Ihrer rechten Hand darauf und sagen Sie den Takbir: «Allahu Akbar» (Allah ist der Größte).\n\n(Dies sollte während jeder Runde bei der Umrundung der Kaaba geschehen.)\n';
+      '\nBeginnen Sie mit der siebenfachen Umrundung der Kaaba (Tawaf).\n❗ Während der gesamten Umrundung des Kaaba, angefangen von ihrem Anfang bis zu ihrem Abschluss, sollten Männer ihre rechte Schulter entblößen.\n\nDanach berührt der Pilger den Schwarzen Stein mit seiner Hand und küsst ihn.\n\nWenn es nicht möglich ist, den Schwarzen Stein zu küssen, sollten Sie ihn mit Ihrer Hand berühren.\n\nWenn es nicht möglich ist, den Schwarzen Stein zu berühren oder zu küssen, dann richten Sie Ihr Gesicht darauf, zeigen Sie mit Ihrer rechten Hand darauf und sagen Sie den Takbir: «Allahu Akbar» (Allah ist der Größte).\n\n(Dies sollte während jeder Runde bei der Umrundung der Kaaba geschehen.)\n';
 
   @override
   String get step2KaabaText3 =>

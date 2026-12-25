@@ -413,7 +413,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get step2KaabaText2 =>
-      '\nMulailah melakukan tawaf (mengelilingi Ka\'bah) sebanyak tujuh putaran. \nSejak awal hingga selesai tawaf, laki-laki disunnahkan membuka pundak kanan (Idhtiba\').\n\nSetelah itu, jamaah dianjurkan menyentuh Hajar Aswad dengan tangan dan menciumnya.\n\nJika tidak memungkinkan mencium Hajar Aswad, cukup menyentuhnya dengan tangan.\n\nJika tidak memungkinkan menyentuh atau mencium Hajar Aswad, maka hadapilah Hajar Aswad, tunjuklah dengan tangan kanan sambil mengucapkan takbir: «Allahu Akbar» (Allah Maha Besar). (Hal ini dilakukan setiap kali memulai putaran tawaf.)\n';
+      '\nMulailah melakukan tawaf (mengelilingi Ka\'bah) sebanyak tujuh putaran. \n❗ Sejak awal hingga selesai tawaf, laki-laki disunnahkan membuka pundak kanan (Idhtiba\').\n\nSetelah itu, jamaah dianjurkan menyentuh Hajar Aswad dengan tangan dan menciumnya.\n\nJika tidak memungkinkan mencium Hajar Aswad, cukup menyentuhnya dengan tangan.\n\nJika tidak memungkinkan menyentuh atau mencium Hajar Aswad, maka hadapilah Hajar Aswad, tunjuklah dengan tangan kanan sambil mengucapkan takbir: «Allahu Akbar» (Allah Maha Besar). (Hal ini dilakukan setiap kali memulai putaran tawaf.)\n';
 
   @override
   String get step2KaabaText3 =>

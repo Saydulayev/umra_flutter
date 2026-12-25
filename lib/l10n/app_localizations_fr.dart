@@ -415,7 +415,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step2KaabaText2 =>
-      '\nCommencez sept tours autour de la Kaaba (tawaf).\nDès le début de cet itinéraire autour de la Kaaba jusqu\'à son achèvement, les hommes découvrent leur épaule droite.\n        \nAprès cela, le pèlerin touche la Pierre Noire avec sa main et l\'embrasse.\n        \nS\'il n\'est pas possible d\'embrasser la pierre noire, il faut la toucher avec la main.\n        \nS\'il n\'est pas possible de toucher et d\'embrasser la pierre noire, il faut la regarder en face, la pointer de la main droite et dire le takbir : «Allahu akbar», Allah est grand. (Tout cela doit être fait à chaque tour de la Kaaba.)\n';
+      '\nCommencez sept tours autour de la Kaaba (tawaf).\n❗ Dès le début de cet itinéraire autour de la Kaaba jusqu\'à son achèvement, les hommes découvrent leur épaule droite.\n        \nAprès cela, le pèlerin touche la Pierre Noire avec sa main et l\'embrasse.\n        \nS\'il n\'est pas possible d\'embrasser la pierre noire, il faut la toucher avec la main.\n        \nS\'il n\'est pas possible de toucher et d\'embrasser la pierre noire, il faut la regarder en face, la pointer de la main droite et dire le takbir : «Allahu akbar», Allah est grand. (Tout cela doit être fait à chaque tour de la Kaaba.)\n';
 
   @override
   String get step2KaabaText3 =>

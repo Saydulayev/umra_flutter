@@ -851,7 +851,7 @@ abstract class AppLocalizations {
   /// No description provided for @step2KaabaText2.
   ///
   /// In en, this message translates to:
-  /// **'\nBegin the sevenfold circumambulation (Tawaf) around the Kaaba.\nFrom the beginning of this tawaf until its completion, men should bare their right shoulder.\n\nAfter that, the pilgrim touches the Black Stone with their hand and kisses it.\n\nIf it\'s not possible to kiss the Black Stone, one should touch it with their hand.\n\nIf it is not possible to touch and kiss the Black Stone, then face it, point to it with your right hand and say «Allahu Akbar»  (Allah is Great). (All of this should be done during each round of circumambulation around the Kaaba.)\n'**
+  /// **'\nBegin the sevenfold circumambulation (Tawaf) around the Kaaba.\n❗ From the beginning of this tawaf until its completion, men should bare their right shoulder.\n\nAfter that, the pilgrim touches the Black Stone with their hand and kisses it.\n\nIf it\'s not possible to kiss the Black Stone, one should touch it with their hand.\n\nIf it is not possible to touch and kiss the Black Stone, then face it, point to it with your right hand and say «Allahu Akbar»  (Allah is Great). (All of this should be done during each round of circumambulation around the Kaaba.)\n'**
   String get step2KaabaText2;
 
   /// No description provided for @step2KaabaText3.

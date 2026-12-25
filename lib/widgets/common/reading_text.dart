@@ -130,6 +130,10 @@ class ReadingText extends StatelessWidget {
     if (block.kind == ReadingBlockKind.footnote) return 28;
     if (block.kind == ReadingBlockKind.subheading) return 24;
     if (previous.kind == ReadingBlockKind.heading) return 12;
+    if (block.kind == ReadingBlockKind.callout ||
+        previous.kind == ReadingBlockKind.callout) {
+      return 16;
+    }
     if (block.kind == ReadingBlockKind.arabic ||
         previous.kind == ReadingBlockKind.arabic) {
       return 16;
@@ -150,6 +154,34 @@ class ReadingText extends StatelessWidget {
         block.text,
         style.body.copyWith(fontWeight: FontWeight.w700),
         style,
+      ),
+      // Та же подложка и значок, что у карточки «Важно знать».
+      ReadingBlockKind.callout => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: theme.primaryColor.withValues(
+            alpha: theme.isDark ? 0.14 : 0.08,
+          ),
+          borderRadius: BorderRadius.circular(
+            style.metrics.secondaryCardRadius,
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: Icon(
+                PlatformIcons.info,
+                size: 20,
+                color: theme.primaryAccentTextColor,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(child: _rich(block.text, style.body, style)),
+          ],
+        ),
       ),
       ReadingBlockKind.bullet => Row(
         crossAxisAlignment: CrossAxisAlignment.start,

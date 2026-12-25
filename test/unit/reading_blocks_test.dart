@@ -26,6 +26,15 @@ void main() {
       expect(blocks.last.text, 'Источник');
     });
 
+    test('строка с «❗» — выделенное указание без самого знака', () {
+      final blocks = parseReadingBlocks('Начните таваф.\n❗ Обнажите плечо.');
+      expect(blocks.map((b) => b.kind), [
+        ReadingBlockKind.paragraph,
+        ReadingBlockKind.callout,
+      ]);
+      expect(blocks.last.text, 'Обнажите плечо.');
+    });
+
     test('под дуа: транслитерация, перевод, указание', () {
       expect(
         kinds(

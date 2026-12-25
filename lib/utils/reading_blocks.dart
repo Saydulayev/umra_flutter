@@ -8,6 +8,9 @@ enum ReadingBlockKind {
   /// «📌 …» — вывод или подзаголовок без номера.
   subheading,
 
+  /// «❗ …» — важное указание на цветной подложке.
+  callout,
+
   /// «• …» или «- …» — пункт списка.
   bullet,
 
@@ -51,6 +54,7 @@ class ReadingBlock {
 final _blankLine = RegExp(r'\n\s*\n');
 final _heading = RegExp(r'^(\d+)\)\s*(.+)$');
 final _pin = RegExp(r'^📌\s*', unicode: true);
+final _callout = RegExp(r'^❗\uFE0F?\s*');
 final _bullet = RegExp(r'^(?:•\s*|- )');
 
 /// Разбирает текст из переводов на блоки. Пустые строки и отступы в начале и
@@ -130,6 +134,14 @@ List<ReadingBlock> parseReadingBlocks(
           ReadingBlock(
             ReadingBlockKind.subheading,
             line.replaceFirst(_pin, ''),
+            continues: continues,
+          ),
+        );
+      } else if (_callout.hasMatch(line)) {
+        blocks.add(
+          ReadingBlock(
+            ReadingBlockKind.callout,
+            line.replaceFirst(_callout, ''),
             continues: continues,
           ),
         );

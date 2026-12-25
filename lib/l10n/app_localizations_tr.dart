@@ -410,7 +410,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get step2KaabaText2 =>
-      '\nKâbe etrafında yedi kez tavaf etmeye başlayın (Tavaf).\nBu tavafın başlangıcından bitimine kadar erkekler sağ omuzlarını açık bırakmalıdır.\n        \nBundan sonra, hacı Kara Taş\'a (Hacerü\'l-Esved) eliyle dokunur ve onu öper.\n        \nEğer Kara Taş\'ı öpmek mümkün değilse, ona eliyle dokunmalıdır.\n\nEğer Kara Taş\'a dokunmak ve öpmek mümkün değilse, o zaman ona yönelin, sağ elinizle işaret edin ve «Allahu Akbar» (Allah en büyüktür) deyin. (Bütün bunlar Kâbe\'yi tavaf ederken her turda yapılmalıdır.)\n';
+      '\nKâbe etrafında yedi kez tavaf etmeye başlayın (Tavaf).\n❗ Bu tavafın başlangıcından bitimine kadar erkekler sağ omuzlarını açık bırakmalıdır.\n        \nBundan sonra, hacı Kara Taş\'a (Hacerü\'l-Esved) eliyle dokunur ve onu öper.\n        \nEğer Kara Taş\'ı öpmek mümkün değilse, ona eliyle dokunmalıdır.\n\nEğer Kara Taş\'a dokunmak ve öpmek mümkün değilse, o zaman ona yönelin, sağ elinizle işaret edin ve «Allahu Akbar» (Allah en büyüktür) deyin. (Bütün bunlar Kâbe\'yi tavaf ederken her turda yapılmalıdır.)\n';
 
   @override
   String get step2KaabaText3 =>
