@@ -142,11 +142,11 @@ void main() {
       StepDetailScreen(step: UmraSteps.allSteps[3]),
       locale: ru,
     );
-    expect(find.text('Шаг 4/7'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Замзам'), findsOneWidget);
     expect(find.byType(PageDotsIndicator), findsOneWidget);
     await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
     await settle(tester);
-    expect(find.text('Шаг 5/7'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Черный камень'), findsOneWidget);
     await unmountScreen(tester);
   });
 

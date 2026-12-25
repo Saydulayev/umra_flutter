@@ -31,7 +31,6 @@ class StepDetailScreen extends StatelessWidget {
       itemCount: _pages.length,
       initialIndex: _pages.indexWhere((s) => s.id == step.id),
       titleOf: (i) => _getLocalizedTitle(_pages[i].titleKey, l10n),
-      eyebrowOf: (i) => '${l10n.stepPrefix} ${i + 1}/${_pages.length}',
       actionsOf: (_) => const [CustomToolbar()],
       contentBuilder: (_, i) => _buildContent(_pages[i].id, l10n),
     );

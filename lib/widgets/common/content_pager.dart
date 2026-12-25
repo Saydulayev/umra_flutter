@@ -18,7 +18,7 @@ class ContentPager extends StatefulWidget {
   /// Заголовок панели, если он один на все страницы. Иначе — [titleOf].
   final String? barTitle;
 
-  /// Метка над содержимым: «Шаг 2/7».
+  /// Метка над содержимым: «3/26» у дуа.
   final String Function(int index)? eyebrowOf;
   final List<Widget> Function(int index) actionsOf;
   final Widget Function(BuildContext context, int index) contentBuilder;
