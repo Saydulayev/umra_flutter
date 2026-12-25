@@ -7,6 +7,8 @@ class UmraStep {
   final int stepNumber;
   final String?
   bannerAsset; // Иллюстрация-фон для строки шага на главном экране
+  final String?
+  bannerAssetLight; // Светлый вариант для светлой темы (если нарисован)
 
   const UmraStep({
     required this.id,
@@ -15,6 +17,7 @@ class UmraStep {
     required this.titleKey,
     required this.stepNumber,
     this.bannerAsset,
+    this.bannerAssetLight,
   });
 }
 
@@ -47,6 +50,7 @@ class UmraSteps {
       titleKey: 'titleIhramScreen',
       stepNumber: 1,
       bannerAsset: 'assets/images/steps/umra_step1_ihram.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step1_ihram_light.jpg',
     ),
     UmraStep(
       id: 'step2',
@@ -55,6 +59,7 @@ class UmraSteps {
       titleKey: 'titleRoundKaabaScreen',
       stepNumber: 2,
       bannerAsset: 'assets/images/steps/umra_step2_tawaf.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step2_tawaf_light.jpg',
     ),
     UmraStep(
       id: 'step3',
@@ -63,6 +68,8 @@ class UmraSteps {
       titleKey: 'titlePlaceIbrohimStandScreen',
       stepNumber: 3,
       bannerAsset: 'assets/images/steps/umra_step3_maqam_ibrahim.jpg',
+      bannerAssetLight:
+          'assets/images/steps/umra_step3_maqam_ibrahim_light.jpg',
     ),
     UmraStep(
       id: 'step4',
@@ -71,6 +78,7 @@ class UmraSteps {
       titleKey: 'titleWaterZamzamScreen',
       stepNumber: 4,
       bannerAsset: 'assets/images/steps/umra_step4_zamzam.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step4_zamzam_light.jpg',
     ),
     UmraStep(
       id: 'step5',
@@ -79,6 +87,7 @@ class UmraSteps {
       titleKey: 'titleBlackStoneScreen',
       stepNumber: 5,
       bannerAsset: 'assets/images/steps/umra_step5_istilam.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step5_istilam_light.jpg',
     ),
     UmraStep(
       id: 'step6',
@@ -87,6 +96,7 @@ class UmraSteps {
       titleKey: 'titleSafaAndMarvaScreen',
       stepNumber: 6,
       bannerAsset: 'assets/images/steps/umra_step6_sai.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step6_sai_light.jpg',
     ),
     UmraStep(
       id: 'step7',
@@ -95,6 +105,7 @@ class UmraSteps {
       titleKey: 'titleShaveHeadScreen',
       stepNumber: 7,
       bannerAsset: 'assets/images/steps/umra_step7_halq.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step7_halq_light.jpg',
     ),
     UmraStep(
       id: 'useful',
@@ -103,6 +114,7 @@ class UmraSteps {
       titleKey: 'usefulTitle',
       stepNumber: 8,
       bannerAsset: 'assets/images/steps/umra_step8_useful.jpg',
+      bannerAssetLight: 'assets/images/steps/umra_step8_useful_light.jpg',
     ),
   ];
 }

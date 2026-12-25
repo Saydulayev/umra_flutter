@@ -319,7 +319,13 @@ class _UmraTabBody extends StatelessWidget {
                 padding: metrics.listScreenHPad,
                 children: List.generate(_numberedSteps.length, (i) {
                   final step = _numberedSteps[i];
-                  final banner = showIllustrations ? step.bannerAsset : null;
+                  // В светлой теме — светлый вариант картинки, если он есть.
+                  final lightBanner = theme.isDark
+                      ? null
+                      : step.bannerAssetLight;
+                  final banner = showIllustrations
+                      ? lightBanner ?? step.bannerAsset
+                      : null;
                   final term = step.iconText.replaceAll('\n', ' ');
                   return _StepRowItem(
                     key: ValueKey(step.id),
@@ -335,6 +341,7 @@ class _UmraTabBody extends StatelessWidget {
                         ? '${step.stepNumber} · $term'
                         : term,
                     bannerAsset: banner,
+                    isLightBanner: lightBanner != null,
                     theme: theme,
                     onTap: () => Navigator.push(
                       context,
@@ -513,6 +520,7 @@ class _UsefulCard extends StatelessWidget {
       (p) => p.showsIllustrations,
     );
     final step = UmraSteps.allSteps.firstWhere((s) => s.id == 'useful');
+    final lightBanner = theme.isDark ? null : step.bannerAssetLight;
     return _GroupedCard(
       theme: theme,
       cardRadius: metrics.primaryCardRadius,
@@ -522,7 +530,10 @@ class _UsefulCard extends StatelessWidget {
           badge: _IconBadge(theme: theme, icon: PlatformIcons.info),
           title: AppLocalizations.of(context)!.usefulTitle,
           subtitle: null,
-          bannerAsset: showIllustrations ? step.bannerAsset : null,
+          bannerAsset: showIllustrations
+              ? lightBanner ?? step.bannerAsset
+              : null,
+          isLightBanner: lightBanner != null,
           theme: theme,
           onTap: () => Navigator.push(
             context,
@@ -591,6 +602,7 @@ class _StepRowItem extends StatelessWidget {
   final String? subtitle;
   final String? stepLabel; // e.g. "ШАГ 1" — null for useful info
   final String? bannerAsset; // иллюстрация-фон строки (если есть)
+  final bool isLightBanner; // светлая картинка: тёмный текст, без затемнения
   final AppTheme theme;
   final VoidCallback onTap;
 
@@ -603,6 +615,7 @@ class _StepRowItem extends StatelessWidget {
     required this.onTap,
     this.stepLabel,
     this.bannerAsset,
+    this.isLightBanner = false,
   });
 
   static const _bannerTextShadows = [
@@ -614,12 +627,16 @@ class _StepRowItem extends StatelessWidget {
     final metrics = ResponsiveMetrics.of(context);
     final hasBanner = bannerAsset != null;
 
-    final Color titleColor = hasBanner ? Colors.white : theme.textColor;
-    final Color secondaryColor = hasBanner
+    final isDarkBanner = hasBanner && !isLightBanner;
+
+    final Color titleColor = isDarkBanner ? Colors.white : theme.textColor;
+    final Color secondaryColor = isDarkBanner
         ? Colors.white.withValues(alpha: 0.85)
+        : hasBanner
+        ? theme.textColor.withValues(alpha: 0.75)
         : theme.secondaryTextColor;
     final Color chevronColor = theme.textColor.withValues(alpha: 0.25);
-    final List<Shadow>? shadows = hasBanner ? _bannerTextShadows : null;
+    final List<Shadow>? shadows = isDarkBanner ? _bannerTextShadows : null;
 
     final content = Padding(
       padding: EdgeInsets.symmetric(
@@ -696,7 +713,8 @@ class _StepRowItem extends StatelessWidget {
       );
     }
 
-    // Строка с иллюстрацией: картинка + затемнение слева под текст.
+    // Строка с иллюстрацией: картинка + затемнение слева под белый текст
+    // (светлой картинке с тёмным текстом затемнение не нужно).
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     return Material(
       color: Colors.transparent,
@@ -711,16 +729,18 @@ class _StepRowItem extends StatelessWidget {
         ),
         child: Ink(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
-              end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
-              colors: [
-                Colors.black.withValues(alpha: 0.55),
-                Colors.black.withValues(alpha: 0.30),
-                Colors.transparent,
-              ],
-              stops: const [0.0, 0.5, 0.8],
-            ),
+            gradient: isLightBanner
+                ? null
+                : LinearGradient(
+                    begin: isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                    end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                    colors: [
+                      Colors.black.withValues(alpha: 0.55),
+                      Colors.black.withValues(alpha: 0.30),
+                      Colors.transparent,
+                    ],
+                    stops: const [0.0, 0.5, 0.8],
+                  ),
           ),
           child: InkWell(
             onTap: onTap,
