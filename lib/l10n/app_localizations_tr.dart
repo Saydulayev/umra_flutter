@@ -1318,42 +1318,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guideToday => 'Bugün';
 
   @override
-  String get guideChecklistTitle => 'Hac kontrol listesi';
-
-  @override
-  String get guideChecklistSubtitle => 'İbadetleri gün gün işaretleyin';
-
-  @override
-  String get guideChecklistResetTitle => 'Tüm işaretler kaldırılsın mı?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Hicri tarih düzeltmesi';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'Mekke\'deki tarih bir gün farklıysa buradan kaydırın: \"Bugün\" kartı buna bağlıdır.';
-
-  @override
-  String get guideChecklist1 =>
-      'Gusül ve koku (erkekler, ihramdan önce)\nKalınan yerde ihram ve hac niyeti\nTelbiye\nMina\'ya geçiş\nMina\'da beş namaz: kısaltılır, birleştirilmez\nMina\'da geceleme';
-
-  @override
-  String get guideChecklist2 =>
-      'Güneş doğduktan sonra Arafat\'a hareket\nÖğle ve ikindi birlikte, kısaltılarak\nGüneş batana kadar dua ve zikir\nGüneş battıktan sonra Müzdelife\'ye hareket\nMüzdelife\'de akşam ve yatsı birlikte\nMüzdelife\'de geceleme';
-
-  @override
-  String get guideChecklist3 =>
-      'Müzdelife\'de sabah namazı\nMeş\'ar-i Haram\'da veya Müzdelife\'nin herhangi bir yerinde dua\nGüneş doğmadan Mina\'ya hareket\nBüyük Cemre\'ye 7 taş\nKurban\nSaçı tıraş etme veya kısaltma\nAna tavaf\nSa\'y\nMina\'ya dönüş';
-
-  @override
-  String get guideChecklist4 =>
-      '11. gün: öğleden sonra üç Cemre\'ye taş\nMina\'da geceleme\n12. gün: öğleden sonra üç Cemre\'ye taş\nGün batımından önce ayrılış veya Mina\'da bir gece daha\n13. gün: kaldıysanız üç Cemre\'ye taş';
-
-  @override
-  String get guideChecklist5 =>
-      'Eşyaları toplama ve Mekke\'deki işleri bitirme\nYola çıkmadan hemen önce veda tavafı';
-
-  @override
   String get duaTalbiyah2Title => 'İkinci telbiye';
 
   @override
@@ -1869,7 +1833,4 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Hız';
-
-  @override
-  String get checklistDone => 'Tamamlandı';
 }

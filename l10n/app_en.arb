@@ -403,16 +403,6 @@
   "guideNoteTashriq": "• You may leave on the 12th after throwing the pebbles: \"Then whoever hastens [his departure] in two days - there is no sin upon him\" (Surah al-Baqarah, verse 203). Staying for the 13th is better.\n• If sunset on the 12th finds you in Mina, stay and throw the pebbles on the 13th.\n• After the Small and Middle Pillars, step aside and make dua for a long time facing the Qiblah (al-Bukhari 1751).\n• With a valid excuse you may spend the night outside Mina: al-Abbas was allowed to do so in order to give the pilgrims water (al-Bukhari 1634; Muslim 1315).",
   "guideNoteFarewell": "• \"Let no one leave until the last thing he does is Tawaf of the House\" (Muslim 1327).\n• A menstruating woman does not need the Farewell Tawaf if she has already performed the main one (al-Bukhari 1755; Muslim 1328).\n• You may take Zamzam water home with you (at-Tirmidhi 963).",
   "guideToday": "Today",
-  "guideChecklistTitle": "Hajj checklist",
-  "guideChecklistSubtitle": "Tick off the rites day by day",
-  "guideChecklistResetTitle": "Clear all ticks?",
-  "guideHijriAdjustTitle": "Hijri date adjustment",
-  "guideHijriAdjustHint": "If the date in Makkah differs by a day, shift it here: the \"Today\" card depends on it.",
-  "guideChecklist1": "Full bath and perfume (for men, before Ihram)\nIhram and intention for Hajj where you are staying\nTalbiyah\nMoving to Mina\nFive prayers in Mina: shortened, not combined\nNight in Mina",
-  "guideChecklist2": "Leaving for Arafat after sunrise\nDhuhr and Asr together, shortened\nDua and remembrance of Allah until sunset\nLeaving for Muzdalifah after sunset\nMaghrib and Isha together in Muzdalifah\nNight in Muzdalifah",
-  "guideChecklist3": "Fajr prayer in Muzdalifah\nDua at al-Mash'ar al-Haram or anywhere in Muzdalifah\nLeaving for Mina before sunrise\n7 pebbles at the Large Pillar\nSacrifice\nShaving or shortening the hair\nMain Tawaf\nSa'i\nReturn to Mina",
-  "guideChecklist4": "11th: pebbles at the three Pillars after midday\nNight in Mina\n12th: pebbles at the three Pillars after midday\nLeaving before sunset or one more night in Mina\n13th: pebbles at the three Pillars if you stayed",
-  "guideChecklist5": "Pack and finish your affairs in Makkah\nFarewell Tawaf right before departure",
   "duaTalbiyah2Title": "Second Talbiyah",
   "duaTalbiyah2Translit": "Labbayka ilahal-haqq!",
   "duaTalbiyah2Trans": "Here I am at Your service, God of Truth!",
@@ -557,6 +547,5 @@
   "playerPlay": "Play",
   "playerPause": "Pause",
   "playerRepeat": "Repeat",
-  "playerSpeed": "Speed",
-  "checklistDone": "Completed"
+  "playerSpeed": "Speed"
 }

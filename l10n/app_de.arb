@@ -379,16 +379,6 @@
   "guideNoteTashriq": "• Sie dürfen am 12. nach dem Werfen der Steinchen abreisen: „Wer sich jedoch in zwei Tagen (mit dem Aufbruch) beeilt, den trifft keine Sünde“ (Sure al-Baqara, 203). Bis zum 13. zu bleiben ist besser.\n• Sind Sie am 12. bei Sonnenuntergang noch in Mina, bleiben Sie und werfen Sie am 13. die Steinchen.\n• Treten Sie nach der Kleinen und der Mittleren Säule zur Seite und sprechen Sie lange Dua, zur Qibla gewandt (al-Bukhari 1751).\n• Bei triftigem Grund muss man nicht in Mina übernachten: Abbas wurde dies erlaubt, damit er die Pilger mit Wasser versorgen konnte (al-Bukhari 1634; Muslim 1315).",
   "guideNoteFarewell": "• „Niemand soll abreisen, bevor nicht der Umlauf um das Haus das Letzte ist, was er tut“ (Muslim 1327).\n• Eine Frau braucht während der Menstruation keinen Abschieds-Tawaf, wenn sie den Haupt-Tawaf bereits vollzogen hat (al-Bukhari 1755; Muslim 1328).\n• Zamzam-Wasser darf man mit nach Hause nehmen (at-Tirmidhi 963).",
   "guideToday": "Heute",
-  "guideChecklistTitle": "Hadsch-Checkliste",
-  "guideChecklistSubtitle": "Riten Tag für Tag abhaken",
-  "guideChecklistResetTitle": "Alle Häkchen entfernen?",
-  "guideHijriAdjustTitle": "Hidschri-Datum anpassen",
-  "guideHijriAdjustHint": "Weicht das Datum in Mekka um einen Tag ab, verschieben Sie es hier: Davon hängt die Karte „Heute“ ab.",
-  "guideChecklist1": "Ganzkörperwaschung und Parfüm (Männer, vor dem Ihram)\nIhram und Absicht für die Hadsch an der Unterkunft\nTalbiya\nFahrt nach Mina\nFünf Gebete in Mina: gekürzt, nicht zusammengelegt\nÜbernachtung in Mina",
-  "guideChecklist2": "Aufbruch nach Arafat nach Sonnenaufgang\nDhuhr und Asr zusammen, gekürzt\nDua und Gedenken an Allah bis Sonnenuntergang\nAufbruch nach Muzdalifa nach Sonnenuntergang\nMaghrib und Ischa zusammen in Muzdalifa\nÜbernachtung in Muzdalifa",
-  "guideChecklist3": "Morgengebet in Muzdalifa\nDua bei al-Maschʿar al-Haram oder überall in Muzdalifa\nAufbruch nach Mina vor Sonnenaufgang\n7 Steinchen auf die Große Säule\nOpfer\nHaare rasieren oder kürzen\nHaupt-Tawaf\nSa'i\nRückkehr nach Mina",
-  "guideChecklist4": "11.: Steinchen auf die drei Säulen nach Mittag\nÜbernachtung in Mina\n12.: Steinchen auf die drei Säulen nach Mittag\nAbreise vor Sonnenuntergang oder noch eine Nacht in Mina\n13.: Steinchen auf die drei Säulen, falls Sie geblieben sind",
-  "guideChecklist5": "Packen und Angelegenheiten in Mekka abschließen\nAbschieds-Tawaf unmittelbar vor der Abreise",
   "duaTalbiyah2Title": "Zweite Talbiya",
   "duaTalbiyah2Translit": "Labbayka ilahal-haqq!",
   "duaTalbiyah2Trans": "Hier bin ich, Dir zu Diensten, Gott der Wahrheit!",
@@ -533,6 +523,5 @@
   "playerPlay": "Abspielen",
   "playerPause": "Pause",
   "playerRepeat": "Wiederholen",
-  "playerSpeed": "Geschwindigkeit",
-  "checklistDone": "Erledigt"
+  "playerSpeed": "Geschwindigkeit"
 }

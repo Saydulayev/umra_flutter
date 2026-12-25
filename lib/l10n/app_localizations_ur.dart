@@ -1305,42 +1305,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get guideToday => 'آج';
 
   @override
-  String get guideChecklistTitle => 'حج کی چیک لسٹ';
-
-  @override
-  String get guideChecklistSubtitle => 'مناسک پر دن بہ دن نشان لگائیں';
-
-  @override
-  String get guideChecklistResetTitle => 'تمام نشان ہٹا دیں؟';
-
-  @override
-  String get guideHijriAdjustTitle => 'ہجری تاریخ میں ردوبدل';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'اگر مکہ میں تاریخ ایک دن مختلف ہو تو یہاں بدلیں: «آج» کا کارڈ اسی پر منحصر ہے۔';
-
-  @override
-  String get guideChecklist1 =>
-      'غسل اور خوشبو (مرد، احرام سے پہلے)\nقیام گاہ پر احرام اور حج کی نیت\nتلبیہ\nمنیٰ روانگی\nمنیٰ میں پانچ نمازیں: قصر، جمع کیے بغیر\nمنیٰ میں رات گزارنا';
-
-  @override
-  String get guideChecklist2 =>
-      'سورج نکلنے کے بعد عرفات روانگی\nظہر اور عصر اکٹھی، قصر کے ساتھ\nسورج غروب ہونے تک دعا اور ذکر\nغروب کے بعد مزدلفہ روانگی\nمزدلفہ میں مغرب اور عشاء اکٹھی\nمزدلفہ میں رات گزارنا';
-
-  @override
-  String get guideChecklist3 =>
-      'مزدلفہ میں فجر کی نماز\nمشعرِ حرام یا مزدلفہ میں کہیں بھی دعا\nسورج نکلنے سے پہلے منیٰ روانگی\nبڑے جمرہ کو 7 کنکریاں\nقربانی\nبال مونڈنا یا کاٹنا\nبنیادی طواف\nسعی\nمنیٰ واپسی';
-
-  @override
-  String get guideChecklist4 =>
-      '11 تاریخ: دوپہر کے بعد تینوں جمرات کو کنکریاں\nمنیٰ میں رات گزارنا\n12 تاریخ: دوپہر کے بعد تینوں جمرات کو کنکریاں\nغروب سے پہلے روانگی یا منیٰ میں ایک اور رات\n13 تاریخ: اگر رکے ہوں تو تینوں جمرات کو کنکریاں';
-
-  @override
-  String get guideChecklist5 =>
-      'سامان باندھنا اور مکہ کے کام مکمل کرنا\nروانگی سے فوراً پہلے طوافِ وداع';
-
-  @override
   String get duaTalbiyah2Title => 'دوسرا تلبیہ';
 
   @override
@@ -1829,7 +1793,4 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'رفتار';
-
-  @override
-  String get checklistDone => 'مکمل';
 }

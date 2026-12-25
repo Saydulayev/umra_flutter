@@ -1283,42 +1283,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guideToday => 'اليوم';
 
   @override
-  String get guideChecklistTitle => 'قائمة أعمال الحج';
-
-  @override
-  String get guideChecklistSubtitle => 'ضع علامة على المناسك يومًا بيوم';
-
-  @override
-  String get guideChecklistResetTitle => 'إزالة كل العلامات؟';
-
-  @override
-  String get guideHijriAdjustTitle => 'تعديل التاريخ الهجري';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'إن اختلف التاريخ في مكة بيوم فعدّله هنا، فبطاقة «اليوم» تعتمد عليه.';
-
-  @override
-  String get guideChecklist1 =>
-      'الاغتسال والتطيب (للرجال قبل الإحرام)\nالإحرام ونية الحج من مكان الإقامة\nالتلبية\nالتوجه إلى منى\nالصلوات الخمس في منى قصرًا دون جمع\nالمبيت في منى';
-
-  @override
-  String get guideChecklist2 =>
-      'التوجه إلى عرفة بعد طلوع الشمس\nالظهر والعصر جمعًا وقصرًا\nالدعاء والذكر حتى غروب الشمس\nالتوجه إلى مزدلفة بعد غروب الشمس\nالمغرب والعشاء جمعًا في مزدلفة\nالمبيت في مزدلفة';
-
-  @override
-  String get guideChecklist3 =>
-      'صلاة الفجر في مزدلفة\nالدعاء عند المشعر الحرام أو في أي مكان من مزدلفة\nالتوجه إلى منى قبل طلوع الشمس\nرمي الجمرة الكبرى بسبع حصيات\nذبح الهدي\nالحلق أو التقصير\nطواف الإفاضة\nالسعي\nالعودة إلى منى';
-
-  @override
-  String get guideChecklist4 =>
-      'الحادي عشر: رمي الجمرات الثلاث بعد الزوال\nالمبيت في منى\nالثاني عشر: رمي الجمرات الثلاث بعد الزوال\nالانصراف قبل الغروب أو المبيت ليلة أخرى\nالثالث عشر: رمي الجمرات الثلاث لمن بقي';
-
-  @override
-  String get guideChecklist5 =>
-      'جمع الأمتعة وإنهاء الأعمال في مكة\nطواف الوداع قبل السفر مباشرة';
-
-  @override
   String get duaTalbiyah2Title => 'التلبية الثانية';
 
   @override
@@ -1795,7 +1759,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'السرعة';
-
-  @override
-  String get checklistDone => 'تم إنجازه';
 }

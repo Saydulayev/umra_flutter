@@ -11,12 +11,9 @@ import '../providers/notification_preferences_provider.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_time_service.dart';
 import '../services/app_usage_tracker.dart';
-import '../models/hajj_checklist.dart';
 import '../models/step_model.dart';
-import '../repositories/hajj_guide_repository.dart';
 import '../models/app_theme.dart';
 import '../screens/step_detail_screen.dart';
-import '../screens/hajj_checklist_screen.dart';
 import '../screens/hajj_step_detail_screen.dart';
 import '../screens/useful_info_screen.dart';
 import '../screens/settings_screen.dart';
@@ -385,53 +382,14 @@ class _UmraTabBody extends StatelessWidget {
 
 // ─── Hajj Tab ────────────────────────────────────────────────────────────────
 
-class _HajjTabBody extends StatefulWidget {
+class _HajjTabBody extends StatelessWidget {
   final AppTheme theme;
   final AppLocalizations l10n;
 
   const _HajjTabBody({required this.theme, required this.l10n});
 
   @override
-  State<_HajjTabBody> createState() => _HajjTabBodyState();
-}
-
-class _HajjTabBodyState extends State<_HajjTabBody> {
-  final _repo = HajjGuideRepository();
-  Set<String> _checked = {};
-  int _adjustment = 0;
-
-  AppTheme get theme => widget.theme;
-  AppLocalizations get l10n => widget.l10n;
-
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
-
-  Future<void> _load() async {
-    final checked = await _repo.loadChecked();
-    final adjustment = await _repo.loadHijriAdjustment();
-    if (!mounted) return;
-    setState(() {
-      _checked = checked;
-      _adjustment = adjustment;
-    });
-  }
-
-  Future<void> _openChecklist() async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const HajjChecklistScreen()),
-    );
-    // Там могли изменить и отметки, и поправку даты.
-    await _load();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final checklist = HajjChecklist.days(l10n);
-    final done = HajjChecklist.doneCount(checklist, _checked);
     final steps = HajjSteps.allSteps;
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;
     final metrics = ResponsiveMetrics.of(context);
@@ -463,7 +421,7 @@ class _HajjTabBodyState extends State<_HajjTabBody> {
                 ),
               ),
 
-              HajjTodayCard(theme: theme, adjustment: _adjustment),
+              HajjTodayCard(theme: theme),
 
               // Steps grouped card
               _GroupedCard(
@@ -502,26 +460,6 @@ class _HajjTabBodyState extends State<_HajjTabBody> {
 
               const SizedBox(height: 16),
               _UsefulCard(theme: theme),
-
-              const SizedBox(height: 16),
-              _GroupedCard(
-                theme: theme,
-                cardRadius: metrics.primaryCardRadius,
-                padding: metrics.listScreenHPad,
-                children: [
-                  _StepRowItem(
-                    badge: _IconBadge(theme: theme, icon: PlatformIcons.check),
-                    title: l10n.guideChecklistTitle,
-                    // Когда отметки уже есть, вместо пояснения — счёт.
-                    subtitle: done == 0 ? l10n.guideChecklistSubtitle : null,
-                    trailing: done > 0
-                        ? '$done/${HajjChecklist.total(checklist)}'
-                        : null,
-                    theme: theme,
-                    onTap: _openChecklist,
-                  ),
-                ],
-              ),
 
               const SizedBox(height: 32),
             ],
@@ -656,7 +594,6 @@ class _StepRowItem extends StatelessWidget {
   final String? subtitle;
   final String? stepLabel; // e.g. "ШАГ 1" — null for useful info
   final String? bannerAsset; // иллюстрация-фон строки (если есть)
-  final String? trailing; // значение перед стрелкой: «5/28»
   final AppTheme theme;
   final VoidCallback onTap;
 
@@ -669,7 +606,6 @@ class _StepRowItem extends StatelessWidget {
     required this.onTap,
     this.stepLabel,
     this.bannerAsset,
-    this.trailing,
   });
 
   static const _bannerTextShadows = [
@@ -748,19 +684,6 @@ class _StepRowItem extends StatelessWidget {
               ],
             ),
           ),
-          if (trailing != null) ...[
-            const SizedBox(width: 8),
-            Text(
-              trailing!,
-              style: TextStyle(
-                fontSize: AppType(metrics).caption,
-                fontWeight: FontWeight.w600,
-                color: theme.primaryAccentTextColor,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            const SizedBox(width: 4),
-          ],
           if (hasBanner)
             const BannerChevron()
           else

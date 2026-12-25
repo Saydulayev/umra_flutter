@@ -1338,42 +1338,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guideToday => 'Heute';
 
   @override
-  String get guideChecklistTitle => 'Hadsch-Checkliste';
-
-  @override
-  String get guideChecklistSubtitle => 'Riten Tag für Tag abhaken';
-
-  @override
-  String get guideChecklistResetTitle => 'Alle Häkchen entfernen?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Hidschri-Datum anpassen';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'Weicht das Datum in Mekka um einen Tag ab, verschieben Sie es hier: Davon hängt die Karte „Heute“ ab.';
-
-  @override
-  String get guideChecklist1 =>
-      'Ganzkörperwaschung und Parfüm (Männer, vor dem Ihram)\nIhram und Absicht für die Hadsch an der Unterkunft\nTalbiya\nFahrt nach Mina\nFünf Gebete in Mina: gekürzt, nicht zusammengelegt\nÜbernachtung in Mina';
-
-  @override
-  String get guideChecklist2 =>
-      'Aufbruch nach Arafat nach Sonnenaufgang\nDhuhr und Asr zusammen, gekürzt\nDua und Gedenken an Allah bis Sonnenuntergang\nAufbruch nach Muzdalifa nach Sonnenuntergang\nMaghrib und Ischa zusammen in Muzdalifa\nÜbernachtung in Muzdalifa';
-
-  @override
-  String get guideChecklist3 =>
-      'Morgengebet in Muzdalifa\nDua bei al-Maschʿar al-Haram oder überall in Muzdalifa\nAufbruch nach Mina vor Sonnenaufgang\n7 Steinchen auf die Große Säule\nOpfer\nHaare rasieren oder kürzen\nHaupt-Tawaf\nSa\'i\nRückkehr nach Mina';
-
-  @override
-  String get guideChecklist4 =>
-      '11.: Steinchen auf die drei Säulen nach Mittag\nÜbernachtung in Mina\n12.: Steinchen auf die drei Säulen nach Mittag\nAbreise vor Sonnenuntergang oder noch eine Nacht in Mina\n13.: Steinchen auf die drei Säulen, falls Sie geblieben sind';
-
-  @override
-  String get guideChecklist5 =>
-      'Packen und Angelegenheiten in Mekka abschließen\nAbschieds-Tawaf unmittelbar vor der Abreise';
-
-  @override
   String get duaTalbiyah2Title => 'Zweite Talbiya';
 
   @override
@@ -1890,7 +1854,4 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Geschwindigkeit';
-
-  @override
-  String get checklistDone => 'Erledigt';
 }

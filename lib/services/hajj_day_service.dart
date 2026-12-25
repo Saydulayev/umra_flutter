@@ -16,13 +16,8 @@ class HajjDayService {
   static const int _dhuAlHijjah = 12;
 
   /// День хаджа на дату [date] или null, если это не 8–13 зу-ль-хиджжа.
-  ///
-  /// [adjustment] — ручная поправка в днях (−1, 0, +1): начало месяца
-  /// объявляют по наблюдению луны, и оно может разойтись с расчётом.
-  static HajjDay? forDate(DateTime date, {int adjustment = 0}) {
-    final hijri = HijriDate.fromDate(
-      DateTime(date.year, date.month, date.day + adjustment),
-    );
+  static HajjDay? forDate(DateTime date) {
+    final hijri = HijriDate.fromDate(DateTime(date.year, date.month, date.day));
     if (hijri.hMonth != _dhuAlHijjah) return null;
     return switch (hijri.hDay) {
       8 => const HajjDay(day: 8, stepIndex: 0),

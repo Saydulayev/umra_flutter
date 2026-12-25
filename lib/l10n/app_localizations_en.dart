@@ -1328,42 +1328,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guideToday => 'Today';
 
   @override
-  String get guideChecklistTitle => 'Hajj checklist';
-
-  @override
-  String get guideChecklistSubtitle => 'Tick off the rites day by day';
-
-  @override
-  String get guideChecklistResetTitle => 'Clear all ticks?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Hijri date adjustment';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'If the date in Makkah differs by a day, shift it here: the \"Today\" card depends on it.';
-
-  @override
-  String get guideChecklist1 =>
-      'Full bath and perfume (for men, before Ihram)\nIhram and intention for Hajj where you are staying\nTalbiyah\nMoving to Mina\nFive prayers in Mina: shortened, not combined\nNight in Mina';
-
-  @override
-  String get guideChecklist2 =>
-      'Leaving for Arafat after sunrise\nDhuhr and Asr together, shortened\nDua and remembrance of Allah until sunset\nLeaving for Muzdalifah after sunset\nMaghrib and Isha together in Muzdalifah\nNight in Muzdalifah';
-
-  @override
-  String get guideChecklist3 =>
-      'Fajr prayer in Muzdalifah\nDua at al-Mash\'ar al-Haram or anywhere in Muzdalifah\nLeaving for Mina before sunrise\n7 pebbles at the Large Pillar\nSacrifice\nShaving or shortening the hair\nMain Tawaf\nSa\'i\nReturn to Mina';
-
-  @override
-  String get guideChecklist4 =>
-      '11th: pebbles at the three Pillars after midday\nNight in Mina\n12th: pebbles at the three Pillars after midday\nLeaving before sunset or one more night in Mina\n13th: pebbles at the three Pillars if you stayed';
-
-  @override
-  String get guideChecklist5 =>
-      'Pack and finish your affairs in Makkah\nFarewell Tawaf right before departure';
-
-  @override
   String get duaTalbiyah2Title => 'Second Talbiyah';
 
   @override
@@ -1879,7 +1843,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Speed';
-
-  @override
-  String get checklistDone => 'Completed';
 }

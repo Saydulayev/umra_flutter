@@ -15,16 +15,12 @@ import 'app_card.dart';
 class HajjTodayCard extends StatefulWidget {
   final AppTheme theme;
 
-  /// Ручная поправка даты хиджры в днях.
-  final int adjustment;
-
   /// Текущая дата — подменяется только в тестах.
   final DateTime Function() now;
 
   const HajjTodayCard({
     super.key,
     required this.theme,
-    this.adjustment = 0,
     this.now = DateTime.now,
   });
 
@@ -55,10 +51,7 @@ class _HajjTodayCardState extends State<HajjTodayCard>
   @override
   Widget build(BuildContext context) {
     final theme = widget.theme;
-    final today = HajjDayService.forDate(
-      widget.now(),
-      adjustment: widget.adjustment,
-    );
+    final today = HajjDayService.forDate(widget.now());
     if (today == null) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context)!;

@@ -1336,42 +1336,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideToday => 'Aujourd\'hui';
 
   @override
-  String get guideChecklistTitle => 'Liste du Hajj';
-
-  @override
-  String get guideChecklistSubtitle => 'Cochez les rites jour par jour';
-
-  @override
-  String get guideChecklistResetTitle => 'Effacer toutes les coches ?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Ajustement de la date hégirienne';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'Si la date à La Mecque diffère d\'un jour, décalez-la ici : la carte « Aujourd\'hui » en dépend.';
-
-  @override
-  String get guideChecklist1 =>
-      'Grandes ablutions et parfum (hommes, avant l\'Ihram)\nIhram et intention du Hajj depuis votre lieu de séjour\nTalbiya\nDépart pour Mina\nCinq prières à Mina : raccourcies, non regroupées\nNuit à Mina';
-
-  @override
-  String get guideChecklist2 =>
-      'Départ pour Arafat après le lever du soleil\nDhohr et Asr ensemble, raccourcies\nDoua et évocation d\'Allah jusqu\'au coucher du soleil\nDépart pour Mouzdalifa après le coucher du soleil\nMaghrib et Icha ensemble à Mouzdalifa\nNuit à Mouzdalifa';
-
-  @override
-  String get guideChecklist3 =>
-      'Prière de l\'aube à Mouzdalifa\nDoua à al-Mach\'ar al-Haram ou n\'importe où à Mouzdalifa\nDépart pour Mina avant le lever du soleil\n7 cailloux sur la Grande stèle\nSacrifice\nRasage ou raccourcissement des cheveux\nTawaf principal\nSa\'i\nRetour à Mina';
-
-  @override
-  String get guideChecklist4 =>
-      'Le 11 : cailloux sur les trois stèles après midi\nNuit à Mina\nLe 12 : cailloux sur les trois stèles après midi\nDépart avant le coucher du soleil ou une nuit de plus à Mina\nLe 13 : cailloux sur les trois stèles si vous êtes resté';
-
-  @override
-  String get guideChecklist5 =>
-      'Faire ses bagages et terminer ses affaires à La Mecque\nTawaf d\'adieu juste avant le départ';
-
-  @override
   String get duaTalbiyah2Title => 'Deuxième Talbiya';
 
   @override
@@ -1890,7 +1854,4 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Vitesse';
-
-  @override
-  String get checklistDone => 'Accompli';
 }

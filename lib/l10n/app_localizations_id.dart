@@ -1326,42 +1326,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get guideToday => 'Hari ini';
 
   @override
-  String get guideChecklistTitle => 'Daftar periksa haji';
-
-  @override
-  String get guideChecklistSubtitle => 'Tandai amalan hari demi hari';
-
-  @override
-  String get guideChecklistResetTitle => 'Hapus semua tanda?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Penyesuaian tanggal Hijriah';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'Jika tanggal di Makkah berbeda satu hari, geser di sini: kartu \"Hari ini\" bergantung padanya.';
-
-  @override
-  String get guideChecklist1 =>
-      'Mandi besar dan wewangian (laki-laki, sebelum ihram)\nIhram dan niat haji di tempat menginap\nTalbiyah\nBerangkat ke Mina\nLima shalat di Mina: diqashar, tidak dijamak\nBermalam di Mina';
-
-  @override
-  String get guideChecklist2 =>
-      'Berangkat ke Arafah setelah matahari terbit\nZuhur dan Asar dijamak dan diqashar\nDoa dan zikir sampai matahari terbenam\nBerangkat ke Muzdalifah setelah matahari terbenam\nMagrib dan Isya dijamak di Muzdalifah\nBermalam di Muzdalifah';
-
-  @override
-  String get guideChecklist3 =>
-      'Shalat Subuh di Muzdalifah\nDoa di al-Masy\'ar al-Haram atau di mana saja di Muzdalifah\nBerangkat ke Mina sebelum matahari terbit\n7 kerikil ke Jumrah Besar\nMenyembelih hadyu\nMencukur atau memendekkan rambut\nTawaf utama\nSa\'i\nKembali ke Mina';
-
-  @override
-  String get guideChecklist4 =>
-      'Tanggal 11: kerikil ke tiga Jumrah setelah tengah hari\nBermalam di Mina\nTanggal 12: kerikil ke tiga Jumrah setelah tengah hari\nPergi sebelum matahari terbenam atau semalam lagi di Mina\nTanggal 13: kerikil ke tiga Jumrah jika Anda tinggal';
-
-  @override
-  String get guideChecklist5 =>
-      'Berkemas dan menyelesaikan urusan di Makkah\nTawaf wada\' tepat sebelum berangkat';
-
-  @override
   String get duaTalbiyah2Title => 'Talbiyah Kedua';
 
   @override
@@ -1879,7 +1843,4 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Kecepatan';
-
-  @override
-  String get checklistDone => 'Selesai';
 }

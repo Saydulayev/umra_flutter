@@ -2384,66 +2384,6 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get guideToday;
 
-  /// No description provided for @guideChecklistTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hajj checklist'**
-  String get guideChecklistTitle;
-
-  /// No description provided for @guideChecklistSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick off the rites day by day'**
-  String get guideChecklistSubtitle;
-
-  /// No description provided for @guideChecklistResetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear all ticks?'**
-  String get guideChecklistResetTitle;
-
-  /// No description provided for @guideHijriAdjustTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Hijri date adjustment'**
-  String get guideHijriAdjustTitle;
-
-  /// No description provided for @guideHijriAdjustHint.
-  ///
-  /// In en, this message translates to:
-  /// **'If the date in Makkah differs by a day, shift it here: the \"Today\" card depends on it.'**
-  String get guideHijriAdjustHint;
-
-  /// No description provided for @guideChecklist1.
-  ///
-  /// In en, this message translates to:
-  /// **'Full bath and perfume (for men, before Ihram)\nIhram and intention for Hajj where you are staying\nTalbiyah\nMoving to Mina\nFive prayers in Mina: shortened, not combined\nNight in Mina'**
-  String get guideChecklist1;
-
-  /// No description provided for @guideChecklist2.
-  ///
-  /// In en, this message translates to:
-  /// **'Leaving for Arafat after sunrise\nDhuhr and Asr together, shortened\nDua and remembrance of Allah until sunset\nLeaving for Muzdalifah after sunset\nMaghrib and Isha together in Muzdalifah\nNight in Muzdalifah'**
-  String get guideChecklist2;
-
-  /// No description provided for @guideChecklist3.
-  ///
-  /// In en, this message translates to:
-  /// **'Fajr prayer in Muzdalifah\nDua at al-Mash\'ar al-Haram or anywhere in Muzdalifah\nLeaving for Mina before sunrise\n7 pebbles at the Large Pillar\nSacrifice\nShaving or shortening the hair\nMain Tawaf\nSa\'i\nReturn to Mina'**
-  String get guideChecklist3;
-
-  /// No description provided for @guideChecklist4.
-  ///
-  /// In en, this message translates to:
-  /// **'11th: pebbles at the three Pillars after midday\nNight in Mina\n12th: pebbles at the three Pillars after midday\nLeaving before sunset or one more night in Mina\n13th: pebbles at the three Pillars if you stayed'**
-  String get guideChecklist4;
-
-  /// No description provided for @guideChecklist5.
-  ///
-  /// In en, this message translates to:
-  /// **'Pack and finish your affairs in Makkah\nFarewell Tawaf right before departure'**
-  String get guideChecklist5;
-
   /// No description provided for @duaTalbiyah2Title.
   ///
   /// In en, this message translates to:
@@ -3313,12 +3253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speed'**
   String get playerSpeed;
-
-  /// No description provided for @checklistDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get checklistDone;
 }
 
 class _AppLocalizationsDelegate

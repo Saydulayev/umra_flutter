@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:umra_flutter/constants/app_constants.dart';
-import 'package:umra_flutter/screens/hajj_checklist_screen.dart';
 import 'package:umra_flutter/screens/home_screen.dart';
 import 'package:umra_flutter/widgets/common/scrolled_title.dart';
 
@@ -24,7 +21,7 @@ void main() {
       )
       .opacity;
 
-  testWidgets('«Полезное» и чек-лист стоят под шагами хаджа', (tester) async {
+  testWidgets('«Полезное» стоит под шагами хаджа', (tester) async {
     usePhoneViewport(tester);
     stubNotificationsChannel(tester);
     await pumpScreen(tester, const HomeScreen(), locale: ru);
@@ -33,31 +30,6 @@ void main() {
 
     double top(String text) => tester.getTopLeft(find.text(text)).dy;
     expect(top('Полезное'), greaterThan(top('Прощальный обход Каабы')));
-    expect(top('Чек-лист хаджа'), greaterThan(top('Полезное')));
-    await unmountScreen(tester);
-  });
-
-  testWidgets('строка чек-листа показывает, сколько отмечено', (tester) async {
-    usePhoneViewport(tester);
-    stubNotificationsChannel(tester);
-    await pumpScreen(tester, const HomeScreen(), locale: ru);
-    await tester.tap(tab(1));
-    await tester.pumpAndSettle();
-    expect(find.text('1/28'), findsNothing);
-
-    await tester.ensureVisible(find.text('Чек-лист хаджа'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Чек-лист хаджа'));
-    await tester.pumpAndSettle();
-    expect(find.byType(HajjChecklistScreen), findsOneWidget);
-    await tester.tap(find.byType(CheckboxListTile).first);
-    await tester.pumpAndSettle();
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(PrefsKeys.hajjChecklist), '1:0');
-
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    expect(find.text('1/28'), findsOneWidget);
     await unmountScreen(tester);
   });
 

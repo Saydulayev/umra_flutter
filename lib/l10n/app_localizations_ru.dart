@@ -1322,42 +1322,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get guideToday => 'Сегодня';
 
   @override
-  String get guideChecklistTitle => 'Чек-лист хаджа';
-
-  @override
-  String get guideChecklistSubtitle => 'Отмечайте обряды по дням';
-
-  @override
-  String get guideChecklistResetTitle => 'Снять все отметки?';
-
-  @override
-  String get guideHijriAdjustTitle => 'Поправка даты хиджры';
-
-  @override
-  String get guideHijriAdjustHint =>
-      'Если дата в Мекке отличается на день, сдвиньте её: от неё зависит карточка «Сегодня».';
-
-  @override
-  String get guideChecklist1 =>
-      'Полное омовение и благовония (для мужчин — до ихрама)\nИхрам и намерение на хадж в месте проживания\nТальбия\nПереезд в Мину\nПять намазов в Мине: сокращать, не совмещая\nНочёвка в Мине';
-
-  @override
-  String get guideChecklist2 =>
-      'Выезд на Арафат после восхода солнца\nЗухр и \'аср вместе, сокращённо\nДуа и поминание Аллаха до захода солнца\nВыезд в Муздалифу после захода солнца\nМагриб и \'иша вместе в Муздалифе\nНочёвка в Муздалифе';
-
-  @override
-  String get guideChecklist3 =>
-      'Рассветный намаз в Муздалифе\nДуа у аль-Маш\'ар-аль-Харам или в любом месте Муздалифы\nВыезд в Мину до восхода солнца\n7 камешков в Большой столб\nЖертвоприношение\nБритьё или укорачивание волос\nОсновной таваф\nСа\'й\nВозвращение в Мину';
-
-  @override
-  String get guideChecklist4 =>
-      '11-е: камешки в три столба после полудня\nНочёвка в Мине\n12-е: камешки в три столба после полудня\nОтъезд до заката или ещё одна ночёвка в Мине\n13-е: камешки в три столба, если вы остались';
-
-  @override
-  String get guideChecklist5 =>
-      'Собрать вещи и закончить дела в Мекке\nПрощальный таваф перед самым отъездом';
-
-  @override
   String get duaTalbiyah2Title => 'Вторая тальбия';
 
   @override
@@ -1872,7 +1836,4 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Скорость';
-
-  @override
-  String get checklistDone => 'Выполнено';
 }

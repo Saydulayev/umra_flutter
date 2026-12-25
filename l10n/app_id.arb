@@ -379,16 +379,6 @@
   "guideNoteTashriq": "• Anda boleh pergi pada tanggal 12 setelah melempar kerikil: \"Barangsiapa yang ingin cepat berangkat (dari Mina) sesudah dua hari, maka tiada dosa baginya\" (surah al-Baqarah, ayat 203). Tinggal sampai tanggal 13 lebih baik.\n• Jika matahari tanggal 12 terbenam saat Anda masih di Mina, tinggallah dan lemparlah kerikil pada tanggal 13.\n• Setelah Jumrah Kecil dan Jumrah Tengah, menepilah dan berdoalah lama dengan menghadap kiblat (al-Bukhari 1751).\n• Jika ada uzur, boleh tidak bermalam di Mina: Abbas diizinkan demikian untuk memberi minum jamaah haji (al-Bukhari 1634; Muslim 1315).",
   "guideNoteFarewell": "• \"Janganlah seorang pun pergi sampai amalan terakhirnya adalah tawaf di Baitullah\" (Muslim 1327).\n• Perempuan haid tidak perlu tawaf wada' jika sudah melakukan tawaf utama (al-Bukhari 1755; Muslim 1328).\n• Air Zamzam boleh dibawa pulang (at-Tirmidzi 963).",
   "guideToday": "Hari ini",
-  "guideChecklistTitle": "Daftar periksa haji",
-  "guideChecklistSubtitle": "Tandai amalan hari demi hari",
-  "guideChecklistResetTitle": "Hapus semua tanda?",
-  "guideHijriAdjustTitle": "Penyesuaian tanggal Hijriah",
-  "guideHijriAdjustHint": "Jika tanggal di Makkah berbeda satu hari, geser di sini: kartu \"Hari ini\" bergantung padanya.",
-  "guideChecklist1": "Mandi besar dan wewangian (laki-laki, sebelum ihram)\nIhram dan niat haji di tempat menginap\nTalbiyah\nBerangkat ke Mina\nLima shalat di Mina: diqashar, tidak dijamak\nBermalam di Mina",
-  "guideChecklist2": "Berangkat ke Arafah setelah matahari terbit\nZuhur dan Asar dijamak dan diqashar\nDoa dan zikir sampai matahari terbenam\nBerangkat ke Muzdalifah setelah matahari terbenam\nMagrib dan Isya dijamak di Muzdalifah\nBermalam di Muzdalifah",
-  "guideChecklist3": "Shalat Subuh di Muzdalifah\nDoa di al-Masy'ar al-Haram atau di mana saja di Muzdalifah\nBerangkat ke Mina sebelum matahari terbit\n7 kerikil ke Jumrah Besar\nMenyembelih hadyu\nMencukur atau memendekkan rambut\nTawaf utama\nSa'i\nKembali ke Mina",
-  "guideChecklist4": "Tanggal 11: kerikil ke tiga Jumrah setelah tengah hari\nBermalam di Mina\nTanggal 12: kerikil ke tiga Jumrah setelah tengah hari\nPergi sebelum matahari terbenam atau semalam lagi di Mina\nTanggal 13: kerikil ke tiga Jumrah jika Anda tinggal",
-  "guideChecklist5": "Berkemas dan menyelesaikan urusan di Makkah\nTawaf wada' tepat sebelum berangkat",
   "duaTalbiyah2Title": "Talbiyah Kedua",
   "duaTalbiyah2Translit": "Labbaika ilaahal-haqq!",
   "duaTalbiyah2Trans": "Aku penuhi panggilan-Mu, wahai Tuhan Yang Mahabenar!",
@@ -533,6 +523,5 @@
   "playerPlay": "Putar",
   "playerPause": "Jeda",
   "playerRepeat": "Ulangi",
-  "playerSpeed": "Kecepatan",
-  "checklistDone": "Selesai"
+  "playerSpeed": "Kecepatan"
 }

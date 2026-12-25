@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hijri_date/hijri_date.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:umra_flutter/constants/app_constants.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/dua_model.dart';
 import 'package:umra_flutter/models/step_model.dart';
 import 'package:umra_flutter/models/useful_info_model.dart';
 import 'package:umra_flutter/screens/dua_book_screen.dart';
-import 'package:umra_flutter/screens/hajj_checklist_screen.dart';
 import 'package:umra_flutter/screens/hajj_step_detail_screen.dart';
 import 'package:umra_flutter/screens/step_detail_screen.dart';
 import 'package:umra_flutter/screens/useful_info_detail_screen.dart';
@@ -39,7 +36,6 @@ void main() {
       ) async {
         usePhoneViewport(tester);
         final screens = <Widget>[
-          const HajjChecklistScreen(),
           const UsefulInfoScreen(),
           for (final step in HajjSteps.allSteps)
             HajjStepDetailScreen(step: step),
@@ -108,30 +104,6 @@ void main() {
     }
   });
 
-  testWidgets('отметка чек-листа сохраняется, сброс её снимает', (
-    tester,
-  ) async {
-    usePhoneViewport(tester);
-    await pumpScreen(
-      tester,
-      const HajjChecklistScreen(),
-      locale: const Locale('ru'),
-    );
-    await tester.tap(find.byType(CheckboxListTile).at(1));
-    await tester.pumpAndSettle();
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(PrefsKeys.hajjChecklist), '1:1');
-    expect(find.text('1/6'), findsOneWidget);
-
-    await tester.tap(find.byType(IconButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Сбросить'));
-    await tester.pumpAndSettle();
-    expect(prefs.getString(PrefsKeys.hajjChecklist), '');
-    expect(find.text('1/6'), findsNothing);
-    await unmountScreen(tester);
-  });
-
   testWidgets('«Сегодня» видна только в дни хаджа', (tester) async {
     usePhoneViewport(tester);
     Future<void> pumpOn(int day) => pumpScreen(
@@ -152,21 +124,6 @@ void main() {
 
     await pumpOn(20);
     expect(find.textContaining('Сегодня:'), findsNothing);
-    await unmountScreen(tester);
-  });
-
-  testWidgets('чек-лист в дни хаджа открывается на сегодняшнем дне', (
-    tester,
-  ) async {
-    usePhoneViewport(tester);
-    await pumpScreen(
-      tester,
-      HajjChecklistScreen(now: () => _dateOfHajjDay(12)),
-      locale: const Locale('ru'),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Сегодня'), findsOneWidget);
-    expect(tester.getTopLeft(find.text('Сегодня')).dy, lessThan(300));
     await unmountScreen(tester);
   });
 
