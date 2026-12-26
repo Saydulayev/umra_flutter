@@ -111,7 +111,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get themeAuto => 'Otomatik';
 
   @override
-  String get themeShowIllustrations => 'Adım resimleri';
+  String get settingsIllustrations => 'Resimler';
 
   @override
   String get themeHeavenly => 'Açık';

@@ -65,6 +65,8 @@ class PlatformIcons {
       _isIOS ? CupertinoIcons.globe : Icons.language;
   static IconData get palette =>
       _isIOS ? CupertinoIcons.paintbrush : Icons.palette_outlined;
+  static IconData get illustrations =>
+      _isIOS ? CupertinoIcons.photo : Icons.image_outlined;
   static IconData get donation =>
       _isIOS ? CupertinoIcons.heart : Icons.paid_outlined;
   static IconData get copy => _isIOS ? CupertinoIcons.doc_on_doc : Icons.copy;

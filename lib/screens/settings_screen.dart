@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../utils/platform_icons.dart';
@@ -202,7 +203,8 @@ class SettingsScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: _spacingBetweenBlocks),
-                      // Блок 2: Уведомления, Выбрать язык, Тема приложения
+                      // Блок 2: Уведомления, Выбрать язык, Тема приложения,
+                      // Иллюстрации
                       _buildSettingsBlock(
                         context,
                         theme: theme,
@@ -250,6 +252,12 @@ class SettingsScreen extends StatelessWidget {
                             },
                             theme: theme,
                             trailing: _buildThemeValue(theme, l10n, context),
+                          ),
+                          _buildDivider(theme),
+                          _buildIllustrationsRow(
+                            context,
+                            themeProvider: themeProvider,
+                            l10n: l10n,
                           ),
                         ],
                       ),
@@ -350,8 +358,6 @@ class SettingsScreen extends StatelessWidget {
     Widget? trailing,
   }) {
     final metrics = ResponsiveMetrics.of(context);
-    final iconContainerSize = metrics.isTablet ? 46.0 : 38.0;
-    final iconSize = metrics.isTablet ? 22.0 : 18.0;
 
     return InkWell(
       onTap: onTap,
@@ -359,17 +365,7 @@ class SettingsScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
-            Container(
-              width: iconContainerSize,
-              height: iconContainerSize,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: theme.primaryColor.withValues(
-                  alpha: theme.isDark ? 0.25 : 0.15,
-                ),
-              ),
-              child: Icon(icon, color: theme.primaryColor, size: iconSize),
-            ),
+            _buildRowIcon(context, icon: icon, theme: theme),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -395,6 +391,69 @@ class SettingsScreen extends StatelessWidget {
               size: 20,
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRowIcon(
+    BuildContext context, {
+    required IconData icon,
+    required AppTheme theme,
+  }) {
+    final isTablet = ResponsiveMetrics.of(context).isTablet;
+    final containerSize = isTablet ? 46.0 : 38.0;
+    return Container(
+      width: containerSize,
+      height: containerSize,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: theme.primaryColor.withValues(alpha: theme.isDark ? 0.25 : 0.15),
+      ),
+      child: Icon(icon, color: theme.primaryColor, size: isTablet ? 22 : 18),
+    );
+  }
+
+  /// Переключатель картинок на карточках и в шапках. Нажимается вся строка.
+  Widget _buildIllustrationsRow(
+    BuildContext context, {
+    required ThemeProvider themeProvider,
+    required AppLocalizations l10n,
+  }) {
+    final theme = themeProvider.selectedTheme;
+    final metrics = ResponsiveMetrics.of(context);
+    final value = themeProvider.showsIllustrations;
+
+    return MergeSemantics(
+      child: InkWell(
+        onTap: () => themeProvider.setShowsIllustrations(!value),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
+            children: [
+              _buildRowIcon(
+                context,
+                icon: PlatformIcons.illustrations,
+                theme: theme,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.settingsIllustrations,
+                  style: TextStyle(
+                    fontSize: metrics.listFontSize,
+                    color: theme.textColor,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              CupertinoSwitch(
+                value: value,
+                onChanged: themeProvider.setShowsIllustrations,
+                activeTrackColor: theme.primaryColor,
+              ),
+            ],
+          ),
         ),
       ),
     );

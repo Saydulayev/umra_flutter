@@ -332,7 +332,7 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
                                 l10n: l10n,
                                 type: AppType(metrics),
                                 // Шапка с иллюстрацией выбранного города —
-                                // если иллюстрации включены в настройках темы.
+                                // если иллюстрации включены в настройках.
                                 bannerAsset:
                                     context.select<ThemeProvider, bool>(
                                       (p) => p.showsIllustrations,

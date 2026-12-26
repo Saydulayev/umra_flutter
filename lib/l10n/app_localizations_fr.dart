@@ -111,7 +111,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get themeAuto => 'Auto';
 
   @override
-  String get themeShowIllustrations => 'Illustrations des étapes';
+  String get settingsIllustrations => 'Illustrations';
 
   @override
   String get themeHeavenly => 'Claire';

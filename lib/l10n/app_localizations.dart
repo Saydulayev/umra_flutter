@@ -314,11 +314,11 @@ abstract class AppLocalizations {
   /// **'Auto'**
   String get themeAuto;
 
-  /// No description provided for @themeShowIllustrations.
+  /// No description provided for @settingsIllustrations.
   ///
   /// In en, this message translates to:
-  /// **'Step illustrations'**
-  String get themeShowIllustrations;
+  /// **'Illustrations'**
+  String get settingsIllustrations;
 
   /// No description provided for @themeHeavenly.
   ///

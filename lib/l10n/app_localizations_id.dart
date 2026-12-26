@@ -111,7 +111,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get themeAuto => 'Otomatis';
 
   @override
-  String get themeShowIllustrations => 'Ilustrasi langkah';
+  String get settingsIllustrations => 'Ilustrasi';
 
   @override
   String get themeHeavenly => 'Terang';

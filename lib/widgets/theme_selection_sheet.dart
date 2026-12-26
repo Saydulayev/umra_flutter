@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
@@ -79,7 +78,12 @@ class ThemeSelectionSheet extends StatelessWidget {
 
             // Theme list — single card with dividers
             Padding(
-              padding: EdgeInsets.fromLTRB(hPad, 0, hPad, 0),
+              padding: EdgeInsets.fromLTRB(
+                hPad,
+                0,
+                hPad,
+                (isTablet ? 32.0 : 24.0) + bottomPadding,
+              ),
               child: AppCard(
                 theme: theme,
                 cornerRadius: 18,
@@ -92,27 +96,6 @@ class ThemeSelectionSheet extends StatelessWidget {
                     l10n: l10n,
                     isTablet: isTablet,
                   ),
-                ),
-              ),
-            ),
-
-            // Переключатель иллюстраций шагов (не зависит от выбранной темы)
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                hPad,
-                isTablet ? 16 : 12,
-                hPad,
-                (isTablet ? 32.0 : 24.0) + bottomPadding,
-              ),
-              child: AppCard(
-                theme: theme,
-                cornerRadius: 18,
-                child: _IllustrationsSwitchRow(
-                  label: l10n.themeShowIllustrations,
-                  value: themeProvider.showsIllustrations,
-                  theme: theme,
-                  isTablet: isTablet,
-                  onChanged: themeProvider.setShowsIllustrations,
                 ),
               ),
             ),
@@ -286,55 +269,4 @@ class _ThemeCircle extends StatelessWidget {
 
   bool _hasBorder() =>
       preference == ThemePreference.nur || preference == ThemePreference.auto;
-}
-
-class _IllustrationsSwitchRow extends StatelessWidget {
-  final String label;
-  final bool value;
-  final AppTheme theme;
-  final bool isTablet;
-  final ValueChanged<bool> onChanged;
-
-  const _IllustrationsSwitchRow({
-    required this.label,
-    required this.value,
-    required this.theme,
-    required this.isTablet,
-    required this.onChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: isTablet ? 18 : 16,
-        vertical: isTablet ? 12 : 10,
-      ),
-      child: Row(
-        children: [
-          Icon(
-            Icons.image_outlined,
-            size: isTablet ? 22 : 20,
-            color: theme.secondaryTextColor,
-          ),
-          SizedBox(width: isTablet ? 14 : 12),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: AppType.of(context).callout,
-                fontWeight: FontWeight.w400,
-                color: theme.textColor,
-              ),
-            ),
-          ),
-          CupertinoSwitch(
-            value: value,
-            onChanged: onChanged,
-            activeTrackColor: theme.primaryColor,
-          ),
-        ],
-      ),
-    );
-  }
 }

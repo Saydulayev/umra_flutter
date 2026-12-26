@@ -111,7 +111,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeAuto => 'Авто';
 
   @override
-  String get themeShowIllustrations => 'Иллюстрации шагов';
+  String get settingsIllustrations => 'Иллюстрации';
 
   @override
   String get themeHeavenly => 'Светлая';
