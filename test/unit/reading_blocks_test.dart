@@ -78,6 +78,19 @@ void main() {
       expect(blocks[3].number, '1');
     });
 
+    test('метки «> » и «~ » задают вид абзаца и не видны', () {
+      final blocks = parseReadingBlocks(
+        'بِسْمِ اللَّهِ\n\n~ Бисмиллях\n\n> "Перевод"',
+      );
+      expect(blocks.map((b) => b.kind), [
+        ReadingBlockKind.arabic,
+        ReadingBlockKind.transliteration,
+        ReadingBlockKind.quote,
+      ]);
+      expect(blocks.map((b) => b.text).skip(1), ['Бисмиллях', '"Перевод"']);
+      expect(withoutLayoutMarks('> "Перевод"'), '"Перевод"');
+    });
+
     test('ни одна строка текста не теряется', () {
       const text = '📌 Вывод\n- пункт\n\n«Цитата» (Муслим 1)\n\nТекст';
       final joined = parseReadingBlocks(text).map((b) => b.text).join(' ');
@@ -90,6 +103,8 @@ void main() {
   test('sourceReference находит источники, но не обычные скобки', () {
     expect(sourceReference.hasMatch('(аль-Бухари 1539; Муслим 1189)'), isTrue);
     expect(sourceReference.hasMatch('(например, зонт)'), isFalse);
+    const nested = '(аль-Бухари (357), Муслим (336))';
+    expect(sourceReference.stringMatch('Текст $nested.'), nested);
   });
 
   group('matchesQuery', () {

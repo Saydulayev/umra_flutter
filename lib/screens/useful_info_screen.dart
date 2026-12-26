@@ -12,6 +12,7 @@ import '../screens/useful_info_detail_screen.dart'
 import '../theme/app_type.dart';
 import '../utils/guide_texts.dart';
 import '../utils/platform_icons.dart';
+import '../utils/reading_blocks.dart';
 import '../utils/responsive_metrics.dart';
 import '../utils/search_text.dart';
 import '../widgets/common/list_row.dart';
@@ -254,7 +255,7 @@ class _UsefulInfoScreenState extends State<UsefulInfoScreen> {
   static String? _snippet(String query, String content) {
     for (final line in content.split('\n')) {
       if (line.trim().isNotEmpty && matchesQuery(query, [line])) {
-        return line.trim().replaceFirst(RegExp(r'^(•|\d+\))\s*'), '');
+        return withoutLayoutMarks(line);
       }
     }
     return null;

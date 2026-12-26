@@ -125,6 +125,26 @@ void main() {
     }
   });
 
+  test('путешествие: у дуа в пути переводы и транслитерация выделены', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final blocks = parseReadingBlocks(
+        lookupAppLocalizations(locale).safarSunnahsContent,
+      );
+      int count(ReadingBlockKind kind) =>
+          blocks.where((b) => b.kind == kind).length;
+      final code = locale.languageCode;
+      expect(count(ReadingBlockKind.heading), 13, reason: code);
+      expect(count(ReadingBlockKind.arabic), 8, reason: code);
+      expect(count(ReadingBlockKind.quote), code == 'ar' ? 0 : 6, reason: code);
+      // По-арабски и на урду транслитерации нет.
+      expect(
+        count(ReadingBlockKind.transliteration),
+        code == 'ar' || code == 'ur' ? 0 : 6,
+        reason: code,
+      );
+    }
+  });
+
   test('у намерения на умру в шаге 1 есть перевод на каждом языке', () {
     for (final locale in AppLocalizations.supportedLocales) {
       if (locale.languageCode == 'ar') continue;

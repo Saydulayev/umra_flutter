@@ -60,14 +60,15 @@ final _pin = RegExp(r'^📌\s*', unicode: true);
 final _callout = RegExp(r'^❗\uFE0F?\s*');
 final _bullet = RegExp(r'^(?:•\s*|[-–] )');
 final _numbered = RegExp(r'^(\d)\.?\s+(.+)$');
-
-/// «Аллаху Акбар» короче обычного дуа, но в тексте с дуа это тоже дуа.
-const _duaMinLength = 15;
+final _mark = RegExp(r'^([>~]) ');
 final _otherScriptAfterDash = RegExp(r'^(.+?) [-–—] (.+)$');
 
 /// Разбирает текст из переводов на блоки. Пустые строки и отступы в начале и
 /// в конце, которые раньше держали вёрстку, отбрасываются: расстояния задаёт
 /// виджет.
+///
+/// Метки в начале абзаца, которых читатель не видит: «> » — перевод, «~ » —
+/// транслитерация.
 ///
 /// [withDuas] — текст с дуа внутри: «дуа - транслитерация» в одной строке
 /// делится надвое, «1 …» — пункт списка.
@@ -90,11 +91,23 @@ List<ReadingBlock> parseReadingBlocks(
       .where((lines) => lines.isNotEmpty)
       .toList();
 
-  final arabicMinLength = withDuas ? _duaMinLength : 40;
   final blocks = <ReadingBlock>[];
   for (int i = 0; i < paragraphs.length; i++) {
     final lines = paragraphs[i];
     final whole = lines.join('\n');
+
+    final mark = _mark.firstMatch(whole);
+    if (mark != null) {
+      blocks.add(
+        ReadingBlock(
+          mark.group(1) == '>'
+              ? ReadingBlockKind.quote
+              : ReadingBlockKind.transliteration,
+          whole.substring(mark.end),
+        ),
+      );
+      continue;
+    }
 
     if (lead == ReadingLead.transliteration && i == 0) {
       blocks.add(ReadingBlock(ReadingBlockKind.transliteration, whole));
@@ -121,7 +134,7 @@ List<ReadingBlock> parseReadingBlocks(
         !whole.endsWith(':') &&
         !_pin.hasMatch(whole) &&
         !_bullet.hasMatch(whole) &&
-        !isStandaloneArabicDua(whole, minLength: arabicMinLength)) {
+        !isStandaloneArabicDua(whole)) {
       blocks.add(ReadingBlock(ReadingBlockKind.transliteration, whole));
       continue;
     }
@@ -191,7 +204,7 @@ List<ReadingBlock> parseReadingBlocks(
       } else {
         blocks.add(
           ReadingBlock(
-            isStandaloneArabicDua(line, minLength: arabicMinLength)
+            isStandaloneArabicDua(line)
                 ? ReadingBlockKind.arabic
                 : ReadingBlockKind.paragraph,
             line,
@@ -211,12 +224,11 @@ List<ReadingBlock>? _duaTextBlocks(
   required String? next,
   required bool continues,
 }) {
-  if (isStandaloneArabicDua(line, minLength: _duaMinLength)) {
+  if (isStandaloneArabicDua(line)) {
     return [ReadingBlock(ReadingBlockKind.arabic, line, continues: continues)];
   }
   final pair = _otherScriptAfterDash.firstMatch(line);
-  if (pair != null &&
-      isStandaloneArabicDua(pair.group(1)!, minLength: _duaMinLength)) {
+  if (pair != null && isStandaloneArabicDua(pair.group(1)!)) {
     return [
       ReadingBlock(
         ReadingBlockKind.arabic,
@@ -267,11 +279,17 @@ bool isQuotation(String text) {
 }
 
 /// Ссылка на источник в скобках: «(аль-Бухари 1539; Муслим 1189)»,
-/// «[Абу Давуд. Сунан. № 1999]». В скобках есть буква, а в конце — номер.
+/// «[Абу Давуд. Сунан. № 1999]», «(аль-Бухари (357), Муслим (336))». В скобках
+/// есть буква, а в конце — номер.
 final RegExp sourceReference = RegExp(
-  r'[(\[](?=[^()\[\]]*\p{L})[^()\[\]«]{3,160}?[\s№/:]\d+(?:[–:/-]\d+)*(?:\.\s?\p{L}{1,8})?[)\]]',
+  r'[(\[](?=[^()\[\]]*\p{L})[^()\[\]«]{3,160}?[\s№/:]\d+(?:[–:/-]\d+)*(?:\.\s?\p{L}{1,8})?[)\]]'
+  r'|\((?=[^()]*\p{L})[^()]{2,90}\(\d+\)(?:[^()]{1,60}\(\d+\)){0,3}[^()]{0,50}\)',
   unicode: true,
 );
+
+/// Строка без меток вёрстки в начале — для результатов поиска.
+String withoutLayoutMarks(String line) =>
+    line.trim().replaceFirst(RegExp(r'^(•|\d+\)|[>~] )\s*'), '');
 
 /// Неразрывные пробелы там, где перенос мешает читать: перед ﷺ и перед
 /// номером хадиса.

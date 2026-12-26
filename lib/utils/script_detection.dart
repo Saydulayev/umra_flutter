@@ -36,7 +36,7 @@ final RegExp _otherLetter = RegExp('[A-Za-z\u0400-\u04FF]');
 /// Дуа в текстах приложения огласованы почти полностью (от 0,7 знака на
 /// букву), а в прозе огласовок почти нет. Хадисы внутри прозы тоже
 /// огласованы, но стоят в «ёлочках» после слов передатчика.
-bool isStandaloneArabicDua(String s, {int minLength = 40}) {
+bool isStandaloneArabicDua(String s, {int minLength = 12}) {
   final trimmed = s.trim();
   if (trimmed.length < minLength || trimmed.contains('«')) return false;
   if (!_arabicLetter.hasMatch(trimmed[0]) || containsUrduLetters(trimmed)) {
