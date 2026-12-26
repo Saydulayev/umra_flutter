@@ -87,12 +87,20 @@ class ReadingText extends StatelessWidget {
   /// абзац после них — транслитерация.
   final bool withDuas;
 
+  /// Весь текст — перевод: черта слева идёт вдоль всех абзацев.
+  final bool quoted;
+
   const ReadingText(
     this.text, {
     super.key,
     this.lead = ReadingLead.none,
     this.withDuas = false,
-  });
+  }) : quoted = false;
+
+  const ReadingText.quoted(this.text, {super.key})
+    : lead = ReadingLead.none,
+      withDuas = false,
+      quoted = true;
 
   @override
   Widget build(BuildContext context) {
@@ -107,9 +115,27 @@ class ReadingText extends StatelessWidget {
         'ur' when lead == ReadingLead.transliteration => ReadingLead.none,
         _ => lead,
       },
-      arabicMinLength: withDuas ? 15 : 40,
+      withDuas: withDuas,
       transliterated: withDuas && !style.arabicScript,
     );
+
+    if (quoted) {
+      return _quote(
+        style,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (int i = 0; i < blocks.length; i++)
+              Padding(
+                padding: EdgeInsets.only(
+                  top: i == 0 ? 0 : (blocks[i].continues ? 6 : 14),
+                ),
+                child: _rich(blocks[i].text, style.body, style),
+              ),
+          ],
+        ),
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,6 +151,19 @@ class ReadingText extends StatelessWidget {
     );
   }
 
+  Widget _quote(ReadingStyle style, Widget child) => Container(
+    padding: const EdgeInsetsDirectional.only(start: 12),
+    decoration: BoxDecoration(
+      border: BorderDirectional(
+        start: BorderSide(
+          color: style.theme.primaryColor.withValues(alpha: 0.55),
+          width: 3,
+        ),
+      ),
+    ),
+    child: child,
+  );
+
   double _gap(ReadingBlock previous, ReadingBlock block) {
     if (block.kind == ReadingBlockKind.heading) return 28;
     if (block.kind == ReadingBlockKind.footnote) return 28;
@@ -138,7 +177,10 @@ class ReadingText extends StatelessWidget {
         previous.kind == ReadingBlockKind.arabic) {
       return 16;
     }
-    if (block.kind == ReadingBlockKind.bullet) return 10;
+    if (block.kind == ReadingBlockKind.bullet ||
+        block.kind == ReadingBlockKind.numbered) {
+      return 10;
+    }
     return block.continues ? 6 : 14;
   }
 
@@ -186,15 +228,14 @@ class ReadingText extends StatelessWidget {
       ReadingBlockKind.bullet => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ExcludeSemantics(
-            child: SizedBox(
-              width: 18,
-              child: Text(
-                '•',
-                style: style.body.copyWith(color: theme.primaryAccentTextColor),
-              ),
-            ),
-          ),
+          ExcludeSemantics(child: _marker('•', 18, style)),
+          Expanded(child: _rich(block.text, style.body, style)),
+        ],
+      ),
+      ReadingBlockKind.numbered => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _marker('${block.number}.', style.body.fontSize! * 1.5, style),
           Expanded(child: _rich(block.text, style.body, style)),
         ],
       ),
@@ -203,17 +244,9 @@ class ReadingText extends StatelessWidget {
         style.transliteration,
         style,
       ),
-      ReadingBlockKind.quote => Container(
-        padding: const EdgeInsetsDirectional.only(start: 12),
-        decoration: BoxDecoration(
-          border: BorderDirectional(
-            start: BorderSide(
-              color: theme.primaryColor.withValues(alpha: 0.55),
-              width: 3,
-            ),
-          ),
-        ),
-        child: _rich(block.text, style.body, style),
+      ReadingBlockKind.quote => _quote(
+        style,
+        _rich(block.text, style.body, style),
       ),
       ReadingBlockKind.footnote => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -242,6 +275,14 @@ class ReadingText extends StatelessWidget {
       ReadingBlockKind.paragraph => _rich(block.text, style.body, style),
     };
   }
+
+  Widget _marker(String text, double width, ReadingStyle style) => SizedBox(
+    width: width,
+    child: Text(
+      text,
+      style: style.body.copyWith(color: style.theme.primaryAccentTextColor),
+    ),
+  );
 
   /// Текст, в котором ссылки на источники мельче и бледнее основного.
   Widget _rich(String text, TextStyle base, ReadingStyle style) {

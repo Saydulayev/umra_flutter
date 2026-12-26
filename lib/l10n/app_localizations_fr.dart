@@ -228,7 +228,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get translateThirdTakbirText =>
-      '\'Awf ibn Malik a rapporté : \"Un jour, le Messager d\'Allah (paix et bénédictions sur lui) accomplit la prière de Janaza et j\'ai retenu qu\'il invoqua Allah pour le défunt en disant :\n\n«Ô Allah ! Pardonne-lui, aie pitié de lui, accorde-lui le salut et reçois-le avec honneur. Fais en sorte que sa tombe soit spacieuse et lave-le avec de l\'eau, de la neige et de la grêle ! Purifie-le de ses péchés comme Tu purifies un vêtement blanc de la souillure. Remplace sa maison par une meilleure maison, sa famille par une meilleure famille, et son épouse par une meilleure épouse. Fais-le entrer au Paradis et protège-le du châtiment de la tombe et du supplice du Feu!»  - Abu \'Abdur-Rahman a dit : \"J\'ai même souhaité être à la place du défunt.\" (Sahih Muslim 2/663).';
+      '\'Awf ibn Malik a rapporté : \"Un jour, le Messager d\'Allah (paix et bénédictions sur lui) accomplit la prière de Janaza et j\'ai retenu qu\'il invoqua Allah pour le défunt en disant :\n\n«Ô Allah ! Pardonne-lui, aie pitié de lui, accorde-lui le salut et reçois-le avec honneur. Fais en sorte que sa tombe soit spacieuse et lave-le avec de l\'eau, de la neige et de la grêle ! Purifie-le de ses péchés comme Tu purifies un vêtement blanc de la souillure. Remplace sa maison par une meilleure maison, sa famille par une meilleure famille, et son épouse par une meilleure épouse. Fais-le entrer au Paradis et protège-le du châtiment de la tombe et du supplice du Feu!» - Abu \'Abdur-Rahman a dit : \"J\'ai même souhaité être à la place du défunt.\" (Sahih Muslim 2/663).';
 
   @override
   String get duaVariationsTitle => 'Variations de Dua selon le défunt';
@@ -246,7 +246,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fourthTakbirAdditionalInfo =>
-      'Sur la permission de faire une invocation pour le défunt après le quatrième takbir.\n\nIl est rapporté que lorsque \'Abdullah ibn Abi Awfa a accompli la prière de Janaza pour sa fille, il a prononcé le takbir quatre fois. Après le quatrième takbir, il est resté debout pendant un laps de temps équivalent à celui entre deux takbirs, invoquant Allah pour le pardon de sa fille et faisant des supplications pour elle, puis il a dit : « C\'est ainsi qu\'agissait aussi le Messager d\'Allah (paix et bénédictions sur lui). »  (al-Hakim 1/512. Voir « Sahih Sunan Ibn Majah » 1220.)';
+      'Sur la permission de faire une invocation pour le défunt après le quatrième takbir.\n\nIl est rapporté que lorsque \'Abdullah ibn Abi Awfa a accompli la prière de Janaza pour sa fille, il a prononcé le takbir quatre fois. Après le quatrième takbir, il est resté debout pendant un laps de temps équivalent à celui entre deux takbirs, invoquant Allah pour le pardon de sa fille et faisant des supplications pour elle, puis il a dit : « C\'est ainsi qu\'agissait aussi le Messager d\'Allah (paix et bénédictions sur lui). » (al-Hakim 1/512. Voir « Sahih Sunan Ibn Majah » 1220.)';
 
   @override
   String get taslimTitle => 'Conclusion de la prière (Taslim)';

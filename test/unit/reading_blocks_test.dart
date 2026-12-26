@@ -57,6 +57,27 @@ void main() {
       );
     });
 
+    test('текст с дуа: такбир с транслитерацией, номера, случаи', () {
+      final blocks = parseReadingBlocks(
+        'Скажите:\n\nاللَّهُ أَكْبَرُ - Аллаху Акбар\n\n1 Фатиха\n\n2. Салават\n\n'
+        'Один мужчина\n– Форма: لَهُ',
+        withDuas: true,
+        transliterated: true,
+      );
+      expect(blocks.map((b) => b.kind), [
+        ReadingBlockKind.paragraph,
+        ReadingBlockKind.arabic,
+        ReadingBlockKind.transliteration,
+        ReadingBlockKind.numbered,
+        ReadingBlockKind.numbered,
+        ReadingBlockKind.subheading,
+        ReadingBlockKind.bullet,
+      ]);
+      expect(blocks[1].text, 'اللَّهُ أَكْبَرُ');
+      expect(blocks[2].text, 'Аллаху Акбар');
+      expect(blocks[3].number, '1');
+    });
+
     test('ни одна строка текста не теряется', () {
       const text = '📌 Вывод\n- пункт\n\n«Цитата» (Муслим 1)\n\nТекст';
       final joined = parseReadingBlocks(text).map((b) => b.text).join(' ');

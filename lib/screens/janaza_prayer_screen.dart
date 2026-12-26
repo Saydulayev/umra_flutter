@@ -6,6 +6,7 @@ import '../providers/theme_provider.dart';
 import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
 import '../widgets/common/reading_text.dart';
+import '../widgets/common/step_column.dart';
 import '../widgets/common/step_title_widget.dart';
 import '../widgets/custom_toolbar.dart';
 
@@ -20,31 +21,41 @@ class JanazaPrayerScreen extends StatelessWidget {
     final metrics = ResponsiveMetrics.of(context);
     final style = ReadingStyle.of(context);
 
-    final sections = [
-      _section(l10n.basicRules, l10n.janazaBasicRules),
-      _section(l10n.firstTakbirTitle, l10n.firstTakbirText),
-      _section(
-        l10n.secondTakbirTitle,
-        l10n.secondTakbirText,
-        translation: l10n.translateSecondTakbirText,
-        translationLabel: l10n.translateText,
-      ),
-      _section(
-        l10n.thirdTakbirTitle,
-        l10n.thirdTakbirText,
-        translation: l10n.translateThirdTakbirText,
-        translationLabel: l10n.translateText,
-      ),
-      _section(l10n.fourthTakbirTitle, l10n.fourthTakbirText),
-      if (l10n.fourthTakbirAdditionalInfo.isNotEmpty)
-        ReadingText(l10n.fourthTakbirAdditionalInfo),
-      _section(l10n.taslimTitle, l10n.taslimText),
-      _Disclosure(
-        theme: theme,
-        label: Text(l10n.duaVariationsTitle, style: style.section),
-        child: ReadingText(l10n.duaVariationsText, withDuas: true),
-      ),
-    ];
+    // Переводы стоят сразу под дуа с чертой слева, как в шагах умры.
+    final content = StepColumn(
+      children: [
+        StepTitleWidget(text: l10n.basicRules),
+        ReadingText(l10n.janazaBasicRules, withDuas: true),
+        StepTitleWidget.section(text: l10n.firstTakbirTitle),
+        ReadingText(l10n.firstTakbirText, withDuas: true),
+        StepTitleWidget.section(text: l10n.secondTakbirTitle),
+        ReadingText(l10n.secondTakbirText, withDuas: true),
+        if (l10n.translateSecondTakbirText.isNotEmpty)
+          ReadingText.quoted(l10n.translateSecondTakbirText),
+        StepTitleWidget.section(text: l10n.thirdTakbirTitle),
+        ReadingText(l10n.thirdTakbirText, withDuas: true),
+        if (l10n.translateThirdTakbirText.isNotEmpty)
+          ReadingText.quoted(l10n.translateThirdTakbirText),
+        StepTitleWidget.section(text: l10n.fourthTakbirTitle),
+        ReadingText(l10n.fourthTakbirText, withDuas: true),
+        // Первая строка пояснения — его заголовок.
+        if (l10n.fourthTakbirAdditionalInfo.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: ReadingText('📌 ${l10n.fourthTakbirAdditionalInfo}'),
+          ),
+        StepTitleWidget.section(text: l10n.taslimTitle),
+        ReadingText(l10n.taslimText, withDuas: true),
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: _Disclosure(
+            theme: theme,
+            label: Text(l10n.duaVariationsTitle, style: style.section),
+            child: ReadingText(l10n.duaVariationsText, withDuas: true),
+          ),
+        ),
+      ],
+    );
 
     return Scaffold(
       backgroundColor: theme.backgroundColor,
@@ -68,53 +79,12 @@ class JanazaPrayerScreen extends StatelessWidget {
         child: Center(
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (int i = 0; i < sections.length; i++) ...[
-                  if (i > 0) const SizedBox(height: 32),
-                  sections[i],
-                ],
-              ],
-            ),
+            child: content,
           ),
         ),
       ),
     );
   }
-
-  static Widget _section(
-    String title,
-    String content, {
-    String translation = '',
-    String translationLabel = '',
-  }) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      StepTitleWidget.section(text: title),
-      const SizedBox(height: 12),
-      ReadingText(content, withDuas: true),
-      if (translation.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Builder(
-          builder: (context) {
-            final theme = Provider.of<ThemeProvider>(context).selectedTheme;
-            return _Disclosure(
-              theme: theme,
-              label: Text(
-                translationLabel,
-                style: ReadingStyle.of(context).body.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: theme.primaryAccentTextColor,
-                ),
-              ),
-              child: ReadingText(translation),
-            );
-          },
-        ),
-      ],
-    ],
-  );
 }
 
 /// Строка, которая раскрывает текст под собой.

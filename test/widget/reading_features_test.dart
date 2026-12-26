@@ -13,6 +13,7 @@ import 'package:umra_flutter/utils/platform_icons.dart';
 import 'package:umra_flutter/utils/reading_blocks.dart';
 import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
+import 'package:umra_flutter/widgets/common/reading_text.dart';
 import 'package:umra_flutter/widgets/common/step_arabic_section.dart';
 import 'package:umra_flutter/widgets/common/step_title_widget.dart';
 import 'package:umra_flutter/widgets/counter_tap_widget.dart';
@@ -97,6 +98,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DuaPageScreen), findsOneWidget);
     await unmountScreen(tester);
+  });
+
+  testWidgets('джаназа: переводы видны сразу и с чертой слева', (tester) async {
+    usePhoneViewport(tester);
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      await pumpScreen(tester, const JanazaPrayerScreen(), locale: locale);
+      final quoted = tester
+          .widgetList<ReadingText>(find.byType(ReadingText))
+          .where((w) => w.quoted)
+          .map((w) => w.text);
+      expect(quoted, [
+        if (l10n.translateSecondTakbirText.isNotEmpty)
+          l10n.translateSecondTakbirText,
+        l10n.translateThirdTakbirText,
+      ], reason: '$locale');
+      // Каждый из четырёх такбиров — отдельная арабская карточка.
+      expect(
+        find.text('اللَّهُ أَكْبَرُ'),
+        findsNWidgets(4),
+        reason: '$locale',
+      );
+      expect(tester.takeException(), isNull, reason: '$locale');
+      await unmountScreen(tester);
+    }
   });
 
   test('у намерения на умру в шаге 1 есть перевод на каждом языке', () {

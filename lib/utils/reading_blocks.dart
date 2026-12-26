@@ -14,6 +14,9 @@ enum ReadingBlockKind {
   /// «• …» или «- …» — пункт списка.
   bullet,
 
+  /// «1 …» или «1. …» — пункт короткого списка с номером.
+  numbered,
+
   /// Самостоятельное дуа или аят арабской графикой.
   arabic,
 
@@ -36,7 +39,7 @@ class ReadingBlock {
   final ReadingBlockKind kind;
   final String text;
 
-  /// Номер раздела — только у заголовков.
+  /// Номер раздела или пункта списка.
   final String? number;
 
   /// Блок продолжает абзац (в исходном тексте перенос строки, а не пустая
@@ -55,18 +58,24 @@ final _blankLine = RegExp(r'\n\s*\n');
 final _heading = RegExp(r'^(\d+)\)\s*(.+)$');
 final _pin = RegExp(r'^📌\s*', unicode: true);
 final _callout = RegExp(r'^❗\uFE0F?\s*');
-final _bullet = RegExp(r'^(?:•\s*|- )');
+final _bullet = RegExp(r'^(?:•\s*|[-–] )');
+final _numbered = RegExp(r'^(\d)\.?\s+(.+)$');
+
+/// «Аллаху Акбар» короче обычного дуа, но в тексте с дуа это тоже дуа.
+const _duaMinLength = 15;
+final _otherScriptAfterDash = RegExp(r'^(.+?) [-–—] (.+)$');
 
 /// Разбирает текст из переводов на блоки. Пустые строки и отступы в начале и
 /// в конце, которые раньше держали вёрстку, отбрасываются: расстояния задаёт
 /// виджет.
 ///
-/// [arabicMinLength] — с какой длины строка с огласовками считается дуа.
+/// [withDuas] — текст с дуа внутри: «дуа - транслитерация» в одной строке
+/// делится надвое, «1 …» — пункт списка.
 /// [transliterated] — абзац после дуа считать транслитерацией.
 List<ReadingBlock> parseReadingBlocks(
   String source, {
   ReadingLead lead = ReadingLead.none,
-  int arabicMinLength = 40,
+  bool withDuas = false,
   bool transliterated = false,
 }) {
   final paragraphs = source
@@ -81,6 +90,7 @@ List<ReadingBlock> parseReadingBlocks(
       .where((lines) => lines.isNotEmpty)
       .toList();
 
+  final arabicMinLength = withDuas ? _duaMinLength : 40;
   final blocks = <ReadingBlock>[];
   for (int i = 0; i < paragraphs.length; i++) {
     final lines = paragraphs[i];
@@ -119,6 +129,31 @@ List<ReadingBlock> parseReadingBlocks(
     for (int l = 0; l < lines.length; l++) {
       final line = lines[l];
       final continues = l > 0;
+      if (withDuas) {
+        final special = _duaTextBlocks(
+          line,
+          next: l + 1 < lines.length ? lines[l + 1] : null,
+          continues: continues,
+        );
+        if (special != null) {
+          // Дуа, перенесённое на вторую строку, остаётся в одной карточке.
+          if (continues &&
+              special.first.kind == ReadingBlockKind.arabic &&
+              blocks.last.kind == ReadingBlockKind.arabic) {
+            final previous = blocks.removeLast();
+            blocks.add(
+              ReadingBlock(
+                ReadingBlockKind.arabic,
+                '${previous.text}\n${special.first.text}',
+                continues: previous.continues,
+              ),
+            );
+          } else {
+            blocks.addAll(special);
+          }
+          continue;
+        }
+      }
       final heading = _heading.firstMatch(line);
       if (heading != null) {
         blocks.add(
@@ -167,6 +202,52 @@ List<ReadingBlock> parseReadingBlocks(
     }
   }
   return blocks;
+}
+
+/// Блоки, которые встречаются только в текстах с дуа внутри; null — обычная
+/// строка.
+List<ReadingBlock>? _duaTextBlocks(
+  String line, {
+  required String? next,
+  required bool continues,
+}) {
+  if (isStandaloneArabicDua(line, minLength: _duaMinLength)) {
+    return [ReadingBlock(ReadingBlockKind.arabic, line, continues: continues)];
+  }
+  final pair = _otherScriptAfterDash.firstMatch(line);
+  if (pair != null &&
+      isStandaloneArabicDua(pair.group(1)!, minLength: _duaMinLength)) {
+    return [
+      ReadingBlock(
+        ReadingBlockKind.arabic,
+        pair.group(1)!,
+        continues: continues,
+      ),
+      ReadingBlock(ReadingBlockKind.transliteration, pair.group(2)!),
+    ];
+  }
+  final numbered = _numbered.firstMatch(line);
+  if (numbered != null) {
+    return [
+      ReadingBlock(
+        ReadingBlockKind.numbered,
+        numbered.group(2)!,
+        number: numbered.group(1),
+        continues: continues,
+      ),
+    ];
+  }
+  // По-арабски у случаев нет «📌»: заголовок — строка прямо над пунктом.
+  if (next != null && _bullet.hasMatch(next) && !_bullet.hasMatch(line)) {
+    return [
+      ReadingBlock(
+        ReadingBlockKind.subheading,
+        line.replaceFirst(_pin, ''),
+        continues: continues,
+      ),
+    ];
+  }
+  return null;
 }
 
 /// Абзац целиком — цитата: «…», после которой стоит разве что источник.
