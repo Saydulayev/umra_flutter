@@ -209,7 +209,6 @@ class StepDetailScreen extends StatelessWidget {
       children: [
         StepTitleWidget(text: l10n.step6SafaAndMarwa),
         StepTextWidget(text: l10n.step6HeadTowardsSafa),
-        StepNoteWidget(text: l10n.guideNoteSai),
         StepArabicSection(
           arabicText: l10n.step6SurahBaqarahArabic,
           audioFileName: '8',
@@ -261,6 +260,9 @@ class StepDetailScreen extends StatelessWidget {
           text: l10n.step6ExitingSacredMosqueText,
           lead: ReadingLead.transliteration,
         ),
+        // В конце, как в тавафе: каждый текст выше заканчивается словами
+        // «прочтите:», и карточка оторвала бы их от самого дуа.
+        StepNoteWidget(text: l10n.guideNoteSai),
       ],
     );
   }

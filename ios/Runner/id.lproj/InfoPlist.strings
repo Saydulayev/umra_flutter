@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Lokasi Anda digunakan untuk menentukan arah kiblat (ke arah Ka'bah di Makkah).";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Lokasi Anda digunakan untuk menentukan arah kiblat (ke arah Ka'bah di Makkah). Aplikasi hanya menggunakan lokasi saat sedang dibuka.";

@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "يُستخدم موقعك لتحديد اتجاه القبلة (نحو الكعبة في مكة المكرمة).";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "يُستخدم موقعك لتحديد اتجاه القبلة (نحو الكعبة في مكة المكرمة). لا يستخدم التطبيق الموقع إلا وهو مفتوح.";

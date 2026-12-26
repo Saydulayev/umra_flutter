@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Votre position sert à déterminer la direction de la Qibla (vers la Kaaba à La Mecque).";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Votre position sert à déterminer la direction de la Qibla (vers la Kaaba à La Mecque). L’application n’utilise la position que lorsqu’elle est ouverte.";

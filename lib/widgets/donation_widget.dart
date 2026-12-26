@@ -8,6 +8,7 @@ import '../providers/theme_provider.dart';
 import '../models/app_theme.dart';
 import '../models/donation_product.dart';
 import '../utils/donation_error_helper.dart';
+import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import 'app_card.dart';
 
@@ -128,224 +129,196 @@ class _DonationWidgetState extends State<DonationWidget> {
       });
     }
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: theme.backgroundColor),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // Прокручиваемый контент
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: 40),
+    final metrics = ResponsiveMetrics.of(context);
 
-                        // Текст о пожертвовании — стиль как в настройках
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: AppCard(
-                            theme: theme,
-                            cornerRadius: _cardRadius,
-                            shadows: _shadows(theme),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Text(
-                                l10n.contributionToApplicationDevelopment,
-                                style: TextStyle(
-                                  fontSize: AppType.of(context).caption,
-                                  fontWeight: FontWeight.w500,
-                                  color: theme.textColor,
-                                  height: 1.5,
-                                ),
-                              ),
-                            ),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: metrics.listScreenHPad),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Текст о пожертвовании — стиль как в настройках
+                AppCard(
+                  theme: theme,
+                  cornerRadius: _cardRadius,
+                  shadows: _shadows(theme),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(
+                      l10n.contributionToApplicationDevelopment,
+                      style: TextStyle(
+                        fontSize: AppType.of(context).caption,
+                        fontWeight: FontWeight.w500,
+                        color: theme.textColor,
+                        height: 1.5,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+
+                // Выбор суммы. Без товаров магазина выбирать нечего.
+                if (purchaseProvider.isLoading ||
+                    purchaseProvider.availableProducts.isNotEmpty) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l10n.selectTheAmount,
+                          style: TextStyle(
+                            fontSize: AppType.of(context).caption,
+                            color: theme.textColor,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        const SizedBox(height: 68),
+                      ),
+                      const SizedBox(width: 12),
+                      _buildAmountSelector(
+                        context,
+                        purchaseProvider,
+                        theme,
+                        l10n,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                ],
 
-                        // Выбор суммы. Без товаров магазина выбирать нечего.
-                        if (purchaseProvider.isLoading ||
-                            purchaseProvider.availableProducts.isNotEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8.0,
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    l10n.selectTheAmount,
-                                    style: TextStyle(
-                                      fontSize: AppType.of(context).caption,
-                                      color: theme.textColor,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                _buildAmountSelector(
-                                  context,
-                                  purchaseProvider,
-                                  theme,
-                                  l10n,
-                                ),
-                              ],
-                            ),
+                // Сообщение об ошибке
+                if (purchaseProvider.errorCode != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16.0),
+                    child: Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.red.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: Colors.red.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            PlatformIcons.errorOutline,
+                            color: Colors.red,
+                            size: 20,
                           ),
-                        const SizedBox(height: 24),
-
-                        // Сообщение об ошибке
-                        if (purchaseProvider.errorCode != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 16.0),
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: Colors.red.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: Colors.red.withValues(alpha: 0.3),
-                                ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              DonationErrorHelper.getLocalizedErrorMessage(
+                                purchaseProvider.errorCode,
+                                l10n,
                               ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    PlatformIcons.errorOutline,
-                                    color: Colors.red,
-                                    size: 20,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      DonationErrorHelper.getLocalizedErrorMessage(
-                                        purchaseProvider.errorCode,
-                                        l10n,
-                                      ),
-                                      style: TextStyle(
-                                        fontSize: AppType.of(context).caption,
-                                        color: Colors.red[700],
-                                      ),
-                                    ),
-                                  ),
-                                  IconButton(
-                                    icon: Icon(PlatformIcons.close, size: 18),
-                                    tooltip: l10n.close,
-                                    onPressed: () =>
-                                        purchaseProvider.clearError(),
-                                    color: Colors.red[700],
-                                    padding: EdgeInsets.zero,
-                                    constraints: const BoxConstraints(),
-                                  ),
-                                ],
+                              style: TextStyle(
+                                fontSize: AppType.of(context).caption,
+                                color: Colors.red[700],
                               ),
                             ),
                           ),
-                      ],
+                          IconButton(
+                            icon: Icon(PlatformIcons.close, size: 18),
+                            tooltip: l10n.close,
+                            onPressed: () => purchaseProvider.clearError(),
+                            color: Colors.red[700],
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
 
-          // Кнопка пожертвования (внизу экрана)
-          if (purchaseProvider.isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 16.0),
-              child: Center(child: CircularProgressIndicator()),
-            )
-          // Причина уже написана в сообщении выше — не повторяем её.
-          else if (purchaseProvider.availableProducts.isEmpty &&
-              purchaseProvider.errorCode != null)
-            const SizedBox.shrink()
-          else if (purchaseProvider.availableProducts.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
-              child: Text(
-                l10n.donationProductsNotAvailable,
-                style: TextStyle(
-                  fontSize: AppType.of(context).caption,
-                  color: theme.secondaryTextColor,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            )
-          else
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: AppCard(
-                theme: theme,
-                cornerRadius: _pillRadius,
-                shadows: _shadows(theme),
-                child: Material(
-                  color: Colors.transparent,
-                  child: InkWell(
-                    onTap:
-                        purchaseProvider.isPurchasing ||
-                            purchaseProvider.isPurchasePending
-                        ? null
-                        : () {
-                            if (_selectedProduct != null) {
-                              purchaseProvider.purchaseProduct(
-                                _selectedProduct!,
-                              );
-                            }
-                          },
+                // Кнопка пожертвования — сразу под суммой
+                if (purchaseProvider.isLoading)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 16.0),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                // Причина уже написана в сообщении выше — не повторяем её.
+                else if (purchaseProvider.availableProducts.isEmpty &&
+                    purchaseProvider.errorCode != null)
+                  const SizedBox.shrink()
+                else if (purchaseProvider.availableProducts.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    child: Text(
+                      l10n.donationProductsNotAvailable,
+                      style: TextStyle(
+                        fontSize: AppType.of(context).caption,
+                        color: theme.secondaryTextColor,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                else
+                  Material(
+                    color: theme.primaryColor,
                     borderRadius: BorderRadius.circular(_pillRadius),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      alignment: Alignment.center,
-                      child:
+                    child: InkWell(
+                      onTap:
                           purchaseProvider.isPurchasing ||
                               purchaseProvider.isPurchasePending
-                          ? Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const SizedBox(
-                                  width: 20,
-                                  height: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                ),
-                                if (purchaseProvider.isPurchasePending) ...[
-                                  const SizedBox(width: 12),
-                                  Text(
-                                    l10n.donationProcessing,
-                                    style: TextStyle(
-                                      fontSize: AppType.of(context).caption,
-                                      fontWeight: FontWeight.w600,
-                                      color: theme.textColor,
+                          ? null
+                          : () {
+                              if (_selectedProduct != null) {
+                                purchaseProvider.purchaseProduct(
+                                  _selectedProduct!,
+                                );
+                              }
+                            },
+                      borderRadius: BorderRadius.circular(_pillRadius),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        alignment: Alignment.center,
+                        child:
+                            purchaseProvider.isPurchasing ||
+                                purchaseProvider.isPurchasePending
+                            ? Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: theme.onPrimaryColor,
                                     ),
                                   ),
+                                  if (purchaseProvider.isPurchasePending) ...[
+                                    const SizedBox(width: 12),
+                                    Text(
+                                      l10n.donationProcessing,
+                                      style: TextStyle(
+                                        fontSize: AppType.of(context).caption,
+                                        fontWeight: FontWeight.w600,
+                                        color: theme.onPrimaryColor,
+                                      ),
+                                    ),
+                                  ],
                                 ],
-                              ],
-                            )
-                          : Text(
-                              l10n.donateButton,
-                              style: TextStyle(
-                                fontSize: AppType.of(context).callout,
-                                fontWeight: FontWeight.w600,
-                                color: theme.textColor,
+                              )
+                            : Text(
+                                l10n.donateButton,
+                                style: TextStyle(
+                                  fontSize: AppType.of(context).callout,
+                                  fontWeight: FontWeight.w600,
+                                  color: theme.onPrimaryColor,
+                                ),
                               ),
-                            ),
+                      ),
                     ),
                   ),
-                ),
-              ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }
@@ -433,13 +406,13 @@ class _DonationWidgetState extends State<DonationWidget> {
               style: TextStyle(
                 fontSize: AppType.of(context).callout,
                 fontWeight: FontWeight.w600,
-                color: const Color(0xFF4D99E6),
+                color: theme.primaryAccentTextColor,
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(
+            Icon(
               Icons.expand_more_rounded,
-              color: Color(0xFF4D99E6),
+              color: theme.primaryAccentTextColor,
               size: 20,
             ),
           ],

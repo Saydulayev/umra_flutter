@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Konumunuz, kıble yönünü (Mekke’deki Kâbe’ye doğru) belirlemek için kullanılır.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Konumunuz, kıble yönünü (Mekke’deki Kâbe’ye doğru) belirlemek için kullanılır. Uygulama konumu yalnızca açıkken kullanır.";

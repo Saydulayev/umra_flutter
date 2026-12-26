@@ -145,7 +145,7 @@ class ReadingText extends StatelessWidget {
             padding: EdgeInsets.only(
               top: i == 0 ? 0 : _gap(blocks[i - 1], blocks[i]),
             ),
-            child: _block(blocks[i], style),
+            child: _block(blocks[i], style, MediaQuery.textScalerOf(context)),
           ),
       ],
     );
@@ -184,7 +184,7 @@ class ReadingText extends StatelessWidget {
     return block.continues ? 6 : 14;
   }
 
-  Widget _block(ReadingBlock block, ReadingStyle style) {
+  Widget _block(ReadingBlock block, ReadingStyle style, TextScaler scaler) {
     final theme = style.theme;
     return switch (block.kind) {
       ReadingBlockKind.heading => _NumberedHeading(block: block, style: style),
@@ -228,14 +228,18 @@ class ReadingText extends StatelessWidget {
       ReadingBlockKind.bullet => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ExcludeSemantics(child: _marker('•', 18, style)),
+          ExcludeSemantics(child: _marker('•', scaler.scale(18), style)),
           Expanded(child: _rich(block.text, style.body, style)),
         ],
       ),
       ReadingBlockKind.numbered => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _marker('${block.number}.', style.body.fontSize! * 1.5, style),
+          _marker(
+            '${block.number}.',
+            scaler.scale(style.body.fontSize! * 1.5),
+            style,
+          ),
           Expanded(child: _labelled(block.text, style)),
         ],
       ),
@@ -276,6 +280,8 @@ class ReadingText extends StatelessWidget {
     };
   }
 
+  /// Ширина приходит уже с учётом крупного шрифта телефона: иначе точка после
+  /// номера не помещается и уходит на строку ниже.
   Widget _marker(String text, double width, ReadingStyle style) => SizedBox(
     width: width,
     child: Text(

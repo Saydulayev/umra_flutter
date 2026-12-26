@@ -349,7 +349,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step1EnteringSacredMosqueDuaArabic =>
-      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ،اَللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ';
+      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَسَلِّمْ، اَللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ';
 
   @override
   String get step1EnteringSacredMosqueDua =>
@@ -495,7 +495,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step6RemembranceArabic =>
-      'اَلله أَكْبَرُ الله أَكْبَرُ الله أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، يُحْيِي وَ يُمِيتُ ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.';
+      'اَلله أَكْبَرُ الله أَكْبَرُ الله أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.';
 
   @override
   String get step6RemembranceTitle =>
@@ -507,7 +507,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step6DuasDuringSaiArabic =>
-      'رَبِّ اغْفِرْ وَ ارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْاَكْرَمُ.';
+      'رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْاَكْرَمُ.';
 
   @override
   String get step6DuasDuringSaiTitle =>
@@ -519,7 +519,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get step6ExitingSacredMosqueArabic =>
-      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ ، اَللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.';
+      'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَسَلِّمْ، اَللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.';
 
   @override
   String get step6ExitingSacredMosqueTitle =>

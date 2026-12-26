@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Ihr Standort wird verwendet, um die Gebetsrichtung (Qibla, zur Kaaba in Mekka) zu bestimmen.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Ihr Standort wird verwendet, um die Gebetsrichtung (Qibla, zur Kaaba in Mekka) zu bestimmen. Die App nutzt den Standort nur, solange sie geöffnet ist.";

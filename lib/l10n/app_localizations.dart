@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @step1EnteringSacredMosqueDuaArabic.
   ///
   /// In en, this message translates to:
-  /// **'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ،اَللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ'**
+  /// **'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَسَلِّمْ، اَللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ'**
   String get step1EnteringSacredMosqueDuaArabic;
 
   /// No description provided for @step1EnteringSacredMosqueDua.
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @step6RemembranceArabic.
   ///
   /// In en, this message translates to:
-  /// **'اَلله أَكْبَرُ الله أَكْبَرُ الله أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَ لَهُ الْحَمْدُ، يُحْيِي وَ يُمِيتُ ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.'**
+  /// **'اَلله أَكْبَرُ الله أَكْبَرُ الله أَكْبَرُ، لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ.'**
   String get step6RemembranceArabic;
 
   /// No description provided for @step6RemembranceTitle.
@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @step6DuasDuringSaiArabic.
   ///
   /// In en, this message translates to:
-  /// **'رَبِّ اغْفِرْ وَ ارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْاَكْرَمُ.'**
+  /// **'رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْاَكْرَمُ.'**
   String get step6DuasDuringSaiArabic;
 
   /// No description provided for @step6DuasDuringSaiTitle.
@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// No description provided for @step6ExitingSacredMosqueArabic.
   ///
   /// In en, this message translates to:
-  /// **'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَ سَلِّمْ ، اَللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.'**
+  /// **'اَللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَسَلِّمْ، اَللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ.'**
   String get step6ExitingSacredMosqueArabic;
 
   /// No description provided for @step6ExitingSacredMosqueTitle.

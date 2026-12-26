@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/theme_provider.dart';
 import '../utils/platform_icons.dart';
 import '../providers/purchase_provider.dart';
@@ -53,10 +54,14 @@ class _DonationScreenState extends State<DonationScreen> {
     return Scaffold(
       backgroundColor: theme.backgroundColor,
       appBar: AppBar(
+        title: Text(
+          AppLocalizations.of(context)!.supportTheDeveloperString,
+          style: TextStyle(color: theme.textColor),
+        ),
         backgroundColor: theme.backgroundColor,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(PlatformIcons.arrowBack, color: theme.textColor),
+          icon: Icon(PlatformIcons.arrowBack, color: theme.primaryColor),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
         ),

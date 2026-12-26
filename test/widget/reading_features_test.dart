@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umra_flutter/constants/app_constants.dart';
@@ -243,7 +244,7 @@ void main() {
     expect(find.byType(PageDotsIndicator), findsOneWidget);
     await tester.fling(find.byType(PageView), const Offset(-300, 0), 1000);
     await settle(tester);
-    expect(find.widgetWithText(AppBar, 'Черный камень'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Чёрный камень'), findsOneWidget);
     await unmountScreen(tester);
   });
 
@@ -289,6 +290,70 @@ void main() {
       );
       expect(enter, lessThan(top(audio('6'))), reason: '$locale');
       await unmountScreen(tester);
+    }
+  });
+
+  // Текст «Приблизившись к Сафе, прочтите:» должен стоять прямо над аятом.
+  testWidgets('са\'й: карточка «Важно знать» не разрывает текст и дуа', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    await pumpScreen(
+      tester,
+      StepDetailScreen(step: UmraSteps.allSteps[5]),
+      locale: ru,
+    );
+    final note = tester.getTopLeft(find.byType(StepNoteWidget)).dy;
+    for (final dua in find.byType(StepArabicSection).evaluate()) {
+      final box = dua.renderObject! as RenderBox;
+      expect(box.localToGlobal(Offset.zero).dy, lessThan(note));
+    }
+    await unmountScreen(tester);
+  });
+
+  // Без этого при крупном шрифте телефона точка уходит под номер.
+  testWidgets('место под номер пункта растёт вместе со шрифтом телефона', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    final widths = <double, List<double>>{};
+    for (final scale in const [1.0, 2.0]) {
+      await pumpScreen(
+        tester,
+        const Scaffold(
+          body: ReadingText(
+            '1. Первый пункт\n2. Второй пункт\n• Ещё один',
+            withDuas: true,
+          ),
+        ),
+        locale: ru,
+        textScale: scale,
+      );
+      widths[scale] = [
+        for (final marker in const ['1.', '2.', '•'])
+          tester
+              .renderObject<RenderParagraph>(find.text(marker))
+              .constraints
+              .maxWidth,
+      ];
+      await unmountScreen(tester);
+    }
+    expect(widths[2.0], [for (final width in widths[1.0]!) width * 2]);
+  });
+
+  test('в дуа «и» слитно со словом, запятая с одним пробелом после', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      for (final dua in [
+        l10n.step1EnteringSacredMosqueDuaArabic,
+        l10n.step6RemembranceArabic,
+        l10n.step6DuasDuringSaiArabic,
+        l10n.step6ExitingSacredMosqueArabic,
+      ]) {
+        expect(dua, isNot(contains(' ،')), reason: '$locale');
+        expect(dua, isNot(matches(RegExp('،[^\\s]'))), reason: '$locale');
+        expect(dua, isNot(contains(' وَ ')), reason: '$locale');
+      }
     }
   });
 
