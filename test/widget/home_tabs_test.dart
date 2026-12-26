@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/screens/home_screen.dart';
 import 'package:umra_flutter/widgets/common/scrolled_title.dart';
@@ -30,6 +31,27 @@ void main() {
 
     double top(String text) => tester.getTopLeft(find.text(text)).dy;
     expect(top('Полезное'), greaterThan(top('Прощальный обход Каабы')));
+    await unmountScreen(tester);
+  });
+
+  testWidgets('Кааба на вкладке хаджа: контур, а при выборе заливка', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    stubNotificationsChannel(tester);
+    await pumpScreen(tester, const HomeScreen(), locale: ru);
+
+    String asset() {
+      final icon = tester.widget<SvgPicture>(
+        find.descendant(of: tab(1), matching: find.byType(SvgPicture)),
+      );
+      return (icon.bytesLoader as SvgAssetLoader).assetName;
+    }
+
+    expect(asset(), 'assets/icons/kaaba_outline.svg');
+    await tester.tap(tab(1));
+    await tester.pumpAndSettle();
+    expect(asset(), 'assets/icons/kaaba_fill.svg');
     await unmountScreen(tester);
   });
 

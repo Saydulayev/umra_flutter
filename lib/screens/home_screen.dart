@@ -44,6 +44,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // Залитая Кааба впервые нужна при нажатии на вкладку: загружаем заранее,
+    // чтобы на её месте не мелькнула пустота.
+    const kaabaFill = SvgAssetLoader(_kaabaFill);
+    svg.cache.putIfAbsent(
+      kaabaFill.cacheKey(null),
+      () => kaabaFill.loadBytes(null),
+    );
     // Одноразовая проверка при открытии экрана с небольшой задержкой,
     // чтобы не блокировать первый рендер.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -858,17 +865,21 @@ class _IconBadge extends StatelessWidget {
   }
 }
 
+const _kaabaOutline = 'assets/icons/kaaba_outline.svg';
+const _kaabaFill = 'assets/icons/kaaba_fill.svg';
+
 // Кааба-иконка, унифицированная с остальными (шрифтовыми) вкладками:
 // размер и цвет берутся из IconTheme, который таб-бар выставляет под текущее
 // состояние. [fallbackColor] используется, если IconTheme.color не задан
-// (чтобы active/inactive всё равно различались).
-Widget _kaabaIcon(Color fallbackColor) {
+// (чтобы active/inactive всё равно различались). [filled] — залитая версия для
+// выбранной вкладки, как у остальных иконок.
+Widget _kaabaIcon(Color fallbackColor, {bool filled = false}) {
   return Builder(
     builder: (context) {
       final iconTheme = IconTheme.of(context);
       final double size = iconTheme.size ?? 24;
       return SvgPicture.asset(
-        'assets/icons/kaaba.svg',
+        filled ? _kaabaFill : _kaabaOutline,
         width: size,
         height: size,
         colorFilter: ColorFilter.mode(
@@ -932,7 +943,7 @@ class _PillTabBar extends StatelessWidget {
       ),
       (
         icon: _kaabaIcon(iconColor),
-        activeIcon: _kaabaIcon(iconColor),
+        activeIcon: _kaabaIcon(iconColor, filled: true),
         label: l10n.hajj,
       ),
       (
@@ -1195,7 +1206,7 @@ class _BottomTabBar extends StatelessWidget {
                 label: null,
                 semanticLabel: l10n.hajj,
                 icon: _kaabaIcon(unselectedIconColor),
-                activeIcon: _kaabaIcon(selectedIconColor),
+                activeIcon: _kaabaIcon(selectedIconColor, filled: true),
               ),
               GlassTab(
                 label: null,
