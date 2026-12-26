@@ -270,6 +270,16 @@ class StepDetailScreen extends StatelessWidget {
       children: [
         StepTitleWidget(text: l10n.step7ShavingHead),
         StepTextWidget(text: l10n.step7MenShortenHair),
+        // Памятка для тех, кто после умры сомневается, действительна ли она.
+        StepNoteWidget.sections(
+          sections: [
+            (title: l10n.umrahObligatoryTitle, text: l10n.umrahObligatoryText),
+            (
+              title: l10n.umrahRecommendedTitle,
+              text: l10n.umrahRecommendedText,
+            ),
+          ],
+        ),
         StepTextWidget(text: l10n.step7DuaAtEnd),
       ],
     );

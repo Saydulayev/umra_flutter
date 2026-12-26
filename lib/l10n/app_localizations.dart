@@ -1070,6 +1070,30 @@ abstract class AppLocalizations {
   /// **'\nIn conclusion, I ask Allah, the Almighty, to accept all our good deeds and preserve the reward for them until the Day when we meet Him,\n\"The Day when neither wealth nor children will be of any benefit, except for those who come to Allah with a sound heart\"\n(Surah Ash-Shu\'ara, Ayahs 88–89).\n\nI also ask Allah to grant the full reward to everyone who contributed to the development, improvement, and dissemination of this application — whether through advice, knowledge, financial support, or kind words — for every Umrah performed with its help.\nAs the Messenger of Allah (peace and blessings be upon him) said:\n\"Whoever points to a good deed will have a reward equal to that of the one who does it\"\n(Sahih Muslim, No. 1893).\n\nPraise be to Allah, the Lord of the worlds!'**
   String get step7DuaAtEnd;
 
+  /// No description provided for @umrahObligatoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is obligatory in Umrah'**
+  String get umrahObligatoryTitle;
+
+  /// No description provided for @umrahObligatoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Ihram: the intention at the miqat\n2. Tawaf: seven circuits around the Kaaba, with wudu\n3. Sa\'i: seven laps between Safa and Marwa\n4. Hair: shave it or cut it shorter\n\nIf you missed any of these, consult a knowledgeable person.'**
+  String get umrahObligatoryText;
+
+  /// No description provided for @umrahRecommendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is recommended'**
+  String get umrahRecommendedTitle;
+
+  /// No description provided for @umrahRecommendedText.
+  ///
+  /// In en, this message translates to:
+  /// **'• Dua when entering and leaving the mosque\n• Kissing the Black Stone or touching it\n• Touching the Yemeni Corner\n• The quick pace in the first three circuits (for men)\n• Drinking Zamzam water\n• Returning to the Black Stone before Sa\'i\n\nIf you forgot any of these or were unable to do them, your Umrah is not invalidated.'**
+  String get umrahRecommendedText;
+
   /// No description provided for @etiquetteMannersText1.
   ///
   /// In en, this message translates to:

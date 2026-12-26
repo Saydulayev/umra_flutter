@@ -236,7 +236,7 @@ class ReadingText extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _marker('${block.number}.', style.body.fontSize! * 1.5, style),
-          Expanded(child: _rich(block.text, style.body, style)),
+          Expanded(child: _labelled(block.text, style)),
         ],
       ),
       ReadingBlockKind.transliteration => _rich(
@@ -283,6 +283,26 @@ class ReadingText extends StatelessWidget {
       style: style.body.copyWith(color: style.theme.primaryAccentTextColor),
     ),
   );
+
+  static final _label = RegExp(r'^[^:]{2,24}:(?= )');
+
+  /// Пункт «Таваф: семь кругов…» — слово до двоеточия выделено жирным.
+  Widget _labelled(String text, ReadingStyle style) {
+    final label = _label.stringMatch(text);
+    if (label == null) return _rich(text, style.body, style);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(
+            text: bindTypography(label),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          TextSpan(text: bindTypography(text.substring(label.length))),
+        ],
+      ),
+      style: style.body,
+    );
+  }
 
   /// Текст, в котором ссылки на источники мельче и бледнее основного.
   Widget _rich(String text, TextStyle base, ReadingStyle style) {

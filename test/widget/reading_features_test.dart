@@ -15,6 +15,7 @@ import 'package:umra_flutter/widgets/common/list_row.dart';
 import 'package:umra_flutter/widgets/common/page_dots_indicator.dart';
 import 'package:umra_flutter/widgets/common/reading_text.dart';
 import 'package:umra_flutter/widgets/common/step_arabic_section.dart';
+import 'package:umra_flutter/widgets/common/step_note_widget.dart';
 import 'package:umra_flutter/widgets/common/step_title_widget.dart';
 import 'package:umra_flutter/widgets/counter_tap_widget.dart';
 import 'package:umra_flutter/widgets/custom_toolbar.dart';
@@ -144,6 +145,55 @@ void main() {
       );
     }
   });
+
+  testWidgets(
+    'памятка об обязательном стоит в последнем шаге перед заключением',
+    (tester) async {
+      usePhoneViewport(tester);
+      final step = UmraSteps.allSteps.firstWhere((s) => s.id == 'step7');
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        final code = locale.languageCode;
+        await pumpScreen(tester, StepDetailScreen(step: step), locale: locale);
+        final note = find.byType(StepNoteWidget);
+        for (final title in [
+          l10n.umrahObligatoryTitle,
+          l10n.umrahRecommendedTitle,
+        ]) {
+          expect(
+            find.descendant(of: note, matching: find.text(title)),
+            findsOneWidget,
+            reason: code,
+          );
+        }
+        final texts = tester
+            .widgetList<ReadingText>(find.byType(ReadingText))
+            .toList();
+        expect(texts.map((w) => w.text), [
+          l10n.step7MenShortenHair,
+          l10n.umrahObligatoryText,
+          l10n.umrahRecommendedText,
+          l10n.step7DuaAtEnd,
+        ], reason: code);
+
+        int count(String text, ReadingBlockKind kind) => parseReadingBlocks(
+          text,
+          withDuas: true,
+        ).where((b) => b.kind == kind).length;
+        expect(
+          count(l10n.umrahObligatoryText, ReadingBlockKind.numbered),
+          4,
+          reason: code,
+        );
+        expect(
+          count(l10n.umrahRecommendedText, ReadingBlockKind.bullet),
+          6,
+          reason: code,
+        );
+        await unmountScreen(tester);
+      }
+    },
+  );
 
   test('у намерения на умру в шаге 1 есть перевод на каждом языке', () {
     for (final locale in AppLocalizations.supportedLocales) {

@@ -553,6 +553,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'En conclusion, je demande à Allah, le Tout-Puissant, d\'accepter toutes nos bonnes actions et de préserver leur récompense jusqu\'au Jour où nous Le rencontrerons,\n« Le Jour où ni la richesse ni les enfants ne seront d\'aucune utilité, sauf pour ceux qui se présenteront à Allah avec un cœur pur »\n(Sourate Ash-Shu\'ara, Versets 88–89).\n\nJe demande également à Allah d\'accorder une récompense complète à tous ceux qui ont contribué au développement, à l\'amélioration et à la diffusion de cette application — que ce soit par des conseils, des connaissances, un soutien financier ou des paroles bienveillantes — pour chaque Omra accomplie grâce à son aide.\nComme l\'a dit le Messager d\'Allah (paix et bénédictions d\'Allah sur lui) :\n« Celui qui indique une bonne action recevra une récompense égale à celle de celui qui la réalise »\n(Sahih Mouslim, n° 1893).\n\nLouange à Allah, le Seigneur des mondes !';
 
   @override
+  String get umrahObligatoryTitle => 'Ce qui est obligatoire dans la \'Umrah';
+
+  @override
+  String get umrahObligatoryText =>
+      '1. Ihram : l\'intention au miqat\n2. Tawaf : sept tours autour de la Kaaba, avec les petites ablutions\n3. Sa\'i : sept trajets entre Safa et Marwa\n4. Cheveux : les raser ou les raccourcir\n\nSi vous avez omis l\'un de ces actes, adressez-vous à une personne de science.';
+
+  @override
+  String get umrahRecommendedTitle => 'Ce qui est recommandé';
+
+  @override
+  String get umrahRecommendedText =>
+      '• Le dua en entrant dans la mosquée et en en sortant\n• Embrasser la Pierre Noire ou la toucher\n• Toucher l\'angle yéménite\n• Le pas rapide dans les trois premiers tours (pour les hommes)\n• Boire de l\'eau de Zamzam\n• Retourner à la Pierre Noire avant le sa\'i\n\nSi vous avez oublié l\'un de ces actes ou n\'avez pas pu l\'accomplir, la \'Umrah n\'est pas invalidée.';
+
+  @override
   String get etiquetteMannersText1 =>
       'La chose la plus importante pour une personne accomplissant le Hajj et la \'Umrah est la sincérité envers Allah. Elle doit se débarrasser de toute ostentation et de tout désir de gloire afin de recevoir la récompense pour ce Hajj et cette \'Umrah.\n\nIl est rapporté d\'après Abu Hurayra, qu\'Allah soit satisfait de lui, que le Messager d\'Allah, qu\'Allah le bénisse et lui accorde la paix, a dit : «Allah le Très-Haut a dit : «Je n\'ai absolument pas besoin qu\'on Me donne des associés. Si quelqu\'un fait une action non seulement pour Moi, mais aussi pour quelqu\'un d\'autre, Je le rejetterai, ainsi que son associationnisme!»» Muslim, 2985.\n\nIl est également rapporté que le Messager d\'Allah, qu\'Allah le bénisse et lui accorde la paix, a dit : « Ô Allah, rends ce Hajj exempt d\'ostentation et de désir de gloire ! » Ibn Majah, 2890.';
 

@@ -551,6 +551,20 @@ class AppLocalizationsEn extends AppLocalizations {
       '\nIn conclusion, I ask Allah, the Almighty, to accept all our good deeds and preserve the reward for them until the Day when we meet Him,\n\"The Day when neither wealth nor children will be of any benefit, except for those who come to Allah with a sound heart\"\n(Surah Ash-Shu\'ara, Ayahs 88–89).\n\nI also ask Allah to grant the full reward to everyone who contributed to the development, improvement, and dissemination of this application — whether through advice, knowledge, financial support, or kind words — for every Umrah performed with its help.\nAs the Messenger of Allah (peace and blessings be upon him) said:\n\"Whoever points to a good deed will have a reward equal to that of the one who does it\"\n(Sahih Muslim, No. 1893).\n\nPraise be to Allah, the Lord of the worlds!';
 
   @override
+  String get umrahObligatoryTitle => 'What is obligatory in Umrah';
+
+  @override
+  String get umrahObligatoryText =>
+      '1. Ihram: the intention at the miqat\n2. Tawaf: seven circuits around the Kaaba, with wudu\n3. Sa\'i: seven laps between Safa and Marwa\n4. Hair: shave it or cut it shorter\n\nIf you missed any of these, consult a knowledgeable person.';
+
+  @override
+  String get umrahRecommendedTitle => 'What is recommended';
+
+  @override
+  String get umrahRecommendedText =>
+      '• Dua when entering and leaving the mosque\n• Kissing the Black Stone or touching it\n• Touching the Yemeni Corner\n• The quick pace in the first three circuits (for men)\n• Drinking Zamzam water\n• Returning to the Black Stone before Sa\'i\n\nIf you forgot any of these or were unable to do them, your Umrah is not invalidated.';
+
+  @override
   String get etiquetteMannersText1 =>
       'The most important thing that a person performing Hajj and \'Umrah is obliged to do is sincerity before Allah. He must get rid of showing off and desire for fame in order to receive reward for this Hajj and this \'Umrah.\n\nIt is reported from Abu Huraira, may Allah be pleased with him, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"Allah the Most High said: \'I am completely independent of partners. If someone does something not only for Me but also for someone else, I will reject both him and his polytheism!\'\" Muslim, 2985.\n\nIt is also reported that the Messenger of Allah, may Allah bless him and grant him peace, said: \"O Allah, (make this) Hajj one in which there is neither showing off nor desire for fame!\" Ibn Majah, 2890.';
 

@@ -548,6 +548,20 @@ class AppLocalizationsTr extends AppLocalizations {
       'Son olarak, Yüce Allah\'tan tüm salih amellerimizi kabul etmesini ve bu amellerimizin sevabını, O\'nun huzuruna çıkacağımız güne kadar korumasını diliyorum.\n    \n«O gün ki, ne mal fayda verir ne de oğullar. Ancak Allah\'a selim bir kalple gelenler müstesna.» \n(Şuara Suresi, 88–89. ayetler).\n    \nAyrıca, bu uygulamanın oluşturulmasına, geliştirilmesine ve yayılmasına herhangi bir şekilde katkıda bulunan herkese – ister bir tavsiye, ister ilim, ister maddi destek veya güzel bir söz olsun – Allah\'ın tam mükafat vermesini niyaz ediyorum. \n    \nÇünkü Allah Resulü (sallallahu aleyhi ve sellem) şöyle buyurmuştur:\n«Kim bir hayra vesile olursa, onu yapanın sevabı kadar sevap kazanır.» \n(Sahih Müslim, Hadis No: 1893).\n\nAlemlerin Rabbi olan Allah\'a hamdolsun!';
 
   @override
+  String get umrahObligatoryTitle => 'Umrede zorunlu olanlar';
+
+  @override
+  String get umrahObligatoryText =>
+      '1. İhram: mikatta niyet\n2. Tavaf: Kâbe\'nin etrafında abdestli olarak yedi tur\n3. Sa\'y: Safa ile Merve arasında yedi gidiş geliş\n4. Saçlar: tıraş etmek veya kısaltmak\n\nBunlardan birini yapmadıysanız bilgili bir kişiye danışın.';
+
+  @override
+  String get umrahRecommendedTitle => 'Tavsiye edilenler';
+
+  @override
+  String get umrahRecommendedText =>
+      '• Mescide girerken ve çıkarken okunan dua\n• Hacerü\'l-Esved\'i öpmek veya ona dokunmak\n• Rükn-i Yemânî\'ye dokunmak\n• İlk üç turda hızlı yürüyüş (erkekler için)\n• Zemzem suyu içmek\n• Sa\'yden önce Hacerü\'l-Esved\'e dönmek\n\nBunlardan birini unuttuysanız veya yapamadıysanız umreniz bozulmaz.';
+
+  @override
   String get etiquetteMannersText1 =>
       'Hac ve umre yapan kişinin en önemli vazifesi, Allah\'a karşı ihlaslı olmaktır. O, riyadan ve şöhret arzusundan arınmalı, böylece bu hac ve umre ibadetinin mükafatını almalıdır.\n\nEbu Hureyre\'den (radıyallahu anh) rivayet edildiğine göre, Resulullah (sallallahu aleyhi ve sellem) şöyle buyurdu: «Allah Teâlâ buyurdu ki: \'Ben, ortak koşulmasından en fazla müstağni olanım. Kim bir amel işler ve onda Beni başkasıyla ortak kılarsa, onu da, o şirkini de reddederim!\'». (Müslim, 2985)\n\nAyrıca, Resulullah (sallallahu aleyhi ve sellem) şöyle dua etmiştir: «Allah\'ım! Riyadan ve gösterişten uzak bir hac nasip eyle!» (İbn Mâce, 2890).';
 

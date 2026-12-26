@@ -551,6 +551,20 @@ class AppLocalizationsId extends AppLocalizations {
       'Sebagai penutup, aku memohon kepada Allah Yang Maha Tinggi agar menerima semua amal baik kita dan menjaga pahala dari amal-amal tersebut hingga hari pertemuan kita dengan-Nya, \n«Pada hari ketika harta dan anak-anak tidak lagi memberi manfaat, kecuali mereka yang menghadap Allah dengan hati yang bersih.» (QS. Asy-Syu\'ara [26]: 88–89).\n\nAku juga berdoa kepada Allah Yang Maha Tinggi agar memberikan pahala penuh kepada semua orang yang telah berkontribusi dalam membuat, mengembangkan, serta menyebarluaskan aplikasi ini—baik melalui nasihat, ilmu, harta, atau kata-kata baik—atas setiap Umrah yang dikerjakan melalui bantuannya.\nSebagaimana sabda Rasulullah (shallallahu \'alaihi wa sallam):\n«Barangsiapa menunjukkan kepada suatu kebaikan, maka dia mendapatkan pahala seperti pahala orang yang melakukannya.» (HR. Muslim, no. 1893).\n\nSegala puji bagi Allah, Rabb semesta alam!';
 
   @override
+  String get umrahObligatoryTitle => 'Yang wajib dalam umrah';
+
+  @override
+  String get umrahObligatoryText =>
+      '1. Ihram: niat di miqat\n2. Tawaf: tujuh putaran mengelilingi Ka\'bah, dalam keadaan berwudu\n3. Sa\'i: tujuh perjalanan antara Safa dan Marwah\n4. Rambut: dicukur habis atau dipendekkan\n\nJika ada yang terlewat dari hal-hal ini, bertanyalah kepada orang yang berilmu.';
+
+  @override
+  String get umrahRecommendedTitle => 'Yang dianjurkan';
+
+  @override
+  String get umrahRecommendedText =>
+      '• Doa ketika masuk dan keluar masjid\n• Mencium Hajar Aswad atau menyentuhnya\n• Menyentuh Rukun Yamani\n• Berjalan cepat pada tiga putaran pertama (bagi laki-laki)\n• Minum air Zamzam\n• Kembali ke Hajar Aswad sebelum sa\'i\n\nJika Anda lupa atau tidak dapat melakukan sebagian dari hal-hal ini, umrah Anda tidak batal.';
+
+  @override
   String get etiquetteMannersText1 =>
       'Hal terpenting yang wajib dimiliki oleh seseorang yang melaksanakan haji dan umrah adalah keikhlasan kepada Allah. Ia harus membersihkan niatnya dari riya dan keinginan untuk terkenal, agar amal haji dan umrahnya diterima dan diberi ganjaran oleh Allah.\n\nDiriwayatkan dari Abu Hurairah (semoga Allah meridhainya), Rasulullah (shallallahu \'alaihi wa sallam) bersabda: «Allah Yang Mahatinggi berfirman: \'Aku adalah Dzat yang paling tidak membutuhkan sekutu. Barang siapa melakukan suatu amal dengan menyekutukan-Ku dengan selain-Ku, maka Aku tinggalkan dia dan kesyirikannya.\'» (HR. Muslim, 2985)\n\nJuga diriwayatkan bahwa Rasulullah (shallallahu \'alaihi wa sallam) bersabda: «Ya Allah, jadikanlah haji ini tanpa riya dan tanpa keinginan untuk dikenal.» (HR. Ibnu Majah, 2890)';
 

@@ -554,6 +554,20 @@ class AppLocalizationsDe extends AppLocalizations {
       '\nAbschließend bitte ich Allah, den Allmächtigen, all unsere guten Taten anzunehmen und uns die Belohnung dafür zu bewahren bis zu dem Tag, an dem wir Ihm begegnen,\n„Der Tag, an dem weder Vermögen noch Kinder von Nutzen sein werden, außer für diejenigen, die mit einem reinen Herzen zu Allah kommen\"\n(Sure Ash-Shu\'ara, Ayahs 88–89).\n\nIch bitte Allah auch, allen, die zur Entwicklung, Verbesserung und Verbreitung dieser Anwendung beigetragen haben — sei es durch Rat, Wissen, finanzielle Unterstützung oder freundliche Worte — die volle Belohnung zu gewähren, für jede Umrah, die mit ihrer Hilfe vollzogen wird.\nWie der Gesandte Allahs (Friede und Segen seien auf ihm) sagte:\n„Wer auf eine gute Tat hinweist, erhält eine Belohnung, die derjenigen des Ausführenden gleichkommt\"\n(Sahih Muslim, Nr. 1893).\n\nGepriesen sei Allah, der Herr der Welten!';
 
   @override
+  String get umrahObligatoryTitle => 'Was bei der Umrah verpflichtend ist';
+
+  @override
+  String get umrahObligatoryText =>
+      '1. Ihram: die Absicht am Miqat\n2. Tawaf: sieben Runden um die Kaaba, mit Wudu (Gebetswaschung)\n3. Sa\'i: sieben Strecken zwischen Safa und Marwa\n4. Haare: abrasieren oder kürzen\n\nWenn Sie etwas davon ausgelassen haben, wenden Sie sich an eine sachkundige Person.';
+
+  @override
+  String get umrahRecommendedTitle => 'Was empfohlen ist';
+
+  @override
+  String get umrahRecommendedText =>
+      '• Dua beim Betreten und beim Verlassen der Moschee\n• Den Schwarzen Stein küssen oder berühren\n• Die Jemenitische Ecke berühren\n• Der schnelle Schritt in den ersten drei Runden (für Männer)\n• Zamzam-Wasser trinken\n• Vor dem Sa\'i zum Schwarzen Stein zurückkehren\n\nWenn Sie etwas davon vergessen haben oder nicht tun konnten, wird die Umrah dadurch nicht ungültig.';
+
+  @override
   String get etiquetteMannersText1 =>
       'Das Wichtigste für jemanden, der Hajj und \'Umrah verrichtet, ist die Aufrichtigkeit gegenüber Allah. Er muss sich von Heuchelei und dem Verlangen nach Ruhm befreien, um die Belohnung für diesen Hajj und diese \'Umrah zu erhalten.\n\nEs wird von Abu Huraira, möge Allah mit ihm zufrieden sein, überliefert, dass der Gesandte Allahs, Allahs Segen und Frieden seien auf ihm, sagte: «Allah, der Erhabene, sprach: „Ich bin völlig unabhängig davon, dass Mir Teilhaber zur Seite gestellt werden. Wer etwas tut, nicht nur für Mich, sondern auch für jemand anderen, den werde Ich verlassen, ebenso wie sein Beigesellen!“» Muslim, 2985.\n\nEs wird auch berichtet, dass der Gesandte Allahs, Allahs Segen und Frieden seien auf ihm, sagte: «O Allah, mache diesen Hajj frei von Heuchelei und dem Verlangen nach Ruhm!» Ibn Madschah, 2890.';
 

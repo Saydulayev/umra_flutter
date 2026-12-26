@@ -11,7 +11,13 @@ import 'reading_text.dart';
 class StepNoteWidget extends StatelessWidget {
   final String text;
 
-  const StepNoteWidget({super.key, required this.text});
+  /// Разделы со своими заголовками вместо одного «Важно знать».
+  final List<({String title, String text})> sections;
+
+  const StepNoteWidget({super.key, required this.text}) : sections = const [];
+
+  const StepNoteWidget.sections({super.key, required this.sections})
+    : text = '';
 
   @override
   Widget build(BuildContext context) {
@@ -28,32 +34,41 @@ class StepNoteWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(
-                PlatformIcons.info,
-                size: 20,
-                color: theme.primaryAccentTextColor,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: Text(
-                    AppLocalizations.of(context)!.guideNoteTitle,
-                    style: style.body.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: theme.primaryAccentTextColor,
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          ReadingText(text),
+          if (sections.isEmpty) ...[
+            _title(AppLocalizations.of(context)!.guideNoteTitle, style),
+            const SizedBox(height: 10),
+            ReadingText(text),
+          ],
+          for (final (i, section) in sections.indexed) ...[
+            if (i > 0) const SizedBox(height: 24),
+            _title(section.title, style),
+            const SizedBox(height: 10),
+            ReadingText(section.text, withDuas: true),
+          ],
         ],
       ),
+    );
+  }
+
+  Widget _title(String title, ReadingStyle style) {
+    final color = style.theme.primaryAccentTextColor;
+    return Row(
+      children: [
+        Icon(PlatformIcons.info, size: 20, color: color),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: style.body.copyWith(
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
