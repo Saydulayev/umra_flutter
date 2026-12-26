@@ -341,6 +341,22 @@ void main() {
     expect(widths[2.0], [for (final width in widths[1.0]!) width * 2]);
   });
 
+  test('подготовка к ихраму: пять советов идут списком на всех языках', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      for (final text in [
+        l10n.preparation_before_ihram_text,
+        l10n.hajj_step1_preparation_text,
+      ]) {
+        final kinds = parseReadingBlocks(text).map((b) => b.kind).take(6);
+        expect(kinds, [
+          ReadingBlockKind.paragraph,
+          for (int i = 0; i < 5; i++) ReadingBlockKind.bullet,
+        ], reason: '$locale');
+      }
+    }
+  });
+
   test('в дуа «и» слитно со словом, запятая с одним пробелом после', () {
     for (final locale in AppLocalizations.supportedLocales) {
       final l10n = lookupAppLocalizations(locale);

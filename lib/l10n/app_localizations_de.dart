@@ -306,11 +306,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get preparation_before_ihram_text =>
-      'Vor dem Eintritt in den Ihram-Zustand (d.h. vor der Absicht und dem Beginn der Talbiyah) wird empfohlen:\n\nGhusl (vollständige Waschung) durchführen, dies ist Sunnah.\n\nSich nach der Fitra ordnen: Nägel schneiden, Scham- und Achselhaare entfernen (Männer sollten auch den Schnurrbart schneiden), damit man dies nicht bereits im Ihram tun muss.\n\nMänner sollten nach dem Ghusl Parfüm auf den Körper auftragen (nicht auf die Ihram-Kleidung).\n\nIhram-Kleidung anziehen (Mann - Izar und Rida; Frau - normale bescheidene Kleidung, ohne Niqab und Handschuhe im Ihram-Zustand).\n\nWenn es Zeit für das obligatorische Gebet ist - verrichten Sie es, dann machen Sie am Miqat die Absicht für die Umrah und sprechen Sie die Talbiyah - ab diesem Moment sind Sie im Ihram, und seine Verbote beginnen zu gelten.';
+      'Vor dem Eintritt in den Ihram-Zustand (d.h. vor der Absicht und dem Beginn der Talbiyah) wird empfohlen:\n\n• Ghusl (vollständige Waschung) durchführen, dies ist Sunnah.\n• Sich nach der Fitra ordnen: Nägel schneiden, Scham- und Achselhaare entfernen (Männer sollten auch den Schnurrbart schneiden), damit man dies nicht bereits im Ihram tun muss.\n• Männer sollten nach dem Ghusl Parfüm auf den Körper auftragen (nicht auf die Ihram-Kleidung).\n• Ihram-Kleidung anziehen (Mann - Izar und Rida; Frau - normale bescheidene Kleidung, ohne Niqab und Handschuhe im Ihram-Zustand).\n• Wenn es Zeit für das obligatorische Gebet ist - verrichten Sie es, dann machen Sie am Miqat die Absicht für die Umrah und sprechen Sie die Talbiyah - ab diesem Moment sind Sie im Ihram, und seine Verbote beginnen zu gelten.';
 
   @override
   String get hajj_step1_preparation_text =>
-      'Vor dem Eintritt in den Ihram-Zustand (d.h. vor der Absicht und dem Beginn der Talbiyah) wird empfohlen:\n\nGhusl (vollständige Waschung) durchführen, dies ist Sunnah.\n\nSich nach der Fitra ordnen: Nägel schneiden, Scham- und Achselhaare entfernen (Männer sollten auch den Schnurrbart schneiden), damit man dies nicht bereits im Ihram tun muss.\n\nMänner sollten nach dem Ghusl Parfüm auf den Körper auftragen (nicht auf die Ihram-Kleidung).\n\nIhram-Kleidung anziehen (Mann - Izar und Rida; Frau - normale bescheidene Kleidung, ohne Niqab und Handschuhe im Ihram-Zustand).\n\nWenn es Zeit für das obligatorische Gebet ist - verrichten Sie es, dann machen Sie die Absicht für den Hajj und sprechen Sie die Talbiyah - ab diesem Moment sind Sie im Ihram, und seine Verbote beginnen zu gelten.\n\n📌 Wo man für die Hadsch in den Ihram eintritt:\n• Tamattu (Sie haben die Umra bereits vollzogen und den Ihram verlassen) — am 8. Dhu al-Hiddscha dort, wo Sie in Mekka wohnen.\n• Qiran (Umra und Hadsch zusammen) und Ifrad (nur Hadsch) — am Miqat. Wenn Sie bereits im Ihram sind, müssen Sie am 8. nicht erneut eintreten.';
+      'Vor dem Eintritt in den Ihram-Zustand (d.h. vor der Absicht und dem Beginn der Talbiyah) wird empfohlen:\n\n• Ghusl (vollständige Waschung) durchführen, dies ist Sunnah.\n• Sich nach der Fitra ordnen: Nägel schneiden, Scham- und Achselhaare entfernen (Männer sollten auch den Schnurrbart schneiden), damit man dies nicht bereits im Ihram tun muss.\n• Männer sollten nach dem Ghusl Parfüm auf den Körper auftragen (nicht auf die Ihram-Kleidung).\n• Ihram-Kleidung anziehen (Mann - Izar und Rida; Frau - normale bescheidene Kleidung, ohne Niqab und Handschuhe im Ihram-Zustand).\n• Wenn es Zeit für das obligatorische Gebet ist - verrichten Sie es, dann machen Sie die Absicht für den Hajj und sprechen Sie die Talbiyah - ab diesem Moment sind Sie im Ihram, und seine Verbote beginnen zu gelten.\n\n📌 Wo man für den Hajj in den Ihram eintritt:\n• Tamattu (Sie haben die Umrah bereits vollzogen und den Ihram verlassen) — am 8. Dhu al-Hijjah dort, wo Sie in Mekka wohnen.\n• Qiran (Umrah und Hajj zusammen) und Ifrad (nur Hajj) — am Miqat. Wenn Sie bereits im Ihram sind, müssen Sie am 8. nicht erneut eintreten.';
 
   @override
   String get step1EnterIhram =>
@@ -333,7 +333,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1OAllahUmrah =>
-      'Allahumma hazihi \'umrah, la riya\'a fiha wa la sum\'ah.\n\nOh Allah, diese Umra ist ohne jegliche Prahlerei oder Ruhm!\n\n\nDann beginnen Sie laut die Talbiyah auszusprechen:\n';
+      'Allahumma hazihi \'umrah, la riya\'a fiha wa la sum\'ah.\n\nOh Allah, diese Umrah ist ohne jegliche Prahlerei oder Ruhm!\n\n\nDann beginnen Sie laut die Talbiyah auszusprechen:\n';
 
   @override
   String get step1ThirdArabic =>
@@ -361,7 +361,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1ConditioningHajj =>
-      '\nBedingungen für die Hajj oder Umrah.\n';
+      '\nBedingungen für den Hajj oder die Umrah.\n';
 
   @override
   String get step1ConditioningHajjText =>
@@ -369,7 +369,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step1IhramText1 =>
-      '«Allahumma mahilli haysu habastani»\n\n«O Allah, der Ort, an dem ich den Ihram verlasse, ist dort, wo Du mich aufhältst.».\n\nDiese Hadith ist bestätigt. Siehe auch «Sahih Abi Dawud» (1776).\n\nDeshalb, wenn ein Pilger so handelt und etwas ihn aufhält oder er krank wird, ist es ihm erlaubt, den Zustand des Ihrams zu verlassen, wenn er die Hadsch oder Umra durchführt, und er muss kein Opfertier als Sühne bringen und die Hadsch nicht erneut wiederholen, es sei denn, dies war seine erste verpflichtende Hadsch, die er dann wiederholen müsste.';
+      '«Allahumma mahilli haysu habastani»\n\n«O Allah, der Ort, an dem ich den Ihram verlasse, ist dort, wo Du mich aufhältst.».\n\nDiese Hadith ist bestätigt. Siehe auch «Sahih Abi Dawud» (1776).\n\nDeshalb, wenn ein Pilger so handelt und etwas ihn aufhält oder er krank wird, ist es ihm erlaubt, den Zustand des Ihrams zu verlassen, wenn er den Hajj oder die Umrah durchführt, und er muss kein Opfertier als Sühne bringen und den Hajj nicht erneut wiederholen, es sei denn, dies war sein erster verpflichtender Hajj, den er dann wiederholen müsste.';
 
   @override
   String get step1UmrahForFatherArabic =>
@@ -477,11 +477,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step6SurahBaqarahVerse =>
-      'Inna Ssofaa wal-Marwata min sha\'aaa\'iril laah, faman hajjal Baita awi\'tamaro falaa junaaha \'alaihi ayyatt´owwafa bihimaa, wa man tat´owwa\'a hoyron fa-inna-LLAha Shakirun ´alim.\n\n«Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die `Umra vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. Und wenn einer freiwillig Gutes tut, so ist Allah Erkenntlich, Allwissend.» (Surah Al-Baqarah, verse 158.\n\n    Dann sagen Sie:\n';
+      'Inna Ssofaa wal-Marwata min sha\'aaa\'iril laah, faman hajjal Baita awi\'tamaro falaa junaaha \'alaihi ayyatt´owwafa bihimaa, wa man tat´owwa\'a hoyron fa-inna-LLAha Shakirun ´alim.\n\n«Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die `Umrah vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. Und wenn einer freiwillig Gutes tut, so ist Allah Erkenntlich, Allwissend.» (Surah Al-Baqarah, verse 158.\n\n    Dann sagen Sie:\n';
 
   @override
   String get step6SurahBaqarahText =>
-      'Inna Ssofaa wal-Marwata min sha\'aaa\'iril laah, faman hajjal Baita awi\'tamaro falaa junaaha \'alaihi ayyatt´owwafa bihimaa, wa man tat´owwa\'a hoyron fa-inna-LLAha Shakirun ´alim.\n\n«Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die `Umra vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. Und wenn einer freiwillig Gutes tut, so ist Allah Erkenntlich, Allwissend.» (Surah Al-Baqarah, verse 158.)';
+      'Inna Ssofaa wal-Marwata min sha\'aaa\'iril laah, faman hajjal Baita awi\'tamaro falaa junaaha \'alaihi ayyatt´owwafa bihimaa, wa man tat´owwa\'a hoyron fa-inna-LLAha Shakirun ´alim.\n\n«Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die `Umrah vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. Und wenn einer freiwillig Gutes tut, so ist Allah Erkenntlich, Allwissend.» (Surah Al-Baqarah, verse 158.)';
 
   @override
   String get step6WeBeginArabic => 'نَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ';
@@ -547,7 +547,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get step7MenShortenHair =>
-      '\nDann schneidet der Mann seine Haare auf dem Kopf gleichmäßig ab oder rasiert sie ganz ab, während die Frau ihr Haar um etwa eine Fingerkuppe kürzt.\n\nAnmerkung:\nEs ist besser für diejenigen, die zur Hadsch kommen, ihre Haare zu schneiden, wenn sie nicht genug Zeit haben, um sie zwischen der Umrah und der Hadsch wieder wachsen zu lassen, da das Rasieren des Kopfes während der Hadsch-Zeremonie erfolgt. Für diejenigen, die nur die Umrah (ohne Hadsch) machen, ist es besser, den Kopf zu rasieren.\n\nVollständiges Beenden des Ihram-Zustands. Damit ist die Umrah abgeschlossen. Der Mann zieht die Ihram-Kleidung aus. Die Beschränkungen, die im Ihram-Zustand galten, sind aufgehoben.';
+      '\nDann schneidet der Mann seine Haare auf dem Kopf gleichmäßig ab oder rasiert sie ganz ab, während die Frau ihr Haar um etwa eine Fingerkuppe kürzt.\n\nAnmerkung:\nEs ist besser für diejenigen, die zum Hajj kommen, ihre Haare zu schneiden, wenn sie nicht genug Zeit haben, um sie zwischen der Umrah und dem Hajj wieder wachsen zu lassen, da das Rasieren des Kopfes während der Hajj-Zeremonie erfolgt. Für diejenigen, die nur die Umrah (ohne Hajj) machen, ist es besser, den Kopf zu rasieren.\n\nVollständiges Beenden des Ihram-Zustands. Damit ist die Umrah abgeschlossen. Der Mann zieht die Ihram-Kleidung aus. Die Beschränkungen, die im Ihram-Zustand galten, sind aufgehoben.';
 
   @override
   String get step7DuaAtEnd =>
@@ -819,31 +819,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get hajjWadaTitle => 'Abschieds-Tawaf';
 
   @override
-  String get umra => 'Umra';
+  String get umra => 'Umrah';
 
   @override
-  String get hajj => 'Haddsch';
+  String get hajj => 'Hajj';
 
   @override
-  String get hajj_step1_title => '8. Dhu al-Hiddscha — Tag von at-Tarwiya';
+  String get hajj_step1_title => '8. Dhu al-Hijjah — Tag von at-Tarwiya';
 
   @override
   String get hajj_step1_ihram_title => 'Eintritt in den Ihram-Zustand';
 
   @override
   String get hajj_step1_ihram_text =>
-      'Tretet nach dem Morgengrauen (Fadschr) und vor dem Mittag (Zuhr) an eurem Aufenthaltsort in den Zustand des Ihram ein.\n\nFasst die Absicht, den Haddsch zu vollziehen, und sprecht:';
+      'Tretet nach dem Morgengrauen (Fadschr) und vor dem Mittag (Zuhr) an eurem Aufenthaltsort in den Zustand des Ihram ein.\n\nFasst die Absicht, den Hajj zu vollziehen, und sprecht:';
 
   @override
   String get hajj_step1_ihram_arabic => 'لَبَّيْكَ اللَّهُمَّ بِحَجٍّ';
 
   @override
-  String get hajj_step1_ihram_transliteration =>
-      'Labbayka Allahumma bi-Haddsch';
+  String get hajj_step1_ihram_transliteration => 'Labbayka Allahumma bi-Hajj';
 
   @override
   String get hajj_step1_ihram_translation =>
-      'Hier bin ich vor Dir, o Allah, [um] den Haddsch [zu vollziehen].\n\nWendet euch mit dem Gesicht zur Qibla und sprecht:';
+      'Hier bin ich vor Dir, o Allah, [um] den Hajj [zu vollziehen].\n\nWendet euch mit dem Gesicht zur Qibla und sprecht:';
 
   @override
   String get hajj_step1_ihram_dua_arabic =>
@@ -855,14 +854,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step1_ihram_dua_translation =>
-      'O Allah, dies ist ein Haddsch ohne Zurschaustellung und ohne Streben nach Ruhm!';
+      'O Allah, dies ist ein Hajj ohne Zurschaustellung und ohne Streben nach Ruhm!';
 
   @override
   String get hajj_step1_talbiyah_title => 'Talbiya';
 
   @override
   String get hajj_step1_talbiyah_text =>
-      'Beginnt, die Talbiya laut auszusprechen und sie fortwährend zu wiederholen, bis ihr die Steinchen auf die Große Säule werft (am 10. Dhu al-Hiddscha):';
+      'Beginnt, die Talbiya laut auszusprechen und sie fortwährend zu wiederholen, bis ihr die Steinchen auf die Große Säule werft (am 10. Dhu al-Hijjah):';
 
   @override
   String get hajj_step1_talbiyah_arabic =>
@@ -885,7 +884,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step2_title =>
-      '9. Dhu al-Hiddscha — Tag des Stehens auf \'Arafat';
+      '9. Dhu al-Hijjah — Tag des Stehens auf \'Arafat';
 
   @override
   String get hajj_step2_arafat_title => 'Weiterreise ins Tal von \'Arafat';
@@ -929,7 +928,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nach dem Eintreffen in Muzdalifa verrichtet das Abendgebet (Maghrib) und das Nachtgebet (\'Ischa) in verkürzter und zusammengelegter Form. Es wird der Adhan ausgerufen, danach die Iqama, und das Abendgebet (Maghrib) wird mit drei Rak\'a verrichtet; anschließend wird die Iqama ausgerufen und das verkürzte Nachtgebet (\'Ischa) mit zwei Rak\'a verrichtet. Zwischen diesen beiden Gebeten werden keine zusätzlichen Gebete verrichtet. Danach legt euch bis zum Morgengrauen schlafen.';
 
   @override
-  String get hajj_step3_title => '10. Dhu al-Hiddscha — Tag des Opfers';
+  String get hajj_step3_title => '10. Dhu al-Hijjah — Tag des Opfers';
 
   @override
   String get hajj_step3_fajr_title => 'Fadschr';
@@ -988,11 +987,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step3_tawaf_text =>
-      'Begebt euch anschließend nach Mekka, um den Haupt-Tawaf der Kaaba (Tawaf al-Ifada) zu vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umra verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf, das Trinken des Wassers aus der Zamzam-Quelle, das siebenfache Gehen zwischen den Hügeln Safa und Marwa sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung! Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen.';
+      'Begebt euch anschließend nach Mekka, um den Haupt-Tawaf der Kaaba (Tawaf al-Ifada) zu vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umrah verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf, das Trinken des Wassers aus der Zamzam-Quelle, das siebenfache Gehen zwischen den Hügeln Safa und Marwa sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung! Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen.';
 
   @override
   String get hajj_step3_attention_text =>
-      'Ein Pilger, der den Haupt-Tawaf der Kaaba nicht vor dem Eintritt des Abends am 10. Dhu al-Hiddscha vollziehen konnte, muss erneut in den Ihram-Zustand eintreten, in dem er sich vor dem Werfen der Steinchen befand: Er hat seine normale Kleidung abzulegen, die Ihram-Gewänder anzulegen und im Ihram-Zustand zu verbleiben, bis er den Haupt-Tawaf der Kaaba vollzogen hat. Der Prophet ﷺ sagte:\n\n\"Wenn euch der Abend erreicht, bevor ihr den Tawaf um dieses Haus vollzogen habt, so kehrt ihr in denselben Ihram-Zustand zurück, in dem ihr euch vor dem Werfen der Steinchen befandet, bis ihr den Tawaf der Kaaba vollzieht.\" [Abu Dawud. Sunan. Nr. 1999; Ibn Chuzaima. Sahih. Nr. 2958; al-Hakim. Mustadrak. Nr. 1800; al-Baihaqi. As-Sunan al-Kubra. Nr. 9601].';
+      'Ein Pilger, der den Haupt-Tawaf der Kaaba nicht vor dem Eintritt des Abends am 10. Dhu al-Hijjah vollziehen konnte, muss erneut in den Ihram-Zustand eintreten, in dem er sich vor dem Werfen der Steinchen befand: Er hat seine normale Kleidung abzulegen, die Ihram-Gewänder anzulegen und im Ihram-Zustand zu verbleiben, bis er den Haupt-Tawaf der Kaaba vollzogen hat. Der Prophet ﷺ sagte:\n\n\"Wenn euch der Abend erreicht, bevor ihr den Tawaf um dieses Haus vollzogen habt, so kehrt ihr in denselben Ihram-Zustand zurück, in dem ihr euch vor dem Werfen der Steinchen befandet, bis ihr den Tawaf der Kaaba vollzieht.\" [Abu Dawud. Sunan. Nr. 1999; Ibn Chuzaima. Sahih. Nr. 2958; al-Hakim. Mustadrak. Nr. 1800; al-Baihaqi. As-Sunan al-Kubra. Nr. 9601].';
 
   @override
   String get hajj_step3_full_exit_title =>
@@ -1011,7 +1010,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step4_title =>
-      '11., 12. und 13. Dhu al-Hiddscha — Tage der at-Taschriq';
+      '11., 12. und 13. Dhu al-Hijjah — Tage der at-Taschriq';
 
   @override
   String get hajj_step4_stay_title => 'Aufenthalt in Mina';
@@ -1026,14 +1025,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hajj_step4_jamarat_text =>
-      'Die Zeit für die Durchführung dieses Rituals beginnt nach dem Mittag und dauert bis zum Einbruch der Nacht. Sammelt jeden Tag einundzwanzig Steinchen, etwas größer als eine Erbse, für das Werfen auf die drei Säulen (jeweils sieben für jede Säule).\n\nBegebt euch zum Werfen der Steinchen an die erste Säule und bewahrt dabei Ruhe. Wendet euch der Kleinen Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Kleine Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die erste Säule abgeschlossen habt, wendet euch der Qibla zu, erhebt die Hände und sprecht ein Bittgebet eurer Wahl.\n\nBegebt euch anschließend zum Werfen der Steinchen an die zweite Säule und bewahrt dabei Ruhe. Wendet euch der Mittleren Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Mittlere Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die zweite Säule abgeschlossen habt, wendet euch der Qibla zu, erhebt die Hände und sprecht ein Bittgebet eurer Wahl.\n\nBegebt euch anschließend zum Werfen der Steinchen an die dritte Säule und bewahrt dabei Ruhe. Wendet euch der Großen Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Große Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die dritte und letzte Säule abgeschlossen habt, geht weiter, ohne Bittgebete zu sprechen, wie es bei den ersten beiden Malen der Fall war.\n\nDieses Ritual wird an allen drei Tagen der at-Taschriq vollzogen. Nach dem Abschluss des Werfens der Steinchen am 13. Dhu al-Hiddscha kehrt nach Mekka zurück.';
+      'Die Zeit für die Durchführung dieses Rituals beginnt nach dem Mittag und dauert bis zum Einbruch der Nacht. Sammelt jeden Tag einundzwanzig Steinchen, etwas größer als eine Erbse, für das Werfen auf die drei Säulen (jeweils sieben für jede Säule).\n\nBegebt euch zum Werfen der Steinchen an die erste Säule und bewahrt dabei Ruhe. Wendet euch der Kleinen Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Kleine Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die erste Säule abgeschlossen habt, wendet euch der Qibla zu, erhebt die Hände und sprecht ein Bittgebet eurer Wahl.\n\nBegebt euch anschließend zum Werfen der Steinchen an die zweite Säule und bewahrt dabei Ruhe. Wendet euch der Mittleren Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Mittlere Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die zweite Säule abgeschlossen habt, wendet euch der Qibla zu, erhebt die Hände und sprecht ein Bittgebet eurer Wahl.\n\nBegebt euch anschließend zum Werfen der Steinchen an die dritte Säule und bewahrt dabei Ruhe. Wendet euch der Großen Säule zu und stellt euch so hin, dass Mekka zu eurer linken und Mina zu eurer rechten Seite liegt.\n\nWerft die Steinchen einzeln auf die Große Säule. Bei jedem Wurf sprecht die Worte \"Allahu akbar\" (\"Allah ist der Größte\"). Nachdem ihr das Werfen auf die dritte und letzte Säule abgeschlossen habt, geht weiter, ohne Bittgebete zu sprechen, wie es bei den ersten beiden Malen der Fall war.\n\nDieses Ritual wird an allen drei Tagen der at-Taschriq vollzogen. Nach dem Abschluss des Werfens der Steinchen am 13. Dhu al-Hijjah kehrt nach Mekka zurück.';
 
   @override
   String get hajj_step5_title => 'Abschieds-Tawaf der Kaaba';
 
   @override
   String get hajj_step5_farewell_text =>
-      'Bevor ihr die Heimreise antretet, sollt ihr den Abschieds-Tawaf der Kaaba vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umra verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung: Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen. Das rituelle Gehen zwischen den Hügeln Safa und Marwa wird nicht durchgeführt.\n\n\nMöge der Erhabene Allah euren Haddsch annehmen!';
+      'Bevor ihr die Heimreise antretet, sollt ihr den Abschieds-Tawaf der Kaaba vollziehen. Das Anlegen der Ihram-Gewänder ist hierfür nicht erforderlich.\n\nNach dem Betreten der Heiligen Moschee verrichtet alles, was ihr während der \'Umrah verrichtet habt: das Bittgebet beim Betreten der Moschee, den siebenfachen Tawaf um die Kaaba, das zusätzliche Gebet von zwei Rak\'a nach dem Tawaf sowie das Bittgebet beim Verlassen der Moschee.\n\nAchtung: Dieser Tawaf wird vom Anfang bis zum Ende in normalem Gehtempo vollzogen. Das rituelle Gehen zwischen den Hügeln Safa und Marwa wird nicht durchgeführt.\n\n\nMöge der Erhabene Allah euren Hajj annehmen!';
 
   @override
   String get safarSunnahsTitle => 'Reise';
@@ -1089,7 +1088,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaIhramUmrahTrans =>
-      'Oh Allah, diese Umra ist ohne jegliche Prahlerei oder Ruhm!';
+      'Oh Allah, diese Umrah ist ohne jegliche Prahlerei oder Ruhm!';
 
   @override
   String get duaTalbiyahTitle => 'Talbiyah';
@@ -1154,7 +1153,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaSafaAyahTrans =>
-      'Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die \'Umra vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. (Surah Al-Baqarah, vers 158.)';
+      'Wahrlich, As Safa und Al-Marwa gehören zu den Kultstätten Allahs; und wer zu dem Hause pilgert oder die \'Umrah vollzieht, für den ist es kein Vergehen, wenn er zwischen beiden hin- und herschreitet. (Surah Al-Baqarah, vers 158.)';
 
   @override
   String get duaNabdauTitle => 'Wir beginnen mit dem, womit Allah begann';
@@ -1204,7 +1203,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaNiyyahHajjTrans =>
-      'Hier bin ich vor Dir, o Allah, [um] den Haddsch [zu vollziehen].';
+      'Hier bin ich vor Dir, o Allah, [um] den Hajj [zu vollziehen].';
 
   @override
   String get duaIhramHajjTitle => 'Dua des Ihrams (Hajj)';
@@ -1262,49 +1261,49 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideSourceNote =>
-      'Der Ablauf der Riten folgt den Büchern „Die Hadsch des Propheten ﷺ“ und „Die Riten der Hadsch und Umra“. Die Quellen stehen in Klammern: Suren des Korans und Hadith-Nummern. Aus den Sunan-Werken wurden nur Hadithe übernommen, die Hadithgelehrte als authentisch oder gut eingestuft haben. Wenn etwas unklar ist, fragen Sie eine kundige Person.';
+      'Der Ablauf der Riten folgt den Büchern „Der Hajj des Propheten ﷺ“ und „Die Riten des Hajj und der Umrah“. Die Quellen stehen in Klammern: Suren des Korans und Hadith-Nummern. Aus den Sunan-Werken wurden nur Hadithe übernommen, die Hadithgelehrte als authentisch oder gut eingestuft haben. Wenn etwas unklar ist, fragen Sie eine kundige Person.';
 
   @override
   String get guideIhramTitle => 'Erlaubtes und Verbotenes im Ihram';
 
   @override
   String get guideIhramText =>
-      '1) Erlaubt\n• Sich waschen, auch den Kopf: So tat es der Prophet ﷺ im Ihram (al-Bukhari 1840; Muslim 1205). Fallen dabei versehentlich einige Haare aus, ist das nicht schlimm.\n• Sich vor der Sonne schützen: unter einem Schirm, im Zelt, im Auto. Den Propheten ﷺ schützte man während der Hadsch mit einem Tuch vor der Sonne (Muslim 1298).\n• Uhr, Brille, Gürtel und Geldbeutel tragen. Der Ring eines Mannes darf nicht aus Gold sein: Der Prophet ﷺ verbot goldene Ringe (al-Bukhari 5864; Muslim 2089).\n• Schröpfen (Hidschama) (al-Bukhari 1836; Muslim 1203).\n\n2) Für alle verboten\n• Haare rasieren und schneiden (Sure al-Baqara, 196). Einen abgebrochenen Nagel darf man entfernen.\n• Parfüm nach dem Eintritt in den Ihram verwenden (al-Bukhari 1838; Muslim 1177).\n• An Land jagen (Sure al-Ma\'ida, 95–96).\n• Einen Heiratsantrag machen, heiraten und andere verheiraten (Muslim 1409).\n• Geschlechtsverkehr haben, sündigen und streiten (Sure al-Baqara, 197).\n\n3) Für Männer verboten\n• Kopfbedeckung, Hemd, Hose, Socken und andere nach der Körperform geschnittene Kleidung tragen (al-Bukhari 1542; Muslim 1177). Eine Naht im Stoff ist an sich nicht verboten.\n• Wer keinen Izar (das um die Hüfte gewickelte Tuch) findet, darf eine Hose tragen, und wer keine Sandalen findet, Ledersocken (al-Bukhari 1841; Muslim 1178). Die Ledersocken muss man nicht unterhalb der Knöchel abschneiden: Zuerst ordnete der Prophet ﷺ dies an, später aber, auf Arafat, erlaubte er sie zu tragen, ohne das Abschneiden zu erwähnen.\n\n4) Für Frauen verboten\n• Niqab und Handschuhe tragen (al-Bukhari 1838). Das Gesicht vor fremden Männern mit einem vom Kopf herabgelassenen Tuch zu bedecken ist erlaubt.\n\n5) Wann die Verbote aufgehoben werden\n• Bei der Umra: nach Tawaf, Sa\'i und dem Kürzen oder Rasieren der Haare.\n• Bei der Hadsch: in zwei Stufen. Nach dem Werfen der Steinchen am 10. ist alles erlaubt außer Geschlechtsverkehr, auch wenn Sie den Kopf noch nicht rasiert haben. Der Prophet ﷺ parfümierte sich vor dem Haupt-Tawaf (al-Bukhari 1539; Muslim 1189). Wer den Haupt-Tawaf bis zum Abend nicht vollzogen hat, kehrt in den Ihram zurück (Abu Dawud 1999).\n• Nach dem Haupt-Tawaf und dem Sa\'i ist alles erlaubt.';
+      '1) Erlaubt\n• Sich waschen, auch den Kopf: So tat es der Prophet ﷺ im Ihram (al-Bukhari 1840; Muslim 1205). Fallen dabei versehentlich einige Haare aus, ist das nicht schlimm.\n• Sich vor der Sonne schützen: unter einem Schirm, im Zelt, im Auto. Den Propheten ﷺ schützte man während des Hajj mit einem Tuch vor der Sonne (Muslim 1298).\n• Uhr, Brille, Gürtel und Geldbeutel tragen. Der Ring eines Mannes darf nicht aus Gold sein: Der Prophet ﷺ verbot goldene Ringe (al-Bukhari 5864; Muslim 2089).\n• Schröpfen (Hidschama) (al-Bukhari 1836; Muslim 1203).\n\n2) Für alle verboten\n• Haare rasieren und schneiden (Sure al-Baqara, 196). Einen abgebrochenen Nagel darf man entfernen.\n• Parfüm nach dem Eintritt in den Ihram verwenden (al-Bukhari 1838; Muslim 1177).\n• An Land jagen (Sure al-Ma\'ida, 95–96).\n• Einen Heiratsantrag machen, heiraten und andere verheiraten (Muslim 1409).\n• Geschlechtsverkehr haben, sündigen und streiten (Sure al-Baqara, 197).\n\n3) Für Männer verboten\n• Kopfbedeckung, Hemd, Hose, Socken und andere nach der Körperform geschnittene Kleidung tragen (al-Bukhari 1542; Muslim 1177). Eine Naht im Stoff ist an sich nicht verboten.\n• Wer keinen Izar (das um die Hüfte gewickelte Tuch) findet, darf eine Hose tragen, und wer keine Sandalen findet, Ledersocken (al-Bukhari 1841; Muslim 1178). Die Ledersocken muss man nicht unterhalb der Knöchel abschneiden: Zuerst ordnete der Prophet ﷺ dies an, später aber, auf Arafat, erlaubte er sie zu tragen, ohne das Abschneiden zu erwähnen.\n\n4) Für Frauen verboten\n• Niqab und Handschuhe tragen (al-Bukhari 1838). Das Gesicht vor fremden Männern mit einem vom Kopf herabgelassenen Tuch zu bedecken ist erlaubt.\n\n5) Wann die Verbote aufgehoben werden\n• Bei der Umrah: nach Tawaf, Sa\'i und dem Kürzen oder Rasieren der Haare.\n• Beim Hajj: in zwei Stufen. Nach dem Werfen der Steinchen am 10. ist alles erlaubt außer Geschlechtsverkehr, auch wenn Sie den Kopf noch nicht rasiert haben. Der Prophet ﷺ parfümierte sich vor dem Haupt-Tawaf (al-Bukhari 1539; Muslim 1189). Wer den Haupt-Tawaf bis zum Abend nicht vollzogen hat, kehrt in den Ihram zurück (Abu Dawud 1999).\n• Nach dem Haupt-Tawaf und dem Sa\'i ist alles erlaubt.';
 
   @override
   String get guideMiqatsTitle => 'Miqat: wo man in den Ihram eintritt';
 
   @override
   String get guideMiqatsText =>
-      '1) Die fünf Miqat-Orte\n• Dhul-Hulaifa: für Reisende aus Medina.\n• Al-Dschuhfa: für Reisende aus Richtung Scham, Ägypten und dem Westen. Heute tritt man in der Nähe, in Rabigh, in den Ihram ein.\n• Qarn al-Manazil: für Reisende aus Richtung Nadschd.\n• Yalamlam: für Reisende aus Richtung Jemen.\n• Dhat Irq: für Reisende aus Richtung Irak.\n\n2) Welcher Miqat gilt für Sie\n• Der, durch den Ihr Weg führt, auch wenn Sie in einem anderen Land leben (al-Bukhari 1524).\n• Wer näher an Mekka wohnt als der Miqat, tritt von zu Hause aus in den Ihram ein, und die Bewohner Mekkas für die Hadsch aus Mekka (al-Bukhari 1524).\n• Aischa, die wegen ihrer Menstruation die Umra vor der Hadsch nicht vollenden konnte, vollzog sie später von at-Tan\'im aus, außerhalb des Heiligen Bezirks (al-Bukhari 1785).\n\n3) Wenn Sie fliegen\n• Ziehen Sie die Ihram-Kleidung vorher an: zu Hause oder am Flughafen.\n• Treten Sie kurz vor dem Miqat in den Ihram ein: die Absicht im Herzen, und laut „Labbayka Allahumma bi-\'umrah“ oder „Labbayka Allahumma bi-haddsch“.\n• Überfliegen Sie den Miqat nicht ohne Ihram.\n\n4) Vor dem Miqat\n• Eine Ganzkörperwaschung ist empfohlen, auch für Frauen während der Menstruation und nach der Geburt (Muslim 1209; Muslim 1218).\n• Männer parfümieren den Körper vor dem Eintritt in den Ihram, nicht danach (al-Bukhari 1539; Muslim 1189).\n• Ein besonderes Gebet für den Ihram gibt es nicht. Ist die Zeit eines Pflichtgebets gekommen, verrichten Sie es und treten Sie dann in den Ihram ein. In Dhul-Hulaifa ist es empfohlen zu beten, weil dieser Ort gesegnet ist (al-Bukhari 1534).\n• Männer sprechen die Talbiya laut (at-Tirmidhi 829; Abu Dawud 1814).';
+      '1) Die fünf Miqat-Orte\n• Dhul-Hulaifa: für Reisende aus Medina.\n• Al-Dschuhfa: für Reisende aus Richtung Scham, Ägypten und dem Westen. Heute tritt man in der Nähe, in Rabigh, in den Ihram ein.\n• Qarn al-Manazil: für Reisende aus Richtung Nadschd.\n• Yalamlam: für Reisende aus Richtung Jemen.\n• Dhat Irq: für Reisende aus Richtung Irak.\n\n2) Welcher Miqat gilt für Sie\n• Der, durch den Ihr Weg führt, auch wenn Sie in einem anderen Land leben (al-Bukhari 1524).\n• Wer näher an Mekka wohnt als der Miqat, tritt von zu Hause aus in den Ihram ein, und die Bewohner Mekkas für den Hajj aus Mekka (al-Bukhari 1524).\n• Aischa, die wegen ihrer Menstruation die Umrah vor dem Hajj nicht vollenden konnte, vollzog sie später von at-Tan\'im aus, außerhalb des Heiligen Bezirks (al-Bukhari 1785).\n\n3) Wenn Sie fliegen\n• Ziehen Sie die Ihram-Kleidung vorher an: zu Hause oder am Flughafen.\n• Treten Sie kurz vor dem Miqat in den Ihram ein: die Absicht im Herzen, und laut „Labbayka Allahumma bi-\'umrah“ oder „Labbayka Allahumma bi-hajj“.\n• Überfliegen Sie den Miqat nicht ohne Ihram.\n\n4) Vor dem Miqat\n• Eine Ganzkörperwaschung ist empfohlen, auch für Frauen während der Menstruation und nach der Geburt (Muslim 1209; Muslim 1218).\n• Männer parfümieren den Körper vor dem Eintritt in den Ihram, nicht danach (al-Bukhari 1539; Muslim 1189).\n• Ein besonderes Gebet für den Ihram gibt es nicht. Ist die Zeit eines Pflichtgebets gekommen, verrichten Sie es und treten Sie dann in den Ihram ein. In Dhul-Hulaifa ist es empfohlen zu beten, weil dieser Ort gesegnet ist (al-Bukhari 1534).\n• Männer sprechen die Talbiya laut (at-Tirmidhi 829; Abu Dawud 1814).';
 
   @override
-  String get guideHajjTypesTitle => 'Welche Hadsch vollziehe ich?';
+  String get guideHajjTypesTitle => 'Welchen Hajj vollziehe ich?';
 
   @override
   String get guideHajjTypesText =>
-      '1) Alle drei Arten sind aus der Sunna bekannt\n• Bei der Abschiedshadsch traten einige Gefährten für die Umra in den Ihram ein, andere für Hadsch und Umra zusammen und wieder andere nur für die Hadsch (al-Bukhari 1562; Muslim 1211).\n\n2) Tamattu\n• Zuerst eine Umra in den Monaten der Hadsch, dann Verlassen des Ihrams.\n• Am 8. Dhu al-Hiddscha ein neuer Ihram, nun für die Hadsch (Muslim 1218).\n• Zweimal Sa\'i: einmal für die Umra, ein zweites Mal nach dem Haupt-Tawaf (al-Bukhari 1572).\n• Ein Opfer ist nötig (Sure al-Baqara, 196). Es wird vom 10. bis zum 13. dargebracht.\n• Die Hadsch-Schritte in dieser App beschreiben den Tamattu.\n\n3) Qiran\n• Umra und Hadsch zusammen in einem Ihram. Beim Eintritt in den Ihram sagt man: „Labbayka \'umratan wa haddschan“ (Muslim 1232).\n• Man verlässt den Ihram nicht vor dem 10. Dhu al-Hiddscha.\n• Ein Sa\'i genügt (Muslim 1213; Muslim 1215).\n• Ein Opfer ist nötig.\n\n4) Ifrad\n• Nur die Hadsch, ohne Umra.\n• Ein Sa\'i genügt.\n• Das Opfer ist keine Pflicht.\n\n5) Was wählen\n• Der Prophet ﷺ wies die Gefährten, die keine Opfertiere mitgeführt hatten, an, ihre Hadsch zum Tamattu zu machen, und sagte, er selbst hätte ebenso gehandelt, wenn er keine Opfertiere mitgeführt hätte (al-Bukhari 1785; Muslim 1218).\n• Daher vollzieht jeder, der kein Opfertier mitführt, den Tamattu. Sind Sie ohne Opfertier für Ifrad oder Qiran in den Ihram eingetreten, machen Sie daraus eine Umra und verlassen Sie danach den Ihram.\n• Klären Sie mit Ihrem Gruppenleiter, welche Hadsch Sie vollziehen.';
+      '1) Alle drei Arten sind aus der Sunna bekannt\n• Beim Abschiedshajj traten einige Gefährten für die Umrah in den Ihram ein, andere für Hajj und Umrah zusammen und wieder andere nur für den Hajj (al-Bukhari 1562; Muslim 1211).\n\n2) Tamattu\n• Zuerst eine Umrah in den Monaten des Hajj, dann Verlassen des Ihrams.\n• Am 8. Dhu al-Hijjah ein neuer Ihram, nun für den Hajj (Muslim 1218).\n• Zweimal Sa\'i: einmal für die Umrah, ein zweites Mal nach dem Haupt-Tawaf (al-Bukhari 1572).\n• Ein Opfer ist nötig (Sure al-Baqara, 196). Es wird vom 10. bis zum 13. dargebracht.\n• Die Hajj-Schritte in dieser App beschreiben den Tamattu.\n\n3) Qiran\n• Umrah und Hajj zusammen in einem Ihram. Beim Eintritt in den Ihram sagt man: „Labbayka \'umratan wa hajjan“ (Muslim 1232).\n• Man verlässt den Ihram nicht vor dem 10. Dhu al-Hijjah.\n• Ein Sa\'i genügt (Muslim 1213; Muslim 1215).\n• Ein Opfer ist nötig.\n\n4) Ifrad\n• Nur der Hajj, ohne Umrah.\n• Ein Sa\'i genügt.\n• Das Opfer ist keine Pflicht.\n\n5) Was wählen\n• Der Prophet ﷺ wies die Gefährten, die keine Opfertiere mitgeführt hatten, an, ihren Hajj zum Tamattu zu machen, und sagte, er selbst hätte ebenso gehandelt, wenn er keine Opfertiere mitgeführt hätte (al-Bukhari 1785; Muslim 1218).\n• Daher vollzieht jeder, der kein Opfertier mitführt, den Tamattu. Sind Sie ohne Opfertier für Ifrad oder Qiran in den Ihram eingetreten, machen Sie daraus eine Umrah und verlassen Sie danach den Ihram.\n• Klären Sie mit Ihrem Gruppenleiter, welchen Hajj Sie vollziehen.';
 
   @override
   String get guideWomenTitle => 'Hinweise für Frauen';
 
   @override
   String get guideWomenText =>
-      '1) Kleidung und Talbiya\n• Für Frauen gibt es keine besondere Ihram-Kleidung. Niqab, Handschuhe und parfümierte Kleidung dürfen nicht getragen werden (al-Bukhari 1838).\n• Die Talbiya spricht die Frau selbst, und auch sie erhebt die Stimme, sofern nicht zu befürchten ist, dass dies zur Versuchung (Fitna) führt.\n\n2) Tawaf und Sa\'i\n• Alle Runden des Tawaf und alle Strecken des Sa\'i in normalem Schritt, ohne zu laufen.\n• Am Schwarzen Stein muss man nicht drängen: Es genügt, mit der Hand auf ihn zu zeigen und „Allahu akbar“ zu sagen (al-Bukhari 1613).\n\n3) Haare\n• Frauen rasieren den Kopf nicht, sondern kürzen nur die Haare (Abu Dawud 1985) – etwa um eine Fingerkuppe.\n\n4) Menstruation und Wochenfluss\n• Sie hindern nicht am Eintritt in den Ihram. Asma, die unterwegs ein Kind geboren hatte, wies der Prophet ﷺ an, eine Ganzkörperwaschung vorzunehmen und in den Ihram einzutreten (Muslim 1209; Muslim 1218).\n• „Tu alles, was der Pilger tut, nur umrunde die Kaaba nicht, bis du rein bist“ (al-Bukhari 305; Muslim 1211). Auch das Gebet wird nicht verrichtet.\n• Haben die Blutungen vor dem Tawaf der Umra begonnen, warten Sie die Reinigung ab und vollenden Sie dann die Umra.\n• Sind die Blutungen bis zur Zeit der Hadsch nicht beendet, treten Sie für die Hadsch in den Ihram ein und vollziehen Sie den Tawaf nach der Reinigung. So wies es der Prophet ﷺ Aischa an (al-Bukhari 1556; Muslim 1213).\n• Der Abschieds-Tawaf ist nicht erforderlich, wenn der Haupt-Tawaf bereits vollzogen ist (al-Bukhari 1755; Muslim 1328).\n\n5) Muzdalifa\n• Frauen und Schwache dürfen Muzdalifa vor der Morgendämmerung, in der zweiten Hälfte der Nacht, verlassen, um das Gedränge zu vermeiden (al-Bukhari 1681; Muslim 1290). Die Steinchen wirft man aber erst nach Sonnenaufgang (Abu Dawud 1940; at-Tirmidhi 893).';
+      '1) Kleidung und Talbiya\n• Für Frauen gibt es keine besondere Ihram-Kleidung. Niqab, Handschuhe und parfümierte Kleidung dürfen nicht getragen werden (al-Bukhari 1838).\n• Die Talbiya spricht die Frau selbst, und auch sie erhebt die Stimme, sofern nicht zu befürchten ist, dass dies zur Versuchung (Fitna) führt.\n\n2) Tawaf und Sa\'i\n• Alle Runden des Tawaf und alle Strecken des Sa\'i in normalem Schritt, ohne zu laufen.\n• Am Schwarzen Stein muss man nicht drängen: Es genügt, mit der Hand auf ihn zu zeigen und „Allahu akbar“ zu sagen (al-Bukhari 1613).\n\n3) Haare\n• Frauen rasieren den Kopf nicht, sondern kürzen nur die Haare (Abu Dawud 1985) – etwa um eine Fingerkuppe.\n\n4) Menstruation und Wochenfluss\n• Sie hindern nicht am Eintritt in den Ihram. Asma, die unterwegs ein Kind geboren hatte, wies der Prophet ﷺ an, eine Ganzkörperwaschung vorzunehmen und in den Ihram einzutreten (Muslim 1209; Muslim 1218).\n• „Tu alles, was der Pilger tut, nur umrunde die Kaaba nicht, bis du rein bist“ (al-Bukhari 305; Muslim 1211). Auch das Gebet wird nicht verrichtet.\n• Haben die Blutungen vor dem Tawaf der Umrah begonnen, warten Sie die Reinigung ab und vollenden Sie dann die Umrah.\n• Sind die Blutungen bis zur Zeit des Hajj nicht beendet, treten Sie für den Hajj in den Ihram ein und vollziehen Sie den Tawaf nach der Reinigung. So wies es der Prophet ﷺ Aischa an (al-Bukhari 1556; Muslim 1213).\n• Der Abschieds-Tawaf ist nicht erforderlich, wenn der Haupt-Tawaf bereits vollzogen ist (al-Bukhari 1755; Muslim 1328).\n\n5) Muzdalifa\n• Frauen und Schwache dürfen Muzdalifa vor der Morgendämmerung, in der zweiten Hälfte der Nacht, verlassen, um das Gedränge zu vermeiden (al-Bukhari 1681; Muslim 1290). Die Steinchen wirft man aber erst nach Sonnenaufgang (Abu Dawud 1940; at-Tirmidhi 893).';
 
   @override
   String get guideWhatIfTitle => 'Was tun, wenn …';
 
   @override
   String get guideWhatIfText =>
-      '1) während des Sa\'i das Gebet beginnt\n• Halten Sie an und verrichten Sie das Gebet mit der Gemeinschaft.\n\n2) Sie die Reihenfolge der Riten am 10. vertauscht haben\n• Der Prophet ﷺ antwortete auf alle solchen Fragen: „Tu es, das ist keine Sünde“ (al-Bukhari 1736; Muslim 1306).\n\n3) Sie die Steinchen am 10. nicht vor Mittag geworfen haben\n• Werfen Sie sie später. Zu einem Mann, der die Steinchen am Abend geworfen hatte, sagte der Prophet ﷺ: „Das ist keine Sünde“ (al-Bukhari 1723; al-Bukhari 1735).\n\n4) Sie kein Opfertier finden oder bezahlen können\n• Fasten Sie 10 Tage: 3 während der Hadsch und 7 nach der Rückkehr nach Hause (Sure al-Baqara, 196). Dafür ist das Fasten auch an den Tagen von Tashriq erlaubt (al-Bukhari 1997).\n\n5) Sie erkranken oder nicht weitergelassen werden\n• Haben Sie beim Eintritt in den Ihram das „Dua der Bedingung“ gesprochen, dürfen Sie den Ihram verlassen (al-Bukhari 5089; Muslim 1207). Dann ist kein Opfer nötig. War es die Pflicht-Hadsch, wird sie nachgeholt. Dieses Dua steht im Dua-Buch.\n\n6) Sie aus Unwissenheit oder Vergesslichkeit gegen ein Ihram-Verbot verstoßen haben\n• Sobald Sie sich erinnern oder von dem Verbot erfahren, beenden Sie den Verstoß.';
+      '1) während des Sa\'i das Gebet beginnt\n• Halten Sie an und verrichten Sie das Gebet mit der Gemeinschaft.\n\n2) Sie die Reihenfolge der Riten am 10. vertauscht haben\n• Der Prophet ﷺ antwortete auf alle solchen Fragen: „Tu es, das ist keine Sünde“ (al-Bukhari 1736; Muslim 1306).\n\n3) Sie die Steinchen am 10. nicht vor Mittag geworfen haben\n• Werfen Sie sie später. Zu einem Mann, der die Steinchen am Abend geworfen hatte, sagte der Prophet ﷺ: „Das ist keine Sünde“ (al-Bukhari 1723; al-Bukhari 1735).\n\n4) Sie kein Opfertier finden oder bezahlen können\n• Fasten Sie 10 Tage: 3 während des Hajj und 7 nach der Rückkehr nach Hause (Sure al-Baqara, 196). Dafür ist das Fasten auch an den Tagen von Tashriq erlaubt (al-Bukhari 1997).\n\n5) Sie erkranken oder nicht weitergelassen werden\n• Haben Sie beim Eintritt in den Ihram das „Dua der Bedingung“ gesprochen, dürfen Sie den Ihram verlassen (al-Bukhari 5089; Muslim 1207). Dann ist kein Opfer nötig. War es der Pflicht-Hajj, wird er nachgeholt. Dieses Dua steht im Dua-Buch.\n\n6) Sie aus Unwissenheit oder Vergesslichkeit gegen ein Ihram-Verbot verstoßen haben\n• Sobald Sie sich erinnern oder von dem Verbot erfahren, beenden Sie den Verstoß.';
 
   @override
   String get guideMistakesTitle => 'Häufige Fehler';
 
   @override
   String get guideMistakesText =>
-      '1) Ihram\n• Den Miqat ohne Ihram passieren, wenn man zur Hadsch oder Umra reist.\n• Glauben, der Ihram habe ein eigenes Pflichtgebet.\n• Die rechte Schulter die ganze Zeit unbedeckt lassen. Die Schulter wird nur während des Tawaf bei der Ankunft entblößt.\n\n2) Tawaf\n• Drängen und anderen wehtun, um den Schwarzen Stein zu erreichen.\n• Die Jemenitische Ecke küssen oder mit der Hand auf sie zeigen: Man berührt sie nur.\n• Über die anderen Ecken der Kaaba und die Stätte Ibrahims streichen, um Segen zu erlangen: Von den Ecken berührte der Prophet ﷺ nur zwei (al-Bukhari 1609; Muslim 1267).\n• Zwischen der Kaaba und der halbrunden Hidschr-Mauer hindurchgehen: Der Tawaf wird außerhalb dieser Mauer vollzogen.\n• Für jede Runde ein eigenes Dua für verpflichtend halten.\n\n3) Sa\'i\n• 14 statt 7 Strecken zurücklegen: Der Weg von Safa nach Marwa ist bereits eine Strecke.\n• Nach dem Sa\'i ein besonderes Gebet verrichten.\n\n4) Arafat und Muzdalifa\n• Sich außerhalb der Grenzen von Arafat aufhalten: Achten Sie auf die Schilder.\n• Arafat vor Sonnenuntergang verlassen. Der Prophet ﷺ stand dort bis zum Sonnenuntergang (Muslim 1218).\n• Glauben, man müsse den Berg Rahma besteigen: „Ganz Arafat ist Ort des Stehens“ (Muslim 1218).\n• Glauben, eine Hadsch mit Arafat am Freitag sei so viel wert wie zweiundsiebzig Hadsch-Reisen: Dazu gibt es keinen authentischen Hadith.\n• Hetzen und andere bedrängen: „Ruhig! Frömmigkeit liegt nicht in der Eile“ (al-Bukhari 1671).\n• Das Gebet in Muzdalifa aufschieben, um Steinchen zu sammeln. Man kann sie an jedem Ort sammeln.\n\n5) Steinchen\n• Die Steinchen waschen, Schuhe oder große Steine werfen. Der Prophet ﷺ warf kleine und warnte vor Übertreibung (an-Nasa\'i 3057; Ibn Madschah 3029).\n• Alle sieben auf einmal werfen: Man wirft sie einzeln und sagt dabei „Allahu akbar“ (al-Bukhari 1751).\n• Am 11., 12. und 13. vor Mittag werfen: Die Gefährten warteten, bis die Sonne den Zenit überschritten hatte (al-Bukhari 1746).\n\n6) Opfer und Haare\n• Den Armen Geld statt des verpflichtenden Opfers geben. Das Opfer selbst über eine zuverlässige Organisation zu bezahlen ist erlaubt.\n• Das Opfer der Hadsch vor dem 10. schlachten.\n• Nur einen Teil des Kopfes rasieren. Man beginnt auf der rechten Seite (Muslim 1305).\n\n7) Abschied von Mekka\n• Den Abschieds-Tawaf vollziehen und danach noch Steinchen werfen: Der Tawaf muss das Letzte sein (Muslim 1327).\n• Rückwärts aus der Moschee gehen.';
+      '1) Ihram\n• Den Miqat ohne Ihram passieren, wenn man zum Hajj oder zur Umrah reist.\n• Glauben, der Ihram habe ein eigenes Pflichtgebet.\n• Die rechte Schulter die ganze Zeit unbedeckt lassen. Die Schulter wird nur während des Tawaf bei der Ankunft entblößt.\n\n2) Tawaf\n• Drängen und anderen wehtun, um den Schwarzen Stein zu erreichen.\n• Die Jemenitische Ecke küssen oder mit der Hand auf sie zeigen: Man berührt sie nur.\n• Über die anderen Ecken der Kaaba und die Stätte Ibrahims streichen, um Segen zu erlangen: Von den Ecken berührte der Prophet ﷺ nur zwei (al-Bukhari 1609; Muslim 1267).\n• Zwischen der Kaaba und der halbrunden Hidschr-Mauer hindurchgehen: Der Tawaf wird außerhalb dieser Mauer vollzogen.\n• Für jede Runde ein eigenes Dua für verpflichtend halten.\n\n3) Sa\'i\n• 14 statt 7 Strecken zurücklegen: Der Weg von Safa nach Marwa ist bereits eine Strecke.\n• Nach dem Sa\'i ein besonderes Gebet verrichten.\n\n4) Arafat und Muzdalifa\n• Sich außerhalb der Grenzen von Arafat aufhalten: Achten Sie auf die Schilder.\n• Arafat vor Sonnenuntergang verlassen. Der Prophet ﷺ stand dort bis zum Sonnenuntergang (Muslim 1218).\n• Glauben, man müsse den Berg Rahma besteigen: „Ganz Arafat ist Ort des Stehens“ (Muslim 1218).\n• Glauben, ein Hajj mit Arafat am Freitag sei so viel wert wie zweiundsiebzig Hajj-Reisen: Dazu gibt es keinen authentischen Hadith.\n• Hetzen und andere bedrängen: „Ruhig! Frömmigkeit liegt nicht in der Eile“ (al-Bukhari 1671).\n• Das Gebet in Muzdalifa aufschieben, um Steinchen zu sammeln. Man kann sie an jedem Ort sammeln.\n\n5) Steinchen\n• Die Steinchen waschen, Schuhe oder große Steine werfen. Der Prophet ﷺ warf kleine und warnte vor Übertreibung (an-Nasa\'i 3057; Ibn Madschah 3029).\n• Alle sieben auf einmal werfen: Man wirft sie einzeln und sagt dabei „Allahu akbar“ (al-Bukhari 1751).\n• Am 11., 12. und 13. vor Mittag werfen: Die Gefährten warteten, bis die Sonne den Zenit überschritten hatte (al-Bukhari 1746).\n\n6) Opfer und Haare\n• Den Armen Geld statt des verpflichtenden Opfers geben. Das Opfer selbst über eine zuverlässige Organisation zu bezahlen ist erlaubt.\n• Das Opfer des Hajj vor dem 10. schlachten.\n• Nur einen Teil des Kopfes rasieren. Man beginnt auf der rechten Seite (Muslim 1305).\n\n7) Abschied von Mekka\n• Den Abschieds-Tawaf vollziehen und danach noch Steinchen werfen: Der Tawaf muss das Letzte sein (Muslim 1327).\n• Rückwärts aus der Moschee gehen.';
 
   @override
   String get guideMadinahTitle => 'Besuch in Medina';
@@ -1315,7 +1314,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• Die Kaaba muss links von Ihnen sein.\n• Gehen Sie außen um die halbrunde Hidschr-Mauer: Sie gehört zur Kaaba (al-Bukhari 1584; Muslim 1333).\n• Ist es am Schwarzen Stein eng, drängen Sie nicht: Zeigen Sie mit der Hand auf ihn und sagen Sie „Allahu akbar“ (al-Bukhari 1613).\n• Der schnelle Schritt in den ersten drei Runden gilt nur für Männer. Es gibt ihn beim Tawaf der Umrah und beim ersten Tawaf des Haddsch bei der Ankunft in Mekka. Beim Haupt-Tawaf und beim Abschieds-Tawaf geht man alle sieben Runden in normalem Schritt.\n• Die Jemenitische Ecke wird nicht geküsst. Konnten Sie sie nicht berühren, müssen Sie nicht auf sie zeigen.\n• Für die Runden gibt es keine verpflichtenden Duas: Gedenken Sie Allahs und bitten Sie mit eigenen Worten.\n• Haben Sie sich verzählt, gehen Sie von der kleineren Zahl aus.';
+      '• Die Kaaba muss links von Ihnen sein.\n• Gehen Sie außen um die halbrunde Hidschr-Mauer: Sie gehört zur Kaaba (al-Bukhari 1584; Muslim 1333).\n• Ist es am Schwarzen Stein eng, drängen Sie nicht: Zeigen Sie mit der Hand auf ihn und sagen Sie „Allahu akbar“ (al-Bukhari 1613).\n• Der schnelle Schritt in den ersten drei Runden gilt nur für Männer. Es gibt ihn beim Tawaf der Umrah und beim ersten Tawaf des Hajj bei der Ankunft in Mekka. Beim Haupt-Tawaf und beim Abschieds-Tawaf geht man alle sieben Runden in normalem Schritt.\n• Die Jemenitische Ecke wird nicht geküsst. Konnten Sie sie nicht berühren, müssen Sie nicht auf sie zeigen.\n• Für die Runden gibt es keine verpflichtenden Duas: Gedenken Sie Allahs und bitten Sie mit eigenen Worten.\n• Haben Sie sich verzählt, gehen Sie von der kleineren Zahl aus.';
 
   @override
   String get guideNoteArafat =>
@@ -1323,7 +1322,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteMuzdalifah =>
-      '• Frauen, Schwache und ihre Begleiter dürfen nachts aufbrechen (al-Bukhari 1676; Muslim 1295). Asma wartete, bis der Mond untergegangen war (al-Bukhari 1679; Muslim 1291).\n• Alle anderen bleiben bis zum Morgengebet und dem Dua danach (Muslim 1218). Das Morgengebet in Muzdalifa ist ein Grundpfeiler der Hadsch.';
+      '• Frauen, Schwache und ihre Begleiter dürfen nachts aufbrechen (al-Bukhari 1676; Muslim 1295). Asma wartete, bis der Mond untergegangen war (al-Bukhari 1679; Muslim 1291).\n• Alle anderen bleiben bis zum Morgengebet und dem Dua danach (Muslim 1218). Das Morgengebet in Muzdalifa ist ein Grundpfeiler des Hajj.';
 
   @override
   String get guideNoteStoning =>
@@ -1331,7 +1330,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNoteSacrifice =>
-      '• Ein Kamel oder eine Kuh kann für sieben Personen geopfert werden (Muslim 1318).\n• Haben Sie kein Opfertier, fasten Sie 3 Tage während der Hadsch und 7 Tage zu Hause (Sure al-Baqara, 196).\n• Vom eigenen Opfer darf man essen, und einen Teil verteilt man an die Armen (Sure al-Hadsch, 28).\n• Die Worte beim Schlachten stehen im Dua-Buch.';
+      '• Ein Kamel oder eine Kuh kann für sieben Personen geopfert werden (Muslim 1318).\n• Haben Sie kein Opfertier, fasten Sie 3 Tage während des Hajj und 7 Tage zu Hause (Sure al-Baqara, 196).\n• Vom eigenen Opfer darf man essen, und einen Teil verteilt man an die Armen (Sure al-Hajj, 28).\n• Die Worte beim Schlachten stehen im Dua-Buch.';
 
   @override
   String get guideNoteOrder =>
@@ -1408,14 +1407,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guidePrepareText =>
-      '1) Geld\n• Die Hadsch ist Pflicht für jeden, der diesen Weg zurücklegen kann (Sure Al Imran, 97).\n• Nehmen Sie genügend Mittel mit, damit Sie niemanden bitten müssen: „Und versorgt euch mit Reisevorrat, doch der beste Vorrat ist die Gottesfurcht“ (Sure al-Baqara, 197; al-Bukhari 1523).\n\n2) Reisegefährten\n• Eine Frau reist mit ihrem Ehemann oder einem Mahram – einem Mann, den sie niemals heiraten darf: Vater, Sohn, Bruder, Onkel und andere (al-Bukhari 1862; Muslim 1341). Eine Gruppe von Frauen ersetzt den Mahram nicht.\n• Treten Sie die Reise nicht allein an.\n\n3) Vor der Abreise\n• Lernen Sie die Riten. Der Prophet ﷺ sagte: „Übernehmt eure Riten von mir“ (Muslim 1297).';
+      '1) Geld\n• Der Hajj ist Pflicht für jeden, der diesen Weg zurücklegen kann (Sure Al Imran, 97).\n• Nehmen Sie genügend Mittel mit, damit Sie niemanden bitten müssen: „Und versorgt euch mit Reisevorrat, doch der beste Vorrat ist die Gottesfurcht“ (Sure al-Baqara, 197; al-Bukhari 1523).\n\n2) Reisegefährten\n• Eine Frau reist mit ihrem Ehemann oder einem Mahram – einem Mann, den sie niemals heiraten darf: Vater, Sohn, Bruder, Onkel und andere (al-Bukhari 1862; Muslim 1341). Eine Gruppe von Frauen ersetzt den Mahram nicht.\n• Treten Sie die Reise nicht allein an.\n\n3) Vor der Abreise\n• Lernen Sie die Riten. Der Prophet ﷺ sagte: „Übernehmt eure Riten von mir“ (Muslim 1297).';
 
   @override
   String get guideOthersTitle => 'Kinder und Ältere';
 
   @override
   String get guideOthersText =>
-      '1) Kinder\n• Eine Frau hob ein Kind hoch und fragte: „Gibt es für es eine Hadsch?“ Der Prophet ﷺ antwortete: „Ja, und du erhältst eine Belohnung“ (Muslim 1336).\n• Eine solche Hadsch ist freiwillig. Nach Ansicht der Gelehrten vollzieht man als Erwachsener die Pflicht-Hadsch.\n• Kann ein Kind die Steinchen nicht selbst werfen, wirft ein Erwachsener sie für das Kind.\n\n2) Ältere und Kranke\n• Tawaf und Sa\'i können im Rollstuhl vollzogen werden.\n• Schwache dürfen Muzdalifa in der zweiten Hälfte der Nacht verlassen (al-Bukhari 1676; Muslim 1295).\n• Wenn Sie krank sind und fürchten, die Riten nicht vollenden zu können, sprechen Sie beim Eintritt in den Ihram das „Dua der Bedingung“ (al-Bukhari 5089; Muslim 1207).';
+      '1) Kinder\n• Eine Frau hob ein Kind hoch und fragte: „Gibt es für es einen Hajj?“ Der Prophet ﷺ antwortete: „Ja, und du erhältst eine Belohnung“ (Muslim 1336).\n• Ein solcher Hajj ist freiwillig. Nach Ansicht der Gelehrten vollzieht man als Erwachsener den Pflicht-Hajj.\n• Kann ein Kind die Steinchen nicht selbst werfen, wirft ein Erwachsener sie für das Kind.\n\n2) Ältere und Kranke\n• Tawaf und Sa\'i können im Rollstuhl vollzogen werden.\n• Schwache dürfen Muzdalifa in der zweiten Hälfte der Nacht verlassen (al-Bukhari 1676; Muslim 1295).\n• Wenn Sie krank sind und fürchten, die Riten nicht vollenden zu können, sprechen Sie beim Eintritt in den Ihram das „Dua der Bedingung“ (al-Bukhari 5089; Muslim 1207).';
 
   @override
   String get guideDuaPlacesTitle => 'Wann und wo man Dua spricht';
@@ -1429,21 +1428,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideHaramText =>
-      '1) Gebet\n• Ein Gebet in der Heiligen Moschee ist besser als hunderttausend Gebete in anderen Moscheen (Ibn Madschah 1406).\n• Tawaf und Gebet in der Heiligen Moschee sind zu jeder Zeit des Tages und der Nacht erlaubt (Abu Dawud 1894; at-Tirmidhi 868).\n\n2) Achtung vor den Menschen\n• Gehen Sie nicht vor Betenden vorbei (al-Bukhari 510; Muslim 507). Das gilt auch in der Heiligen Moschee. Beten Sie selbst vor einer Abgrenzung (Sutra).\n\n3) Betreten der Moschee\n• Wer zur Umra gekommen ist, beginnt mit dem Tawaf: So tat es der Prophet ﷺ (al-Bukhari 1614; Muslim 1235). Ein gesondertes Gebet zur Begrüßung der Moschee vor dem Tawaf ist nicht nötig.\n\n4) Zamzam\n• Trinken Sie reichlich: Es ist gesegnetes Wasser und sättigende Nahrung (Muslim 2473).\n• Man kann das Wasser mit nach Hause nehmen: So tat es Aischa (at-Tirmidhi 963).\n\n5) Freie Zeit in Mekka\n• Vollziehen Sie häufig den Tawaf, lesen Sie den Koran, gedenken Sie Allahs.\n• Verlassen Sie Mekka nicht für eine zusätzliche Umra: Der Prophet ﷺ hatte diese Gewohnheit nicht.';
+      '1) Gebet\n• Ein Gebet in der Heiligen Moschee ist besser als hunderttausend Gebete in anderen Moscheen (Ibn Madschah 1406).\n• Tawaf und Gebet in der Heiligen Moschee sind zu jeder Zeit des Tages und der Nacht erlaubt (Abu Dawud 1894; at-Tirmidhi 868).\n\n2) Achtung vor den Menschen\n• Gehen Sie nicht vor Betenden vorbei (al-Bukhari 510; Muslim 507). Das gilt auch in der Heiligen Moschee. Beten Sie selbst vor einer Abgrenzung (Sutra).\n\n3) Betreten der Moschee\n• Wer zur Umrah gekommen ist, beginnt mit dem Tawaf: So tat es der Prophet ﷺ (al-Bukhari 1614; Muslim 1235). Ein gesondertes Gebet zur Begrüßung der Moschee vor dem Tawaf ist nicht nötig.\n\n4) Zamzam\n• Trinken Sie reichlich: Es ist gesegnetes Wasser und sättigende Nahrung (Muslim 2473).\n• Man kann das Wasser mit nach Hause nehmen: So tat es Aischa (at-Tirmidhi 963).\n\n5) Freie Zeit in Mekka\n• Vollziehen Sie häufig den Tawaf, lesen Sie den Koran, gedenken Sie Allahs.\n• Verlassen Sie Mekka nicht für eine zusätzliche Umrah: Der Prophet ﷺ hatte diese Gewohnheit nicht.';
 
   @override
   String get guideMeritsTitle => 'Vorzüge der Riten und Tage';
 
   @override
   String get guideMeritsText =>
-      '1) Talbiya\n• Wenn ein Muslim die Talbiya spricht, sprechen sie mit ihm die Steine, die Bäume und die Erde rechts und links von ihm (at-Tirmidhi 828; Ibn Madschah 2921).\n\n2) Tawaf\n• Für jeden Schritt im Tawaf löscht Allah eine Sünde und schreibt eine gute Tat auf (at-Tirmidhi 959).\n• Wer die Kaaba umrundet und zwei Rak\'at verrichtet, ist wie jemand, der einen Sklaven befreit hat (Ibn Madschah 2956).\n\n3) Der Schwarze Stein und die Jemenitische Ecke\n• Ihre Berührung löscht Sünden (at-Tirmidhi 959).\n• Am Tag des Gerichts wird der Stein für den Zeugnis ablegen, der ihn aufrichtig berührt hat (at-Tirmidhi 961; Ibn Madschah 2944).\n\n4) Der Tag von Arafah\n• An keinem Tag befreit Allah mehr Diener vom Feuer als am Tag von Arafah (Muslim 1348).\n• Wer nicht auf der Hadsch ist, dem sühnt das Fasten an diesem Tag die Sünden zweier Jahre: des vergangenen und des kommenden (Muslim 1162).\n• Der Pilger fastet an diesem Tag nicht: Der Prophet ﷺ trank vor den Augen der Menschen Milch (al-Bukhari 1989; Muslim 1124).\n\n5) Der Opfertag und die Tage von Tashriq\n• Der gewaltigste Tag bei Allah ist der Opfertag (Abu Dawud 1765).\n• Der Prophet ﷺ bat dreimal um Vergebung für die, die sich den Kopf rasieren, und einmal für die, die die Haare kürzen (al-Bukhari 1728; Muslim 1302).\n• „Die Tage von Tashriq sind Tage des Essens, des Trinkens und des Gedenkens an Allah“ (Muslim 1141).';
+      '1) Talbiya\n• Wenn ein Muslim die Talbiya spricht, sprechen sie mit ihm die Steine, die Bäume und die Erde rechts und links von ihm (at-Tirmidhi 828; Ibn Madschah 2921).\n\n2) Tawaf\n• Für jeden Schritt im Tawaf löscht Allah eine Sünde und schreibt eine gute Tat auf (at-Tirmidhi 959).\n• Wer die Kaaba umrundet und zwei Rak\'at verrichtet, ist wie jemand, der einen Sklaven befreit hat (Ibn Madschah 2956).\n\n3) Der Schwarze Stein und die Jemenitische Ecke\n• Ihre Berührung löscht Sünden (at-Tirmidhi 959).\n• Am Tag des Gerichts wird der Stein für den Zeugnis ablegen, der ihn aufrichtig berührt hat (at-Tirmidhi 961; Ibn Madschah 2944).\n\n4) Der Tag von Arafah\n• An keinem Tag befreit Allah mehr Diener vom Feuer als am Tag von Arafah (Muslim 1348).\n• Wer nicht auf dem Hajj ist, dem sühnt das Fasten an diesem Tag die Sünden zweier Jahre: des vergangenen und des kommenden (Muslim 1162).\n• Der Pilger fastet an diesem Tag nicht: Der Prophet ﷺ trank vor den Augen der Menschen Milch (al-Bukhari 1989; Muslim 1124).\n\n5) Der Opfertag und die Tage von Tashriq\n• Der gewaltigste Tag bei Allah ist der Opfertag (Abu Dawud 1765).\n• Der Prophet ﷺ bat dreimal um Vergebung für die, die sich den Kopf rasieren, und einmal für die, die die Haare kürzen (al-Bukhari 1728; Muslim 1302).\n• „Die Tage von Tashriq sind Tage des Essens, des Trinkens und des Gedenkens an Allah“ (Muslim 1141).';
 
   @override
-  String get guideFarewellTitle => 'Die Abschiedshadsch des Propheten ﷺ';
+  String get guideFarewellTitle => 'Der Abschiedshajj des Propheten ﷺ';
 
   @override
   String get guideFarewellText =>
-      '1) Ankündigung und Weg\n• Neun Jahre lang vollzog der Prophet ﷺ in Medina keine Hadsch. Im zehnten Jahr wurde verkündet, dass er aufbricht, und viele Menschen kamen nach Medina: Alle wollten ihm folgen.\n• In Dhul-Hulaifa brachte Asma bint Umais einen Sohn zur Welt. Der Prophet ﷺ wies sie an, eine Ganzkörperwaschung vorzunehmen und in den Ihram einzutreten.\n• Er bestieg die Kamelstute al-Qaswa und begann mit der Talbiya. Ringsum waren Menschen, so weit das Auge reichte.\n\n2) In Mekka\n• Er berührte den Schwarzen Stein und umrundete die Kaaba: drei Runden in schnellem Schritt und vier in normalem.\n• Hinter dem Maqam Ibrahim verrichtete er zwei Rak\'at mit den Suren al-Kafirun und al-Ichlas, dann kehrte er zum Schwarzen Stein zurück.\n• Auf Safa sagte er: „Ich beginne mit dem, womit Allah begonnen hat.“ Als er die Kaaba sah, gedachte er Allahs dreimal und sprach dazwischen Dua. In der Senke lief er, beim Anstieg ging er.\n• Auf Marwa sagte er: „Hätte ich im Voraus gewusst, was ich später erfuhr, hätte ich keine Opfertiere mitgeführt und dies zu einer Umra gemacht.“ Wer kein Opfertier bei sich hatte, verließ den Ihram.\n\n3) 8. Dhu al-Hiddscha\n• Alle brachen nach Mina auf. Dort verrichteten sie fünf Gebete: vom Mittagsgebet bis zum Morgengebet.\n\n4) Der 9.: Arafat\n• Nach Sonnenaufgang brach er auf. In Namira wurde für ihn ein Zelt aufgestellt, und er blieb dort bis Mittag.\n• Im Tal wandte er sich an die Menschen: Euer Blut und euer Besitz sind heilig, wie dieser Tag, dieser Monat und diese Stadt heilig sind. Er schaffte die Blutrache und den Wucher der Zeit der Unwissenheit ab.\n• Er sagte: „Fürchtet Allah in Bezug auf die Frauen“ – und erinnerte an die Rechte der Ehefrauen und Ehemänner.\n• „Ich habe euch etwas hinterlassen, mit dem ihr nicht irregeht, wenn ihr daran festhaltet: das Buch Allahs.“ Die Menschen bezeugten, dass er die Botschaft überbracht hat, und er sagte dreimal: „O Allah, sei Zeuge!“\n• Das Mittags- und das Nachmittagsgebet verrichtete er zusammen, mit einem Adhan und zwei Iqamas. Dann blieb er auf seiner Kamelstute bis zum Sonnenuntergang zur Qibla gewandt.\n\n5) Die Nacht in Muzdalifa\n• Unterwegs gab er mit der Hand das Zeichen: „Ihr Menschen, Ruhe, Ruhe!“\n• Das Abend- und das Nachtgebet verrichtete er zusammen, mit einem Adhan und zwei Iqamas, und legte sich bis zur Morgendämmerung schlafen.\n• Nach dem Morgengebet stand er bei al-Masch\'ar al-Haram und gedachte Allahs, bis es ganz hell wurde, und brach vor Sonnenaufgang auf.\n\n6) Der 10.: Opfertag\n• An der Großen Säule warf er sieben kleine Steinchen und sagte bei jedem „Allahu akbar“.\n• Er opferte dreiundsechzig Kamele mit eigener Hand, die übrigen bis hundert opferte Ali.\n• Dann begab er sich zur Kaaba, vollzog den Tawaf und trank Zamzam-Wasser.\n\n7) Quelle\n• All dies berichtete Dschabir ibn Abdullah, der an dieser Hadsch teilnahm (Muslim 1218).';
+      '1) Ankündigung und Weg\n• Neun Jahre lang vollzog der Prophet ﷺ in Medina keinen Hajj. Im zehnten Jahr wurde verkündet, dass er aufbricht, und viele Menschen kamen nach Medina: Alle wollten ihm folgen.\n• In Dhul-Hulaifa brachte Asma bint Umais einen Sohn zur Welt. Der Prophet ﷺ wies sie an, eine Ganzkörperwaschung vorzunehmen und in den Ihram einzutreten.\n• Er bestieg die Kamelstute al-Qaswa und begann mit der Talbiya. Ringsum waren Menschen, so weit das Auge reichte.\n\n2) In Mekka\n• Er berührte den Schwarzen Stein und umrundete die Kaaba: drei Runden in schnellem Schritt und vier in normalem.\n• Hinter dem Maqam Ibrahim verrichtete er zwei Rak\'at mit den Suren al-Kafirun und al-Ichlas, dann kehrte er zum Schwarzen Stein zurück.\n• Auf Safa sagte er: „Ich beginne mit dem, womit Allah begonnen hat.“ Als er die Kaaba sah, gedachte er Allahs dreimal und sprach dazwischen Dua. In der Senke lief er, beim Anstieg ging er.\n• Auf Marwa sagte er: „Hätte ich im Voraus gewusst, was ich später erfuhr, hätte ich keine Opfertiere mitgeführt und dies zu einer Umrah gemacht.“ Wer kein Opfertier bei sich hatte, verließ den Ihram.\n\n3) 8. Dhu al-Hijjah\n• Alle brachen nach Mina auf. Dort verrichteten sie fünf Gebete: vom Mittagsgebet bis zum Morgengebet.\n\n4) Der 9.: Arafat\n• Nach Sonnenaufgang brach er auf. In Namira wurde für ihn ein Zelt aufgestellt, und er blieb dort bis Mittag.\n• Im Tal wandte er sich an die Menschen: Euer Blut und euer Besitz sind heilig, wie dieser Tag, dieser Monat und diese Stadt heilig sind. Er schaffte die Blutrache und den Wucher der Zeit der Unwissenheit ab.\n• Er sagte: „Fürchtet Allah in Bezug auf die Frauen“ – und erinnerte an die Rechte der Ehefrauen und Ehemänner.\n• „Ich habe euch etwas hinterlassen, mit dem ihr nicht irregeht, wenn ihr daran festhaltet: das Buch Allahs.“ Die Menschen bezeugten, dass er die Botschaft überbracht hat, und er sagte dreimal: „O Allah, sei Zeuge!“\n• Das Mittags- und das Nachmittagsgebet verrichtete er zusammen, mit einem Adhan und zwei Iqamas. Dann blieb er auf seiner Kamelstute bis zum Sonnenuntergang zur Qibla gewandt.\n\n5) Die Nacht in Muzdalifa\n• Unterwegs gab er mit der Hand das Zeichen: „Ihr Menschen, Ruhe, Ruhe!“\n• Das Abend- und das Nachtgebet verrichtete er zusammen, mit einem Adhan und zwei Iqamas, und legte sich bis zur Morgendämmerung schlafen.\n• Nach dem Morgengebet stand er bei al-Masch\'ar al-Haram und gedachte Allahs, bis es ganz hell wurde, und brach vor Sonnenaufgang auf.\n\n6) Der 10.: Opfertag\n• An der Großen Säule warf er sieben kleine Steinchen und sagte bei jedem „Allahu akbar“.\n• Er opferte dreiundsechzig Kamele mit eigener Hand, die übrigen bis hundert opferte Ali.\n• Dann begab er sich zur Kaaba, vollzog den Tawaf und trank Zamzam-Wasser.\n\n7) Quelle\n• All dies berichtete Dschabir ibn Abdullah, der an diesem Hajj teilnahm (Muslim 1218).';
 
   @override
   String get guideNoteSai =>
@@ -1481,7 +1480,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaNoteIhram =>
-      'Im Hadith beziehen sich diese Worte auf die Hadsch. Auch ad-Diya al-Maqdisi überlieferte sie mit authentischer Kette. Im Text von Ibn Madscha fehlt das Wort „هَذِهِ“ („dies“).';
+      'Im Hadith beziehen sich diese Worte auf den Hajj. Auch ad-Diya al-Maqdisi überlieferte sie mit authentischer Kette. Im Text von Ibn Madscha fehlt das Wort „هَذِهِ“ („dies“).';
 
   @override
   String get duaNoteSeeKaaba =>
@@ -1493,7 +1492,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaNoteCondition =>
-      'Worte des Propheten ﷺ für Duba\'a, die die Hadsch vollziehen wollte, aber krank war.';
+      'Worte des Propheten ﷺ für Duba\'a, die den Hajj vollziehen wollte, aber krank war.';
 
   @override
   String get duaNoteSafaAyah =>
@@ -1544,7 +1543,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get duaNoteReturn =>
-      'Der Prophet ﷺ sagte dies bei der Rückkehr von einem Feldzug, einer Hadsch oder einer Umra, nach drei Takbirs auf jeder Anhöhe.';
+      'Der Prophet ﷺ sagte dies bei der Rückkehr von einem Feldzug, einem Hajj oder einer Umrah, nach drei Takbirs auf jeder Anhöhe.';
 
   @override
   String get duaNoteTravel =>
