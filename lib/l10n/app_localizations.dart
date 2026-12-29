@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @contributionToApplicationDevelopment.
   ///
   /// In en, this message translates to:
-  /// **'We made this app free so it can benefit everyone. If you have a desire, you can contribute and become part of this good. Your donation is completely voluntary, one-time, and not related to any subscription or additional features.'**
+  /// **'We made this app free so it can benefit everyone. If you have a desire, you can contribute and become part of this good. Your support is completely voluntary, one-time, and not related to any subscription or additional features.'**
   String get contributionToApplicationDevelopment;
 
   /// No description provided for @thirtyMinuteNotifications.
@@ -1229,13 +1229,13 @@ abstract class AppLocalizations {
   /// No description provided for @donationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Donation'**
+  /// **'Support the Developer'**
   String get donationTitle;
 
   /// No description provided for @donationSmall.
   ///
   /// In en, this message translates to:
-  /// **'Small Donation'**
+  /// **'Small Contribution'**
   String get donationSmall;
 
   /// No description provided for @donationSmallDescription.
@@ -1247,7 +1247,7 @@ abstract class AppLocalizations {
   /// No description provided for @donationMedium.
   ///
   /// In en, this message translates to:
-  /// **'Medium Donation'**
+  /// **'Medium Contribution'**
   String get donationMedium;
 
   /// No description provided for @donationMediumDescription.
@@ -1259,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @donationLarge.
   ///
   /// In en, this message translates to:
-  /// **'Large Donation'**
+  /// **'Large Contribution'**
   String get donationLarge;
 
   /// No description provided for @donationLargeDescription.
@@ -1271,13 +1271,13 @@ abstract class AppLocalizations {
   /// No description provided for @donationProductsNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Donation products are temporarily unavailable. Please try again later.'**
+  /// **'The options to support the developer are temporarily unavailable. Please try again later.'**
   String get donationProductsNotAvailable;
 
   /// No description provided for @donationInfo.
   ///
   /// In en, this message translates to:
-  /// **'Your donation helps support the development and improvement of the app. All donations are voluntary and do not provide additional features.'**
+  /// **'Your support helps develop and improve the app. It is entirely voluntary and does not provide additional features.'**
   String get donationInfo;
 
   /// No description provided for @donationSuccessMessage.

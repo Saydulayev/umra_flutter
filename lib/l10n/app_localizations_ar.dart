@@ -154,7 +154,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'لقد جعلنا هذا التطبيق مجانيًا ليكون نافعًا للجميع. وإذا رغبت، يمكنك المساهمة وأن تكون جزءًا من هذا الخير. تبرعك اختياري تمامًا، ولمرة واحدة، ولا يرتبط باشتراك أو بميزات إضافية.';
+      'لقد جعلنا هذا التطبيق مجانيًا ليكون نافعًا للجميع. وإذا رغبت، يمكنك المساهمة وأن تكون جزءًا من هذا الخير. دعمك اختياري تمامًا، ولمرة واحدة، ولا يرتبط باشتراك أو بميزات إضافية.';
 
   @override
   String get thirtyMinuteNotifications => 'قبل 30 دقيقة';
@@ -631,33 +631,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get donationScreenTitle => 'دعم المطور';
 
   @override
-  String get donationTitle => 'التبرع';
+  String get donationTitle => 'دعم المطور';
 
   @override
-  String get donationSmall => 'تبرع صغير';
+  String get donationSmall => 'دعم صغير';
 
   @override
   String get donationSmallDescription => 'مبلغ صغير لدعم التطوير';
 
   @override
-  String get donationMedium => 'تبرع متوسط';
+  String get donationMedium => 'دعم متوسط';
 
   @override
   String get donationMediumDescription => 'مبلغ متوسط لدعم التطوير';
 
   @override
-  String get donationLarge => 'تبرع كبير';
+  String get donationLarge => 'دعم كبير';
 
   @override
   String get donationLargeDescription => 'مبلغ كبير لدعم التطوير';
 
   @override
   String get donationProductsNotAvailable =>
-      'منتجات التبرع غير متاحة مؤقتًا. يرجى المحاولة لاحقًا.';
+      'خيارات دعم المطور غير متاحة مؤقتًا. يرجى المحاولة لاحقًا.';
 
   @override
   String get donationInfo =>
-      'تبرعك يساعد في دعم تطوير التطبيق وتحسينه. جميع التبرعات طوعية ولا تمنح ميزات إضافية.';
+      'دعمك يساعد في تطوير التطبيق وتحسينه. وهو طوعي تمامًا ولا يمنح ميزات إضافية.';
 
   @override
   String get donationSuccessMessage =>

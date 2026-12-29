@@ -154,7 +154,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'ہم نے یہ ایپ مفت بنائی ہے تاکہ سب اس سے فائدہ اٹھا سکیں۔ اگر آپ چاہیں تو اس نیک کام میں حصہ ڈال کر اس کا حصہ بن سکتے ہیں۔ آپ کا عطیہ مکمل طور پر رضاکارانہ اور ایک بار کا ہے، اور کسی سبسکرپشن یا اضافی سہولت سے منسلک نہیں۔';
+      'ہم نے یہ ایپ مفت بنائی ہے تاکہ سب اس سے فائدہ اٹھا سکیں۔ اگر آپ چاہیں تو اس نیک کام میں حصہ ڈال کر اس کا حصہ بن سکتے ہیں۔ آپ کا تعاون مکمل طور پر رضاکارانہ اور ایک بار کا ہے، اور کسی سبسکرپشن یا اضافی سہولت سے منسلک نہیں۔';
 
   @override
   String get thirtyMinuteNotifications => '30 منٹ پہلے';
@@ -645,35 +645,35 @@ class AppLocalizationsUr extends AppLocalizations {
   String get donationScreenTitle => 'ڈویلپر کی مدد کریں';
 
   @override
-  String get donationTitle => 'عطیہ';
+  String get donationTitle => 'ڈویلپر کی مدد کریں';
 
   @override
-  String get donationSmall => 'چھوٹا عطیہ';
+  String get donationSmall => 'چھوٹا تعاون';
 
   @override
   String get donationSmallDescription =>
       'ایپ کی تیاری میں مدد کے لیے چھوٹی رقم';
 
   @override
-  String get donationMedium => 'درمیانہ عطیہ';
+  String get donationMedium => 'درمیانہ تعاون';
 
   @override
   String get donationMediumDescription =>
       'ایپ کی تیاری میں مدد کے لیے درمیانی رقم';
 
   @override
-  String get donationLarge => 'بڑا عطیہ';
+  String get donationLarge => 'بڑا تعاون';
 
   @override
   String get donationLargeDescription => 'ایپ کی تیاری میں مدد کے لیے بڑی رقم';
 
   @override
   String get donationProductsNotAvailable =>
-      'عطیے کے اختیارات عارضی طور پر دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔';
+      'ڈویلپر کی مدد کے اختیارات عارضی طور پر دستیاب نہیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔';
 
   @override
   String get donationInfo =>
-      'آپ کا عطیہ ایپ کی تیاری اور بہتری میں مدد کرتا ہے۔ تمام عطیات رضاکارانہ ہیں اور ان سے کوئی اضافی سہولت نہیں ملتی۔';
+      'آپ کا تعاون ایپ کی تیاری اور بہتری میں مدد کرتا ہے۔ یہ مکمل طور پر رضاکارانہ ہے اور اس سے کوئی اضافی سہولت نہیں ملتی۔';
 
   @override
   String get donationSuccessMessage =>

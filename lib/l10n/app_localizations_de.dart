@@ -154,7 +154,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'Wir haben diese App kostenlos gemacht, damit sie allen nützt. Wenn Sie den Wunsch verspüren, können Sie etwas beitragen und Teil dieses Guten werden. Ihre Spende ist vollkommen freiwillig, einmalig und steht in keinem Zusammenhang mit einem Abonnement oder zusätzlichen Funktionen.';
+      'Wir haben diese App kostenlos gemacht, damit sie allen nützt. Wenn Sie den Wunsch verspüren, können Sie etwas beitragen und Teil dieses Guten werden. Ihre Unterstützung ist vollkommen freiwillig, einmalig und steht in keinem Zusammenhang mit einem Abonnement oder zusätzlichen Funktionen.';
 
   @override
   String get thirtyMinuteNotifications => '30 Minuten vorher';
@@ -651,24 +651,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get donationScreenTitle => 'Entwickler unterstützen';
 
   @override
-  String get donationTitle => 'Spende';
+  String get donationTitle => 'Entwickler unterstützen';
 
   @override
-  String get donationSmall => 'Kleine Spende';
+  String get donationSmall => 'Kleine Unterstützung';
 
   @override
   String get donationSmallDescription =>
       'Ein kleiner Betrag zur Unterstützung der Entwicklung';
 
   @override
-  String get donationMedium => 'Mittlere Spende';
+  String get donationMedium => 'Mittlere Unterstützung';
 
   @override
   String get donationMediumDescription =>
       'Ein mittlerer Betrag zur Unterstützung der Entwicklung';
 
   @override
-  String get donationLarge => 'Große Spende';
+  String get donationLarge => 'Große Unterstützung';
 
   @override
   String get donationLargeDescription =>
@@ -676,11 +676,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Spendenprodukte sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.';
+      'Die Optionen zur Unterstützung des Entwicklers sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.';
 
   @override
   String get donationInfo =>
-      'Ihre Spende hilft bei der Entwicklung und Verbesserung der App. Alle Spenden sind freiwillig und bieten keine zusätzlichen Funktionen.';
+      'Ihre Unterstützung hilft bei der Entwicklung und Verbesserung der App. Sie ist vollkommen freiwillig und bietet keine zusätzlichen Funktionen.';
 
   @override
   String get donationSuccessMessage =>

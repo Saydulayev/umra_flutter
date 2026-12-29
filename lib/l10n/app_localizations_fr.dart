@@ -154,7 +154,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'Nous avons créé cette application gratuitement afin qu\'elle profite à tous. Si vous en avez le désir, vous pouvez contribuer et faire partie de ce bien. Votre don est entièrement volontaire, unique, et n\'est lié à aucun abonnement ni à des fonctionnalités supplémentaires.';
+      'Nous avons créé cette application gratuitement afin qu\'elle profite à tous. Si vous en avez le désir, vous pouvez contribuer et faire partie de ce bien. Votre soutien est entièrement volontaire, unique, et n\'est lié à aucun abonnement ni à des fonctionnalités supplémentaires.';
 
   @override
   String get thirtyMinuteNotifications => '30 minutes avant';
@@ -650,24 +650,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get donationScreenTitle => 'Soutenir le développeur';
 
   @override
-  String get donationTitle => 'Don';
+  String get donationTitle => 'Soutenir le développeur';
 
   @override
-  String get donationSmall => 'Petit don';
+  String get donationSmall => 'Petit soutien';
 
   @override
   String get donationSmallDescription =>
       'Un petit montant pour soutenir le développement';
 
   @override
-  String get donationMedium => 'Don moyen';
+  String get donationMedium => 'Soutien moyen';
 
   @override
   String get donationMediumDescription =>
       'Un montant moyen pour soutenir le développement';
 
   @override
-  String get donationLarge => 'Grand don';
+  String get donationLarge => 'Grand soutien';
 
   @override
   String get donationLargeDescription =>
@@ -675,11 +675,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Les produits de don ne sont temporairement pas disponibles. Veuillez réessayer plus tard.';
+      'Les options de soutien au développeur sont temporairement indisponibles. Veuillez réessayer plus tard.';
 
   @override
   String get donationInfo =>
-      'Votre don aide à soutenir le développement et l\'amélioration de l\'application. Tous les dons sont volontaires et ne fournissent pas de fonctionnalités supplémentaires.';
+      'Votre soutien contribue au développement et à l\'amélioration de l\'application. Il est entièrement volontaire et ne donne accès à aucune fonctionnalité supplémentaire.';
 
   @override
   String get donationSuccessMessage =>

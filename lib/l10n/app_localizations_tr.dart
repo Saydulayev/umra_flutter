@@ -154,7 +154,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'Bu uygulamayı herkes faydalansın diye ücretsiz yaptık. Eğer içinizde bir istek olursa, katkıda bulunabilir ve bu hayrın bir parçası olabilirsiniz. Bağışınız tamamen gönüllüdür, tek seferliktir ve herhangi bir abonelikle veya ek özelliklerle bağlantılı değildir.';
+      'Bu uygulamayı herkes faydalansın diye ücretsiz yaptık. Eğer içinizde bir istek olursa, katkıda bulunabilir ve bu hayrın bir parçası olabilirsiniz. Desteğiniz tamamen gönüllüdür, tek seferliktir ve herhangi bir abonelikle veya ek özelliklerle bağlantılı değildir.';
 
   @override
   String get thirtyMinuteNotifications => '30 dakika önce';
@@ -644,24 +644,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get donationScreenTitle => 'Geliştiriciyi Destekle';
 
   @override
-  String get donationTitle => 'Bağış';
+  String get donationTitle => 'Geliştiriciyi Destekle';
 
   @override
-  String get donationSmall => 'Küçük Bağış';
+  String get donationSmall => 'Küçük Destek';
 
   @override
   String get donationSmallDescription =>
       'Geliştirmeyi desteklemek için küçük bir miktar';
 
   @override
-  String get donationMedium => 'Orta Bağış';
+  String get donationMedium => 'Orta Destek';
 
   @override
   String get donationMediumDescription =>
       'Geliştirmeyi desteklemek için orta bir miktar';
 
   @override
-  String get donationLarge => 'Büyük Bağış';
+  String get donationLarge => 'Büyük Destek';
 
   @override
   String get donationLargeDescription =>
@@ -669,11 +669,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Bağış ürünleri geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+      'Geliştiriciyi destekleme seçenekleri geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
 
   @override
   String get donationInfo =>
-      'Bağışınız uygulamanın geliştirilmesine ve iyileştirilmesine yardımcı olur. Tüm bağışlar gönüllüdür ve ek özellikler sağlamaz.';
+      'Desteğiniz uygulamanın geliştirilmesine ve iyileştirilmesine yardımcı olur. Destek tamamen gönüllüdür ve ek özellikler sağlamaz.';
 
   @override
   String get donationSuccessMessage =>

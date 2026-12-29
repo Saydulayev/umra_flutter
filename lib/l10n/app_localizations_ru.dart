@@ -154,7 +154,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'Мы сделали это приложение бесплатным, чтобы оно приносило пользу всем. Если у вас будет желание, вы можете внести свой вклад и стать частью этого добра. Ваше пожертвование — полностью добровольное, одноразовое и не связано с подпиской или дополнительными функциями.';
+      'Мы сделали это приложение бесплатным, чтобы оно приносило пользу всем. Если у вас будет желание, вы можете внести свой вклад и стать частью этого добра. Ваша поддержка — полностью добровольная, одноразовая и не связана с подпиской или дополнительными функциями.';
 
   @override
   String get thirtyMinuteNotifications => 'За 30 минут';
@@ -646,24 +646,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get donationScreenTitle => 'Поддержать разработчика';
 
   @override
-  String get donationTitle => 'Пожертвование';
+  String get donationTitle => 'Поддержать разработчика';
 
   @override
-  String get donationSmall => 'Небольшое пожертвование';
+  String get donationSmall => 'Небольшая поддержка';
 
   @override
   String get donationSmallDescription =>
       'Небольшая сумма для поддержки разработки';
 
   @override
-  String get donationMedium => 'Среднее пожертвование';
+  String get donationMedium => 'Средняя поддержка';
 
   @override
   String get donationMediumDescription =>
       'Средняя сумма для поддержки разработки';
 
   @override
-  String get donationLarge => 'Большое пожертвование';
+  String get donationLarge => 'Большая поддержка';
 
   @override
   String get donationLargeDescription =>
@@ -671,11 +671,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Продукты пожертвований временно недоступны. Пожалуйста, попробуйте позже.';
+      'Варианты поддержки разработчика временно недоступны. Пожалуйста, попробуйте позже.';
 
   @override
   String get donationInfo =>
-      'Ваше пожертвование помогает поддерживать разработку и улучшение приложения. Все пожертвования являются добровольными и не предоставляют дополнительных функций.';
+      'Ваша поддержка помогает разрабатывать и улучшать приложение. Она полностью добровольна и не предоставляет дополнительных функций.';
 
   @override
   String get donationSuccessMessage =>

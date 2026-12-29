@@ -154,7 +154,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'Kami membuat aplikasi ini gratis agar bisa bermanfaat untuk semua orang. Jika ada keinginan di hati, Anda dapat berkontribusi dan menjadi bagian dari kebaikan ini. Donasi Anda sepenuhnya sukarela, sekali saja, dan tidak terkait dengan langganan atau fitur tambahan apa pun.';
+      'Kami membuat aplikasi ini gratis agar bisa bermanfaat untuk semua orang. Jika ada keinginan di hati, Anda dapat berkontribusi dan menjadi bagian dari kebaikan ini. Dukungan Anda sepenuhnya sukarela, sekali saja, dan tidak terkait dengan langganan atau fitur tambahan apa pun.';
 
   @override
   String get thirtyMinuteNotifications => '30 menit sebelumnya';
@@ -647,24 +647,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get donationScreenTitle => 'Dukung Pengembang';
 
   @override
-  String get donationTitle => 'Donasi';
+  String get donationTitle => 'Dukung Pengembang';
 
   @override
-  String get donationSmall => 'Donasi Kecil';
+  String get donationSmall => 'Dukungan Kecil';
 
   @override
   String get donationSmallDescription =>
       'Jumlah kecil untuk mendukung pengembangan';
 
   @override
-  String get donationMedium => 'Donasi Sedang';
+  String get donationMedium => 'Dukungan Sedang';
 
   @override
   String get donationMediumDescription =>
       'Jumlah sedang untuk mendukung pengembangan';
 
   @override
-  String get donationLarge => 'Donasi Besar';
+  String get donationLarge => 'Dukungan Besar';
 
   @override
   String get donationLargeDescription =>
@@ -672,11 +672,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Produk donasi untuk sementara tidak tersedia. Silakan coba lagi nanti.';
+      'Opsi untuk mendukung pengembang sementara tidak tersedia. Silakan coba lagi nanti.';
 
   @override
   String get donationInfo =>
-      'Donasi Anda membantu mendukung pengembangan dan peningkatan aplikasi. Semua donasi bersifat sukarela dan tidak menyediakan fitur tambahan.';
+      'Dukungan Anda membantu pengembangan dan peningkatan aplikasi. Dukungan ini sepenuhnya sukarela dan tidak memberikan fitur tambahan.';
 
   @override
   String get donationSuccessMessage =>

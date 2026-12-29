@@ -154,7 +154,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contributionToApplicationDevelopment =>
-      'We made this app free so it can benefit everyone. If you have a desire, you can contribute and become part of this good. Your donation is completely voluntary, one-time, and not related to any subscription or additional features.';
+      'We made this app free so it can benefit everyone. If you have a desire, you can contribute and become part of this good. Your support is completely voluntary, one-time, and not related to any subscription or additional features.';
 
   @override
   String get thirtyMinuteNotifications => '30 minutes before';
@@ -647,24 +647,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donationScreenTitle => 'Support the Developer';
 
   @override
-  String get donationTitle => 'Donation';
+  String get donationTitle => 'Support the Developer';
 
   @override
-  String get donationSmall => 'Small Donation';
+  String get donationSmall => 'Small Contribution';
 
   @override
   String get donationSmallDescription =>
       'A small amount to support development';
 
   @override
-  String get donationMedium => 'Medium Donation';
+  String get donationMedium => 'Medium Contribution';
 
   @override
   String get donationMediumDescription =>
       'A medium amount to support development';
 
   @override
-  String get donationLarge => 'Large Donation';
+  String get donationLarge => 'Large Contribution';
 
   @override
   String get donationLargeDescription =>
@@ -672,11 +672,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get donationProductsNotAvailable =>
-      'Donation products are temporarily unavailable. Please try again later.';
+      'The options to support the developer are temporarily unavailable. Please try again later.';
 
   @override
   String get donationInfo =>
-      'Your donation helps support the development and improvement of the app. All donations are voluntary and do not provide additional features.';
+      'Your support helps develop and improve the app. It is entirely voluntary and does not provide additional features.';
 
   @override
   String get donationSuccessMessage =>
