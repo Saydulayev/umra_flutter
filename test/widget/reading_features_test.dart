@@ -311,6 +311,36 @@ void main() {
     await unmountScreen(tester);
   });
 
+  // Намаз часто застаёт паломника посреди тавафа.
+  testWidgets('таваф: в карточке «Важно знать» есть пункт о намазе', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      await pumpScreen(
+        tester,
+        StepDetailScreen(step: UmraSteps.allSteps[1]),
+        locale: locale,
+      );
+      final bullets = find.descendant(
+        of: find.byType(StepNoteWidget),
+        matching: find.text('•'),
+      );
+      expect(bullets, findsNWidgets(8), reason: '$locale');
+      final prayer = l10n.guideNoteTawaf.split('\n').last.substring(2);
+      expect(
+        find.descendant(
+          of: find.byType(StepNoteWidget),
+          matching: find.textContaining(prayer, findRichText: true),
+        ),
+        findsWidgets,
+        reason: '$locale',
+      );
+      await unmountScreen(tester);
+    }
+  });
+
   // Без этого при крупном шрифте телефона точка уходит под номер.
   testWidgets('место под номер пункта растёт вместе со шрифтом телефона', (
     tester,

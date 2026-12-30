@@ -1295,7 +1295,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get guideNoteTawaf =>
-      '• Kâbe solunuzda olmalıdır.\n• Yarım daire biçimindeki Hicr duvarının dışından dolaşın: orası Kâbe\'ye dâhildir (Buhari 1584; Müslim 1333).\n• Hacerülesved\'in yanı kalabalıksa itişmeyin: elinizle işaret edip \"Allahu ekber\" deyin (Buhari 1613).\n• İlk üç turdaki hızlı yürüyüş yalnızca erkekler içindir. Umre tavafında ve haccın Mekke\'ye varışta yapılan ilk tavafında yapılır. Ana tavafta ve veda tavafında yedi turun tamamı normal adımlarla yürünür.\n• Rükn-i Yemânî öpülmez. Dokunamadıysanız ona işaret etmeniz gerekmez.\n• Turlar için zorunlu bir dua yoktur: Allah\'ı zikredin ve kendi sözlerinizle isteyin.\n• Sayıyı şaşırırsanız az olanı esas alın.';
+      '• Kâbe solunuzda olmalıdır.\n• Yarım daire biçimindeki Hicr duvarının dışından dolaşın: orası Kâbe\'ye dâhildir (Buhari 1584; Müslim 1333).\n• Hacerülesved\'in yanı kalabalıksa itişmeyin: elinizle işaret edip \"Allahu ekber\" deyin (Buhari 1613).\n• İlk üç turdaki hızlı yürüyüş yalnızca erkekler içindir. Umre tavafında ve haccın Mekke\'ye varışta yapılan ilk tavafında yapılır. Ana tavafta ve veda tavafında yedi turun tamamı normal adımlarla yürünür.\n• Rükn-i Yemânî öpülmez. Dokunamadıysanız ona işaret etmeniz gerekmez.\n• Turlar için zorunlu bir dua yoktur: Allah\'ı zikredin ve kendi sözlerinizle isteyin.\n• Sayıyı şaşırırsanız az olanı esas alın.\n• Farz namaz başlarsa durun ve namazı cemaatle kılın, sonra tavafa aynı yerden devam edin: tamamlanan turlar geçerlidir. Namaz sırasında erkekler sünnete uygun olarak iki omzunu da örter, sonra sağ omuzlarını yeniden açar.';
 
   @override
   String get guideNoteArafat =>
