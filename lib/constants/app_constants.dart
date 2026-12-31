@@ -56,6 +56,7 @@ class PrefsKeys {
 
   // Личная ссылка и люди, которые по ней пришли
   static const String inviteAccount = 'inviteAccount';
+  static const String inviteFriendAccount = 'inviteFriendAccount';
 
   // Настройки уведомлений намаза
   static const String notifAtTime = 'notifAtTime';

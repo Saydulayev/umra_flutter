@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -18,6 +19,7 @@ import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
 import '../utils/short_count.dart';
 import '../widgets/app_card.dart';
+import '../widgets/invite_question_sheet.dart';
 import '../widgets/invite_tree/tree_layout_store.dart';
 import '../widgets/invite_tree_view.dart';
 
@@ -28,10 +30,10 @@ import '../widgets/invite_tree_view.dart';
 /// только на русском — в l10n попадут, когда вид будет одобрен. В
 /// release-сборке входа на этот экран нет (см. HomeScreen).
 class InviteTreeScreen extends StatefulWidget {
-  /// Пробная база для режима «Живое»; в тестах подменяется.
-  final InviteService? service;
+  /// Связь с пробной базой для режима «Живое»; в тестах подменяется.
+  final InviteService Function(String key)? createService;
 
-  const InviteTreeScreen({super.key, this.service});
+  const InviteTreeScreen({super.key, this.createService});
 
   @override
   State<InviteTreeScreen> createState() => _InviteTreeScreenState();
@@ -67,8 +69,18 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   ({InviteStage stage, String text})? _news;
   Timer? _newsTimer;
 
-  late final InviteService _service =
-      widget.service ?? InviteService(server: InviteServer.local);
+  late final _myService = _createService(PrefsKeys.inviteAccount);
+  late final _friendService = _createService(PrefsKeys.inviteFriendAccount);
+
+  /// Приложение притворяется телефоном друга, см. [_switchPerson].
+  bool _isFriend = false;
+
+  InviteService get _service => _isFriend ? _friendService : _myService;
+
+  InviteService _createService(String key) =>
+      widget.createService?.call(key) ??
+      InviteService(server: InviteServer.local, key: key);
+
   Timer? _refreshTimer;
   bool _isRefreshing = false;
   bool _isOffline = false;
@@ -111,8 +123,9 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   }
 
   Future<void> _openLive() async {
-    final saved = await _service.saved();
-    if (!mounted || !_isLive) return;
+    final service = _service;
+    final saved = await service.saved();
+    if (!mounted || !_isLive || service != _service) return;
     if (saved != null) setState(() => _tree = saved);
     _keepFresh();
   }
@@ -121,8 +134,9 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     if (_isRefreshing) return;
     _isRefreshing = true;
     try {
-      final next = await _service.refresh();
-      if (!mounted || !_isLive) return;
+      final service = _service;
+      final next = await service.refresh();
+      if (!mounted || !_isLive || service != _service) return;
       if (_isOffline) setState(() => _isOffline = false);
       if (next.nodes.length < _tree.nodes.length) {
         // Пробную базу очистили: дерево начинается заново.
@@ -139,9 +153,32 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     }
   }
 
+  /// Личная ссылка. Появляется, когда человек первый раз решил поделиться;
+  /// `null` — передумал или нет связи.
+  Future<Uri?> _linkToShare() async {
+    final service = _service;
+    if (service.link == null) {
+      if (defaultTargetPlatform == TargetPlatform.iOS) {
+        final theme = Provider.of<ThemeProvider>(
+          context,
+          listen: false,
+        ).selectedTheme;
+        await askWhoInvited(context, service: service, theme: theme);
+      } else {
+        try {
+          await service.start();
+        } on Exception catch (error) {
+          AppLogger.e('Личная ссылка не создана', error);
+          _say('Нет связи. Попробуйте ещё раз.');
+        }
+      }
+    }
+    return service.link;
+  }
+
   /// Открывает личную ссылку так, как будто её получил ещё один друг.
   Future<void> _openAsFriend() async {
-    final link = _service.link;
+    final link = await _linkToShare();
     if (link == null) return;
     await launchUrl(
       link.replace(
@@ -151,22 +188,41 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     );
   }
 
+  /// Для проверки на одном телефоне: приложение ведёт себя так, как будто его
+  /// только что поставил друг, а потом возвращается к своему дереву.
+  Future<void> _switchPerson() async {
+    _refreshTimer?.cancel();
+    if (!_isFriend) await _friendService.forget();
+    if (!mounted) return;
+    setState(() {
+      _isFriend = !_isFriend;
+      _tree = InviteTree.empty;
+      _selectedBranch = null;
+      _news = null;
+    });
+    await _openLive();
+  }
+
   Future<void> _share() async {
-    final link = _isLive ? _service.link : null;
-    if (link != null) await Clipboard.setData(ClipboardData(text: '$link'));
+    if (!_isLive) {
+      _say('Это макет: личная ссылка есть в\u00A0режиме «Живое»');
+      return;
+    }
+    final link = await _linkToShare();
+    if (link == null) return;
+    await Clipboard.setData(ClipboardData(text: '$link'));
+    _say(
+      'Личная ссылка скопирована. Она открывается только '
+      'на\u00A0этом компьютере',
+    );
+  }
+
+  void _say(String text) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(
-            link != null
-                ? 'Личная ссылка скопирована. Она открывается только '
-                      'на\u00A0этом компьютере'
-                : 'Это макет: личная ссылка есть в\u00A0режиме «Живое»',
-          ),
-          duration: const Duration(seconds: 3),
-        ),
+        SnackBar(content: Text(text), duration: const Duration(seconds: 3)),
       );
   }
 
@@ -281,8 +337,12 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
                 _caption(theme, type),
                 const SizedBox(height: 4),
                 InviteTreeView(
-                  key: ValueKey(_demoSize),
-                  store: _isLive ? _store : _demoStore,
+                  key: ValueKey((_demoSize, _isFriend)),
+                  store: _isFriend
+                      ? null
+                      : _isLive
+                      ? _store
+                      : _demoStore,
                   tree: tree,
                   theme: theme,
                   selectedBranch: _selectedBranch,
@@ -546,6 +606,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
             _refreshTimer?.cancel();
             setState(() {
               _demoSize = value;
+              _isFriend = false;
               _tree = _demo[value] ?? InviteTree.empty;
               _selectedBranch = null;
               _news = null;
@@ -577,11 +638,12 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
         alignment: WrapAlignment.center,
         children: [
           for (final (label, action) in [
-            if (_isLive)
-              _isOffline
-                  ? ('База не запущена. Повторить', _refresh)
-                  : ('Открыть ссылку как новый друг', _openAsFriend)
-            else ...[
+            if (_isLive && _isOffline)
+              ('База не запущена. Повторить', _refresh)
+            else if (_isLive) ...[
+              ('Открыть ссылку', _openAsFriend),
+              (_isFriend ? 'Вернуться к себе' : 'Стать другом', _switchPerson),
+            ] else ...[
               ('Открыли ссылку', _demoOpenLink),
               ('Скачали', _demoInstall),
               ('Сразу 15', _demoMany),

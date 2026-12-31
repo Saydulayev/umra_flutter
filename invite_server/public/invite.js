@@ -146,11 +146,29 @@
     document.addEventListener('visibilitychange', check);
   });
   const visit = seen.then(open);
-  visit.catch((error) => console.warn('Приглашение не отмечено:', error.message));
+  visit.then(
+    () => document.documentElement.classList.add('invited'),
+    (error) => console.warn('Приглашение не отмечено:', error.message),
+  );
+
+  /**
+   * App Store не передаёт приложению, по какой ссылке пришёл человек. Поэтому
+   * на iPhone копируем приглашение: приложение попросит вставить его, если
+   * человек сам захочет поделиться. Safari разрешает копировать только прямо
+   * во время нажатия, поэтому ждать здесь нельзя.
+   */
+  function copyInvitation() {
+    if (!isApple || !navigator.clipboard) return;
+    const text = visit.then((code) =>
+      new Blob([`${location.origin}/i/${code}`], { type: 'text/plain' }));
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })])
+      .catch((error) => console.warn('Приглашение не скопировано:', error.message));
+  }
 
   for (const button of document.querySelectorAll('[data-store]')) {
     button.addEventListener('click', async (event) => {
       event.preventDefault();
+      copyInvitation();
       const marked = visit
         .then(install)
         .catch(() => { /* уже отмечено или нет связи: в магазин всё равно пускаем */ });

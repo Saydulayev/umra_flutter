@@ -1,10 +1,12 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/invite_tree.dart';
@@ -58,13 +60,13 @@ Future<void> _settle(WidgetTester tester) async {
 Future<void> _open(
   WidgetTester tester, {
   double textScale = 1,
-  InviteService? service,
+  InviteService Function(String key)? createService,
 }) async {
   usePhoneViewport(tester);
   stubNotificationsChannel(tester);
   await pumpScreen(
     tester,
-    InviteTreeScreen(service: service),
+    InviteTreeScreen(createService: createService),
     locale: const Locale('ru'),
     textScale: textScale,
   );
@@ -506,19 +508,23 @@ void main() {
 
   testWidgets('живое дерево растёт, когда приходят люди', (tester) async {
     final server = FakeInviteServer();
-    await _open(tester, service: server.service());
-    server.isDown = true;
+    await _open(tester, createService: server.service);
     await tester.tap(find.text('Живое'));
     await _settle(tester);
-    expect(find.text('База не запущена. Повторить'), findsOneWidget);
-
-    server.isDown = false;
-    await tester.tap(find.text('База не запущена. Повторить'));
-    await tester.pumpAndSettle();
     expect(find.text('Ваше дерево\nждёт первой ветви'), findsOneWidget);
-    expect(find.text('Открыть ссылку как новый друг'), findsOneWidget);
+    expect(server.requests, 0);
 
-    server.open('friend');
+    // На Android вопроса нет: магазин сам передаёт приглашение.
+    final share = find.text('Поделиться приложением');
+    await tester.ensureVisible(share);
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(find.text('Вас кто-то пригласил?'), findsNothing);
+    final service = server.service();
+    await service.saved();
+    final me = inviteCode(service);
+
+    server.open('friend', parent: me);
     await tester.pump(const Duration(seconds: 5));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Кто-то открыл вашу ссылку'), findsOneWidget);
@@ -530,7 +536,19 @@ void main() {
     expect(find.text('Ваше дерево выросло: +1'), findsOneWidget);
     expect(find.text('На вашем дереве\nпервый лист'), findsOneWidget);
 
+    server.isDown = true;
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    server.isDown = false;
+    final retry = find.text('База не запущена. Повторить');
+    await tester.ensureVisible(retry);
+    await tester.pumpAndSettle();
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    expect(retry, findsNothing);
+
     // В макете база больше не нужна.
+    await tester.ensureVisible(find.text('3').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('3').first);
     await _settle(tester);
@@ -540,4 +558,114 @@ void main() {
     expect(tester.takeException(), isNull);
     await unmountScreen(tester);
   });
+
+  for (final textScale in [1.0, 2.0]) {
+    testWidgets('друг отвечает, кто его пригласил, шрифт ×$textScale', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      String clipboard = 'что-то другое';
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async => switch (call.method) {
+          'Clipboard.hasStrings' => {'value': clipboard.isNotEmpty},
+          'Clipboard.setData' => () {
+            clipboard = (call.arguments as Map)['text'] as String;
+          }(),
+          _ => null,
+        },
+      );
+      int? pasteButton;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform_views,
+        (call) async {
+          if (call.method == 'create') {
+            pasteButton = (call.arguments as Map)['id'] as int;
+          }
+          return null;
+        },
+      );
+      // Системную кнопку рисует iOS; в тесте нажатие приходит от неё.
+      Future<void> paste(String text) async {
+        await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+          'umra/paste_button_$pasteButton',
+          const StandardMethodCodec().encodeMethodCall(
+            MethodCall('pasted', text),
+          ),
+          (_) {},
+        );
+        await tester.pumpAndSettle();
+      }
+
+      const question = 'Вас кто-то пригласил?';
+      const guest = 'Guest1234567';
+      final server = FakeInviteServer();
+      await _open(tester, textScale: textScale, createService: server.service);
+      Future<void> tap(String text) async {
+        await tester.ensureVisible(find.text(text));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(text));
+        await tester.pumpAndSettle();
+      }
+
+      await tap('Живое');
+      await tap('Поделиться приложением');
+      expect(find.text(question), findsOneWidget);
+      expect(server.requests, 0);
+      await tap('Пропустить');
+      expect(find.text(question), findsNothing);
+      final me = clipboard.split('/').last;
+
+      // Второй раз не спрашивает.
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+      await tap('Поделиться приложением');
+      expect(find.text(question), findsNothing);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpAndSettle();
+
+      server
+        ..open(guest, parent: me)
+        ..install(guest);
+      await tap('Стать другом');
+      clipboard = '';
+      await tap('Поделиться приложением');
+      expect(find.textContaining('Чтобы кнопка «Вставить»'), findsOneWidget);
+      await paste('что-то другое');
+      expect(find.textContaining('Приглашение не нашлось'), findsOneWidget);
+      server.isDown = true;
+      await paste('http://localhost:5002/i/$guest');
+      expect(find.textContaining('Нет связи'), findsOneWidget);
+      server.isDown = false;
+      await paste('http://localhost:5002/i/$guest');
+      expect(find.text(question), findsNothing);
+      expect(clipboard, endsWith('/i/$guest'));
+      expect(tester.takeException(), isNull);
+
+      server
+        ..open('next', parent: guest)
+        ..install('next');
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text('На вашем дереве\nпервый лист'), findsOneWidget);
+
+      // Пригласивший видит и друга, и того, кого привёл друг.
+      await tap('Вернуться к себе');
+      expect(
+        find.text('По вашей ссылке пришли\nпримерно 2 человека'),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 6));
+      await unmountScreen(tester);
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      );
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform_views,
+        null,
+      );
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
 }

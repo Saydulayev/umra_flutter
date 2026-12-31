@@ -52,32 +52,47 @@ class InviteServerException implements Exception {
   String toString() => 'InviteServerException($status): $body';
 }
 
+/// Чем закончилась попытка продолжить ветвь друга.
+enum InviteJoin {
+  joined,
+
+  /// В тексте нет приглашения, или сервер его не знает.
+  notFound,
+
+  /// По этому приглашению уже делится другой человек.
+  taken,
+}
+
 /// Отправляет [body] и возвращает разобранный ответ. В тестах подменяется.
 typedef InviteTransport =
     Future<Object?> Function(Uri url, Object body, {String? token});
 
 /// Личная ссылка пользователя и люди, которые по ней пришли.
 ///
-/// Имён и контактов нет: сервер знает только случайные коды и даты. Всё
+/// Имён и контактов нет: сервер знает только случайные коды и даты. Пока
+/// человек сам не решил поделиться, приложение ничего не отправляет. Всё
 /// полученное хранится на устройстве, поэтому дерево видно и без сети, а
 /// загружаются только изменения.
 class InviteService {
   final InviteServer server;
   final PreferencesRepository _preferences;
+  final String _key;
   final InviteTransport _send;
 
   InviteService({
     required this.server,
     PreferencesRepository? preferences,
+    String key = PrefsKeys.inviteAccount,
     InviteTransport? transport,
   }) : _preferences = preferences ?? PreferencesRepository(),
+       _key = key,
        _send = transport ?? _post;
 
   _Account? _account;
   String? _token;
   DateTime? _tokenExpires;
 
-  /// Личная ссылка; `null`, пока сервер её не выдал.
+  /// Личная ссылка; `null`, пока человек ни разу не делился.
   Uri? get link {
     final account = _account;
     return account == null ? null : server.page.resolve(account.code);
@@ -92,7 +107,20 @@ class InviteService {
   /// Загружает новых людей и новые установки.
   Future<InviteTree> refresh() async {
     await _restore();
-    final account = await _signedIn();
+    final account = _account;
+    if (account == null) return InviteTree.empty;
+    try {
+      await _renewToken(account);
+    } on InviteServerException catch (error) {
+      // Сервер больше не знает этого входа (пробную базу очистили): дерево
+      // начинается заново. Другие отказы его не трогают.
+      final isForgotten =
+          error.body.contains('INVALID_REFRESH_TOKEN') ||
+          error.body.contains('USER_NOT_FOUND');
+      if (!isForgotten) rethrow;
+      await forget();
+      return InviteTree.empty;
+    }
     final since = account.since;
     final response = await _send(_documents(':runQuery'), {
       'structuredQuery': {
@@ -136,70 +164,117 @@ class InviteService {
 
   // ─── Вход и личная ссылка ─────────────────────────────────────────────────
 
-  Future<_Account> _signedIn() async {
-    final account = _account;
-    if (account == null) return _start();
+  Future<void> _renewToken(_Account account) async {
     final expires = _tokenExpires;
-    if (expires != null && DateTime.now().isBefore(expires)) return account;
-    try {
-      final response =
-          await _send(_keyed(server.refreshToken), {
-                'grant_type': 'refresh_token',
-                'refresh_token': account.refreshToken,
-              })
-              as Map<String, Object?>;
-      _keepToken(response['id_token']! as String);
-      return account;
-    } on InviteServerException catch (error) {
-      // Сервер больше не знает этого входа (пробную базу очистили):
-      // начинаем с новой ссылкой. Другие отказы дерево не трогают.
-      final isForgotten =
-          error.body.contains('INVALID_REFRESH_TOKEN') ||
-          error.body.contains('USER_NOT_FOUND');
-      if (!isForgotten) rethrow;
-      return _start();
-    }
+    if (expires != null && DateTime.now().isBefore(expires)) return;
+    final response =
+        await _send(_keyed(server.refreshToken), {
+              'grant_type': 'refresh_token',
+              'refresh_token': account.refreshToken,
+            })
+            as Map<String, Object?>;
+    _keepToken(response['id_token']! as String);
   }
 
-  /// Первый запуск: анонимный вход и своя запись, на которую ведёт ссылка.
-  Future<_Account> _start() async {
+  /// Личная ссылка для того, кто пришёл сам: своё дерево с самого начала.
+  Future<void> start() async {
+    await _restore();
+    if (_account != null) return;
+    final code = _newCode();
+    await _claim(
+      code,
+      (uid) => {
+        'update': {
+          'name': _name(code),
+          'fields': {
+            'parent': {'nullValue': null},
+            'viewers': {
+              'arrayValue': {'values': <Object>[]},
+            },
+            'owner': {'stringValue': uid},
+          },
+        },
+        'updateTransforms': _now(['openedAt', 'installedAt', 'changedAt']),
+        'currentDocument': {'exists': false},
+      },
+    );
+  }
+
+  /// Личная ссылка для того, кого пригласили: его люди продолжат ветвь друга.
+  /// [invitation] — текст, который скопировала страница приглашения.
+  Future<InviteJoin> join(String invitation) async {
+    await _restore();
+    assert(_account == null, 'Личная ссылка уже есть');
+    final code = _invitation.firstMatch(invitation)?.group(1);
+    if (code == null) return InviteJoin.notFound;
+
+    final rows =
+        await _send(_documents(':batchGet'), {
+              'documents': [_name(code)],
+            })
+            as List<Object?>;
+    final found = (rows.first! as Map<String, Object?>)['found'];
+    if (found == null) return InviteJoin.notFound;
+    final fields =
+        (found as Map<String, Object?>)['fields']! as Map<String, Object?>;
+    bool has(String field, String type) =>
+        (fields[field]! as Map<String, Object?>)[type] != null;
+    if (has('owner', 'stringValue')) return InviteJoin.taken;
+    if (!has('parent', 'stringValue')) return InviteJoin.notFound;
+
+    await _claim(
+      code,
+      (uid) => {
+        'update': {
+          'name': _name(code),
+          'fields': {
+            'owner': {'stringValue': uid},
+          },
+        },
+        'updateMask': {
+          'fieldPaths': ['owner'],
+        },
+        'updateTransforms': _now([
+          // Приложение уже стоит, даже если кнопку магазина не отметили.
+          if (!has('installedAt', 'timestampValue')) 'installedAt',
+          'changedAt',
+        ]),
+        'currentDocument': {'exists': true},
+      },
+    );
+    return InviteJoin.joined;
+  }
+
+  static final _invitation = RegExp(r'/i/([A-Za-z0-9]{12})(?![A-Za-z0-9])');
+
+  /// Анонимный вход и запись [code], на которую будет вести личная ссылка.
+  Future<void> _claim(
+    String code,
+    Map<String, Object?> Function(String uid) write,
+  ) async {
     final user =
         await _send(_keyed(server.signIn), {'returnSecureToken': true})
             as Map<String, Object?>;
     final uid = user['localId']! as String;
     final token = user['idToken']! as String;
-    final code = _newCode();
     await _send(_documents(':commit'), {
-      'writes': [
-        {
-          'update': {
-            'name':
-                'projects/${server.project}/databases/(default)/documents/'
-                '$_collection/$code',
-            'fields': {
-              'parent': {'nullValue': null},
-              'viewers': {
-                'arrayValue': {'values': <Object>[]},
-              },
-              'owner': {'stringValue': uid},
-            },
-          },
-          'updateTransforms': [
-            for (final field in ['openedAt', 'installedAt', 'changedAt'])
-              {'fieldPath': field, 'setToServerValue': 'REQUEST_TIME'},
-          ],
-          'currentDocument': {'exists': false},
-        },
-      ],
+      'writes': [write(uid)],
     }, token: token);
     _keepToken(token);
-    final account = _account = _Account(
+    _account = _Account(
       code: code,
       uid: uid,
       refreshToken: user['refreshToken']! as String,
     );
     await _save();
-    return account;
+  }
+
+  /// Забывает личную ссылку на этом устройстве. На сервере ничего не меняет.
+  Future<void> forget() async {
+    _account = null;
+    _token = null;
+    _tokenExpires = null;
+    await _preferences.remove(_key);
   }
 
   void _keepToken(String token) {
@@ -222,7 +297,7 @@ class InviteService {
 
   Future<void> _restore() async {
     if (_account != null) return;
-    final saved = await _preferences.getString(PrefsKeys.inviteAccount);
+    final saved = await _preferences.getString(_key);
     if (saved == null) return;
     try {
       _account = _Account.fromJson(jsonDecode(saved) as Map<String, Object?>);
@@ -231,18 +306,24 @@ class InviteService {
     }
   }
 
-  Future<void> _save() => _preferences.setString(
-    PrefsKeys.inviteAccount,
-    jsonEncode(_account!.toJson()),
-  );
+  Future<void> _save() =>
+      _preferences.setString(_key, jsonEncode(_account!.toJson()));
 
   // ─── Запросы ──────────────────────────────────────────────────────────────
 
   static const _collection = 'invites';
 
-  Uri _documents(String action) => server.database.resolve(
-    'projects/${server.project}/databases/(default)/documents$action',
-  );
+  String get _root =>
+      'projects/${server.project}/databases/(default)/documents';
+
+  String _name(String code) => '$_root/$_collection/$code';
+
+  Uri _documents(String action) => server.database.resolve('$_root$action');
+
+  static List<Object> _now(List<String> fields) => [
+    for (final field in fields)
+      {'fieldPath': field, 'setToServerValue': 'REQUEST_TIME'},
+  ];
 
   Uri _keyed(Uri url) => url.replace(queryParameters: {'key': server.apiKey});
 
