@@ -119,6 +119,9 @@ class InviteTreePainter extends CustomPainter {
       for (final twig in layout.twigs.values)
         if (_highlight(twig.branch) > 0.01) twig.group,
     };
+    for (final id in chosen) {
+      _layer(canvas, 4, id, (c) => _paintChosenPads(c, id, ids.indexOf(id)));
+    }
     final others = ids.where((id) => !chosen.contains(id)).toList();
     for (final id in others) {
       _layer(canvas, 1, id, (c) => _paintLimbs(c, id));
@@ -252,57 +255,52 @@ class InviteTreePainter extends CustomPainter {
 
   /// Бумажное «облако» за листьями одной части кроны.
   void _paintPads(Canvas canvas, int group, int index) {
+    // На общем суку растут разные ветви: облако бледнеет вместе с ними.
+    final dim = _groups[group]!
+        .where((t) => !t.isBough)
+        .map((t) => _dim(t.branch))
+        .fold(0.0, math.max);
+    final twigs = _groups[group]!;
+    _paintCloud(canvas, twigs, 1.8, _faded(palette.padShade, dim));
+    _paintCloud(canvas, twigs, 0, _faded(palette.pad[index % 2], dim));
+  }
+
+  /// Облако выбранной ветви — ещё раз, поверх соседних: у маленькой ветви они
+  /// закрыли бы его почти целиком.
+  void _paintChosenPads(Canvas canvas, int group, int index) {
+    final twigs = _groups[group]!.where((t) => _highlight(t.branch) > 0.01);
+    final alpha = _highlight(twigs.first.branch).clamp(0.0, 1.0);
+    final color = blend(palette.pad[index % 2], palette.green, 0.10);
+    _paintCloud(canvas, twigs, 1.8, palette.padShade.withValues(alpha: alpha));
+    _paintCloud(canvas, twigs, 0, color.withValues(alpha: alpha));
+  }
+
+  void _paintCloud(
+    Canvas canvas,
+    Iterable<TreeTwig> twigs,
+    double shift,
+    Color color,
+  ) {
     final p = layout.params;
     if (p.wood <= 0.01) return;
-    final people = [
-      for (final twig in _groups[group]!)
-        if (!twig.isBough) twig,
-    ];
     final radius = math.min(p.spacing * 0.86, p.leaf * 1.12) * p.wood;
-    Path cloud(Iterable<TreeTwig> twigs, double shift) {
-      final path = Path();
-      for (final twig in twigs) {
-        final state = _states[twig.id]!;
-        final open = twig.stage == InviteStage.bud ? 0.6 : state.open;
-        final r = radius * state.bud * mix(0.45, 1, open);
-        if (r < 1) continue;
-        final center = state.grow < 1
-            ? twig.curve.at(state.grow) +
-                  twig.curve.directionAt(state.grow) *
-                      (p.leaf * 0.46 * state.open)
-            : twig.tip;
-        path.addOval(
-          Rect.fromCircle(center: center + Offset(0, shift), radius: r),
-        );
-      }
-      return path;
+    final path = Path();
+    for (final twig in twigs) {
+      if (twig.isBough) continue;
+      final state = _states[twig.id]!;
+      final open = twig.stage == InviteStage.bud ? 0.6 : state.open;
+      final r = radius * state.bud * mix(0.45, 1, open);
+      if (r < 1) continue;
+      final center = state.grow < 1
+          ? twig.curve.at(state.grow) +
+                twig.curve.directionAt(state.grow) *
+                    (p.leaf * 0.46 * state.open)
+          : twig.tip;
+      path.addOval(
+        Rect.fromCircle(center: center + Offset(0, shift), radius: r),
+      );
     }
-
-    // На общем суку растут разные ветви: облако бледнеет вместе с ними, а под
-    // выбранной остаётся свой кусочек.
-    final shared = people.any((t) => t.branch != people.first.branch);
-    final dims = people.map((t) => _dim(t.branch));
-    final dim = dims.fold(0.0, math.max);
-    final color = palette.pad[index % 2];
-    final glow = shared ? 0.0 : 0.10 * _highlight(people.first.branch);
-    TreeShapes.fill(canvas, cloud(people, 1.8), _faded(palette.padShade, dim));
-    TreeShapes.fill(
-      canvas,
-      cloud(people, 0),
-      _faded(blend(color, palette.green, glow), dim),
-    );
-    if (!shared) return;
-    final chosen = people.where((t) => _highlight(t.branch) > 0.01).toList();
-    if (chosen.isEmpty) return;
-    TreeShapes.fill(
-      canvas,
-      cloud(chosen, 0),
-      blend(
-        _faded(color, dim),
-        blend(color, palette.green, 0.10),
-        _highlight(chosen.first.branch),
-      ),
-    );
+    TreeShapes.fill(canvas, path, color);
   }
 
   void _paintLimbs(Canvas canvas, int group) {

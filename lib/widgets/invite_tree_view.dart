@@ -215,7 +215,13 @@ class InviteTreeViewState extends State<InviteTreeView>
     final motion =
         before == null || visible == null || !before.isStartOf(next.tree)
         ? TreeGrowth(next)
-        : TreeChange(before: before, from: visible, to: next);
+        : TreeChange(
+            before: before,
+            from: visible,
+            to: next,
+            running: _motion,
+            runningMs: _ms,
+          );
     _motion = motion;
     _motionTime
       ..duration = Duration(milliseconds: motion.duration.round())

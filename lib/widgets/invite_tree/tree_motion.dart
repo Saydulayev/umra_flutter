@@ -79,6 +79,9 @@ abstract class TreeMotion {
 
   double get duration;
 
+  /// Когда всё выросло. Дальше может двигаться только камера.
+  double get grownAt => duration;
+
   double trunkAt(double ms) => 1;
   double seedLeavesAt(double ms) => 1;
   TwigState twigAt(int id, double ms);
@@ -151,6 +154,11 @@ class TreeChange extends TreeMotion {
   /// Что было на экране в начале.
   final TreeLayout from;
 
+  /// Анимация, которую это событие застало, и её время. Всё, что тогда ещё
+  /// росло, дорастает, а камера отправляется с того места, где была.
+  final TreeMotion? running;
+  final double runningMs;
+
   final _born = <int, double>{};
   final _opened = <int, double>{};
   final _ripened = <int>{};
@@ -159,6 +167,7 @@ class TreeChange extends TreeMotion {
   late final double _layoutStart;
   late final double _layoutDuration;
   late final double _fruitStart;
+  late final double _grownAt;
   late final double _duration;
 
   /// [before] — дерево до изменения.
@@ -166,6 +175,8 @@ class TreeChange extends TreeMotion {
     required TreeLayout before,
     required this.from,
     required TreeLayout to,
+    this.running,
+    this.runningMs = 0,
   }) : super(to) {
     final added = <TreeTwig>[];
     final installed = <TreeTwig>[];
@@ -211,6 +222,11 @@ class TreeChange extends TreeMotion {
     }
     _fruitStart = end;
     if (_ripened.isNotEmpty) end += 1250;
+    final stillGrows = running;
+    if (stillGrows != null) {
+      end = math.max(end, stillGrows.grownAt - runningMs);
+    }
+    _grownAt = end;
 
     if (zooms) {
       final zoom = _zoomFor(to.params.fullness);
@@ -222,6 +238,8 @@ class TreeChange extends TreeMotion {
       }
       _cameraMoves.add((end + 900, 800, TreeCamera.home));
       end += 1700;
+    } else {
+      _cameraMoves.add((0, 700, TreeCamera.home));
     }
     _duration = end;
   }
@@ -234,6 +252,15 @@ class TreeChange extends TreeMotion {
   double get duration => _duration;
 
   @override
+  double get grownAt => _grownAt;
+
+  @override
+  double trunkAt(double ms) => running?.trunkAt(runningMs + ms) ?? 1;
+
+  @override
+  double seedLeavesAt(double ms) => running?.seedLeavesAt(runningMs + ms) ?? 1;
+
+  @override
   TreeLayout layoutAt(double ms) => TreeLayout.lerp(
     from,
     target,
@@ -242,7 +269,7 @@ class TreeChange extends TreeMotion {
 
   @override
   TreeCamera cameraAt(double ms) {
-    TreeCamera camera = TreeCamera.home;
+    TreeCamera camera = running?.cameraAt(runningMs) ?? TreeCamera.home;
     for (final (start, duration, to) in _cameraMoves) {
       camera = TreeCamera.lerp(
         camera,
@@ -255,8 +282,12 @@ class TreeChange extends TreeMotion {
 
   @override
   TwigState twigAt(int id, double ms) {
-    double fruit = 1;
-    double ripe = 1;
+    final running = this.running;
+    final old = running != null && running.target.twigs.containsKey(id)
+        ? running.twigAt(id, runningMs + ms)
+        : TwigState.full;
+    double fruit = old.fruit;
+    double ripe = old.ripe;
     if (_ripened.contains(id)) {
       fruit = _phase(ms, _fruitStart, 800, Curves.easeOutCubic);
       ripe = _phase(ms, _fruitStart + 350, 900, Curves.easeInOutSine);
@@ -277,13 +308,21 @@ class TreeChange extends TreeMotion {
           _phase(ms, opened, 300, Curves.easeInOutSine) -
           _phase(ms, opened + 300, 500, Curves.easeOutCubic);
       return TwigState(
-        bud: 1 - 0.06 * squeeze,
+        grow: old.grow,
+        bud: old.bud * (1 - 0.06 * squeeze),
         squeeze: squeeze,
         open: _phase(ms, opened + 300, 1100),
         fruit: fruit,
         ripe: ripe,
       );
     }
-    return TwigState(fruit: fruit, ripe: ripe);
+    return TwigState(
+      grow: old.grow,
+      bud: old.bud,
+      open: old.open,
+      squeeze: old.squeeze,
+      fruit: fruit,
+      ripe: ripe,
+    );
   }
 }

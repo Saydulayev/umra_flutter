@@ -219,6 +219,60 @@ void main() {
       expect(motion.cameraAt(motion.duration).zoom, 1);
     });
 
+    for (final (name, start) in [
+      ('30', InviteTree.demo(direct: 8, further: 22, buds: 1, furtherBuds: 3)),
+      ('300', _demo300),
+    ]) {
+      test('событие во время другого продолжает с того же кадра: $name', () {
+        final opened = start.adding(parentId: 0, installed: false);
+        final first = TreeLayout(start);
+        final second = TreeLayout.update(first, opened);
+        final growth = TreeGrowth(first);
+        for (final (before, running, ms, next) in [
+          // Во время первого роста.
+          (first, growth as TreeMotion, 900.0, opened),
+          // Во время приближения, на крупном плане и на обратном пути.
+          for (final ms in [300.0, 1000.0, 2100.0, 2600.0])
+            (
+              second,
+              TreeChange(before: first, from: first, to: second) as TreeMotion,
+              ms,
+              opened.installing(opened.nodes.last.id),
+            ),
+        ]) {
+          final motion = TreeChange(
+            before: before,
+            from: running.layoutAt(ms),
+            to: TreeLayout.update(before, next),
+            running: running,
+            runningMs: ms,
+          );
+          final was = running.cameraAt(ms);
+          final now = motion.cameraAt(0);
+          expect(now.zoom, closeTo(was.zoom, 1e-9));
+          expect((now.center - was.center).distance, lessThan(1e-6));
+          expect(motion.trunkAt(0), running.trunkAt(ms));
+          for (final twig in before.people) {
+            final a = running.twigAt(twig.id, ms);
+            final b = motion.twigAt(twig.id, 0);
+            expect((b.grow, b.bud), (a.grow, a.bud));
+          }
+          // И без скачков доходит до конца.
+          double zoom = now.zoom;
+          for (double t = 0; t <= motion.duration; t += 16) {
+            final next = motion.cameraAt(t).zoom;
+            expect((next - zoom).abs(), lessThan(0.1));
+            zoom = next;
+          }
+          expect(motion.cameraAt(motion.duration).zoom, 1);
+          for (final id in motion.target.twigs.keys) {
+            final end = motion.twigAt(id, motion.duration);
+            expect((end.grow, end.bud, end.open, end.fruit), (1, 1, 1, 1));
+          }
+        }
+      });
+    }
+
     test('много людей сразу — одна короткая анимация без приближения', () {
       InviteTree tree = _demo300;
       for (int i = 0; i < 15; i++) {

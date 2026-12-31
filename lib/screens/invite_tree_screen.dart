@@ -164,6 +164,19 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
                       'ещё не установили: ${tree.waiting}, '
                       'поделились дальше: ${tree.shared}',
                 ),
+                if (tree.nodes.length > InviteTreeView.maxPeople) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Дерево стало таким большим, что\u00A0на\u00A0рисунке '
+                    'видны не\u00A0все',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: type.caption,
+                      height: 1.35,
+                      color: theme.secondaryTextColor,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 _Stats(tree: tree, theme: theme),
                 const SizedBox(height: 20),

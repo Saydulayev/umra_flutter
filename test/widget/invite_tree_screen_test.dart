@@ -187,6 +187,49 @@ void main() {
     await unmountScreen(tester);
   });
 
+  testWidgets('когда на рисунке видны не все, об этом сказано', (tester) async {
+    await _open(tester);
+    await tester.tap(find.text('300'));
+    await _settle(tester);
+    final note = find.textContaining('Дерево стало таким большим');
+    // 335 человек с почками, после первых пятнадцати — ровно предел.
+    await tester.tap(find.text('Сразу 15'));
+    await tester.pumpAndSettle();
+    expect(note, findsNothing);
+    await tester.tap(find.text('Сразу 15'));
+    await tester.pumpAndSettle();
+    expect(note, findsOneWidget);
+    expect(
+      find.text('Приложение дошло\nне менее чем до 330 человек'),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 6));
+    await unmountScreen(tester);
+  });
+
+  testWidgets('два события подряд не дёргают камеру', (tester) async {
+    await _open(tester);
+    double zoom() {
+      final painter = _painter(tester);
+      return painter.motion?.cameraAt(painter.ms).zoom ?? 1;
+    }
+
+    await tester.tap(find.text('Открыли ссылку'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1000));
+    double last = zoom();
+    expect(last, greaterThan(1.4));
+    await tester.tap(find.text('Установили').first);
+    while (_painter(tester).motion != null) {
+      await tester.pump(const Duration(milliseconds: 16));
+      expect((zoom() - last).abs(), lessThan(0.06));
+      last = zoom();
+    }
+    expect(last, 1);
+    await tester.pump(const Duration(seconds: 6));
+    await unmountScreen(tester);
+  });
+
   testWidgets('во время события выбирается ветвь под пальцем', (tester) async {
     await _open(tester);
     await tester.tap(find.text('300'));
