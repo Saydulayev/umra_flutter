@@ -69,6 +69,10 @@ class PlatformIcons {
       _isIOS ? CupertinoIcons.photo : Icons.image_outlined;
   static IconData get donation =>
       _isIOS ? CupertinoIcons.heart : Icons.paid_outlined;
+  static IconData get share =>
+      _isIOS ? CupertinoIcons.share : Icons.share_outlined;
+  static IconData get tree =>
+      _isIOS ? CupertinoIcons.tree : Icons.park_outlined;
   static IconData get copy => _isIOS ? CupertinoIcons.doc_on_doc : Icons.copy;
   static IconData get expandMore =>
       _isIOS ? CupertinoIcons.chevron_down : Icons.expand_more;
