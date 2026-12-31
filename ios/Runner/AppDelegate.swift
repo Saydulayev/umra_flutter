@@ -18,6 +18,36 @@ import UIKit
         withId: "umra/paste_button"
       )
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SystemShare") {
+      FlutterMethodChannel(name: "umra/share", binaryMessenger: registrar.messenger())
+        .setMethodCallHandler { call, result in
+          guard call.method == "text", let text = call.arguments as? String else {
+            return result(FlutterMethodNotImplemented)
+          }
+          Self.share(text)
+          result(nil)
+        }
+    }
+  }
+}
+
+extension AppDelegate {
+  /// Системное окно «Поделиться», см. `shareText`.
+  fileprivate static func share(_ text: String) {
+    let window = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .flatMap(\.windows)
+      .first(where: \.isKeyWindow)
+    guard var top = window?.rootViewController else { return }
+    while let presented = top.presentedViewController { top = presented }
+    let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+    // На iPad окно обязано знать, откуда появиться.
+    if let popover = sheet.popoverPresentationController {
+      popover.sourceView = top.view
+      popover.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+      popover.permittedArrowDirections = []
+    }
+    top.present(sheet, animated: true)
   }
 }
 

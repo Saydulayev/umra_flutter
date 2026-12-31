@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -20,6 +19,7 @@ import '../utils/responsive_metrics.dart';
 import '../utils/short_count.dart';
 import '../widgets/app_card.dart';
 import '../widgets/invite_question_sheet.dart';
+import '../widgets/invite_share_sheet.dart';
 import '../widgets/invite_tree/tree_layout_store.dart';
 import '../widgets/invite_tree_view.dart';
 
@@ -209,12 +209,12 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
       return;
     }
     final link = await _linkToShare();
-    if (link == null) return;
-    await Clipboard.setData(ClipboardData(text: '$link'));
-    _say(
-      'Личная ссылка скопирована. Она открывается только '
-      'на\u00A0этом компьютере',
-    );
+    if (link == null || !mounted) return;
+    final theme = Provider.of<ThemeProvider>(
+      context,
+      listen: false,
+    ).selectedTheme;
+    await showInviteShareSheet(context, link: link, theme: theme);
   }
 
   void _say(String text) {

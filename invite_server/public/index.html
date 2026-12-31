@@ -11,7 +11,8 @@
 <meta property="og:title" content="Umra Guide — путеводитель по умре и хаджу">
 <meta property="og:description" content="Бесплатно. Обряды по шагам, дуа со звуком и время намаза.">
 <!-- og:image нужен полный адрес сайта: добавить, когда он появится. -->
-<link rel="icon" href="/img/icon.png">
+<link rel="icon" href="/img/favicon.png">
+<script src="/texts.js"></script>
 <style>
   :root {
     --page: #f7f7f7; --card: #fff; --text: #1c1c1e; --muted: #5f6672;
@@ -42,8 +43,10 @@
   .stores a { display: block; height: 56px; border-radius: 9px; }
   .stores a:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
   .stores img { display: block; height: 56px; width: auto; }
-  /* У картинки Google Play по краям пустое поле — часть знака. */
-  .stores .play img { height: 83px; margin: -13.5px; }
+  /* У картинки Google Play есть пустые поля, и на разных языках они разные.
+     Размеры подобраны так, чтобы сам знак был высотой 56px, как у App Store. */
+  .stores .play img { height: 73px; margin: -8.5px 0; }
+  .stores .play img:lang(en), .stores .play img:lang(ar), .stores .play img:lang(ur) { height: 83px; margin: -13.5px; }
   .ios .play, .android .apple { display: none; }
   .copied { display: none; margin: 14px auto 0; max-width: 480px; padding: 0 24px; font-size: 14px; color: var(--muted); text-wrap: balance; }
   .ios.invited .copied { display: block; }
@@ -63,31 +66,31 @@
 </head>
 <body>
 <header>
-  <img class="icon" src="/img/icon.png" width="96" height="96" alt="">
-  <p class="name">Umra Guide</p>
-  <h1>Вам советуют бесплатный путеводитель по&nbsp;умре и&nbsp;хаджу</h1>
+  <img class="icon" src="/img/icon.webp" width="96" height="96" alt="">
+  <p class="name" dir="ltr">Umra Guide</p>
+  <h1 data-text="heading">A free guide to Umrah and Hajj</h1>
 </header>
 
-<!-- Официальные кнопки магазинов. Вид менять нельзя, поэтому берём их
-     прямо у Apple и Google. -->
-<nav class="stores" aria-label="Скачать приложение">
+<!-- loading="lazy": кнопка чужого магазина скрыта и не загружается. -->
+<nav class="stores" data-label="stores">
   <a class="apple" data-store href="https://apps.apple.com/app/id1673683355">
-    <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ru-ru" alt="Загрузите в App Store">
+    <img alt="App Store" loading="lazy">
   </a>
   <a class="play" data-store href="https://play.google.com/store/apps/details?id=saydulayev.wien_gmail.com.umra">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/ru_badge_web_generic.png" alt="Доступно в Google Play">
+    <img alt="Google Play" loading="lazy">
   </a>
 </nav>
-<p class="copied">Кнопка ещё и скопирует приглашение. Оно пригодится, если вы захотите поделиться дальше.</p>
+<p class="copied" data-text="copied"></p>
 
-<div class="shots" role="group" aria-label="Как выглядит приложение" tabindex="0">
-  <img src="/img/umra.jpg" width="460" height="1000" alt="Умра шаг за шагом: понятные инструкции к каждому обряду">
-  <img src="/img/dua.jpg" width="460" height="1000" alt="Дуа: текст, транскрипция и звук">
-  <img src="/img/prayer.jpg" width="460" height="1000" alt="Время намаза в Мекке и Медине">
+<div class="shots" role="group" data-label="shots" tabindex="0">
+  <img data-shot="umra" width="440" height="891">
+  <img data-shot="dua" width="440" height="891">
+  <img data-shot="prayer" width="440" height="891">
 </div>
 
-<footer>Мы не спрашиваем имя и телефон.</footer>
+<footer data-text="privacy"></footer>
 
+<script>fillTexts();</script>
 <script src="/invite.js"></script>
 </body>
 </html>

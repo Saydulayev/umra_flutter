@@ -520,6 +520,9 @@ void main() {
     await tester.tap(share);
     await tester.pumpAndSettle();
     expect(find.text('Вас кто-то пригласил?'), findsNothing);
+    expect(find.text('Отправьте вашу ссылку'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
     final service = server.service();
     await service.saved();
     final me = inviteCode(service);
@@ -612,17 +615,24 @@ void main() {
       await tap('Поделиться приложением');
       expect(find.text(question), findsOneWidget);
       expect(server.requests, 0);
+      Future<void> copyAndClose() async {
+        await tap('Скопировать');
+        expect(find.text('Скопировано'), findsOneWidget);
+        await tester.tapAt(const Offset(5, 5));
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pumpAndSettle();
+        expect(find.text('Отправьте вашу ссылку'), findsNothing);
+      }
+
       await tap('Пропустить');
       expect(find.text(question), findsNothing);
+      await copyAndClose();
       final me = clipboard.split('/').last;
 
       // Второй раз не спрашивает.
-      await tester.pump(const Duration(seconds: 4));
-      await tester.pumpAndSettle();
       await tap('Поделиться приложением');
       expect(find.text(question), findsNothing);
-      await tester.pump(const Duration(seconds: 4));
-      await tester.pumpAndSettle();
+      await copyAndClose();
 
       server
         ..open(guest, parent: me)
@@ -639,6 +649,7 @@ void main() {
       server.isDown = false;
       await paste('http://localhost:5002/i/$guest');
       expect(find.text(question), findsNothing);
+      await copyAndClose();
       expect(clipboard, endsWith('/i/$guest'));
       expect(tester.takeException(), isNull);
 
