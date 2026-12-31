@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/screens/home_screen.dart';
+import 'package:umra_flutter/screens/invite_tree_screen.dart';
 import 'package:umra_flutter/widgets/common/scrolled_title.dart';
 
 import '../helpers/screen_harness.dart';
@@ -33,6 +34,30 @@ void main() {
     expect(top('Полезное'), greaterThan(top('Прощальный обход Каабы')));
     await unmountScreen(tester);
   });
+
+  for (final (index, name) in [(0, 'умры'), (1, 'хаджа')]) {
+    testWidgets('вкладка $name: дерево слева напротив настроек', (
+      tester,
+    ) async {
+      usePhoneViewport(tester);
+      stubNotificationsChannel(tester);
+      await pumpScreen(tester, const HomeScreen(), locale: ru);
+      await tester.tap(tab(index));
+      await tester.pumpAndSettle();
+
+      final tree = find.byTooltip('Моё дерево').hitTestable();
+      final settings = find.byTooltip('Настройки').hitTestable();
+      final width = tester.getSize(find.byType(HomeScreen)).width;
+      final left = tester.getCenter(tree), right = tester.getCenter(settings);
+      expect(left.dy, right.dy);
+      expect(left.dx, closeTo(width - right.dx, 1));
+
+      await tester.tap(tree);
+      await tester.pumpAndSettle();
+      expect(find.byType(InviteTreeScreen), findsOneWidget);
+      await unmountScreen(tester);
+    });
+  }
 
   testWidgets('Кааба на вкладке хаджа: контур, а при выборе заливка', (
     tester,

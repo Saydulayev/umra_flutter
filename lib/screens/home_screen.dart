@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -17,6 +18,7 @@ import '../screens/step_detail_screen.dart';
 import '../screens/hajj_step_detail_screen.dart';
 import '../screens/useful_info_screen.dart';
 import '../screens/settings_screen.dart';
+import '../screens/invite_tree_screen.dart';
 import '../screens/prayer_time_screen.dart';
 import '../screens/dua_book_screen.dart';
 import '../utils/responsive_metrics.dart';
@@ -235,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 }
 
-// ─── Steps tab shell (Umra / Hajj) — AppBar with settings only ───────────────
+// ─── Steps tab shell (Umra / Hajj) — AppBar with tree and settings ───────────
 
 class _StepsScaffold extends StatelessWidget {
   final AppTheme theme;
@@ -258,6 +260,17 @@ class _StepsScaffold extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
+        // Макет дерева приглашений: в release-сборку не попадает
+        leading: kReleaseMode
+            ? null
+            : IconButton(
+                icon: Icon(PlatformIcons.tree, color: theme.textColor),
+                tooltip: 'Моё дерево',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const InviteTreeScreen()),
+                ),
+              ),
         title: ScrolledTitle(text: title, theme: theme),
         actions: [
           IconButton(

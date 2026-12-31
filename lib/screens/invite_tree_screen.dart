@@ -11,6 +11,7 @@ import '../providers/theme_provider.dart';
 import '../theme/app_type.dart';
 import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
+import '../utils/short_count.dart';
 import '../widgets/app_card.dart';
 import '../widgets/invite_tree/tree_layout_store.dart';
 import '../widgets/invite_tree_view.dart';
@@ -19,7 +20,7 @@ import '../widgets/invite_tree_view.dart';
 ///
 /// Данные демонстрационные, ссылок и сервера пока нет. Тексты только на
 /// русском — в l10n попадут, когда вид будет одобрен. В release-сборке
-/// входа на этот экран нет (см. SettingsScreen).
+/// входа на этот экран нет (см. HomeScreen и SettingsScreen).
 class InviteTreeScreen extends StatefulWidget {
   const InviteTreeScreen({super.key});
 
@@ -33,6 +34,12 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
     3: InviteTree.demo(direct: 2, further: 1, buds: 2),
     30: InviteTree.demo(direct: 8, further: 22, buds: 1, furtherBuds: 3),
     300: InviteTree.demo(direct: 18, further: 282, buds: 9, furtherBuds: 26),
+    100000: InviteTree.demo(
+      direct: 40,
+      further: 99960,
+      buds: 10,
+      furtherBuds: 6190,
+    ),
   };
 
   final _store = InviteTreeLayoutStore();
@@ -55,10 +62,17 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
   /// Показывает новое дерево и одной строкой говорит, что изменилось.
   void _update(InviteTree next) {
     final grown = next.installed - _tree.installed;
+    // После предела рисунок не меняется: «дерево выросло» было бы неправдой.
+    final isDrawn = _drawnLeaves(next) - _drawnLeaves(_tree) == grown;
     final link = next.nodes.last;
     setState(() {
       _news = grown > 0
-          ? (stage: InviteStage.leaf, text: 'Ваше дерево выросло: +$grown')
+          ? (
+              stage: InviteStage.leaf,
+              text: isDrawn
+                  ? 'Ваше дерево выросло: +${shortCount(grown)}'
+                  : 'Приложение установили ещё: +${shortCount(grown)}',
+            )
           : (
               stage: InviteStage.bud,
               text: link.parentId == null
@@ -73,6 +87,10 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
       setState(() => _news = null);
     });
   }
+
+  /// Сколько установивших помещается на рисунке.
+  int _drawnLeaves(InviteTree tree) =>
+      tree.firstPeople(InviteTreeView.maxPeople).installed;
 
   // ─── События макета ───────────────────────────────────────────────────────
 
@@ -228,9 +246,19 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
         color: theme.textColor,
       ),
     );
+    // С крупным системным шрифтом заголовок переносится, а не сжимается:
+    // иначе он стал бы мельче, чем просил человек.
+    if (MediaQuery.textScalerOf(context).scale(10) >= 12) {
+      return _reserved(
+        variants: [
+          title('Приложение дошло\nне менее чем до 99,9 тыс. человек'),
+        ],
+        child: title(_title(_tree)),
+      );
+    }
     return _reserved(
-      variants: [title('Приложение дошло\nне менее чем до 888 человека')],
-      child: title(_title(_tree)),
+      variants: [title('\n')],
+      child: FittedBox(fit: BoxFit.scaleDown, child: title(_title(_tree))),
     );
   }
 
@@ -252,6 +280,11 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
           _captionText(_inviteHint, theme, type),
           _captionText(_waitingHint, theme, type, isStrong: true),
           _newsChip((stage: InviteStage.bud, text: _friendNews), theme, type),
+          _newsChip(
+            (stage: InviteStage.leaf, text: 'Приложение установили ещё: +888'),
+            theme,
+            type,
+          ),
         ],
         child: AnimatedSwitcher(
           duration: MediaQuery.disableAnimationsOf(context)
@@ -342,10 +375,11 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
         : 'Эта ветвь дошла ещё до ${_people(further)}';
   }
 
-  /// Родительный падеж: «до 1 человека», «до 3 человек», «до 21 человека».
+  /// Родительный падеж: «до 1 человека», «до 3 человек», «до 21 человека»,
+  /// «до 10 тыс. человек».
   String _people(int count) {
-    final single = count % 10 == 1 && count % 100 != 11;
-    return '$count ${single ? 'человека' : 'человек'}';
+    final single = count < 10000 && count % 10 == 1 && count % 100 != 11;
+    return '${shortCount(count)} ${single ? 'человека' : 'человек'}';
   }
 
   Widget _shareButton(AppTheme theme, AppType type) => ElevatedButton(
@@ -414,12 +448,15 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
             for (final size in _demo.keys)
               size: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  '$size',
-                  style: TextStyle(
-                    fontSize: type.caption,
-                    fontWeight: FontWeight.w600,
-                    color: theme.textColor,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    shortCount(size),
+                    style: TextStyle(
+                      fontSize: type.caption,
+                      fontWeight: FontWeight.w600,
+                      color: theme.textColor,
+                    ),
                   ),
                 ),
               ),
@@ -458,12 +495,16 @@ class _Stats extends StatelessWidget {
 
   const _Stats({required this.tree, required this.theme});
 
+  /// «22,9 тыс.» не помещается в столбец крупно. Мельче становятся все три
+  /// числа сразу, чтобы они оставались одного размера.
+  bool get _hasLongNumbers => math.max(tree.installed, tree.waiting) >= 10000;
+
   @override
   Widget build(BuildContext context) {
     final items = [
-      (tree.waiting, 'ещё не установили', InviteStage.bud),
+      (tree.waiting, 'посмотрели', InviteStage.bud),
       (tree.installed, 'установили', InviteStage.leaf),
-      (tree.shared, 'поделились дальше', InviteStage.fruit),
+      (tree.shared, 'поделились', InviteStage.fruit),
     ];
     // С крупным системным шрифтом три столбца не помещаются: ставим строками.
     final isLarge = MediaQuery.textScalerOf(context).scale(10) >= 12;
@@ -496,9 +537,9 @@ class _Stats extends StatelessWidget {
       InviteStageIcon(stage: stage, theme: theme),
       const SizedBox(width: 6),
       Text(
-        '$value',
+        shortCount(value),
         style: TextStyle(
-          fontSize: AppType.of(context).scaled(24),
+          fontSize: AppType.of(context).scaled(_hasLongNumbers ? 18 : 24),
           fontWeight: FontWeight.w700,
           color: theme.textColor,
         ),
@@ -506,9 +547,16 @@ class _Stats extends StatelessWidget {
     ],
   );
 
-  Widget _label(BuildContext context, String label, TextAlign align) => Text(
+  /// На слух значка не видно, поэтому VoiceOver читает подпись целиком.
+  static const _spoken = {
+    InviteStage.bud: 'открыли ссылку, но ещё не установили',
+    InviteStage.leaf: 'установили приложение',
+    InviteStage.fruit: 'поделились дальше',
+  };
+
+  Widget _label(BuildContext context, String label, InviteStage stage) => Text(
     label,
-    textAlign: align,
+    semanticsLabel: _spoken[stage],
     style: TextStyle(
       fontSize: AppType.of(context).caption,
       height: 1.2,
@@ -531,7 +579,10 @@ class _Stats extends StatelessWidget {
             child: _number(context, value, stage),
           ),
           const SizedBox(height: 3),
-          _label(context, label, TextAlign.center),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: _label(context, label, stage),
+          ),
         ],
       ),
     ),
@@ -545,12 +596,21 @@ class _Stats extends StatelessWidget {
   ) => MergeSemantics(
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      child: Row(
-        children: [
-          _number(context, value, stage),
-          const SizedBox(width: 12),
-          Expanded(child: _label(context, label, TextAlign.start)),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          children: [
+            // Длинное число не должно вытеснить подпись.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.5),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _number(context, value, stage),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: _label(context, label, stage)),
+          ],
+        ),
       ),
     ),
   );

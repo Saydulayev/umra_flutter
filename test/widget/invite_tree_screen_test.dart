@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/invite_tree.dart';
@@ -15,6 +16,7 @@ import 'package:umra_flutter/widgets/invite_tree_view.dart';
 
 import '../helpers/screen_harness.dart';
 
+const _most = '100\u00A0тыс.';
 const _hint = 'Нажмите на ветвь, чтобы узнать о ней';
 
 InviteTreePainter _painter(WidgetTester tester) => tester
@@ -70,6 +72,7 @@ void main() {
       for (final (size, title) in [
         ('0', 'Ваше дерево\nждёт первой ветви'),
         ('300', 'Приложение дошло\nне менее чем до 300 человек'),
+        (_most, 'Приложение дошло\nне менее чем до 100\u00A0тыс. человек'),
         ('3', 'Приложение дошло\nне менее чем до 3 человек'),
         ('30', 'Приложение дошло\nне менее чем до 30 человек'),
       ]) {
@@ -117,6 +120,25 @@ void main() {
       await tester.pump(const Duration(seconds: 6));
       await tester.pumpAndSettle();
       expect(top(), before);
+
+      // Самые длинные тексты — у самого большого дерева.
+      await tester.ensureVisible(find.text(_most).first);
+      await tester.tap(find.text(_most).first);
+      await _settle(tester);
+      expect(top(), before);
+      await tester.ensureVisible(find.text('Сразу 15'));
+      await tester.tap(find.text('Сразу 15'));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(top(), before);
+      if (textScale == 1) {
+        final title = tester.renderObject<RenderParagraph>(
+          find.textContaining('Приложение дошло').hitTestable(),
+        );
+        // Ровно две строки, даже на узком экране.
+        final line = title.text.style!.fontSize! * 1.25;
+        expect(title.size.height, closeTo(line * 2, 1));
+      }
+      await tester.pump(const Duration(seconds: 6));
       await unmountScreen(tester);
     });
   }
@@ -193,6 +215,22 @@ void main() {
     await unmountScreen(tester);
   });
 
+  testWidgets('подписи чисел короткие, а вслух читаются целиком', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await _open(tester);
+    for (final (label, spoken) in [
+      ('посмотрели', '4\nоткрыли ссылку, но ещё не установили'),
+      ('установили', '30\nустановили приложение'),
+      ('поделились', '10\nподелились дальше'),
+    ]) {
+      expect(tester.getSemantics(find.text(label)).label, spoken);
+    }
+    handle.dispose();
+    await unmountScreen(tester);
+  });
+
   testWidgets('когда на рисунке видны не все, об этом сказано', (tester) async {
     await _open(tester);
     await tester.tap(find.text('300'));
@@ -202,9 +240,12 @@ void main() {
     await tester.tap(find.text('Сразу 15'));
     await tester.pumpAndSettle();
     expect(note, findsNothing);
+    expect(find.text('Ваше дерево выросло: +15'), findsOneWidget);
     await tester.tap(find.text('Сразу 15'));
     await tester.pumpAndSettle();
     expect(note, findsOneWidget);
+    // Новых листьев на рисунке нет, и новость этого не обещает.
+    expect(find.text('Приложение установили ещё: +15'), findsOneWidget);
     expect(
       find.text('Приложение дошло\nне менее чем до 330 человек'),
       findsOneWidget,
