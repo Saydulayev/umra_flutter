@@ -10,6 +10,13 @@ Offset unit(Offset v) {
 
 double dot(Offset a, Offset b) => a.dx * b.dx + a.dy * b.dy;
 
+/// Поворачивает [v] на [angle] радиан.
+Offset rotated(Offset v, double angle) {
+  final c = math.cos(angle);
+  final s = math.sin(angle);
+  return Offset(v.dx * c - v.dy * s, v.dx * s + v.dy * c);
+}
+
 double mix(double a, double b, double t) => a + (b - a) * t;
 
 Offset mixOffset(Offset a, Offset b, double t) =>
@@ -46,6 +53,12 @@ class Curve4 {
   Offset directionAt(double t) {
     final u = 1 - t;
     return unit((b - a) * (u * u) + (c - b) * (2 * u * t) + (d - c) * (t * t));
+  }
+
+  /// Кривая, повёрнутая вокруг [pivot] на [angle] радиан.
+  Curve4 turned(Offset pivot, double angle) {
+    Offset turn(Offset p) => pivot + rotated(p - pivot, angle);
+    return Curve4(turn(a), turn(b), turn(c), turn(d));
   }
 
   /// Начало кривой длиной [t] от целой.

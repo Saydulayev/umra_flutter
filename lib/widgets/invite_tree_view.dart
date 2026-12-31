@@ -206,7 +206,9 @@ class InviteTreeViewState extends State<InviteTreeView>
   void _show(TreeLayout next) {
     final before = _layout;
     // Новое событие начинается с того, что сейчас видно на экране.
-    final visible = _motion?.layoutAt(_ms) ?? before;
+    final visible =
+        _motion?.layoutAt(_ms) ??
+        (_windTime.isAnimating ? before?.swayed(_swayOf) : before);
     _layout = next;
     _pictures.clear();
     _windTime.reset();

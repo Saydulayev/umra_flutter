@@ -1,6 +1,12 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/models/app_theme.dart';
+import 'package:umra_flutter/models/invite_tree.dart';
 import 'package:umra_flutter/screens/invite_tree_screen.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_layout.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_motion.dart';
@@ -257,6 +263,135 @@ void main() {
     await tester.pumpAndSettle();
     expect(_painter(tester).highlightOf(nearest.branch!), 1);
     await unmountScreen(tester);
+  });
+
+  for (final (size, event) in [
+    ('0', 'Установили'),
+    ('30', 'Открыли ссылку'),
+    // Крона раскладывается заново, части кроны меняются.
+    ('30', 'Сразу 15'),
+  ]) {
+    testWidgets('событие не обрывает ветер: $size, $event', (tester) async {
+      await _open(tester);
+      await tester.tap(find.text('3').first);
+      await _settle(tester);
+      await tester.tap(find.text(size).first);
+      for (int i = 0; i < 5; i++) {
+        await tester.pump();
+      }
+      // Ждём, пока дерево вырастет и заметно качнётся.
+      for (int i = 0; i < 100; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        final sway = _painter(tester).sway;
+        if (sway != null && sway(0).abs() > 0.01) break;
+      }
+
+      // Где листья и верхушка ствола видны на самом деле, вместе с наклоном.
+      Map<int, Offset> visible() {
+        final painter = _painter(tester);
+        final layout = painter.layout;
+        final isSprout = layout.params.wood < 1;
+        Offset tilted(Offset p, Offset pivot, int group) {
+          final angle = painter.sway?.call(isSprout ? 0 : group) ?? 0;
+          final d = p - pivot;
+          return pivot +
+              Offset(
+                d.dx * math.cos(angle) - d.dy * math.sin(angle),
+                d.dx * math.sin(angle) + d.dy * math.cos(angle),
+              );
+        }
+
+        return {
+          if (isSprout) -1000: tilted(layout.trunk.d, TreeLayout.root, 0),
+          for (final twig in layout.people)
+            twig.id: tilted(
+              twig.tip,
+              isSprout ? TreeLayout.root : layout.twigs[twig.group]!.curve.a,
+              twig.group,
+            ),
+        };
+      }
+
+      final before = visible();
+      expect(_painter(tester).sway!(0).abs(), greaterThan(0.01));
+      await tester.tap(find.text(event).first);
+      await tester.pump();
+      expect(_painter(tester).motion, isNotNull);
+      final after = visible();
+      for (final MapEntry(:key, :value) in before.entries) {
+        expect((after[key]! - value).distance, lessThan(0.2), reason: '$key');
+      }
+      await _settle(tester);
+      await tester.pump(const Duration(seconds: 11));
+      await unmountScreen(tester);
+    });
+  }
+
+  testWidgets('соседние ветви на одном суку сменяются плавно', (tester) async {
+    InviteTree tree = InviteTree.empty;
+    for (int i = 0; i < 30; i++) {
+      tree = tree.adding(parentId: null, installed: true);
+    }
+    final layout = TreeLayout(tree);
+    final first = layout.people.firstWhere((t) => (t.attach ?? 0) < 0);
+    final second = layout.people.lastWhere((t) => t.attach == first.attach);
+    expect(first.branch, isNot(second.branch));
+
+    int? selected = first.branch;
+    late StateSetter update;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 390,
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                update = setState;
+                return InviteTreeView(
+                  tree: tree,
+                  theme: AppTheme.nur,
+                  selectedBranch: selected,
+                  onBranchSelected: (_) {},
+                  semanticsLabel: '',
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final next in [second.branch, first.branch]) {
+      update(() => selected = next);
+      await tester.pump();
+      final frames = <Uint8List>[];
+      for (int i = 0; i < 18; i++) {
+        final recorder = ui.PictureRecorder();
+        _painter(tester).paint(Canvas(recorder), TreeLayout.size);
+        final picture = recorder.endRecording();
+        await tester.runAsync(() async {
+          final image = await picture.toImage(390, 404);
+          final data = await image.toByteData();
+          frames.add(data!.buffer.asUint8List());
+        });
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      // Ни одна точка не проходит весь путь за один кадр.
+      int jumps = 0;
+      for (int i = 0; i < frames.first.length; i++) {
+        if (i % 4 == 3) continue;
+        int low = 255, high = 0, step = 0;
+        for (int f = 0; f < frames.length; f++) {
+          final value = frames[f][i];
+          low = math.min(low, value);
+          high = math.max(high, value);
+          if (f > 0) step = math.max(step, (value - frames[f - 1][i]).abs());
+        }
+        if (high - low >= 12 && step > (high - low) * 0.5) jumps++;
+      }
+      expect(jumps, 0);
+    }
   });
 
   testWidgets('ветер сам затихает', (tester) async {

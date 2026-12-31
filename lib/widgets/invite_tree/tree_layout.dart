@@ -250,6 +250,9 @@ class TreeLayout {
   /// заметно больше, новые люди добавляются без перестройки.
   final int settledCount;
 
+  /// Насколько росток наклонён ветром, в радианах: см. [swayed].
+  final double tilt;
+
   const TreeLayout._({
     required this.tree,
     required this.params,
@@ -260,6 +263,7 @@ class TreeLayout {
     required this.forks,
     required this.maxLevel,
     required this.settledCount,
+    this.tilt = 0,
   });
 
   Iterable<TreeTwig> get people => twigs.values.where((t) => !t.isBough);
@@ -726,6 +730,39 @@ class TreeLayout {
     );
   }
 
+  // ─── Ветер ────────────────────────────────────────────────────────────────
+
+  /// Дерево таким, каким его застал ветер: части кроны повёрнуты вокруг мест,
+  /// где они отходят от ствола, а росток согнут целиком. С этого кадра
+  /// начинается событие, поэтому крона возвращается на место плавно.
+  TreeLayout swayed(double Function(int group) angleOf) {
+    final isSprout = params.wood < 1;
+    final tilt = isSprout ? angleOf(0) : 0.0;
+    return TreeLayout._(
+      tree: tree,
+      params: params,
+      trunk: trunk.turned(root, tilt),
+      twigs: twigs.map((id, twig) {
+        final pivot = isSprout ? root : twigs[twig.group]!.curve.a;
+        final angle = isSprout ? tilt : angleOf(twig.group);
+        return MapEntry(
+          id,
+          twig._with(
+            curve: twig.curve.turned(pivot, angle),
+            direction: rotated(twig.direction, angle),
+            tip: pivot + rotated(twig.tip - pivot, angle),
+          ),
+        );
+      }),
+      attachments: attachments,
+      points: points,
+      forks: forks,
+      maxLevel: maxLevel,
+      settledCount: settledCount,
+      tilt: tilt,
+    );
+  }
+
   // ─── Плавный переход ──────────────────────────────────────────────────────
 
   static TreeLayout lerp(TreeLayout a, TreeLayout b, double t) {
@@ -761,6 +798,7 @@ class TreeLayout {
       forks: b.forks,
       maxLevel: b.maxLevel,
       settledCount: b.settledCount,
+      tilt: mix(a.tilt, b.tilt, t),
     );
   }
 

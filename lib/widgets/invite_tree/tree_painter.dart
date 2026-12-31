@@ -268,11 +268,21 @@ class InviteTreePainter extends CustomPainter {
   /// Облако выбранной ветви — ещё раз, поверх соседних: у маленькой ветви они
   /// закрыли бы его почти целиком.
   void _paintChosenPads(Canvas canvas, int group, int index) {
-    final twigs = _groups[group]!.where((t) => _highlight(t.branch) > 0.01);
-    final alpha = _highlight(twigs.first.branch).clamp(0.0, 1.0);
     final color = blend(palette.pad[index % 2], palette.green, 0.10);
-    _paintCloud(canvas, twigs, 1.8, palette.padShade.withValues(alpha: alpha));
-    _paintCloud(canvas, twigs, 0, color.withValues(alpha: alpha));
+    // На общем суку одна ветвь может гаснуть, пока загорается другая: у каждой
+    // своя прозрачность.
+    final byBranch = <int, List<TreeTwig>>{};
+    for (final twig in _groups[group]!) {
+      if (_highlight(twig.branch) > 0) {
+        byBranch.putIfAbsent(twig.branch!, () => []).add(twig);
+      }
+    }
+    for (final MapEntry(key: branch, value: twigs) in byBranch.entries) {
+      final alpha = _highlight(branch).clamp(0.0, 1.0);
+      final shade = palette.padShade.withValues(alpha: alpha);
+      _paintCloud(canvas, twigs, 1.8, shade);
+      _paintCloud(canvas, twigs, 0, color.withValues(alpha: alpha));
+    }
   }
 
   void _paintCloud(
@@ -368,7 +378,7 @@ class InviteTreePainter extends CustomPainter {
         canvas,
         palette,
         base: base,
-        direction: unit(direction),
+        direction: rotated(unit(direction), layout.tilt),
         length: length * TreeLayout.sproutScale * scale,
       );
     }
