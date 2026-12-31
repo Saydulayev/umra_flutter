@@ -52,6 +52,10 @@ class PrefsKeys {
 
   // Места листьев на дереве приглашений
   static const String inviteTreeLayout = 'inviteTreeLayout';
+  static const String inviteTreeDemoLayout = 'inviteTreeDemoLayout';
+
+  // Личная ссылка и люди, которые по ней пришли
+  static const String inviteAccount = 'inviteAccount';
 
   // Настройки уведомлений намаза
   static const String notifAtTime = 'notifAtTime';

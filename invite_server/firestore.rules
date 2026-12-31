@@ -1,0 +1,116 @@
+rules_version = '2';
+
+// Одна запись — один человек. Имён, телефонов и адресов нет, только случайный
+// код (он же в личной ссылке), связь «кто от кого» и даты:
+//   parent      код того, чья ссылка открыта; null — человек начал сам
+//   viewers     кому виден этот человек: все, через кого дошла ссылка
+//   owner       анонимный вход приложения; null — человек ещё не делился
+//   openedAt    открыл ссылку (почка)
+//   installedAt нажал кнопку магазина (лист); null — ещё нет
+//   changedAt   последнее изменение: приложение загружает только новое
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /invites/{code} {
+      function fields() {
+        return ['parent', 'viewers', 'owner', 'openedAt', 'installedAt', 'changedAt'];
+      }
+
+      function isWellFormed(data) {
+        return code.matches('^[A-Za-z0-9]{12}$')
+          && data.keys().hasOnly(fields())
+          && data.keys().hasAll(fields())
+          && data.openedAt == request.time
+          && data.changedAt == request.time;
+      }
+
+      // Приложение заводит свою ссылку.
+      function isStart(data) {
+        return request.auth != null
+          && data.parent == null
+          && data.viewers == []
+          && data.owner == request.auth.uid
+          && data.installedAt == request.time;
+      }
+
+      // Страница отмечает, что ссылку открыли. Цепочка не длиннее 30 человек:
+      // дальше самые первые нового человека уже не увидят.
+      function isOpening(data) {
+        let inviter = get(/databases/$(database)/documents/invites/$(data.parent)).data;
+        let above = inviter.viewers.size() < 30
+          ? inviter.viewers
+          : inviter.viewers[1:30];
+        return inviter.owner != null
+          // Этого человека посчитали в той же записи, см. /limits.
+          && getAfter(/databases/$(database)/documents/limits/$(data.parent)).data.last == code
+          && data.viewers == above.concat([inviter.owner])
+          && data.owner == null
+          && data.installedAt == null;
+      }
+
+      // Нажали кнопку магазина. Засчитывается один раз.
+      function isInstalling(before, after) {
+        return after.diff(before).affectedKeys().hasOnly(['installedAt', 'changedAt'])
+          && before.parent != null
+          && before.installedAt == null
+          && after.installedAt == request.time
+          && after.changedAt == request.time;
+      }
+
+      // Человек сам решил поделиться: приложение забирает его запись, и дальше
+      // его код становится личной ссылкой.
+      function isClaiming(before, after) {
+        return request.auth != null
+          && after.diff(before).affectedKeys().hasOnly(['owner', 'installedAt', 'changedAt'])
+          && before.parent != null
+          && before.owner == null
+          && !(request.auth.uid in before.viewers)
+          && after.owner == request.auth.uid
+          && after.installedAt == (before.installedAt == null ? request.time : before.installedAt)
+          && after.changedAt == request.time;
+      }
+
+      // Одну запись видит тот, у кого есть её код; все сразу — никто, кроме
+      // тех, на чьём дереве эти люди.
+      allow get: if true;
+      allow list: if request.auth != null
+        && request.auth.uid in resource.data.viewers;
+      allow create: if isWellFormed(request.resource.data)
+        && (isStart(request.resource.data) || isOpening(request.resource.data));
+      allow update: if isInstalling(resource.data, request.resource.data)
+        || isClaiming(resource.data, request.resource.data);
+      allow delete: if false;
+    }
+
+    // Защита от накрутки: сколько новых людей пришло по ссылке {code} за час и
+    // за сутки. Без отметки здесь база не примет ни одного нового человека, а
+    // больше предела не отметит. Предел с запасом: группа паломников, которая
+    // открывает ссылку руководителя вся сразу, в него помещается.
+    match /limits/{code} {
+      function isCounted(before, after, start, count, length, most) {
+        let isNew = !(start in before) || request.time >= before[start] + length;
+        return after[start] == (isNew ? request.time : before[start])
+          && after[count] == (isNew ? 1 : before[count] + 1)
+          && after[count] <= most;
+      }
+
+      function isOnePerson(after) {
+        let person = /databases/$(database)/documents/invites/$(after.last);
+        return !exists(person)
+          && existsAfter(person)
+          && getAfter(person).data.parent == code;
+      }
+
+      function isCounting(before, after) {
+        return after.keys().hasOnly(['last', 'hourStart', 'hourCount', 'dayStart', 'dayCount'])
+          && isCounted(before, after, 'hourStart', 'hourCount', duration.value(1, 'h'), 60)
+          && isCounted(before, after, 'dayStart', 'dayCount', duration.value(1, 'd'), 200)
+          && isOnePerson(after);
+      }
+
+      allow get: if true;
+      allow create: if isCounting({}, request.resource.data);
+      allow update: if isCounting(resource.data, request.resource.data);
+      allow list, delete: if false;
+    }
+  }
+}

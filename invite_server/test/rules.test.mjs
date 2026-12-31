@@ -1,0 +1,191 @@
+// Правила базы. Запуск: сначала ./start.sh, затем node --test
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+
+const DOCS = 'projects/demo-umra/databases/(default)/documents';
+const DB = `http://127.0.0.1:8080/v1/${DOCS}`;
+const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
+
+const newCode = () =>
+  Array.from({ length: 12 }, () => 'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 32)]).join('');
+
+async function call(url, body, token) {
+  const response = await fetch(url, {
+    method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+    body: body && JSON.stringify(body),
+  });
+  return { status: response.status, json: await response.json() };
+}
+
+async function signIn() {
+  const { json } = await call(`${AUTH}/accounts:signUp?key=local`, { returnSecureToken: true });
+  return { uid: json.localId, token: json.idToken };
+}
+
+const text = (v) => (v == null ? { nullValue: null } : { stringValue: v });
+const list = (v) => ({ arrayValue: { values: v.map(text) } });
+
+const change = (path, fields, { now, exists, mask }) => ({
+  update: { name: `${DOCS}/${path}`, fields },
+  updateTransforms: now.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })),
+  ...(exists !== undefined && { currentDocument: { exists } }),
+  ...(mask && { updateMask: { fieldPaths: mask } }),
+});
+const commit = async (writes, token) => (await call(`${DB}:commit`, { writes }, token)).status;
+
+/** Пишет запись; поля из [now] получают время сервера. */
+const write = (code, fields, { token, ...rest }) =>
+  commit([change(`invites/${code}`, fields, rest)], token);
+
+const start = (code, me, extra = {}) =>
+  write(code, { parent: text(null), viewers: list([]), owner: text(me.uid), ...extra },
+    { now: ['openedAt', 'installedAt', 'changedAt'], token: me.token, exists: false });
+
+const guest = (code, parent, viewers, extra = {}) =>
+  change(`invites/${code}`, { parent: text(parent), viewers: list(viewers), owner: text(null), installedAt: text(null), ...extra },
+    { now: ['openedAt', 'changedAt'], exists: false });
+
+/** Отметка в счётчике ссылки: ещё [add] человек. */
+async function tally(code, parent, add = 1) {
+  const { json } = await call(`${DB}/limits/${parent}`);
+  const old = json.fields;
+  const now = [], fields = { last: text(code) };
+  for (const [start, count, length] of [['hourStart', 'hourCount', 3600e3], ['dayStart', 'dayCount', 86400e3]]) {
+    const isNew = !old || Date.now() - Date.parse(old[start].timestampValue) >= length;
+    if (isNew) now.push(start); else fields[start] = old[start];
+    fields[count] = { integerValue: `${isNew ? 1 : Number(old[count].integerValue) + add}` };
+  }
+  return change(`limits/${parent}`, fields, { now });
+}
+
+const open = async (code, parent, viewers, extra) =>
+  commit([guest(code, parent, viewers, extra), await tally(code, parent)]);
+
+/** Ставит счётчик ссылки в обход правил: hours часов назад, count человек. */
+const setTally = async (parent, { hours, hour, day }) => {
+  const at = { timestampValue: new Date(Date.now() - hours * 3600e3).toISOString() };
+  assert.equal(await commit([change(`limits/${parent}`, {
+    last: text('x'), hourStart: at, dayStart: at,
+    hourCount: { integerValue: `${hour}` }, dayCount: { integerValue: `${day}` },
+  }, { now: [] })], 'owner'), 200);
+};
+const newLink = async () => {
+  const person = await signIn(), code = newCode();
+  assert.equal(await start(code, person), 200);
+  return { code, viewers: [person.uid] };
+};
+const install = (code) =>
+  write(code, {}, { now: ['installedAt', 'changedAt'], exists: true, mask: [] });
+const claim = (code, me, now = ['installedAt', 'changedAt']) =>
+  write(code, { owner: text(me.uid) }, { now, token: me.token, exists: true, mask: ['owner'] });
+const find = async (uid, token) => {
+  const { status, json } = await call(`${DB}:runQuery`, {
+    structuredQuery: {
+      from: [{ collectionId: 'invites' }],
+      ...(uid && { where: { fieldFilter: { field: { fieldPath: 'viewers' }, op: 'ARRAY_CONTAINS', value: text(uid) } } }),
+    },
+  }, token);
+  return { status, codes: Array.isArray(json) ? json.filter((r) => r.document).map((r) => r.document.name.split('/').pop()) : [] };
+};
+
+let me, friend, stranger;
+const root = newCode();
+before(async () => {
+  [me, friend, stranger] = await Promise.all([signIn(), signIn(), signIn()]);
+  assert.equal(await start(root, me), 200);
+});
+
+test('ссылку открыли, потом нажали кнопку магазина', async () => {
+  const code = newCode();
+  assert.equal(await open(code, root, [me.uid]), 200);
+  assert.equal(await install(code), 200);
+  assert.equal(await install(code), 403, 'второй раз не засчитываем');
+  assert.ok((await find(me.uid, me.token)).codes.includes(code));
+});
+
+test('друг делится дальше, и его люди видны обоим', async () => {
+  const code = newCode(), next = newCode();
+  await open(code, root, [me.uid]);
+  assert.equal(await open(next, code, [me.uid]), 403, 'друг ещё не делился');
+  assert.equal(await claim(code, friend), 200);
+  assert.equal(await claim(code, stranger), 403, 'чужую запись не забрать');
+  assert.equal(await open(next, code, [me.uid, friend.uid]), 200);
+  assert.ok((await find(me.uid, me.token)).codes.includes(next));
+  assert.deepEqual((await find(friend.uid, friend.token)).codes, [next]);
+});
+
+test('свою же ссылку не засчитать себе', async () => {
+  const code = newCode();
+  await open(code, root, [me.uid]);
+  assert.equal(await claim(code, me), 403);
+});
+
+test('когда забирают запись, дата установки не меняется', async () => {
+  const code = newCode();
+  await open(code, root, [me.uid]);
+  await install(code);
+  assert.equal(await claim(code, friend), 403);
+  assert.equal(await claim(code, friend, ['changedAt']), 200);
+});
+
+test('подделки не проходят', async () => {
+  assert.equal(await open(newCode(), newCode(), [me.uid]), 403, 'нет такой ссылки');
+  assert.equal(await open(newCode(), root, [stranger.uid]), 403, 'чужое дерево');
+  assert.equal(await open(newCode(), root, []), 403);
+  assert.equal(await open('short', root, [me.uid]), 403);
+  assert.equal(await open(newCode(), root, [me.uid], { name: text('Ахмад') }), 403, 'лишнее поле');
+  assert.equal(await start(newCode(), { uid: me.uid, token: stranger.token }), 403);
+  assert.equal(await start(newCode(), { uid: me.uid }), 403, 'без входа');
+});
+
+test('чужие деревья не посмотреть', async () => {
+  assert.equal((await find(me.uid, stranger.token)).status, 403);
+  assert.equal((await find(me.uid)).status, 403);
+  assert.equal((await find(null, me.token)).status, 403);
+});
+
+test('длинная цепочка не обрывается', async () => {
+  let parent = root, viewers = [me.uid];
+  for (let i = 0; i < 32; i++) {
+    const person = await signIn();
+    const code = newCode();
+    assert.equal(await open(code, parent, viewers), 200, `шаг ${i}`);
+    assert.equal(await claim(code, person), 200, `шаг ${i}`);
+    parent = code;
+    viewers = [...viewers.slice(viewers.length < 30 ? 0 : 1), person.uid];
+  }
+  assert.equal(viewers.length, 30);
+});
+
+test('накрутка: за час по ссылке приходит не больше 60 человек', async () => {
+  const { code, viewers } = await newLink();
+  for (let i = 0; i < 60; i++) assert.equal(await open(newCode(), code, viewers), 200, `${i + 1}`);
+  assert.equal(await open(newCode(), code, viewers), 403);
+  await setTally(code, { hours: 1.01, hour: 60, day: 60 });
+  assert.equal(await open(newCode(), code, viewers), 200, 'через час снова можно');
+});
+
+test('накрутка: за сутки по ссылке приходит не больше 200 человек', async () => {
+  const { code, viewers } = await newLink();
+  await setTally(code, { hours: 23, hour: 5, day: 200 });
+  assert.equal(await open(newCode(), code, viewers), 403);
+  await setTally(code, { hours: 24.01, hour: 5, day: 200 });
+  assert.equal(await open(newCode(), code, viewers), 200, 'через сутки снова можно');
+});
+
+test('накрутка: счётчик не обойти', async () => {
+  const { code, viewers } = await newLink();
+  const other = await newLink();
+  await open(newCode(), code, viewers);
+  const a = newCode(), b = newCode();
+  assert.equal(await commit([guest(a, code, viewers)]), 403, 'без отметки');
+  assert.equal(await commit([guest(a, code, viewers), guest(b, code, viewers), await tally(a, code)]), 403, 'двое за одну отметку');
+  assert.equal(await commit([guest(a, code, viewers), await tally(a, code, 0)]), 403, 'счётчик стоит');
+  assert.equal(await commit([guest(a, code, viewers), await tally(a, code, -1)]), 403, 'счётчик назад');
+  assert.equal(await commit([guest(a, code, viewers), await tally(a, other.code)]), 403, 'отметка у чужой ссылки');
+  assert.equal(await commit([await tally(a, code)]), 403, 'отметка без человека');
+  assert.equal(await commit([change(`limits/${code}`, {}, { now: ['hourStart'], mask: [] })]), 403, 'сброс времени');
+  assert.equal((await call(`${DB}/limits`)).status, 403, 'список счётчиков');
+  assert.equal(await open(a, code, viewers), 200);
+});

@@ -11,16 +11,18 @@ import 'tree_layout.dart';
 /// другим. Хранится только на устройстве; имён и контактов в записи нет.
 class InviteTreeLayoutStore {
   final PreferencesRepository _preferences;
+  final String _key;
 
-  InviteTreeLayoutStore([PreferencesRepository? preferences])
-    : _preferences = preferences ?? PreferencesRepository();
+  InviteTreeLayoutStore({
+    PreferencesRepository? preferences,
+    String key = PrefsKeys.inviteTreeLayout,
+  }) : _preferences = preferences ?? PreferencesRepository(),
+       _key = key;
 
-  Future<String?> read() => _preferences.getString(PrefsKeys.inviteTreeLayout);
+  Future<String?> read() => _preferences.getString(_key);
 
-  Future<void> write(TreeLayout layout) => _preferences.setString(
-    PrefsKeys.inviteTreeLayout,
-    jsonEncode(layout.toJson()),
-  );
+  Future<void> write(TreeLayout layout) =>
+      _preferences.setString(_key, jsonEncode(layout.toJson()));
 }
 
 /// Больше этого числа людей раскладываем в отдельном изоляте.

@@ -9,11 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/invite_tree.dart';
 import 'package:umra_flutter/screens/invite_tree_screen.dart';
+import 'package:umra_flutter/services/invite_service.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_layout.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_motion.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_painter.dart';
 import 'package:umra_flutter/widgets/invite_tree_view.dart';
 
+import '../helpers/fake_invite_server.dart';
 import '../helpers/screen_harness.dart';
 
 const _most = '100\u00A0тыс.';
@@ -53,12 +55,16 @@ Future<void> _settle(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _open(WidgetTester tester, {double textScale = 1}) async {
+Future<void> _open(
+  WidgetTester tester, {
+  double textScale = 1,
+  InviteService? service,
+}) async {
   usePhoneViewport(tester);
   stubNotificationsChannel(tester);
   await pumpScreen(
     tester,
-    const InviteTreeScreen(),
+    InviteTreeScreen(service: service),
     locale: const Locale('ru'),
     textScale: textScale,
   );
@@ -71,10 +77,10 @@ void main() {
       await _open(tester, textScale: textScale);
       for (final (size, title) in [
         ('0', 'Ваше дерево\nждёт первой ветви'),
-        ('300', 'Приложение дошло\nне менее чем до 300 человек'),
-        (_most, 'Приложение дошло\nне менее чем до 100\u00A0тыс. человек'),
-        ('3', 'Приложение дошло\nне менее чем до 3 человек'),
-        ('30', 'Приложение дошло\nне менее чем до 30 человек'),
+        ('300', 'По вашей ссылке пришли\nпримерно 300 человек'),
+        (_most, 'По вашей ссылке пришли\nпримерно 100\u00A0тыс. человек'),
+        ('3', 'По вашей ссылке пришли\nпримерно 3 человека'),
+        ('30', 'По вашей ссылке пришли\nпримерно 30 человек'),
       ]) {
         // Переключатель стоит выше чисел под деревом.
         await tester.tap(find.text(size).first);
@@ -106,7 +112,7 @@ void main() {
       final before = top();
       for (final event in [
         'Открыли ссылку',
-        'Установили',
+        'Скачали',
         'Открыли ссылку',
         'Сразу 15',
       ]) {
@@ -132,7 +138,7 @@ void main() {
       expect(top(), before);
       if (textScale == 1) {
         final title = tester.renderObject<RenderParagraph>(
-          find.textContaining('Приложение дошло').hitTestable(),
+          find.textContaining('По вашей ссылке').hitTestable(),
         );
         // Ровно две строки, даже на узком экране.
         final line = title.text.style!.fontSize! * 1.25;
@@ -179,7 +185,10 @@ void main() {
 
     await tester.tapAt(position);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Эта ветвь дошла ещё до'), findsOneWidget);
+    expect(
+      find.textContaining('Эта ветвь дошла ещё примерно до'),
+      findsOneWidget,
+    );
     expect(_painter(tester).highlightOf(leaf.branch!), 1);
 
     await tester.tapAt(position);
@@ -195,7 +204,7 @@ void main() {
     expect(find.textContaining('Кто-то открыл').hitTestable(), findsOneWidget);
     await _settle(tester);
 
-    await tester.tap(find.text('Установили').first);
+    await tester.tap(find.text('Скачали').first);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Ваше дерево выросло: +1'), findsOneWidget);
     await _settle(tester);
@@ -205,13 +214,29 @@ void main() {
     expect(find.text('Ваше дерево выросло: +15'), findsOneWidget);
     await _settle(tester);
     expect(
-      find.text('Приложение дошло\nне менее чем до 46 человек'),
+      find.text('По вашей ссылке пришли\nпримерно 46 человек'),
       findsOneWidget,
     );
 
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
     expect(find.text(_hint), findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('под кнопкой сказано, ради чего делиться', (tester) async {
+    await _open(tester, textScale: 2);
+    final hadith = find.textContaining('Кто указал на');
+    await tester.ensureVisible(hadith);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(hadith).dy,
+      greaterThan(tester.getBottomLeft(find.byType(ElevatedButton)).dy),
+    );
+    expect(find.text('Хадис, Муслим\u00A01893'), findsOneWidget);
+    expect(find.textContaining('ради довольства Аллаха'), findsOneWidget);
+    expect(find.textContaining('нет имён'), findsOneWidget);
+    expect(tester.takeException(), isNull);
     await unmountScreen(tester);
   });
 
@@ -222,13 +247,24 @@ void main() {
     for (final (event, title) in [
       ('Открыли ссылку', 'На вашем дереве\nпервая почка'),
       ('Открыли ссылку', 'На вашем дереве\nпервые почки'),
-      ('Установили', 'На вашем дереве\nпервый лист'),
-      ('Установили', 'Приложение дошло\nне менее чем до 2 человек'),
+      ('Скачали', 'На вашем дереве\nпервый лист'),
+      ('Скачали', 'По вашей ссылке пришли\nпримерно 2 человека'),
     ]) {
       await tester.tap(find.text(event).first);
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text(title), findsOneWidget);
       await _settle(tester);
+    }
+    // Слова согласуются с числом.
+    for (int count = 3; count <= 22; count++) {
+      await tester.tap(find.text('Скачали').first);
+      await _settle(tester);
+      final title = switch (count) {
+        3 || 4 || 22 => 'По вашей ссылке пришли\nпримерно $count человека',
+        21 => 'По вашей ссылке пришёл\nпримерно $count человек',
+        _ => 'По вашей ссылке пришли\nпримерно $count человек',
+      };
+      expect(find.text(title), findsOneWidget);
     }
     await tester.pump(const Duration(seconds: 6));
     await unmountScreen(tester);
@@ -240,8 +276,8 @@ void main() {
     final handle = tester.ensureSemantics();
     await _open(tester);
     for (final (label, spoken) in [
-      ('посмотрели', '4\nоткрыли ссылку, но ещё не установили'),
-      ('установили', '30\nустановили приложение'),
+      ('посмотрели', '4\nоткрыли ссылку, но ещё не скачали'),
+      ('скачивают', '30\nскачивают приложение'),
       ('поделились', '10\nподелились дальше'),
     ]) {
       expect(tester.getSemantics(find.text(label)).label, spoken);
@@ -264,9 +300,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(note, findsOneWidget);
     // Новых листьев на рисунке нет, и новость этого не обещает.
-    expect(find.text('Приложение установили ещё: +15'), findsOneWidget);
+    expect(find.text('Приложение скачивают ещё: +15'), findsOneWidget);
     expect(
-      find.text('Приложение дошло\nне менее чем до 330 человек'),
+      find.text('По вашей ссылке пришли\nпримерно 330 человек'),
       findsOneWidget,
     );
     await tester.pump(const Duration(seconds: 6));
@@ -285,7 +321,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1000));
     double last = zoom();
     expect(last, greaterThan(1.4));
-    await tester.tap(find.text('Установили').first);
+    await tester.tap(find.text('Скачали').first);
     while (_painter(tester).motion != null) {
       await tester.pump(const Duration(milliseconds: 16));
       expect((zoom() - last).abs(), lessThan(0.06));
@@ -326,7 +362,7 @@ void main() {
   });
 
   for (final (size, event) in [
-    ('0', 'Установили'),
+    ('0', 'Скачали'),
     ('30', 'Открыли ссылку'),
     // Крона раскладывается заново, части кроны меняются.
     ('30', 'Сразу 15'),
@@ -465,6 +501,43 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     expect(_painter(tester).sway, isNull);
     expect(tester.binding.hasScheduledFrame, isFalse);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('живое дерево растёт, когда приходят люди', (tester) async {
+    final server = FakeInviteServer();
+    await _open(tester, service: server.service());
+    server.isDown = true;
+    await tester.tap(find.text('Живое'));
+    await _settle(tester);
+    expect(find.text('База не запущена. Повторить'), findsOneWidget);
+
+    server.isDown = false;
+    await tester.tap(find.text('База не запущена. Повторить'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ваше дерево\nждёт первой ветви'), findsOneWidget);
+    expect(find.text('Открыть ссылку как новый друг'), findsOneWidget);
+
+    server.open('friend');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Кто-то открыл вашу ссылку'), findsOneWidget);
+    expect(find.text('На вашем дереве\nпервая почка'), findsOneWidget);
+
+    server.install('friend');
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Ваше дерево выросло: +1'), findsOneWidget);
+    expect(find.text('На вашем дереве\nпервый лист'), findsOneWidget);
+
+    // В макете база больше не нужна.
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('3').first);
+    await _settle(tester);
+    final requests = server.requests;
+    await tester.pump(const Duration(seconds: 20));
+    expect(server.requests, requests);
+    expect(tester.takeException(), isNull);
     await unmountScreen(tester);
   });
 }

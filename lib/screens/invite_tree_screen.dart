@@ -3,12 +3,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../constants/app_constants.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
 import '../providers/theme_provider.dart';
+import '../services/invite_service.dart';
 import '../theme/app_type.dart';
+import '../utils/app_logger.dart';
 import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
 import '../utils/short_count.dart';
@@ -18,17 +23,25 @@ import '../widgets/invite_tree_view.dart';
 
 /// МАКЕТ: дерево людей, которые узнали о приложении от пользователя.
 ///
-/// Данные демонстрационные, ссылок и сервера пока нет. Тексты только на
-/// русском — в l10n попадут, когда вид будет одобрен. В release-сборке
-/// входа на этот экран нет (см. HomeScreen).
+/// Данные демонстрационные, кроме режима «Живое»: он показывает людей из
+/// пробной базы на компьютере разработчика (invite_server/start.sh). Тексты
+/// только на русском — в l10n попадут, когда вид будет одобрен. В
+/// release-сборке входа на этот экран нет (см. HomeScreen).
 class InviteTreeScreen extends StatefulWidget {
-  const InviteTreeScreen({super.key});
+  /// Пробная база для режима «Живое»; в тестах подменяется.
+  final InviteService? service;
+
+  const InviteTreeScreen({super.key, this.service});
 
   @override
   State<InviteTreeScreen> createState() => _InviteTreeScreenState();
 }
 
-class _InviteTreeScreenState extends State<InviteTreeScreen> {
+class _InviteTreeScreenState extends State<InviteTreeScreen>
+    with WidgetsBindingObserver {
+  /// Вместо числа людей в переключателе макета: дерево из пробной базы.
+  static const _live = -1;
+
   static final Map<int, InviteTree> _demo = {
     0: InviteTree.empty,
     3: InviteTree.demo(direct: 2, further: 1, buds: 2),
@@ -43,6 +56,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
   };
 
   final _store = InviteTreeLayoutStore();
+  final _demoStore = InviteTreeLayoutStore(key: PrefsKeys.inviteTreeDemoLayout);
   final _random = math.Random();
 
   int _demoSize = 30;
@@ -53,10 +67,107 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
   ({InviteStage stage, String text})? _news;
   Timer? _newsTimer;
 
+  late final InviteService _service =
+      widget.service ?? InviteService(server: InviteServer.local);
+  Timer? _refreshTimer;
+  bool _isRefreshing = false;
+  bool _isOffline = false;
+
+  bool get _isLive => _demoSize == _live;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _refreshTimer?.cancel();
     _newsTimer?.cancel();
     super.dispose();
+  }
+
+  // ─── Дерево из пробной базы ───────────────────────────────────────────────
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!_isLive) return;
+    if (state == AppLifecycleState.resumed) {
+      _keepFresh();
+    } else {
+      _refreshTimer?.cancel();
+    }
+  }
+
+  void _keepFresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(
+      const Duration(seconds: 5),
+      (_) => unawaited(_refresh()),
+    );
+    unawaited(_refresh());
+  }
+
+  Future<void> _openLive() async {
+    final saved = await _service.saved();
+    if (!mounted || !_isLive) return;
+    if (saved != null) setState(() => _tree = saved);
+    _keepFresh();
+  }
+
+  Future<void> _refresh() async {
+    if (_isRefreshing) return;
+    _isRefreshing = true;
+    try {
+      final next = await _service.refresh();
+      if (!mounted || !_isLive) return;
+      if (_isOffline) setState(() => _isOffline = false);
+      if (next.nodes.length < _tree.nodes.length) {
+        // Пробную базу очистили: дерево начинается заново.
+        setState(() => _tree = next);
+      } else if (next.installed != _tree.installed ||
+          next.nodes.length != _tree.nodes.length) {
+        _update(next);
+      }
+    } on Exception catch (error) {
+      AppLogger.e('Пробная база не ответила', error);
+      if (mounted && !_isOffline) setState(() => _isOffline = true);
+    } finally {
+      _isRefreshing = false;
+    }
+  }
+
+  /// Открывает личную ссылку так, как будто её получил ещё один друг.
+  Future<void> _openAsFriend() async {
+    final link = _service.link;
+    if (link == null) return;
+    await launchUrl(
+      link.replace(
+        queryParameters: {'friend': '${DateTime.now().millisecondsSinceEpoch}'},
+      ),
+      mode: LaunchMode.externalApplication,
+    );
+  }
+
+  Future<void> _share() async {
+    final link = _isLive ? _service.link : null;
+    if (link != null) await Clipboard.setData(ClipboardData(text: '$link'));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            link != null
+                ? 'Личная ссылка скопирована. Она открывается только '
+                      'на\u00A0этом компьютере'
+                : 'Это макет: личная ссылка есть в\u00A0режиме «Живое»',
+          ),
+          duration: const Duration(seconds: 3),
+        ),
+      );
   }
 
   /// Показывает новое дерево и одной строкой говорит, что изменилось.
@@ -71,7 +182,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
               stage: InviteStage.leaf,
               text: isDrawn
                   ? 'Ваше дерево выросло: +${shortCount(grown)}'
-                  : 'Приложение установили ещё: +${shortCount(grown)}',
+                  : 'Приложение скачивают ещё: +${shortCount(grown)}',
             )
           : (
               stage: InviteStage.bud,
@@ -88,7 +199,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
     });
   }
 
-  /// Сколько установивших помещается на рисунке.
+  /// Сколько листьев помещается на рисунке.
   int _drawnLeaves(InviteTree tree) =>
       tree.firstPeople(InviteTreeView.maxPeople).installed;
 
@@ -171,15 +282,15 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
                 const SizedBox(height: 4),
                 InviteTreeView(
                   key: ValueKey(_demoSize),
-                  store: _store,
+                  store: _isLive ? _store : _demoStore,
                   tree: tree,
                   theme: theme,
                   selectedBranch: _selectedBranch,
                   onBranchSelected: (branch) =>
                       setState(() => _selectedBranch = branch),
                   semanticsLabel:
-                      'Дерево приглашений. Установили: ${tree.installed}, '
-                      'ещё не установили: ${tree.waiting}, '
+                      'Дерево приглашений. Скачивают: ${tree.installed}, '
+                      'только посмотрели: ${tree.waiting}, '
                       'поделились дальше: ${tree.shared}',
                 ),
                 if (tree.nodes.length > InviteTreeView.maxPeople) ...[
@@ -199,16 +310,8 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
                 _Stats(tree: tree, theme: theme),
                 const SizedBox(height: 20),
                 _shareButton(theme, type),
-                const SizedBox(height: 12),
-                Text(
-                  'Дерево видите только вы. В нём нет имён и контактов.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: type.caption,
-                    height: 1.35,
-                    color: theme.secondaryTextColor,
-                  ),
-                ),
+                const SizedBox(height: 20),
+                _Intention(theme: theme),
               ],
             ),
           ),
@@ -250,9 +353,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
     // иначе он стал бы мельче, чем просил человек.
     if (MediaQuery.textScalerOf(context).scale(10) >= 12) {
       return _reserved(
-        variants: [
-          title('Приложение дошло\nне менее чем до 99,9 тыс. человек'),
-        ],
+        variants: [title('По вашей ссылке пришли\nпримерно 99,9 тыс. человек')],
         child: title(_title(_tree)),
       );
     }
@@ -270,7 +371,14 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
           : 'На вашем дереве\nпервые почки';
     }
     if (tree.installed == 1) return 'На вашем дереве\nпервый лист';
-    return 'Приложение дошло\nне менее чем до ${_people(tree.installed)}';
+    // Точного числа мы не знаем: считаем нажатия кнопки магазина, и один
+    // человек может открыть ссылку в двух браузерах.
+    final count = tree.installed;
+    final isShort = count >= 10000;
+    final ones = count % 100 ~/ 10 == 1 || isShort ? 0 : count % 10;
+    final verb = ones == 1 ? 'пришёл' : 'пришли';
+    final people = ones >= 2 && ones <= 4 ? 'человека' : 'человек';
+    return 'По вашей ссылке $verb\nпримерно ${shortCount(count)} $people';
   }
 
   /// Строка над деревом: новость, рассказ о выбранной ветви или подсказка.
@@ -286,7 +394,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
           _captionText(_waitingHint, theme, type, isStrong: true),
           _newsChip((stage: InviteStage.bud, text: _friendNews), theme, type),
           _newsChip(
-            (stage: InviteStage.leaf, text: 'Приложение установили ещё: +888'),
+            (stage: InviteStage.leaf, text: 'Приложение скачивают ещё: +888'),
             theme,
             type,
           ),
@@ -361,7 +469,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
   static const _inviteHint =
       'Отправьте ссылку тому, кто собирается в\u00A0умру или\u00A0хадж';
   static const _waitingHint =
-      'Здесь открыли ссылку, но ещё не установили приложение';
+      'Здесь открыли ссылку, но ещё не скачали приложение';
   static const _friendNews = 'Кто-то открыл ссылку друга';
 
   String _subtitle() {
@@ -377,7 +485,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
     final further = _tree.furtherInBranch(branch);
     return further == 0
         ? 'Эта ветвь только начинается'
-        : 'Эта ветвь дошла ещё до ${_people(further)}';
+        : 'Эта ветвь дошла ещё примерно до ${_people(further)}';
   }
 
   /// Родительный падеж: «до 1 человека», «до 3 человек», «до 21 человека»,
@@ -388,14 +496,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
   }
 
   Widget _shareButton(AppTheme theme, AppType type) => ElevatedButton(
-    onPressed: () => ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        const SnackBar(
-          content: Text('Это макет: личной ссылки пока нет'),
-          duration: Duration(seconds: 2),
-        ),
-      ),
+    onPressed: _share,
     style: ElevatedButton.styleFrom(
       backgroundColor: theme.primaryColor,
       foregroundColor: theme.onPrimaryColor,
@@ -442,21 +543,24 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
               : theme.lightBackgroundColor,
           onValueChanged: (value) {
             if (value == null) return;
+            _refreshTimer?.cancel();
             setState(() {
               _demoSize = value;
-              _tree = _demo[value]!;
+              _tree = _demo[value] ?? InviteTree.empty;
               _selectedBranch = null;
               _news = null;
+              _isOffline = false;
             });
+            if (_isLive) unawaited(_openLive());
           },
           children: {
-            for (final size in _demo.keys)
+            for (final size in [..._demo.keys, _live])
               size: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    shortCount(size),
+                    size == _live ? 'Живое' : shortCount(size),
                     style: TextStyle(
                       fontSize: type.caption,
                       fontWeight: FontWeight.w600,
@@ -473,9 +577,15 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
         alignment: WrapAlignment.center,
         children: [
           for (final (label, action) in [
-            ('Открыли ссылку', _demoOpenLink),
-            ('Установили', _demoInstall),
-            ('Сразу 15', _demoMany),
+            if (_isLive)
+              _isOffline
+                  ? ('База не запущена. Повторить', _refresh)
+                  : ('Открыть ссылку как новый друг', _openAsFriend)
+            else ...[
+              ('Открыли ссылку', _demoOpenLink),
+              ('Скачали', _demoInstall),
+              ('Сразу 15', _demoMany),
+            ],
           ])
             TextButton(
               onPressed: action,
@@ -490,6 +600,72 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
       ),
     ],
   );
+}
+
+/// Ради чего делиться. Награду приложение не считает и от себя не обещает:
+/// о ней говорит только хадис.
+///
+/// Перед выпуском хадис, перевод и слова о намерении должен проверить
+/// знающий человек.
+class _Intention extends StatelessWidget {
+  final AppTheme theme;
+
+  const _Intention({required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    final type = AppType.of(context);
+    Widget line(String text) => Text(
+      text,
+      textAlign: TextAlign.center,
+      style: TextStyle(
+        fontSize: type.caption,
+        height: 1.4,
+        color: theme.secondaryTextColor,
+      ),
+    );
+    return AppCard(
+      theme: theme,
+      cornerRadius: ResponsiveMetrics.of(context).primaryCardRadius,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MergeSemantics(
+              child: Column(
+                children: [
+                  Text(
+                    '«Кто указал на\u00A0благое, тому награда, подобная '
+                    'награде совершившего его»',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: type.callout,
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
+                      color: theme.textColor,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  line('Хадис, Муслим\u00A01893'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            line(
+              'Делитесь ради довольства Аллаха, а\u00A0не\u00A0ради числа. '
+              'Дерево показывает лишь примерную картину, '
+              'а\u00A0всё добро знает только Аллах.',
+            ),
+            const SizedBox(height: 10),
+            line(
+              'Дерево видите только вы. В\u00A0нём нет имён и\u00A0контактов.',
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// Три числа под деревом. Значок — та же почка, лист или плод, что и на
@@ -508,7 +684,7 @@ class _Stats extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       (tree.waiting, 'посмотрели', InviteStage.bud),
-      (tree.installed, 'установили', InviteStage.leaf),
+      (tree.installed, 'скачивают', InviteStage.leaf),
       (tree.shared, 'поделились', InviteStage.fruit),
     ];
     // С крупным системным шрифтом три столбца не помещаются: ставим строками.
@@ -554,8 +730,8 @@ class _Stats extends StatelessWidget {
 
   /// На слух значка не видно, поэтому VoiceOver читает подпись целиком.
   static const _spoken = {
-    InviteStage.bud: 'открыли ссылку, но ещё не установили',
-    InviteStage.leaf: 'установили приложение',
+    InviteStage.bud: 'открыли ссылку, но ещё не скачали',
+    InviteStage.leaf: 'скачивают приложение',
     InviteStage.fruit: 'поделились дальше',
   };
 
