@@ -20,7 +20,7 @@ import '../widgets/invite_tree_view.dart';
 ///
 /// Данные демонстрационные, ссылок и сервера пока нет. Тексты только на
 /// русском — в l10n попадут, когда вид будет одобрен. В release-сборке
-/// входа на этот экран нет (см. HomeScreen и SettingsScreen).
+/// входа на этот экран нет (см. HomeScreen).
 class InviteTreeScreen extends StatefulWidget {
   const InviteTreeScreen({super.key});
 
@@ -264,7 +264,12 @@ class _InviteTreeScreenState extends State<InviteTreeScreen> {
 
   String _title(InviteTree tree) {
     if (tree.nodes.isEmpty) return 'Ваше дерево\nждёт первой ветви';
-    if (tree.installed == 0) return 'На вашем дереве\nпервые почки';
+    if (tree.installed == 0) {
+      return tree.waiting == 1
+          ? 'На вашем дереве\nпервая почка'
+          : 'На вашем дереве\nпервые почки';
+    }
+    if (tree.installed == 1) return 'На вашем дереве\nпервый лист';
     return 'Приложение дошло\nне менее чем до ${_people(tree.installed)}';
   }
 

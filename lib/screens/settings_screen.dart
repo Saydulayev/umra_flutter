@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../utils/platform_icons.dart';
@@ -23,7 +22,6 @@ import '../constants/review_config.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import 'donation_screen.dart';
-import 'invite_tree_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -278,27 +276,6 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // Макет дерева приглашений: в release-сборку не попадает
-                      if (!kReleaseMode) ...[
-                        const SizedBox(height: _spacingBetweenBlocks),
-                        _buildSettingsBlock(
-                          context,
-                          theme: theme,
-                          children: [
-                            _buildSettingsRow(
-                              context,
-                              icon: PlatformIcons.tree,
-                              title: 'Моё дерево (макет)',
-                              onTap: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => const InviteTreeScreen(),
-                                ),
-                              ),
-                              theme: theme,
-                            ),
-                          ],
-                        ),
-                      ],
                       // Reset Review State (только в тестовом режиме)
                       if (ReviewConfig.isTestMode) ...[
                         const SizedBox(height: _spacingBetweenBlocks),

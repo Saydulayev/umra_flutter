@@ -767,18 +767,40 @@ class TreeLayout {
 
   static TreeLayout lerp(TreeLayout a, TreeLayout b, double t) {
     if (t >= 1 || identical(a, b)) return b;
+    final trunk = Curve4.lerp(a.trunk, b.trunk, t);
+
+    // Опора новой ветки ещё в пути. Ветка держится за неё, а не ждёт на том
+    // месте, куда опора придёт: иначе почка повисла бы в воздухе.
+    final shifts = <int, Offset>{};
+    Offset shiftOf(TreeTwig twig) => shifts[twig.id] ??= () {
+      final support = b.twigs[twig.attach];
+      if (support == null) {
+        return trunk.at(twig.forkAt) - b.trunk.at(twig.forkAt);
+      }
+      final old = a.twigs[support.id];
+      if (old == null) return shiftOf(support);
+      return Curve4.lerp(old.curve, support.curve, t).at(twig.forkAt) -
+          support.curve.at(twig.forkAt);
+    }();
+
     return TreeLayout._(
       tree: b.tree,
       params: TreeParams.lerp(a.params, b.params, t),
-      trunk: Curve4.lerp(a.trunk, b.trunk, t),
+      trunk: trunk,
       twigs: b.twigs.map((id, to) {
         final from = a.twigs[id];
         if (from == null) {
           // Новый сук утолщается с нуля; новый человек растёт сам.
           final k = to.isBough ? t : 1.0;
+          final shift = shiftOf(to);
           return MapEntry(
             id,
-            to._with(startWidth: to.startWidth * k, endWidth: to.endWidth * k),
+            to._with(
+              curve: to.curve.shifted(shift),
+              tip: to.tip + shift,
+              startWidth: to.startWidth * k,
+              endWidth: to.endWidth * k,
+            ),
           );
         }
         return MapEntry(

@@ -177,6 +177,49 @@ void main() {
       }
     });
 
+    test('новая ветка всё время держится за свою опору', () {
+      InviteTree more(InviteTree tree, int count) {
+        for (int i = 0; i < count; i++) {
+          final id = tree.nodes.length;
+          tree = tree.adding(
+            parentId: i.isEven ? null : id ~/ 2,
+            installed: true,
+          );
+        }
+        return tree;
+      }
+
+      for (final (start, count) in [
+        (0, 1),
+        (1, 1),
+        (2, 1),
+        (0, 15),
+        (30, 15),
+      ]) {
+        final tree = more(InviteTree.empty, start);
+        final before = TreeLayout(tree);
+        final after = TreeLayout.update(before, more(tree, count));
+        for (double t = 0; t <= 1; t += 0.05) {
+          final now = TreeLayout.lerp(before, after, t);
+          Offset gap(TreeLayout layout, TreeTwig twig) {
+            final support = twig.attach == null
+                ? layout.trunk
+                : layout.twigs[twig.attach]!.curve;
+            return twig.curve.a - support.at(twig.forkAt);
+          }
+
+          for (final twig in after.twigs.values) {
+            if (before.twigs.containsKey(twig.id)) continue;
+            expect(
+              (gap(now, now.twigs[twig.id]!) - gap(after, twig)).distance,
+              lessThan(0.01),
+              reason: '$start+$count, ветка ${twig.id}, t=$t',
+            );
+          }
+        }
+      }
+    });
+
     test('места листьев переживают перезапуск', () {
       final grown = _demo300.adding(parentId: 3, installed: true);
       final layout = TreeLayout.update(TreeLayout(_demo300), grown);

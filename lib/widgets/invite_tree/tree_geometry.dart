@@ -55,6 +55,8 @@ class Curve4 {
     return unit((b - a) * (u * u) + (c - b) * (2 * u * t) + (d - c) * (t * t));
   }
 
+  Curve4 shifted(Offset by) => Curve4(a + by, b + by, c + by, d + by);
+
   /// Кривая, повёрнутая вокруг [pivot] на [angle] радиан.
   Curve4 turned(Offset pivot, double angle) {
     Offset turn(Offset p) => pivot + rotated(p - pivot, angle);

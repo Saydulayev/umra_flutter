@@ -215,6 +215,25 @@ void main() {
     await unmountScreen(tester);
   });
 
+  testWidgets('первого человека встречают свои слова', (tester) async {
+    await _open(tester);
+    await tester.tap(find.text('0').first);
+    await _settle(tester);
+    for (final (event, title) in [
+      ('Открыли ссылку', 'На вашем дереве\nпервая почка'),
+      ('Открыли ссылку', 'На вашем дереве\nпервые почки'),
+      ('Установили', 'На вашем дереве\nпервый лист'),
+      ('Установили', 'Приложение дошло\nне менее чем до 2 человек'),
+    ]) {
+      await tester.tap(find.text(event).first);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text(title), findsOneWidget);
+      await _settle(tester);
+    }
+    await tester.pump(const Duration(seconds: 6));
+    await unmountScreen(tester);
+  });
+
   testWidgets('подписи чисел короткие, а вслух читаются целиком', (
     tester,
   ) async {
