@@ -1893,6 +1893,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Link opened: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Someone opened your link';
 
   @override
@@ -1982,6 +1987,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'No connection. Please try again.';
+
+  @override
+  String get inviteConsentTitle => 'Create your personal link?';
+
+  @override
+  String get inviteConsentIntro =>
+      'It shows that someone came from you, and a leaf grows on your tree.';
+
+  @override
+  String get inviteConsentStoredLabel => 'What is stored on the server';
+
+  @override
+  String get inviteConsentStored =>
+      'A random code, dates, and whose link each person came through.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'What is not stored';
+
+  @override
+  String get inviteConsentNotStored => 'Your name, phone number or contacts.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Who can see it';
+
+  @override
+  String get inviteConsentSeen =>
+      'Only you can see your tree. If a friend invited you, they will see your branch on their tree, but without a name.';
+
+  @override
+  String get inviteConsentEraseLabel => 'How to delete it';
+
+  @override
+  String get inviteConsentErase =>
+      'At any time, with the button at the bottom of the “My Tree” screen.';
+
+  @override
+  String get inviteConsentAgree => 'Agree and create';
+
+  @override
+  String get inviteConsentPlain => 'Share without a tree';
+
+  @override
+  String get inviteEraseButton => 'Delete my tree';
+
+  @override
+  String get inviteEraseTitle => 'Delete your tree?';
+
+  @override
+  String get inviteEraseBody =>
+      'Your link and your data will be deleted from the server and from this phone. The tree cannot be restored.\n\nThe old link will still open the app page, but it will stop counting people. Your friends’ trees will stay. Whoever invited you will keep a leaf without a name.';
+
+  @override
+  String get inviteEraseConfirm => 'Delete';
+
+  @override
+  String get inviteErased => 'Your tree has been deleted';
+
+  @override
+  String get inviteEraseFailed =>
+      'The tree was not fully deleted: no connection. Please try again.';
 
   @override
   String get inviteQuestionTitle => 'Did someone invite you?';

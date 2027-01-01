@@ -245,6 +245,15 @@ void main() {
         expect((other.tip - twig.tip).distance, lessThan(0.02));
         expect((other.curve.d - twig.curve.d).distance, lessThan(0.1));
       }
+      // Кто пришёл и кто скачал уже после записи, на ней не отмечен.
+      final bud = grown.nodes.firstWhere((n) => !n.installed).id;
+      final later = grown
+          .installing(bud)
+          .adding(parentId: null, installed: true);
+      final seen = TreeLayout.fromJson(json, later)!;
+      expect(seen.tree.nodes, hasLength(grown.nodes.length));
+      expect(seen.tree.installed, grown.installed);
+      expect(seen.twigs[bud]!.stage, InviteStage.bud);
       // Запись от другого дерева не подходит.
       expect(TreeLayout.fromJson(json, _group(400)), isNull);
     });

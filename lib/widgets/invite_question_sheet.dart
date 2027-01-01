@@ -26,6 +26,8 @@ Future<bool> askWhoInvited(
     await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
+      // С крупным шрифтом окно высокое: не заезжать под строку состояния.
+      useSafeArea: true,
       showDragHandle: true,
       builder: (_) => _InviteQuestionSheet(service: service, theme: theme),
     ) ??

@@ -588,6 +588,14 @@
       }
     }
   },
+  "inviteTreeLinkOpenings": "Link opened: {added}",
+  "@inviteTreeLinkOpenings": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      }
+    }
+  },
   "inviteTreeLinkOpened": "Someone opened your link",
   "inviteTreeFriendLinkOpened": "Someone opened a friend’s link",
   "inviteTreeSendHint": "Send the link to someone planning Umrah or Hajj",
@@ -648,6 +656,24 @@
   "inviteTreeIntention": "Share for the pleasure of Allah, not for the number. The tree shows only a rough picture, and only Allah knows all the good.",
   "inviteTreePrivacy": "Only you can see the tree. It has no names or contacts.",
   "inviteNoConnection": "No connection. Please try again.",
+  "inviteConsentTitle": "Create your personal link?",
+  "inviteConsentIntro": "It shows that someone came from you, and a leaf grows on your tree.",
+  "inviteConsentStoredLabel": "What is stored on the server",
+  "inviteConsentStored": "A random code, dates, and whose link each person came through.",
+  "inviteConsentNotStoredLabel": "What is not stored",
+  "inviteConsentNotStored": "Your name, phone number or contacts.",
+  "inviteConsentSeenLabel": "Who can see it",
+  "inviteConsentSeen": "Only you can see your tree. If a friend invited you, they will see your branch on their tree, but without a name.",
+  "inviteConsentEraseLabel": "How to delete it",
+  "inviteConsentErase": "At any time, with the button at the bottom of the “My Tree” screen.",
+  "inviteConsentAgree": "Agree and create",
+  "inviteConsentPlain": "Share without a tree",
+  "inviteEraseButton": "Delete my tree",
+  "inviteEraseTitle": "Delete your tree?",
+  "inviteEraseBody": "Your link and your data will be deleted from the server and from this phone. The tree cannot be restored.\n\nThe old link will still open the app page, but it will stop counting people. Your friends’ trees will stay. Whoever invited you will keep a leaf without a name.",
+  "inviteEraseConfirm": "Delete",
+  "inviteErased": "Your tree has been deleted",
+  "inviteEraseFailed": "The tree was not fully deleted: no connection. Please try again.",
   "inviteQuestionTitle": "Did someone invite you?",
   "inviteQuestionBody": "If you came through a friend’s link, tap the button below. The people you bring will then extend your friend’s branch too. No one will see any names.",
   "inviteQuestionNotFound": "Invitation not found. Open your friend’s link again, tap the App Store button on the page and come back here.",

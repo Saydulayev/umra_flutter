@@ -20,6 +20,8 @@ import '../utils/platform_icons.dart';
 import '../utils/responsive_metrics.dart';
 import '../utils/short_count.dart';
 import '../widgets/app_card.dart';
+import '../widgets/common/confirm_dialog.dart';
+import '../widgets/invite_consent_sheet.dart';
 import '../widgets/invite_question_sheet.dart';
 import '../widgets/invite_share_sheet.dart';
 import '../widgets/invite_tree/tree_layout_store.dart';
@@ -60,7 +62,10 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   };
 
   final _store = InviteTreeLayoutStore();
-  final _demoStore = InviteTreeLayoutStore(key: PrefsKeys.inviteTreeDemoLayout);
+  late InviteTreeLayoutStore _demoStore = _demoStoreFor(_demoSize);
+
+  static InviteTreeLayoutStore _demoStoreFor(int size) =>
+      InviteTreeLayoutStore(key: '${PrefsKeys.inviteTreeDemoLayout}$size');
   final _random = math.Random();
 
   int _demoSize = 30;
@@ -70,6 +75,14 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   /// Что только что произошло на дереве. Держится несколько секунд.
   ({InviteStage stage, String text})? _news;
   Timer? _newsTimer;
+
+  /// Дерево, каким его видели в прошлый раз, пока на экране новость о тех, кто
+  /// пришёл с тех пор: следующие люди добавляются к этому же числу.
+  InviteTree? _seen;
+
+  /// Номер последнего переключения дерева: пока читали запись, могли нажать
+  /// ещё раз.
+  int _opening = 0;
 
   late final _myService = _createService(PrefsKeys.inviteAccount);
   late final _friendService = _createService(PrefsKeys.inviteFriendAccount);
@@ -86,6 +99,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   Timer? _refreshTimer;
   bool _isRefreshing = false;
   bool _isOffline = false;
+  bool _isErasing = false;
 
   bool get _isLive => _demoSize == _live;
 
@@ -126,12 +140,33 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     unawaited(_refresh());
   }
 
-  Future<void> _openLive() async {
-    final service = _service;
-    final saved = await service.saved();
-    if (!mounted || !_isLive || service != _service) return;
-    if (saved != null) setState(() => _tree = saved);
-    _keepFresh();
+  /// Открывает другое дерево. Сначала читаем запись: иначе на мгновение
+  /// показалось бы пустое дерево.
+  Future<void> _open({required int size, bool isFriend = false}) async {
+    final opening = ++_opening;
+    _refreshTimer?.cancel();
+    final isLive = size == _live;
+    final demoStore = _demoStoreFor(size);
+    InviteTree? saved;
+    if (isLive) {
+      saved = await (isFriend ? _friendService : _myService).saved();
+    } else {
+      // Макет смотрят ради роста: переключатель показывает его каждый раз.
+      await demoStore.clear();
+    }
+    if (!mounted || opening != _opening) return;
+    _newsTimer?.cancel();
+    setState(() {
+      _demoSize = size;
+      _demoStore = demoStore;
+      _isFriend = isFriend;
+      _tree = saved ?? _demo[size] ?? InviteTree.empty;
+      _selectedBranch = null;
+      _news = null;
+      _seen = null;
+      _isOffline = false;
+    });
+    if (isLive) _keepFresh();
   }
 
   Future<void> _refresh() async {
@@ -145,6 +180,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
       if (next.nodes.length < _tree.nodes.length) {
         // Пробную базу очистили: дерево начинается заново.
         setState(() => _tree = next);
+        _seen = null;
       } else if (next.installed != _tree.installed ||
           next.nodes.length != _tree.nodes.length) {
         _update(next);
@@ -157,17 +193,22 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     }
   }
 
-  /// Личная ссылка. Появляется, когда человек первый раз решил поделиться;
-  /// `null` — передумал или нет связи.
+  /// Личная ссылка. Появляется, когда человек первый раз решил поделиться и
+  /// согласился на это; без согласия ссылка обычная. `null` — передумал или
+  /// нет связи.
   Future<Uri?> _linkToShare() async {
     final service = _service;
     if (service.link == null) {
+      final theme = Provider.of<ThemeProvider>(
+        context,
+        listen: false,
+      ).selectedTheme;
+      final consent = await askInviteConsent(context, theme: theme);
+      if (consent == InviteConsent.plainLink) return service.plainLink;
+      if (consent == null || !mounted) return null;
       if (defaultTargetPlatform == TargetPlatform.iOS) {
-        final theme = Provider.of<ThemeProvider>(
-          context,
-          listen: false,
-        ).selectedTheme;
         await askWhoInvited(context, service: service, theme: theme);
+        if (mounted) setState(() {});
       } else {
         try {
           // Google Play сам передаёт приглашение. Если его нет или по нему уже
@@ -177,6 +218,8 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
               code != null &&
               await service.joinByCode(code) == InviteJoin.joined;
           if (!isJoined) await service.start();
+          // Теперь дерево есть, и внизу появляется кнопка удаления.
+          if (mounted) setState(() {});
         } on Exception catch (error) {
           AppLogger.e('Личная ссылка не создана', error);
           if (mounted) _say(_l10n.inviteNoConnection);
@@ -201,16 +244,9 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   /// Для проверки на одном телефоне: приложение ведёт себя так, как будто его
   /// только что поставил друг, а потом возвращается к своему дереву.
   Future<void> _switchPerson() async {
-    _refreshTimer?.cancel();
     if (!_isFriend) await _friendService.forget();
     if (!mounted) return;
-    setState(() {
-      _isFriend = !_isFriend;
-      _tree = InviteTree.empty;
-      _selectedBranch = null;
-      _news = null;
-    });
-    await _openLive();
+    await _open(size: _live, isFriend: !_isFriend);
   }
 
   Future<void> _share() async {
@@ -227,6 +263,34 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     await showInviteShareSheet(context, link: link, theme: theme);
   }
 
+  /// Удаляет дерево с сервера и с телефона.
+  Future<void> _erase() async {
+    final service = _service;
+    final isSure = await showConfirmDialog(
+      context,
+      title: _l10n.inviteEraseTitle,
+      message: _l10n.inviteEraseBody,
+      actionLabel: _l10n.inviteEraseConfirm,
+    );
+    if (!isSure || !mounted) return;
+    _refreshTimer?.cancel();
+    setState(() => _isErasing = true);
+    try {
+      await service.erase();
+      if (!_isFriend) await _store.clear();
+      if (!mounted) return;
+      await _open(size: _live, isFriend: _isFriend);
+      if (mounted) _say(_l10n.inviteErased);
+    } on Exception catch (error) {
+      AppLogger.e('Дерево не удалено', error);
+      if (!mounted) return;
+      _say(_l10n.inviteEraseFailed);
+      if (_isLive) _keepFresh();
+    } finally {
+      if (mounted) setState(() => _isErasing = false);
+    }
+  }
+
   void _say(String text) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
@@ -237,10 +301,19 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   }
 
   /// Показывает новое дерево и одной строкой говорит, что изменилось.
-  void _update(InviteTree next) {
-    final grown = next.installed - _tree.installed;
+  void _update(InviteTree next) => _tell(since: _seen ?? _tree, next: next);
+
+  /// Пока экран был закрыт, на дереве появились новые люди.
+  void _tellGrownSince(InviteTree seen) {
+    _seen = seen;
+    _tell(since: seen, next: _tree);
+  }
+
+  void _tell({required InviteTree since, required InviteTree next}) {
+    final grown = next.installed - since.installed;
+    final opened = next.nodes.length - since.nodes.length;
     // После предела рисунок не меняется: «дерево выросло» было бы неправдой.
-    final isDrawn = _drawnLeaves(next) - _drawnLeaves(_tree) == grown;
+    final isDrawn = _drawnLeaves(next) - _drawnLeaves(since) == grown;
     final link = next.nodes.last;
     setState(() {
       _news = grown > 0
@@ -252,7 +325,9 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
             )
           : (
               stage: InviteStage.bud,
-              text: link.parentId == null
+              text: opened > 1
+                  ? _l10n.inviteTreeLinkOpenings(_added(opened))
+                  : link.parentId == null
                   ? _l10n.inviteTreeLinkOpened
                   : _l10n.inviteTreeFriendLinkOpened,
             );
@@ -262,6 +337,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     _newsTimer?.cancel();
     _newsTimer = Timer(const Duration(seconds: 5), () {
       setState(() => _news = null);
+      _seen = null;
     });
   }
 
@@ -364,6 +440,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
                     tree.shared,
                   ),
                   describeBranch: _aboutBranch,
+                  onGrownSince: _tellGrownSince,
                 ),
                 if (tree.nodes.length > InviteTreeView.maxPeople) ...[
                   const SizedBox(height: 8),
@@ -383,6 +460,10 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
                 _shareButton(theme, type),
                 const SizedBox(height: 20),
                 _Intention(theme: theme),
+                if (_isLive && _service.link != null) ...[
+                  const SizedBox(height: 8),
+                  _eraseButton(theme, type),
+                ],
               ],
             ),
           ),
@@ -607,6 +688,27 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     ),
   );
 
+  Widget _eraseButton(AppTheme theme, AppType type) => TextButton(
+    onPressed: _isErasing ? null : _erase,
+    style: TextButton.styleFrom(
+      foregroundColor: theme.errorColor,
+      minimumSize: const Size.fromHeight(48),
+    ),
+    child: _isErasing
+        ? SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator.adaptive(
+              strokeWidth: 2,
+              semanticsLabel: _l10n.inviteEraseButton,
+            ),
+          )
+        : Text(
+            _l10n.inviteEraseButton,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: type.callout),
+          ),
+  );
+
   Widget _demoSwitch(AppTheme theme, AppType type) => Column(
     children: [
       Text(
@@ -627,17 +729,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
               ? const Color(0xFF3A3A3C)
               : theme.lightBackgroundColor,
           onValueChanged: (value) {
-            if (value == null) return;
-            _refreshTimer?.cancel();
-            setState(() {
-              _demoSize = value;
-              _isFriend = false;
-              _tree = _demo[value] ?? InviteTree.empty;
-              _selectedBranch = null;
-              _news = null;
-              _isOffline = false;
-            });
-            if (_isLive) unawaited(_openLive());
+            if (value != null) unawaited(_open(size: value));
           },
           children: {
             for (final size in [..._demo.keys, _live])

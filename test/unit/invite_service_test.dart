@@ -175,4 +175,83 @@ void main() {
       expect(await server.service('other').join(link), InviteJoin.taken);
     });
   });
+
+  group('удаление', () {
+    // Пригласивший → я → друг → его человек.
+    Future<(InviteService, InviteService, InviteService)> chain() async {
+      final inviter = server.service('inviter');
+      await inviter.start();
+      server.open('Mine12345678', parent: inviteCode(inviter));
+      final me = server.service();
+      await me.joinByCode('Mine12345678');
+      server.open('Friend123456', parent: 'Mine12345678');
+      final friend = server.service('friend');
+      await friend.joinByCode('Friend123456');
+      server.open('next', parent: 'Friend123456');
+      await Future.wait([inviter.refresh(), me.refresh(), friend.refresh()]);
+      return (inviter, me, friend);
+    }
+
+    test('обо мне ничего не остаётся, чужие деревья растут дальше', () async {
+      final (inviter, me, friend) = await chain();
+      expect(server.remembers('user2'), isTrue);
+      await me.erase();
+
+      expect(me.link, isNull);
+      expect(server.has('Mine12345678'), isFalse);
+      expect(server.remembers('user2'), isFalse);
+      expect(server.deletedUsers, {'user2'});
+      expect(await server.service().saved(), isNull);
+
+      server.open('later', parent: 'Friend123456');
+      expect(_people(await friend.refresh()), hasLength(2));
+      expect(_people(await inviter.refresh()), [
+        (0, null, true, 1),
+        (1, 0, true, 2),
+        (2, 1, false, 3),
+        (3, 1, false, 3),
+      ]);
+
+      // Можно начать заново, с другой ссылкой.
+      await me.start();
+      expect(inviteCode(me), isNot('Mine12345678'));
+      expect((await me.refresh()).nodes, isEmpty);
+    });
+
+    test('если связь прервалась, второй раз удаляет остальное', () async {
+      for (int step = 1; step <= 6; step++) {
+        SharedPreferences.setMockInitialValues({});
+        PreferencesRepository().resetCacheForTesting();
+        server = FakeInviteServer();
+        final (_, me, _) = await chain();
+        server.failsAt = server.requests + step;
+        await expectLater(me.erase(), throwsException, reason: 'шаг $step');
+        expect(me.link, isNotNull, reason: 'шаг $step');
+
+        // Приложение за это время могли закрыть.
+        final again = server.service();
+        await again.erase();
+        expect(again.link, isNull, reason: 'шаг $step');
+        expect(server.has('Mine12345678'), isFalse, reason: 'шаг $step');
+        expect(server.remembers('user2'), isFalse, reason: 'шаг $step');
+        expect(server.deletedUsers, {'user2'}, reason: 'шаг $step');
+      }
+    });
+
+    test('вход уже удалён, а ответ не дошёл', () async {
+      final (_, me, _) = await chain();
+      await me.erase();
+      final account = server.service('copy');
+      await account.start();
+      await server.service('copy').erase();
+      // Вход и запись удалены, но на устройстве они ещё есть.
+      await account.erase();
+      expect(account.link, isNull);
+    });
+
+    test('удалять нечего — ничего не отправляем', () async {
+      await server.service().erase();
+      expect(server.requests, 0);
+    });
+  });
 }

@@ -1904,6 +1904,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Lien ouvert : $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Quelqu’un a ouvert votre lien';
 
   @override
@@ -1995,6 +2000,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'Pas de connexion. Veuillez réessayer.';
+
+  @override
+  String get inviteConsentTitle => 'Créer votre lien personnel ?';
+
+  @override
+  String get inviteConsentIntro =>
+      'Il indique qu’une personne est venue grâce à vous, et une feuille pousse sur votre arbre.';
+
+  @override
+  String get inviteConsentStoredLabel => 'Ce qui est conservé sur le serveur';
+
+  @override
+  String get inviteConsentStored =>
+      'Un code aléatoire, des dates et le lien par lequel chaque personne est venue.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'Ce qui n’est pas conservé';
+
+  @override
+  String get inviteConsentNotStored =>
+      'Votre nom, votre numéro de téléphone et vos contacts.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Qui peut le voir';
+
+  @override
+  String get inviteConsentSeen =>
+      'Vous seul pouvez voir votre arbre. Si un proche vous a invité, il verra votre branche sur son arbre, mais sans nom.';
+
+  @override
+  String get inviteConsentEraseLabel => 'Comment tout supprimer';
+
+  @override
+  String get inviteConsentErase =>
+      'À tout moment, avec le bouton en bas de l’écran « Mon arbre ».';
+
+  @override
+  String get inviteConsentAgree => 'Accepter et créer';
+
+  @override
+  String get inviteConsentPlain => 'Partager sans arbre';
+
+  @override
+  String get inviteEraseButton => 'Supprimer mon arbre';
+
+  @override
+  String get inviteEraseTitle => 'Supprimer votre arbre ?';
+
+  @override
+  String get inviteEraseBody =>
+      'Votre lien et vos données seront supprimés du serveur et de ce téléphone. L’arbre ne pourra pas être restauré.\n\nL’ancien lien ouvrira toujours la page de l’application, mais ne comptera plus personne. Les arbres de vos proches resteront. La personne qui vous a invité gardera une feuille sans nom.';
+
+  @override
+  String get inviteEraseConfirm => 'Supprimer';
+
+  @override
+  String get inviteErased => 'Votre arbre a été supprimé';
+
+  @override
+  String get inviteEraseFailed =>
+      'L’arbre n’a pas été entièrement supprimé : pas de connexion. Veuillez réessayer.';
 
   @override
   String get inviteQuestionTitle => 'Avez-vous reçu une invitation ?';

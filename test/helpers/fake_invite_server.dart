@@ -11,6 +11,17 @@ class FakeInviteServer {
   int requests = 0;
   int users = 0;
 
+  /// Вход удалён с сервера.
+  final deletedUsers = <String>{};
+
+  /// На каком по счёту запросе связь пропадёт.
+  int? failsAt;
+
+  bool has(String code) => _people.containsKey(code);
+
+  /// Отмечен ли вход [uid] хоть в одной записи.
+  bool remembers(String uid) => '$_people'.contains(uid);
+
   /// С какого времени в последний раз просили изменения.
   String? since;
 
@@ -58,6 +69,7 @@ class FakeInviteServer {
 
   Future<Object?> _answer(Uri url, Object body, {String? token}) async {
     requests++;
+    if (requests == failsAt) throw const InviteServerException(503, '');
     if (isDown) throw const InviteServerException(503, '');
     final json = body as Map<String, Object?>;
     switch (url.path.split(RegExp('[:/]')).last) {
@@ -66,12 +78,37 @@ class FakeInviteServer {
         knowsUser = true;
         return {'localId': uid, 'idToken': uid, 'refreshToken': uid};
       case 'token':
-        if (!knowsUser) {
+        if (!knowsUser || deletedUsers.contains(json['refresh_token'])) {
           throw const InviteServerException(400, 'INVALID_REFRESH_TOKEN');
         }
         return {'id_token': json['refresh_token']};
+      case 'delete':
+        deletedUsers.add(json['idToken']! as String);
+        return <String, Object?>{};
       case 'commit':
-        final write = (json['writes']! as List).single as Map;
+        final writes = (json['writes']! as List).cast<Map>();
+        for (final write in writes) {
+          if (write['delete'] case final String name) {
+            if (name.contains('/invites/')) {
+              _people.remove(name.split('/').last);
+            }
+          } else if (write['updateTransforms'] case [
+            {
+              'removeAllFromArray': {
+                'values': [final Map<Object?, Object?> me],
+              },
+            },
+          ]) {
+            final name = (write['update'] as Map)['name'] as String;
+            _viewers(_people[name.split('/').last]!).removeWhere(
+              (v) => (v! as Map)['stringValue'] == me['stringValue'],
+            );
+          }
+        }
+        if (writes.length > 1 || !'${writes.single}'.contains('owner')) {
+          return <String, Object?>{};
+        }
+        final write = writes.single;
         final update = write['update'] as Map;
         final code = (update['name'] as String).split('/').last;
         final time = _tick();
@@ -94,7 +131,8 @@ class FakeInviteServer {
         ];
       case 'runQuery':
         final where = (json['structuredQuery']! as Map)['where'] as Map;
-        final filters = (where['compositeFilter'] as Map)['filters'] as List;
+        final filters =
+            (where['compositeFilter'] as Map?)?['filters'] as List? ?? [where];
         since = filters.length < 2
             ? null
             : (((filters[1] as Map)['fieldFilter'] as Map)['value']

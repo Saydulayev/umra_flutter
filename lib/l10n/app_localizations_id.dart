@@ -1893,6 +1893,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Tautan dibuka: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Seseorang membuka tautan Anda';
 
   @override
@@ -1981,6 +1986,66 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'Tidak ada koneksi. Silakan coba lagi.';
+
+  @override
+  String get inviteConsentTitle => 'Buat tautan pribadi Anda?';
+
+  @override
+  String get inviteConsentIntro =>
+      'Tautan ini menunjukkan bahwa seseorang datang melalui Anda, lalu sehelai daun tumbuh di pohon Anda.';
+
+  @override
+  String get inviteConsentStoredLabel => 'Yang disimpan di server';
+
+  @override
+  String get inviteConsentStored =>
+      'Kode acak, tanggal, dan melalui tautan siapa seseorang datang.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'Yang tidak disimpan';
+
+  @override
+  String get inviteConsentNotStored => 'Nama, nomor telepon, dan kontak Anda.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Siapa yang melihatnya';
+
+  @override
+  String get inviteConsentSeen =>
+      'Pohon Anda hanya terlihat oleh Anda. Jika seorang teman mengundang Anda, ia akan melihat cabang Anda di pohonnya, tetapi tanpa nama.';
+
+  @override
+  String get inviteConsentEraseLabel => 'Cara menghapusnya';
+
+  @override
+  String get inviteConsentErase =>
+      'Kapan saja, dengan tombol di bagian bawah layar “Pohon Saya”.';
+
+  @override
+  String get inviteConsentAgree => 'Setuju dan buat';
+
+  @override
+  String get inviteConsentPlain => 'Bagikan tanpa pohon';
+
+  @override
+  String get inviteEraseButton => 'Hapus pohon saya';
+
+  @override
+  String get inviteEraseTitle => 'Hapus pohon Anda?';
+
+  @override
+  String get inviteEraseBody =>
+      'Tautan dan data Anda akan dihapus dari server dan dari ponsel ini. Pohon tidak dapat dikembalikan.\n\nTautan lama tetap membuka halaman aplikasi, tetapi tidak lagi menghitung orang. Pohon teman-teman Anda tetap ada. Orang yang mengundang Anda akan tetap memiliki sehelai daun tanpa nama.';
+
+  @override
+  String get inviteEraseConfirm => 'Hapus';
+
+  @override
+  String get inviteErased => 'Pohon Anda telah dihapus';
+
+  @override
+  String get inviteEraseFailed =>
+      'Pohon belum terhapus sepenuhnya: tidak ada koneksi. Silakan coba lagi.';
 
   @override
   String get inviteQuestionTitle => 'Apakah seseorang mengundang Anda?';

@@ -7,6 +7,7 @@ import 'package:umra_flutter/l10n/app_localizations.dart';
 Future<bool> showConfirmDialog(
   BuildContext context, {
   required String title,
+  String? message,
   required String actionLabel,
 }) async {
   final cancelLabel = AppLocalizations.of(context)!.feedbackDialogCancel;
@@ -19,6 +20,9 @@ Future<bool> showConfirmDialog(
       final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
       return AlertDialog.adaptive(
         title: Text(title),
+        content: message == null ? null : Text(message),
+        // С крупным шрифтом кнопки не должны уходить за край экрана.
+        scrollable: message != null,
         actions: isIOS
             ? [
                 CupertinoDialogAction(

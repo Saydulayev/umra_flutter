@@ -1889,6 +1889,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Ссылку открыли: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Кто-то открыл вашу ссылку';
 
   @override
@@ -1979,6 +1984,66 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'Нет связи. Попробуйте ещё раз.';
+
+  @override
+  String get inviteConsentTitle => 'Создать вашу личную ссылку?';
+
+  @override
+  String get inviteConsentIntro =>
+      'По ней видно, что человек пришёл от вас, и на вашем дереве вырастает лист.';
+
+  @override
+  String get inviteConsentStoredLabel => 'Что хранится на сервере';
+
+  @override
+  String get inviteConsentStored =>
+      'Случайный код, даты и то, по чьей ссылке пришёл человек.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'Чего там нет';
+
+  @override
+  String get inviteConsentNotStored => 'Имени, номера телефона и контактов.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Кто это видит';
+
+  @override
+  String get inviteConsentSeen =>
+      'Ваше дерево видите только вы. Если вас пригласил друг, на своём дереве он увидит вашу ветвь, но без имени.';
+
+  @override
+  String get inviteConsentEraseLabel => 'Как удалить';
+
+  @override
+  String get inviteConsentErase =>
+      'В любой момент: кнопка внизу экрана «Моё дерево».';
+
+  @override
+  String get inviteConsentAgree => 'Согласиться и создать';
+
+  @override
+  String get inviteConsentPlain => 'Поделиться без дерева';
+
+  @override
+  String get inviteEraseButton => 'Удалить моё дерево';
+
+  @override
+  String get inviteEraseTitle => 'Удалить ваше дерево?';
+
+  @override
+  String get inviteEraseBody =>
+      'Ссылка и ваши данные удалятся с сервера и с этого телефона. Вернуть дерево нельзя.\n\nСтарая ссылка будет открывать страницу приложения, но перестанет считать людей. Деревья друзей останутся. У того, кто пригласил вас, останется лист без имени.';
+
+  @override
+  String get inviteEraseConfirm => 'Удалить';
+
+  @override
+  String get inviteErased => 'Ваше дерево удалено';
+
+  @override
+  String get inviteEraseFailed =>
+      'Дерево удалено не полностью: нет связи. Попробуйте ещё раз.';
 
   @override
   String get inviteQuestionTitle => 'Вас кто-то пригласил?';

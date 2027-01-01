@@ -33,6 +33,8 @@ Future<void> showInviteShareSheet(
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
+  // С крупным шрифтом окно высокое: не заезжать под строку состояния.
+  useSafeArea: true,
   showDragHandle: true,
   builder: (_) => InviteShareSheet(link: link, theme: theme),
 );

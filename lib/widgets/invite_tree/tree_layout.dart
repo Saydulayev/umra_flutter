@@ -832,7 +832,7 @@ class TreeLayout {
     'v': _format,
     'settled': settledCount,
     'people': [
-      for (final n in tree.nodes) [n.id, n.parentId],
+      for (final n in tree.nodes) [n.id, n.parentId, n.installed ? 1 : 0],
     ],
     'twigs': [
       for (final a in attachments)
@@ -849,17 +849,25 @@ class TreeLayout {
   static double _rounded(double value, int precision) =>
       (value * precision).round() / precision;
 
-  /// Восстанавливает раскладку и дополняет её до [tree]. Если записанное не
-  /// подходит к этому дереву, возвращает `null`.
+  /// Восстанавливает раскладку такой, какой она была записана: без тех, кто
+  /// появился в [tree] позже. Если запись не от этого дерева — `null`.
   static TreeLayout? fromJson(Map<String, Object?> json, InviteTree tree) {
     if (json['v'] != _format) return null;
     final people = (json['people']! as List).cast<List>();
     if (people.length > tree.nodes.length) return null;
-    for (int i = 0; i < people.length; i++) {
-      if (people[i][0] != tree.nodes[i].id ||
-          people[i][1] != tree.nodes[i].parentId) {
-        return null;
-      }
+    final nodes = <InviteNode>[];
+    for (final (i, person) in people.indexed) {
+      final node = tree.nodes[i];
+      if (person[0] != node.id || person[1] != node.parentId) return null;
+      nodes.add(
+        InviteNode(
+          id: node.id,
+          parentId: node.parentId,
+          // В старых записях не отмечено, кто уже скачал приложение.
+          installed: node.installed && (person.length < 3 || person[2] == 1),
+          depth: node.depth,
+        ),
+      );
     }
     final settled = json['settled']! as int;
     final params = _paramsFor(settled);
@@ -875,8 +883,8 @@ class TreeLayout {
       );
       forks[id] = (twig[4] as num).toDouble();
     }
-    final saved = TreeLayout._build(
-      tree: InviteTree(tree.nodes.sublist(0, people.length)),
+    return TreeLayout._build(
+      tree: InviteTree(nodes),
       params: params,
       trunk: settled > 2 ? _trunkCurve(params) : _sproutStem(settled),
       attachments: attachments,
@@ -884,7 +892,6 @@ class TreeLayout {
       forks: forks,
       settledCount: settled,
     );
-    return update(saved, tree);
   }
 }
 

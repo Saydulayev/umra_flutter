@@ -13,6 +13,7 @@ class InviteServer {
   final Uri database;
   final Uri signIn;
   final Uri refreshToken;
+  final Uri deleteUser;
   final String apiKey;
   final Uri page;
 
@@ -21,6 +22,7 @@ class InviteServer {
     required this.database,
     required this.signIn,
     required this.refreshToken,
+    required this.deleteUser,
     required this.apiKey,
     required this.page,
   });
@@ -35,6 +37,9 @@ class InviteServer {
     ),
     refreshToken: Uri.parse(
       'http://127.0.0.1:9099/securetoken.googleapis.com/v1/token',
+    ),
+    deleteUser: Uri.parse(
+      'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:delete',
     ),
     apiKey: 'local',
     page: Uri.parse('http://localhost:5002/i/'),
@@ -98,6 +103,9 @@ class InviteService {
     return account == null ? null : server.page.resolve(account.code);
   }
 
+  /// Страница приложения без личного кода: никого не считает.
+  Uri get plainLink => server.page;
+
   /// Дерево, каким оно было в прошлый раз. Сеть не нужна.
   Future<InviteTree?> saved() async {
     await _restore();
@@ -114,10 +122,7 @@ class InviteService {
     } on InviteServerException catch (error) {
       // Сервер больше не знает этого входа (пробную базу очистили): дерево
       // начинается заново. Другие отказы его не трогают.
-      final isForgotten =
-          error.body.contains('INVALID_REFRESH_TOKEN') ||
-          error.body.contains('USER_NOT_FOUND');
-      if (!isForgotten) rethrow;
+      if (!_isForgotten(error)) rethrow;
       await forget();
       return InviteTree.empty;
     }
@@ -158,9 +163,15 @@ class InviteService {
             case final Map<String, Object?> document)
           _Person.fromDocument(document),
     ];
+    // Пока ждали ответа, дерево удалили.
+    if (!identical(_account, account)) return InviteTree.empty;
     if (account.merge(changes)) await _save();
     return account.tree;
   }
+
+  static bool _isForgotten(InviteServerException error) =>
+      error.body.contains('INVALID_REFRESH_TOKEN') ||
+      error.body.contains('USER_NOT_FOUND');
 
   // ─── Вход и личная ссылка ─────────────────────────────────────────────────
 
@@ -272,6 +283,89 @@ class InviteService {
     await _save();
   }
 
+  /// Удаляет своё дерево: запись со ссылкой, свой вход из записей всех, кого
+  /// человек привёл, сам вход и память устройства. Записи других людей
+  /// остаются, их деревья растут дальше.
+  ///
+  /// Если связь прервалась, можно вызвать ещё раз: удалится остальное.
+  Future<void> erase() async {
+    await _restore();
+    final account = _account;
+    if (account == null) return;
+    final rows =
+        await _send(_documents(':batchGet'), {
+              'documents': [_name(account.code)],
+            })
+            as List<Object?>;
+    final isOnServer = (rows.first! as Map<String, Object?>)['found'] != null;
+    try {
+      await _renewToken(account);
+    } on InviteServerException catch (error) {
+      if (isOnServer || !_isForgotten(error)) rethrow;
+      // Вход уже удалили, когда связь прервалась в прошлый раз.
+      return forget();
+    }
+    // Сначала ссылка: после этого по ней никто новый не появится.
+    if (isOnServer) {
+      await _commit([
+        {'delete': _name(account.code)},
+        {'delete': '$_root/$_limits/${account.code}'},
+      ]);
+    }
+    while (true) {
+      final names = await _peopleSeenBy(account.uid);
+      if (names.isEmpty) break;
+      await _commit([
+        for (final name in names)
+          {
+            'update': {'name': name},
+            'updateMask': {'fieldPaths': <String>[]},
+            'updateTransforms': [
+              {
+                'fieldPath': 'viewers',
+                'removeAllFromArray': {
+                  'values': [
+                    {'stringValue': account.uid},
+                  ],
+                },
+              },
+            ],
+            'currentDocument': {'exists': true},
+          },
+      ]);
+    }
+    await _send(_keyed(server.deleteUser), {'idToken': _token});
+    await forget();
+  }
+
+  /// Записи людей, на которых отмечен вход [uid]; не больше, чем база меняет
+  /// за один раз.
+  Future<List<String>> _peopleSeenBy(String uid) async {
+    final rows = await _send(_documents(':runQuery'), {
+      'structuredQuery': {
+        'select': {
+          'fields': [
+            {'fieldPath': '__name__'},
+          ],
+        },
+        'from': [
+          {'collectionId': _collection},
+        ],
+        'where': _filter('viewers', 'ARRAY_CONTAINS', {'stringValue': uid}),
+        'limit': 300,
+      },
+    }, token: _token);
+    return [
+      for (final row in rows! as List<Object?>)
+        if ((row! as Map<String, Object?>)['document']
+            case final Map<String, Object?> document)
+          document['name']! as String,
+    ];
+  }
+
+  Future<void> _commit(List<Object> writes) =>
+      _send(_documents(':commit'), {'writes': writes}, token: _token);
+
   /// Забывает личную ссылку на этом устройстве. На сервере ничего не меняет.
   Future<void> forget() async {
     _account = null;
@@ -315,6 +409,7 @@ class InviteService {
   // ─── Запросы ──────────────────────────────────────────────────────────────
 
   static const _collection = 'invites';
+  static const _limits = 'limits';
 
   String get _root =>
       'projects/${server.project}/databases/(default)/documents';

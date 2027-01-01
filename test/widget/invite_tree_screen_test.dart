@@ -9,11 +9,14 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/invite_tree.dart';
+import 'package:umra_flutter/repositories/preferences_repository.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_layout.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_motion.dart';
+import 'package:umra_flutter/widgets/invite_share_sheet.dart';
 import 'package:umra_flutter/widgets/invite_tree_view.dart';
 
 import '../helpers/fake_invite_server.dart';
@@ -41,7 +44,14 @@ void _playAnswers(WidgetTester tester, String? referrer) {
   addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 }
 
+const _agree = 'Согласиться и создать';
+
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    PreferencesRepository().resetCacheForTesting();
+  });
+
   for (final textScale in [1.0, 1.3, 2.0]) {
     testWidgets('все состояния макета, шрифт ×$textScale', (tester) async {
       await openInviteTree(tester, textScale: textScale);
@@ -544,6 +554,12 @@ void main() {
     expect(server.requests, requests);
     await tester.tap(share);
     await tester.pumpAndSettle();
+    // До согласия ничего не отправляем.
+    expect(server.requests, requests);
+    await tester.ensureVisible(find.text(_agree));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_agree));
+    await tester.pumpAndSettle();
     expect(find.text('Вас кто-то пригласил?'), findsNothing);
     expect(find.text('Отправьте вашу ссылку'), findsOneWidget);
 
@@ -553,6 +569,192 @@ void main() {
     expect(server.isInstalled(guest), isTrue);
     server.open('next', parent: guest);
     expect((await inviter.refresh()).nodes, hasLength(2));
+    await unmountScreen(tester);
+  });
+
+  testWidgets('целиком дерево вырастает один раз', (tester) async {
+    final screen = InviteTreeVisits(tester);
+    await screen.start();
+
+    await screen.open();
+    expect(treePainter(tester).motion, isA<TreeGrowth>());
+    await tester.pump(const Duration(seconds: 1));
+    await screen.close();
+
+    // Закрыли раньше, чем оно выросло: покажем ещё раз.
+    await screen.open();
+    expect(treePainter(tester).motion, isA<TreeGrowth>());
+    await settleTree(tester);
+    final tips = [
+      for (final twig in treePainter(tester).layout.people) twig.tip,
+    ];
+    await screen.close();
+
+    await screen.open();
+    expect(treePainter(tester).motion, isNull);
+    for (final (i, twig) in treePainter(tester).layout.people.indexed) {
+      expect((twig.tip - tips[i]).distance, lessThan(0.02));
+    }
+    expect(find.textContaining('выросло'), findsNothing);
+    await settleTree(tester);
+
+    // Переключатель макета показывает рост заново.
+    await tester.tap(find.text('3').first);
+    await settleTree(tester);
+    await tester.tap(find.text('30').first);
+    for (int i = 0; i < 5; i++) {
+      await tester.pump();
+    }
+    expect(treePainter(tester).motion, isA<TreeGrowth>());
+    await unmountScreen(tester);
+  });
+
+  for (final isLoaded in [false, true]) {
+    testWidgets('растут только те, кто пришёл без нас, '
+        '${isLoaded ? 'уже загружены' : 'ещё на сервере'}', (tester) async {
+      final server = FakeInviteServer();
+      final screen = InviteTreeVisits(tester);
+      await screen.start(createService: server.service);
+      final service = server.service();
+      await service.start();
+      final me = inviteCode(service);
+      for (final code in ['a', 'b', 'c', 'd']) {
+        server.open(code, parent: me);
+        if (code != 'd') server.install(code);
+      }
+      await service.refresh();
+
+      await screen.open(live: true);
+      expect(treePainter(tester).motion, isA<TreeGrowth>());
+      await settleTree(tester);
+      await screen.close();
+
+      // Один скачал, второй пришёл через друга, третий только посмотрел.
+      server.install('d');
+      server.open('e', parent: 'a');
+      server.install('e');
+      server.open('f', parent: me);
+      if (isLoaded) {
+        await server.service().refresh();
+        // Этого приложение узнает уже на экране: число должно быть общим.
+        server.install('f');
+      }
+
+      await screen.open(live: true);
+      final motion = treePainter(tester).motion! as TreeChange;
+      for (final id in [0, 1, 2]) {
+        expect(motion.twigAt(id, 0).grow, 1);
+        expect(motion.twigAt(id, 0).open, 1);
+      }
+      expect(motion.twigAt(3, 0).open, 0);
+      expect(motion.twigAt(4, 0).grow, 0);
+      expect(motion.twigAt(5, 0).grow, 0);
+      final grown = isLoaded ? 3 : 2;
+      expect(find.text('Ваше дерево выросло: +$grown'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 6));
+      await settleTree(tester);
+      expect(find.textContaining('выросло'), findsNothing);
+      await screen.close();
+
+      // Всех уже видели.
+      await screen.open(live: true);
+      expect(treePainter(tester).motion, isNull);
+      expect(find.textContaining('выросло'), findsNothing);
+      await screen.close();
+
+      server.open('g', parent: me);
+      server.open('h', parent: me);
+      await screen.open(live: true);
+      expect(find.text('Ссылку открыли: +2'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await unmountScreen(tester);
+    });
+  }
+
+  testWidgets('без согласия ссылка обычная, и о человеке ничего не хранится', (
+    tester,
+  ) async {
+    _playAnswers(tester, null);
+    final server = FakeInviteServer();
+    await openInviteTree(tester, createService: server.service);
+    await tester.tap(find.text('Живое'));
+    await settleTree(tester);
+    expect(find.text('Удалить моё дерево'), findsNothing);
+    final share = find.text('Поделиться приложением');
+    await tester.ensureVisible(share);
+
+    // Окно закрыли: ничего не происходит.
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(find.text('Создать вашу личную ссылку?'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Отправьте вашу ссылку'), findsNothing);
+
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    final plain = find.text('Поделиться без дерева');
+    await tester.ensureVisible(plain);
+    await tester.pumpAndSettle();
+    await tester.tap(plain);
+    await tester.pumpAndSettle();
+    final sheet = tester.widget<InviteShareSheet>(
+      find.byType(InviteShareSheet),
+    );
+    expect('${sheet.link}', endsWith('/i/'));
+    expect(server.requests, 0);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Удалить моё дерево'), findsNothing);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('своё дерево можно удалить', (tester) async {
+    final server = FakeInviteServer();
+    final screen = InviteTreeVisits(tester);
+    await screen.start(createService: server.service);
+    final service = server.service();
+    await service.start();
+    final me = inviteCode(service);
+    server.open('a', parent: me);
+    server.install('a');
+    await screen.open(live: true);
+    await settleTree(tester);
+    expect(find.text('На вашем дереве\nпервый лист'), findsOneWidget);
+
+    final erase = find.text('Удалить моё дерево');
+    Future<void> press(String answer) async {
+      await tester.ensureVisible(erase);
+      await tester.pumpAndSettle();
+      await tester.tap(erase);
+      await tester.pumpAndSettle();
+      expect(find.text('Удалить ваше дерево?'), findsOneWidget);
+      await tester.tap(find.text(answer));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    await press('Отмена');
+    expect(server.has(me), isTrue);
+
+    server.isDown = true;
+    await press('Удалить');
+    expect(find.textContaining('удалено не полностью'), findsOneWidget);
+    expect(erase, findsOneWidget);
+    server.isDown = false;
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pumpAndSettle();
+
+    await press('Удалить');
+    expect(find.text('Ваше дерево удалено'), findsOneWidget);
+    expect(find.text('Ваше дерево\nждёт первой ветви'), findsOneWidget);
+    expect(erase, findsNothing);
+    expect(server.has(me), isFalse);
+    expect(server.remembers('user1'), isFalse);
+    final requests = server.requests;
+    await tester.pump(const Duration(seconds: 12));
+    expect(server.requests, requests);
+    expect(tester.takeException(), isNull);
     await unmountScreen(tester);
   });
 
@@ -566,9 +768,16 @@ void main() {
     expect(server.requests, 0);
 
     // На Android вопроса нет: магазин сам передаёт приглашение.
+    final before = server.requests;
     final share = find.text('Поделиться приложением');
     await tester.ensureVisible(share);
     await tester.tap(share);
+    await tester.pumpAndSettle();
+    // До согласия ничего не отправляем.
+    expect(server.requests, before);
+    await tester.ensureVisible(find.text(_agree));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_agree));
     await tester.pumpAndSettle();
     expect(find.text('Вас кто-то пригласил?'), findsNothing);
     expect(find.text('Отправьте вашу ссылку'), findsOneWidget);
@@ -668,6 +877,8 @@ void main() {
 
       await tap('Живое');
       await tap('Поделиться приложением');
+      expect(find.text(question), findsNothing);
+      await tap(_agree);
       expect(find.text(question), findsOneWidget);
       expect(server.requests, 0);
       Future<void> copyAndClose() async {
@@ -695,6 +906,7 @@ void main() {
       await tap('Стать другом');
       clipboard = '';
       await tap('Поделиться приложением');
+      await tap(_agree);
       expect(find.textContaining('Чтобы кнопка заработала'), findsOneWidget);
       await paste('что-то другое');
       expect(find.textContaining('Приглашение не нашлось'), findsOneWidget);

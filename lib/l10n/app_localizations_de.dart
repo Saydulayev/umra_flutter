@@ -1903,6 +1903,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Link geöffnet: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Jemand hat Ihren Link geöffnet';
 
   @override
@@ -1996,6 +2001,67 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get inviteNoConnection =>
       'Keine Verbindung. Bitte versuchen Sie es noch einmal.';
+
+  @override
+  String get inviteConsentTitle => 'Ihren persönlichen Link erstellen?';
+
+  @override
+  String get inviteConsentIntro =>
+      'Er zeigt, dass jemand durch Sie gekommen ist, und an Ihrem Baum wächst ein Blatt.';
+
+  @override
+  String get inviteConsentStoredLabel => 'Was auf dem Server gespeichert wird';
+
+  @override
+  String get inviteConsentStored =>
+      'Ein zufälliger Code, Datum und Uhrzeit sowie über wessen Link jemand kam.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'Was nicht gespeichert wird';
+
+  @override
+  String get inviteConsentNotStored =>
+      'Ihr Name, Ihre Telefonnummer und Ihre Kontakte.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Wer es sieht';
+
+  @override
+  String get inviteConsentSeen =>
+      'Ihren Baum sehen nur Sie. Wenn ein Freund Sie eingeladen hat, sieht er an seinem Baum Ihren Zweig, aber ohne Namen.';
+
+  @override
+  String get inviteConsentEraseLabel => 'Wie Sie alles löschen';
+
+  @override
+  String get inviteConsentErase =>
+      'Jederzeit mit der Taste unten auf dem Bildschirm „Mein Baum“.';
+
+  @override
+  String get inviteConsentAgree => 'Zustimmen und erstellen';
+
+  @override
+  String get inviteConsentPlain => 'Ohne Baum teilen';
+
+  @override
+  String get inviteEraseButton => 'Meinen Baum löschen';
+
+  @override
+  String get inviteEraseTitle => 'Ihren Baum löschen?';
+
+  @override
+  String get inviteEraseBody =>
+      'Ihr Link und Ihre Daten werden vom Server und von diesem Telefon gelöscht. Der Baum lässt sich nicht wiederherstellen.\n\nDer alte Link öffnet weiterhin die Seite der App, zählt aber niemanden mehr. Die Bäume Ihrer Freunde bleiben. Wer Sie eingeladen hat, behält ein Blatt ohne Namen.';
+
+  @override
+  String get inviteEraseConfirm => 'Löschen';
+
+  @override
+  String get inviteErased => 'Ihr Baum wurde gelöscht';
+
+  @override
+  String get inviteEraseFailed =>
+      'Der Baum wurde nicht vollständig gelöscht: keine Verbindung. Bitte versuchen Sie es noch einmal.';
 
   @override
   String get inviteQuestionTitle => 'Hat Sie jemand eingeladen?';

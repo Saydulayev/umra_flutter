@@ -1812,6 +1812,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'فُتح الرابط: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'فتح أحدهم رابطك';
 
   @override
@@ -1901,6 +1906,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'لا يوجد اتصال. حاول مرة أخرى.';
+
+  @override
+  String get inviteConsentTitle => 'هل تريد إنشاء رابطك الشخصي؟';
+
+  @override
+  String get inviteConsentIntro =>
+      'يبيّن الرابط أن شخصًا جاء عن طريقك، فتنمو ورقة على شجرتك.';
+
+  @override
+  String get inviteConsentStoredLabel => 'ما يُحفظ على الخادم';
+
+  @override
+  String get inviteConsentStored =>
+      'رمز عشوائي، والتواريخ، والرابط الذي جاء كل شخص عن طريقه.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'ما لا يُحفظ';
+
+  @override
+  String get inviteConsentNotStored => 'اسمك ورقم هاتفك وجهات اتصالك.';
+
+  @override
+  String get inviteConsentSeenLabel => 'من يرى ذلك';
+
+  @override
+  String get inviteConsentSeen =>
+      'لا يرى شجرتك أحد من الناس غيرك. وإذا كان صديق قد دعاك فسيرى غصنك على شجرته، لكن من دون اسم.';
+
+  @override
+  String get inviteConsentEraseLabel => 'كيف تحذفها';
+
+  @override
+  String get inviteConsentErase =>
+      'في أي وقت، بالزر الموجود أسفل شاشة «شجرتي».';
+
+  @override
+  String get inviteConsentAgree => 'أوافق، أنشئ الرابط';
+
+  @override
+  String get inviteConsentPlain => 'المشاركة من دون شجرة';
+
+  @override
+  String get inviteEraseButton => 'حذف شجرتي';
+
+  @override
+  String get inviteEraseTitle => 'هل تريد حذف شجرتك؟';
+
+  @override
+  String get inviteEraseBody =>
+      'سيُحذف رابطك وبياناتك من الخادم ومن هذا الهاتف، ولا يمكن استعادة الشجرة.\n\nسيظل الرابط القديم يفتح صفحة التطبيق، لكنه لن يحسب أحدًا بعد ذلك. وستبقى أشجار أصدقائك. أما من دعاك فستبقى لديه ورقة بلا اسم.';
+
+  @override
+  String get inviteEraseConfirm => 'حذف';
+
+  @override
+  String get inviteErased => 'حُذفت شجرتك';
+
+  @override
+  String get inviteEraseFailed =>
+      'لم تُحذف الشجرة بالكامل: لا يوجد اتصال. حاول مرة أخرى.';
 
   @override
   String get inviteQuestionTitle => 'هل دعاك أحد؟';

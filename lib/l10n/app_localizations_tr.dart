@@ -1883,6 +1883,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'Bağlantı açıldı: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'Biri bağlantınızı açtı';
 
   @override
@@ -1971,6 +1976,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'Bağlantı yok. Lütfen tekrar deneyin.';
+
+  @override
+  String get inviteConsentTitle => 'Kişisel bağlantınız oluşturulsun mu?';
+
+  @override
+  String get inviteConsentIntro =>
+      'Bu bağlantı, birinin sizin aracılığınızla geldiğini gösterir ve ağacınızda bir yaprak çıkar.';
+
+  @override
+  String get inviteConsentStoredLabel => 'Sunucuda ne saklanır';
+
+  @override
+  String get inviteConsentStored =>
+      'Rastgele bir kod, tarihler ve kişinin kimin bağlantısıyla geldiği.';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'Ne saklanmaz';
+
+  @override
+  String get inviteConsentNotStored =>
+      'Adınız, telefon numaranız ve kişileriniz.';
+
+  @override
+  String get inviteConsentSeenLabel => 'Kim görür';
+
+  @override
+  String get inviteConsentSeen =>
+      'Ağacınızı yalnızca siz görürsünüz. Sizi bir arkadaşınız davet ettiyse, kendi ağacında dalınızı görür, ama isimsiz olarak.';
+
+  @override
+  String get inviteConsentEraseLabel => 'Nasıl silinir';
+
+  @override
+  String get inviteConsentErase =>
+      'İstediğiniz zaman, “Ağacım” ekranının altındaki düğmeyle.';
+
+  @override
+  String get inviteConsentAgree => 'Kabul et ve oluştur';
+
+  @override
+  String get inviteConsentPlain => 'Ağaç olmadan paylaş';
+
+  @override
+  String get inviteEraseButton => 'Ağacımı sil';
+
+  @override
+  String get inviteEraseTitle => 'Ağacınız silinsin mi?';
+
+  @override
+  String get inviteEraseBody =>
+      'Bağlantınız ve verileriniz sunucudan ve bu telefondan silinir. Ağaç geri getirilemez.\n\nEski bağlantı uygulamanın sayfasını açmaya devam eder, ama artık kimseyi saymaz. Arkadaşlarınızın ağaçları kalır. Sizi davet eden kişide isimsiz bir yaprak kalır.';
+
+  @override
+  String get inviteEraseConfirm => 'Sil';
+
+  @override
+  String get inviteErased => 'Ağacınız silindi';
+
+  @override
+  String get inviteEraseFailed =>
+      'Ağaç tamamen silinemedi: bağlantı yok. Lütfen tekrar deneyin.';
 
   @override
   String get inviteQuestionTitle => 'Sizi biri mi davet etti?';

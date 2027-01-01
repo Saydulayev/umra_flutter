@@ -88,8 +88,9 @@ class _StageIconPainter extends CustomPainter {
       oldDelegate.stage != stage || oldDelegate.palette != palette;
 }
 
-/// Дерево приглашений. При первом показе вырастает целиком, а когда в [tree]
-/// появляются новые люди — показывает только их; прежние листья не прыгают.
+/// Дерево приглашений. Целиком вырастает один раз, дальше показывает только
+/// новых людей — и тех, кто пришёл, пока экран был закрыт; прежние листья не
+/// прыгают.
 ///
 /// Для другого дерева дайте виджету другой `key`.
 class InviteTreeView extends StatefulWidget {
@@ -106,8 +107,12 @@ class InviteTreeView extends StatefulWidget {
   /// Рассказ о ветви для VoiceOver и TalkBack.
   final String Function(InviteBranch branch) describeBranch;
 
-  /// Где помнить места листьев между запусками.
+  /// Где помнить, каким дерево видели в последний раз. Без него дерево при
+  /// каждом открытии вырастает целиком.
   final InviteTreeLayoutStore? store;
+
+  /// Пока экран был закрыт, пришли люди. Передаёт дерево, каким его видели.
+  final ValueChanged<InviteTree>? onGrownSince;
 
   const InviteTreeView({
     super.key,
@@ -118,6 +123,7 @@ class InviteTreeView extends StatefulWidget {
     required this.semanticsLabel,
     required this.describeBranch,
     this.store,
+    this.onGrownSince,
   });
 
   @override
@@ -159,7 +165,18 @@ class InviteTreeViewState extends State<InviteTreeView>
   @visibleForTesting
   TreeLayout? get layout => _layout;
 
-  double get _ms => _motionTime.value * (_motion?.duration ?? 0);
+  /// Сколько прежнее дерево стоит перед тем, как показать новых людей: экран
+  /// успевает открыться, а человек — узнать своё дерево.
+  static const double _recognition = 700;
+  double _delay = 0;
+
+  /// Время анимации; до её начала — отрицательное.
+  double get _ms {
+    final motion = _motion;
+    return motion == null
+        ? 0
+        : _motionTime.value * (motion.duration + _delay) - _delay;
+  }
 
   @override
   void initState() {
@@ -205,15 +222,36 @@ class InviteTreeViewState extends State<InviteTreeView>
     final previous = _layout;
     final tree = widget.tree.firstPeople(InviteTreeView.maxPeople);
     final saved = previous == null ? await widget.store?.read() : null;
-    final next = await layoutInviteTree(tree, previous: previous, saved: saved);
+    final (:layout, :seen) = await layoutInviteTree(
+      tree,
+      previous: previous,
+      saved: saved,
+    );
     // Пока считали, экран могли закрыть или дерево снова изменилось.
     if (!mounted || request != _request) return;
-    setState(() => _show(next));
-    await widget.store?.write(next);
+    setState(() => _show(layout, seen: seen));
+    if (_motion == null) _remember();
+    // Сколько человек не поместилось на прежний рисунок, запись не знает.
+    if (seen != null &&
+        seen.tree.nodes.length < InviteTreeView.maxPeople &&
+        _hasNews(seen.tree, layout.tree)) {
+      widget.onGrownSince?.call(seen.tree);
+    }
   }
 
-  void _show(TreeLayout next) {
-    final before = _layout;
+  /// Запоминает дерево, когда всё новое уже показано: если экран закрыли
+  /// раньше, в следующий раз новых людей покажем снова.
+  void _remember() {
+    final layout = _layout;
+    if (layout != null) unawaited(widget.store?.write(layout));
+  }
+
+  static bool _hasNews(InviteTree before, InviteTree after) =>
+      before.nodes.length != after.nodes.length ||
+      before.installed != after.installed;
+
+  void _show(TreeLayout next, {TreeLayout? seen}) {
+    final before = _layout ?? seen;
     // Новое событие начинается с того, что сейчас видно на экране.
     final visible =
         _motion?.layoutAt(_ms) ??
@@ -222,6 +260,10 @@ class InviteTreeViewState extends State<InviteTreeView>
     _pictures.clear();
     _windTime.reset();
     if (_calm) return;
+    if (seen != null && !_hasNews(seen.tree, next.tree)) {
+      _windTime.forward(from: 0);
+      return;
+    }
 
     final motion =
         before == null || visible == null || !before.isStartOf(next.tree)
@@ -234,14 +276,16 @@ class InviteTreeViewState extends State<InviteTreeView>
             runningMs: _ms,
           );
     _motion = motion;
+    _delay = seen == null ? 0 : _recognition;
     _motionTime
-      ..duration = Duration(milliseconds: motion.duration.round())
+      ..duration = Duration(milliseconds: (motion.duration + _delay).round())
       ..forward(from: 0);
   }
 
   void _settle() {
     setState(() => _motion = null);
     _windTime.forward(from: 0);
+    _remember();
   }
 
   void _select() {

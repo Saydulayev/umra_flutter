@@ -3308,6 +3308,12 @@ abstract class AppLocalizations {
   /// **'More app downloads: {added}'**
   String inviteTreeMoreDownloads(String added);
 
+  /// No description provided for @inviteTreeLinkOpenings.
+  ///
+  /// In en, this message translates to:
+  /// **'Link opened: {added}'**
+  String inviteTreeLinkOpenings(String added);
+
   /// No description provided for @inviteTreeLinkOpened.
   ///
   /// In en, this message translates to:
@@ -3451,6 +3457,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No connection. Please try again.'**
   String get inviteNoConnection;
+
+  /// No description provided for @inviteConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your personal link?'**
+  String get inviteConsentTitle;
+
+  /// No description provided for @inviteConsentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows that someone came from you, and a leaf grows on your tree.'**
+  String get inviteConsentIntro;
+
+  /// No description provided for @inviteConsentStoredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored on the server'**
+  String get inviteConsentStoredLabel;
+
+  /// No description provided for @inviteConsentStored.
+  ///
+  /// In en, this message translates to:
+  /// **'A random code, dates, and whose link each person came through.'**
+  String get inviteConsentStored;
+
+  /// No description provided for @inviteConsentNotStoredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What is not stored'**
+  String get inviteConsentNotStoredLabel;
+
+  /// No description provided for @inviteConsentNotStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone number or contacts.'**
+  String get inviteConsentNotStored;
+
+  /// No description provided for @inviteConsentSeenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see it'**
+  String get inviteConsentSeenLabel;
+
+  /// No description provided for @inviteConsentSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see your tree. If a friend invited you, they will see your branch on their tree, but without a name.'**
+  String get inviteConsentSeen;
+
+  /// No description provided for @inviteConsentEraseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How to delete it'**
+  String get inviteConsentEraseLabel;
+
+  /// No description provided for @inviteConsentErase.
+  ///
+  /// In en, this message translates to:
+  /// **'At any time, with the button at the bottom of the “My Tree” screen.'**
+  String get inviteConsentErase;
+
+  /// No description provided for @inviteConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and create'**
+  String get inviteConsentAgree;
+
+  /// No description provided for @inviteConsentPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Share without a tree'**
+  String get inviteConsentPlain;
+
+  /// No description provided for @inviteEraseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my tree'**
+  String get inviteEraseButton;
+
+  /// No description provided for @inviteEraseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your tree?'**
+  String get inviteEraseTitle;
+
+  /// No description provided for @inviteEraseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your link and your data will be deleted from the server and from this phone. The tree cannot be restored.\n\nThe old link will still open the app page, but it will stop counting people. Your friends’ trees will stay. Whoever invited you will keep a leaf without a name.'**
+  String get inviteEraseBody;
+
+  /// No description provided for @inviteEraseConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get inviteEraseConfirm;
+
+  /// No description provided for @inviteErased.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree has been deleted'**
+  String get inviteErased;
+
+  /// No description provided for @inviteEraseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The tree was not fully deleted: no connection. Please try again.'**
+  String get inviteEraseFailed;
 
   /// No description provided for @inviteQuestionTitle.
   ///

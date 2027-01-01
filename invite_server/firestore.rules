@@ -69,6 +69,15 @@ service cloud.firestore {
           && after.changedAt == request.time;
       }
 
+      // Человек удаляет своё дерево: его вход исчезает из записей всех, кого он
+      // привёл. Больше в чужих записях ничего не меняется.
+      function isLeaving(before, after) {
+        return request.auth != null
+          && after.diff(before).affectedKeys().hasOnly(['viewers'])
+          && request.auth.uid in before.viewers
+          && after.viewers == before.viewers.removeAll([request.auth.uid]);
+      }
+
       // Одну запись видит тот, у кого есть её код; все сразу — никто, кроме
       // тех, на чьём дереве эти люди.
       allow get: if true;
@@ -77,8 +86,10 @@ service cloud.firestore {
       allow create: if isWellFormed(request.resource.data)
         && (isStart(request.resource.data) || isOpening(request.resource.data));
       allow update: if isInstalling(resource.data, request.resource.data)
-        || isClaiming(resource.data, request.resource.data);
-      allow delete: if false;
+        || isClaiming(resource.data, request.resource.data)
+        || isLeaving(resource.data, request.resource.data);
+      // Свою запись человек удаляет сам, и его ссылка перестаёт считать.
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
     }
 
     // Защита от накрутки: сколько новых людей пришло по ссылке {code} за час и
@@ -110,7 +121,11 @@ service cloud.firestore {
       allow get: if true;
       allow create: if isCounting({}, request.resource.data);
       allow update: if isCounting(resource.data, request.resource.data);
-      allow list, delete: if false;
+      // Счётчик удаляют вместе со ссылкой, иначе предел можно было бы сбросить.
+      allow delete: if request.auth != null
+        && get(/databases/$(database)/documents/invites/$(code)).data.owner == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/invites/$(code));
+      allow list: if false;
     }
   }
 }

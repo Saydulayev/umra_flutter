@@ -7,8 +7,8 @@ import '../../models/invite_tree.dart';
 import '../../repositories/preferences_repository.dart';
 import 'tree_layout.dart';
 
-/// Помнит места листьев между запусками, чтобы дерево не выглядело каждый раз
-/// другим. Хранится только на устройстве; имён и контактов в записи нет.
+/// Помнит дерево, каким человек видел его в последний раз: места листьев не
+/// меняются, а новых людей можно показать отдельно. Хранится только на устройстве; имён и контактов в записи нет.
 class InviteTreeLayoutStore {
   final PreferencesRepository _preferences;
   final String _key;
@@ -23,14 +23,17 @@ class InviteTreeLayoutStore {
 
   Future<void> write(TreeLayout layout) =>
       _preferences.setString(_key, jsonEncode(layout.toJson()));
+
+  /// Забывает дерево: в следующий раз оно вырастет целиком.
+  Future<void> clear() => _preferences.remove(_key);
 }
 
 /// Больше этого числа людей раскладываем в отдельном изоляте.
 const int _backgroundFrom = 60;
 
-/// Раскладка для [tree]. Прежние листья остаются на местах — из [previous] или
-/// из записи [saved].
-Future<TreeLayout> layoutInviteTree(
+/// Раскладка для [tree] и `seen` — дерево из записи [saved], если она от него
+/// же. Прежние листья остаются на местах — из [previous] или из записи.
+Future<({TreeLayout layout, TreeLayout? seen})> layoutInviteTree(
   InviteTree tree, {
   TreeLayout? previous,
   String? saved,
@@ -41,17 +44,21 @@ Future<TreeLayout> layoutInviteTree(
       : compute(_layout, job);
 }
 
-TreeLayout _layout(({InviteTree tree, TreeLayout? previous, String? saved}) j) {
+({TreeLayout layout, TreeLayout? seen}) _layout(
+  ({InviteTree tree, TreeLayout? previous, String? saved}) j,
+) {
   final saved = j.saved;
   if (saved != null) {
     try {
       final json = jsonDecode(saved) as Map<String, Object?>;
-      final layout = TreeLayout.fromJson(json, j.tree);
-      if (layout != null) return layout;
+      final seen = TreeLayout.fromJson(json, j.tree);
+      if (seen != null) {
+        return (layout: TreeLayout.update(seen, j.tree), seen: seen);
+      }
     } on Object catch (error) {
       // Испорченная запись — не повод не показать дерево: разложим заново.
       debugPrint('Раскладка дерева не прочиталась: $error');
     }
   }
-  return TreeLayout.update(j.previous, j.tree);
+  return (layout: TreeLayout.update(j.previous, j.tree), seen: null);
 }

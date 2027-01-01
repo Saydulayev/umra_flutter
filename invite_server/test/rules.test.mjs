@@ -189,3 +189,51 @@ test('накрутка: счётчик не обойти', async () => {
   assert.equal((await call(`${DB}/limits`)).status, 403, 'список счётчиков');
   assert.equal(await open(a, code, viewers), 200);
 });
+
+const remove = (path) => ({ delete: `${DOCS}/${path}` });
+const leave = (code, uid) => ({
+  update: { name: `${DOCS}/invites/${code}` },
+  updateMask: { fieldPaths: [] },
+  updateTransforms: [{ fieldPath: 'viewers', removeAllFromArray: { values: [text(uid)] } }],
+  currentDocument: { exists: true },
+});
+
+test('своё дерево можно удалить целиком', async () => {
+  const code = newCode(), mine = newCode(), next = newCode();
+  const person = await signIn(), child = await signIn();
+  await open(code, root, [me.uid]);
+  await claim(code, person);
+  await open(mine, code, [me.uid, person.uid]);
+  await claim(mine, child);
+
+  assert.equal(await commit([remove(`invites/${code}`), remove(`limits/${code}`)], person.token), 200);
+  assert.equal(await open(newCode(), code, [me.uid, person.uid]), 403, 'ссылка больше не считает');
+  assert.equal(await commit([leave(mine, person.uid)], person.token), 200);
+  assert.deepEqual((await find(person.uid, person.token)).codes, []);
+
+  // Дерево друга и дерево пригласившего растут дальше, уже без этого человека.
+  assert.equal(await open(next, mine, [me.uid, person.uid, child.uid]), 403);
+  assert.equal(await open(next, mine, [me.uid, child.uid]), 200);
+  assert.ok((await find(me.uid, me.token)).codes.includes(next));
+  assert.deepEqual((await find(child.uid, child.token)).codes, [next]);
+});
+
+test('чужое не удалить', async () => {
+  const { code, viewers } = await newLink();
+  const guestCode = newCode();
+  await open(guestCode, code, viewers);
+  assert.equal(await commit([remove(`invites/${code}`)], stranger.token), 403);
+  assert.equal(await commit([remove(`invites/${code}`)]), 403, 'без входа');
+  assert.equal(await commit([remove(`invites/${guestCode}`)], stranger.token), 403, 'почку');
+  assert.equal(await commit([remove(`limits/${code}`)], stranger.token), 403);
+  assert.equal(await commit([leave(guestCode, viewers[0])], stranger.token), 403, 'чужой вход');
+  assert.equal(await commit([leave(guestCode, stranger.uid)], stranger.token), 403, 'не на своём дереве');
+});
+
+test('накрутка: счётчик не сбросить отдельно от ссылки', async () => {
+  const person = await signIn(), code = newCode();
+  await start(code, person);
+  await open(newCode(), code, [person.uid]);
+  assert.equal(await commit([remove(`limits/${code}`)], person.token), 403);
+  assert.equal(await commit([remove(`limits/${code}`), remove(`invites/${code}`)], person.token), 200);
+});

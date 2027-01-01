@@ -1843,6 +1843,11 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String inviteTreeLinkOpenings(String added) {
+    return 'لنک کھولا گیا: $added';
+  }
+
+  @override
   String get inviteTreeLinkOpened => 'کسی نے آپ کا لنک کھولا';
 
   @override
@@ -1932,6 +1937,66 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get inviteNoConnection => 'کنکشن نہیں ہے۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get inviteConsentTitle => 'کیا آپ اپنا ذاتی لنک بنانا چاہتے ہیں؟';
+
+  @override
+  String get inviteConsentIntro =>
+      'اس سے معلوم ہوتا ہے کہ کوئی آپ کے ذریعے آیا ہے، اور آپ کے درخت پر ایک پتا اگ آتا ہے۔';
+
+  @override
+  String get inviteConsentStoredLabel => 'سرور پر کیا محفوظ ہوتا ہے';
+
+  @override
+  String get inviteConsentStored =>
+      'ایک بے ترتیب کوڈ، تاریخیں، اور یہ کہ کوئی کس کے لنک سے آیا۔';
+
+  @override
+  String get inviteConsentNotStoredLabel => 'کیا محفوظ نہیں ہوتا';
+
+  @override
+  String get inviteConsentNotStored => 'آپ کا نام، فون نمبر اور رابطے۔';
+
+  @override
+  String get inviteConsentSeenLabel => 'یہ کون دیکھ سکتا ہے';
+
+  @override
+  String get inviteConsentSeen =>
+      'آپ کا درخت صرف آپ دیکھتے ہیں۔ اگر کسی دوست نے آپ کو دعوت دی تھی تو وہ اپنے درخت پر آپ کی شاخ دیکھے گا، مگر نام کے بغیر۔';
+
+  @override
+  String get inviteConsentEraseLabel => 'اسے کیسے حذف کریں';
+
+  @override
+  String get inviteConsentErase =>
+      'کسی بھی وقت، ”میرا درخت“ اسکرین کے نیچے موجود بٹن سے۔';
+
+  @override
+  String get inviteConsentAgree => 'متفق ہوں، لنک بنائیں';
+
+  @override
+  String get inviteConsentPlain => 'درخت کے بغیر شیئر کریں';
+
+  @override
+  String get inviteEraseButton => 'میرا درخت حذف کریں';
+
+  @override
+  String get inviteEraseTitle => 'کیا آپ اپنا درخت حذف کرنا چاہتے ہیں؟';
+
+  @override
+  String get inviteEraseBody =>
+      'آپ کا لنک اور آپ کا ڈیٹا سرور اور اس فون سے حذف ہو جائے گا۔ درخت واپس نہیں لایا جا سکتا۔\n\nپرانا لنک ایپ کا صفحہ کھولتا رہے گا، مگر اب لوگوں کو شمار نہیں کرے گا۔ آپ کے دوستوں کے درخت باقی رہیں گے۔ جس نے آپ کو دعوت دی تھی، اس کے پاس بغیر نام کا ایک پتا باقی رہے گا۔';
+
+  @override
+  String get inviteEraseConfirm => 'حذف کریں';
+
+  @override
+  String get inviteErased => 'آپ کا درخت حذف ہو گیا';
+
+  @override
+  String get inviteEraseFailed =>
+      'درخت مکمل طور پر حذف نہیں ہوا: کنکشن نہیں ہے۔ دوبارہ کوشش کریں۔';
 
   @override
   String get inviteQuestionTitle => 'کیا کسی نے آپ کو دعوت دی؟';
