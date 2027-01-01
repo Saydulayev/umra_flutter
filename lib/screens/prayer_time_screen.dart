@@ -52,7 +52,8 @@ class _PrayerTimeScreenState extends State<PrayerTimeScreen> {
   // вкладке «Дом»), поэтому запрос — включая системный экран «Сигналы и
   // напоминания» от requestExactAlarmsPermission — выскакивал при каждом старте.
   // Разрешение запрашивается только когда пользователь сам включает уведомление
-  // в NotificationSettingsSheet (_ensurePermission).
+  // в NotificationSettingsSheet (_askPermission), и один раз — тем, у кого они
+  // уже включены, но не приходят (см. HomeScreen).
 
   @override
   void didChangeDependencies() {

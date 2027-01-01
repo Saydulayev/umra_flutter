@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -26,6 +27,18 @@ import UIKit
           }
           Self.share(text)
           result(nil)
+        }
+    }
+    // Плагин уведомлений не отличает «ещё не спрашивали» от «отказали»,
+    // см. NotificationService.canAskPermission.
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "NotificationPermission") {
+      FlutterMethodChannel(name: "umra/notifications", binaryMessenger: registrar.messenger())
+        .setMethodCallHandler { call, result in
+          guard call.method == "canAsk" else { return result(FlutterMethodNotImplemented) }
+          UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let canAsk = settings.authorizationStatus == .notDetermined
+            DispatchQueue.main.async { result(canAsk) }
+          }
         }
     }
   }

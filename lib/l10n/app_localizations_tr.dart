@@ -1207,6 +1207,23 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Hatırlatmalar gelmiyor: bu uygulamanın bildirimleri telefon ayarlarında kapalı.';
+
+  @override
+  String get notificationsOfferTitle => 'Namaz hatırlatmaları gelmiyor';
+
+  @override
+  String get notificationsOfferBody =>
+      'Hatırlatmaları açtınız, ancak telefonunuz uygulamanın bildirim göstermesine henüz izin vermiyor.';
+
+  @override
+  String get notificationsAllow => 'İzin ver';
+
+  @override
+  String get notificationsLater => 'Şimdi değil';
+
+  @override
   String get qiblaTitle => 'Kıble';
 
   @override

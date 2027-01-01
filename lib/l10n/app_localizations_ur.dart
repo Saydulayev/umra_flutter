@@ -1194,6 +1194,23 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'یاد دہانیاں نہیں آ رہیں: فون کی ترتیبات میں اس ایپ کی اطلاعات بند ہیں۔';
+
+  @override
+  String get notificationsOfferTitle => 'نماز کی یاد دہانیاں نہیں آ رہیں';
+
+  @override
+  String get notificationsOfferBody =>
+      'آپ نے انہیں آن کیا ہے، لیکن فون ابھی ایپ کو اطلاعات دکھانے کی اجازت نہیں دیتا۔';
+
+  @override
+  String get notificationsAllow => 'اجازت دیں';
+
+  @override
+  String get notificationsLater => 'ابھی نہیں';
+
+  @override
   String get qiblaTitle => 'قبلہ';
 
   @override

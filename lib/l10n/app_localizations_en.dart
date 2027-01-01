@@ -1217,6 +1217,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Reminders aren\'t arriving: notifications for this app are turned off in your phone\'s settings.';
+
+  @override
+  String get notificationsOfferTitle => 'Prayer reminders aren\'t arriving';
+
+  @override
+  String get notificationsOfferBody =>
+      'You turned them on, but your phone doesn\'t yet allow this app to show notifications.';
+
+  @override
+  String get notificationsAllow => 'Allow';
+
+  @override
+  String get notificationsLater => 'Not now';
+
+  @override
   String get qiblaTitle => 'Qibla';
 
   @override

@@ -1173,6 +1173,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'التذكيرات لا تصل: إشعارات هذا التطبيق متوقفة في إعدادات الهاتف.';
+
+  @override
+  String get notificationsOfferTitle => 'تذكيرات الصلاة لا تصل';
+
+  @override
+  String get notificationsOfferBody =>
+      'لقد فعّلتها، لكن الهاتف لا يسمح للتطبيق بعد بعرض الإشعارات.';
+
+  @override
+  String get notificationsAllow => 'السماح';
+
+  @override
+  String get notificationsLater => 'ليس الآن';
+
+  @override
   String get qiblaTitle => 'القبلة';
 
   @override

@@ -1211,6 +1211,23 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Напоминания не приходят: уведомления этого приложения выключены в настройках телефона.';
+
+  @override
+  String get notificationsOfferTitle => 'Напоминания о намазе не приходят';
+
+  @override
+  String get notificationsOfferBody =>
+      'Вы включили их, но телефон пока не разрешает приложению показывать уведомления.';
+
+  @override
+  String get notificationsAllow => 'Разрешить';
+
+  @override
+  String get notificationsLater => 'Не сейчас';
+
+  @override
   String get qiblaTitle => 'Кибла';
 
   @override

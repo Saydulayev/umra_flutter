@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import '../utils/app_logger.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
@@ -49,6 +51,7 @@ class NotificationService {
   NotificationService._();
 
   static final _plugin = FlutterLocalNotificationsPlugin();
+  static const _permissionChannel = MethodChannel('umra/notifications');
   static bool _initialized = false;
 
   static const _atTimeChannelId = 'prayer_at_time';
@@ -122,7 +125,25 @@ class NotificationService {
     if (android != null) {
       return await android.areNotificationsEnabled() ?? false;
     }
+    final ios = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (ios != null) {
+      return (await ios.checkPermissions())?.isEnabled ?? false;
+    }
     return true;
+  }
+
+  /// Покажет ли iPhone системный запрос. Он появляется один раз: после отказа
+  /// разрешить уведомления можно только в настройках телефона.
+  static Future<bool> canAskPermission() async {
+    try {
+      return await _permissionChannel.invokeMethod<bool>('canAsk') ?? false;
+    } catch (e) {
+      AppLogger.e('NotificationService: canAskPermission failed', e);
+      return false;
+    }
   }
 
   /// Open OS notification settings panel for this app (Android only).
@@ -186,6 +207,11 @@ class NotificationService {
   }) async {
     await cancelAll();
     if (!atTimeEnabled && !beforeEnabled) return;
+    // Без разрешения iPhone отклоняет каждое уведомление с ошибкой. Когда его
+    // дадут, напоминания запланируются при возврате в приложение.
+    if (defaultTargetPlatform == TargetPlatform.iOS && !await hasPermission()) {
+      return;
+    }
 
     final data = PrayerTimeService.getTodayPrayerTimes(city);
     if (data == null) return;

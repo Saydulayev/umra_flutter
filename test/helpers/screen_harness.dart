@@ -50,12 +50,14 @@ Future<void> pumpScreen(
   Widget screen, {
   required Locale locale,
   double textScale = 1.0,
+  Map<String, Object> preferences = const {},
 }) async {
   SharedPreferences.setMockInitialValues(<String, Object>{
     PrefsKeys.selectedTheme: 'nur',
     PrefsKeys.selectedLanguage: locale.languageCode,
     PrefsKeys.hasSelectedLanguage: true,
     PrefsKeys.hasRatedApp: true, // review-диалог не должен вклиниваться
+    ...preferences,
   });
   PreferencesRepository().resetCacheForTesting();
 

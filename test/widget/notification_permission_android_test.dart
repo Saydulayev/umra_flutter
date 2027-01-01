@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/constants/app_constants.dart';
+import 'package:umra_flutter/screens/home_screen.dart';
+import 'package:umra_flutter/services/notification_service.dart';
+
+import '../helpers/fake_phone.dart';
+import '../helpers/screen_harness.dart';
+
+void main() {
+  final l10n = notificationL10n;
+  final blocked = find.text(l10n.notificationsBlocked);
+
+  testWidgets('Android: запрос при включении, отказ объяснён', (tester) async {
+    final phone = FakePhone(tester, answer: false);
+    await openNotificationSheet(tester);
+    await tester.tap(notificationSwitch(l10n.prayerTimeNotifications));
+    await tester.pumpAndSettle();
+    expect(phone.prompts, 1);
+    expect(isSwitchOn(tester, l10n.prayerTimeNotifications), isFalse);
+    expect(blocked, findsOneWidget);
+    await unmountScreen(tester);
+  });
+
+  testWidgets('Android: с разрешением всё планируется', (tester) async {
+    final phone = FakePhone(tester, isAllowed: true);
+    await openNotificationSheet(tester);
+    await tester.tap(notificationSwitch(l10n.prayerTimeNotifications));
+    await tester.pumpAndSettle();
+    expect(phone.scheduled, {100, 101, 102, 103, 104, 105});
+    expect(blocked, findsNothing);
+    await unmountScreen(tester);
+  });
+
+  testWidgets(
+    'Android: при запуске ничего не предлагаем, планируем как раньше',
+    (tester) async {
+      final phone = FakePhone(tester, isAllowed: false);
+      usePhoneViewport(tester);
+      await NotificationService.init();
+      await pumpScreen(
+        tester,
+        const HomeScreen(),
+        locale: const Locale('ru'),
+        preferences: {PrefsKeys.notifAtTime: true},
+      );
+      await leaveAndReturn(tester);
+      expect(find.text(l10n.notificationsOfferTitle), findsNothing);
+      expect(phone.prompts, 0);
+      expect(phone.scheduled, {100, 101, 102, 103, 104, 105});
+      await unmountScreen(tester);
+    },
+  );
+}

@@ -1223,6 +1223,23 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Les rappels n\'arrivent pas : les notifications de cette application sont désactivées dans les réglages du téléphone.';
+
+  @override
+  String get notificationsOfferTitle => 'Les rappels de prière n\'arrivent pas';
+
+  @override
+  String get notificationsOfferBody =>
+      'Vous les avez activés, mais votre téléphone n\'autorise pas encore l\'application à afficher des notifications.';
+
+  @override
+  String get notificationsAllow => 'Autoriser';
+
+  @override
+  String get notificationsLater => 'Pas maintenant';
+
+  @override
   String get qiblaTitle => 'Qibla';
 
   @override
