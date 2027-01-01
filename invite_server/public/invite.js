@@ -9,10 +9,11 @@
   if (isApple) document.documentElement.classList.add('ios');
   else if (/Android/.test(agent)) document.documentElement.classList.add('android');
 
-  // Пока есть только пробная база на этом компьютере.
-  if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;
-  const DOCS = 'projects/demo-umra/databases/(default)/documents';
-  const API = 'http://127.0.0.1:8080/v1/';
+  // На компьютере разработчика страница работает с пробной базой.
+  const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const PROJECT = isLocal ? 'demo-umra' : 'umra-guide-8ba28';
+  const DOCS = `projects/${PROJECT}/databases/(default)/documents`;
+  const API = isLocal ? 'http://127.0.0.1:8080/v1/' : 'https://firestore.googleapis.com/v1/';
 
   // Программа, а не человек.
   if (navigator.webdriver) return;
@@ -20,8 +21,8 @@
   const inviter = location.pathname.match(/^\/i\/([A-Za-z0-9]{12})\/?$/)?.[1];
   if (!inviter) return;
 
-  // Для проверки: каждый ?friend=… — как будто другой телефон.
-  const friend = new URLSearchParams(location.search).get('friend') ?? '';
+  // Для проверки на компьютере: каждый ?friend=… — как будто другой телефон.
+  const friend = (isLocal && new URLSearchParams(location.search).get('friend')) || '';
   const memory = `invite:${inviter}:${friend}`;
   // Кто только открыл ссылку, того база через 30 дней забывает, и страница
   // тоже: вернувшийся позже считается заново. После кнопки магазина срока нет.

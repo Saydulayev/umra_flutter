@@ -1,5 +1,11 @@
 {
-  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "firestore": {
+    "database": "(default)",
+    "location": "europe-west3",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "auth": { "providers": { "anonymous": true } },
   "hosting": {
     "public": "public",
     "rewrites": [{ "source": "/i/**", "destination": "/index.html" }],

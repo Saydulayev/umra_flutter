@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import '../constants/app_constants.dart';
+import '../firebase_options.dart';
 import '../models/invite_tree.dart';
 import '../repositories/preferences_repository.dart';
 import '../utils/app_logger.dart';
@@ -44,6 +45,28 @@ class InviteServer {
     apiKey: 'local',
     page: Uri.parse('http://localhost:5002/i/'),
   );
+
+  /// Страница и база в интернете, см. invite_server/publish.sh.
+  static final InviteServer firebase = () {
+    final options = DefaultFirebaseOptions.currentPlatform;
+    const accounts = 'https://identitytoolkit.googleapis.com/v1/accounts';
+    return InviteServer(
+      project: options.projectId,
+      database: Uri.parse('https://firestore.googleapis.com/v1/'),
+      signIn: Uri.parse('$accounts:signUp'),
+      refreshToken: Uri.parse('https://securetoken.googleapis.com/v1/token'),
+      deleteUser: Uri.parse('$accounts:delete'),
+      apiKey: options.apiKey,
+      page: Uri.parse('https://${options.projectId}.web.app/i/'),
+    );
+  }();
+
+  /// Сервер этой сборки. Без `--dart-define=INVITE_SERVER=firebase` — пробная
+  /// база на компьютере.
+  static InviteServer get current =>
+      const String.fromEnvironment('INVITE_SERVER') == 'firebase'
+      ? firebase
+      : local;
 }
 
 /// Сервер ответил отказом.

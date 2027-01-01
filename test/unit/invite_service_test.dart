@@ -26,6 +26,22 @@ void main() {
     return service;
   }
 
+  test('сервер в интернете — только по отдельному указанию', () {
+    expect(InviteServer.current, same(InviteServer.local));
+    final web = InviteServer.firebase;
+    for (final url in [
+      web.database,
+      web.signIn,
+      web.refreshToken,
+      web.deleteUser,
+    ]) {
+      expect(url.scheme, 'https');
+      expect(url.host, endsWith('.googleapis.com'));
+    }
+    expect(web.project, isNot(InviteServer.local.project));
+    expect('${web.page}', 'https://${web.project}.web.app/i/');
+  });
+
   test('пока человек не делится, приложение ничего не отправляет', () async {
     final service = server.service();
     expect(await service.saved(), isNull);

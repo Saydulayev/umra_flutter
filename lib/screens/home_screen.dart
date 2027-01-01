@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _erasePastBuds() async {
     if (kReleaseMode) return;
     try {
-      await InviteService(server: InviteServer.local).erasePastBuds();
+      await InviteService(server: InviteServer.current).erasePastBuds();
     } on Exception catch (error) {
       AppLogger.e('Записи с вышедшим сроком не стёрты', error);
     }

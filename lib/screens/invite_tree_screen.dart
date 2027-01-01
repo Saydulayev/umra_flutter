@@ -94,7 +94,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
 
   InviteService _createService(String key) =>
       widget.createService?.call(key) ??
-      InviteService(server: InviteServer.local, key: key);
+      InviteService(server: InviteServer.current, key: key);
 
   Timer? _refreshTimer;
   bool _isRefreshing = false;

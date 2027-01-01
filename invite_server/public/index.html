@@ -10,7 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Umra Guide — путеводитель по умре и хаджу">
 <meta property="og:description" content="Бесплатно. Обряды по шагам, дуа со звуком и время намаза.">
-<!-- og:image нужен полный адрес сайта: добавить, когда он появится. -->
+<meta property="og:image" content="https://umra-guide-8ba28.web.app/img/card.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 <link rel="icon" href="/img/favicon.png">
 <script src="/texts.js"></script>
 <style>
@@ -47,7 +49,9 @@
      Размеры подобраны так, чтобы сам знак был высотой 56px, как у App Store. */
   .stores .play img { height: 73px; margin: -8.5px 0; }
   .stores .play img:lang(en), .stores .play img:lang(ar), .stores .play img:lang(ur) { height: 83px; margin: -13.5px; }
-  .ios .play, .android .apple { display: none; }
+  /* Видны обе кнопки: ссылку могут переслать дальше или скачать приложение
+     на другой телефон. Первой стоит кнопка своего магазина. */
+  .android .play { order: -1; }
   .copied { display: none; margin: 14px auto 0; max-width: 480px; padding: 0 24px; font-size: 14px; color: var(--muted); text-wrap: balance; }
   .ios.invited .copied { display: block; }
   .shots {
@@ -71,13 +75,12 @@
   <h1 data-text="heading">A free guide to Umrah and Hajj</h1>
 </header>
 
-<!-- loading="lazy": кнопка чужого магазина скрыта и не загружается. -->
 <nav class="stores" data-label="stores">
   <a class="apple" data-store href="https://apps.apple.com/app/id1673683355">
-    <img alt="App Store" loading="lazy">
+    <img alt="App Store">
   </a>
   <a class="play" data-store href="https://play.google.com/store/apps/details?id=saydulayev.wien_gmail.com.umra">
-    <img alt="Google Play" loading="lazy">
+    <img alt="Google Play">
   </a>
 </nav>
 <p class="copied" data-text="copied"></p>
