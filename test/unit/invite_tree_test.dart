@@ -7,6 +7,8 @@ import 'package:umra_flutter/widgets/invite_tree/tree_layout.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_motion.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_shapes.dart';
 
+import '../helpers/invite_tree_samples.dart';
+
 /// [direct] человек по ссылке пользователя, из них [sharers] привели ещё
 /// [further].
 InviteTree _group(int direct, {int sharers = 1, int further = 0}) {
@@ -19,13 +21,6 @@ InviteTree _group(int direct, {int sharers = 1, int further = 0}) {
   }
   return tree;
 }
-
-final _demo300 = InviteTree.demo(
-  direct: 18,
-  further: 282,
-  buds: 9,
-  furtherBuds: 26,
-);
 
 void _expectSound(TreeLayout layout) {
   expect(layout.people, hasLength(layout.tree.nodes.length));
@@ -79,22 +74,22 @@ void main() {
     });
 
     test('числа и ветви сходятся', () {
-      expect(_demo300.waiting, 35);
-      expect(_demo300.installed, 300);
-      final byBranches = _demo300.nodes
+      expect(demo300.waiting, 35);
+      expect(demo300.installed, 300);
+      final byBranches = demo300.nodes
           .where((n) => n.depth == 1)
-          .fold(0, (sum, n) => sum + _demo300.furtherInBranch(n.id));
+          .fold(0, (sum, n) => sum + demo300.furtherInBranch(n.id));
       expect(byBranches, 282);
     });
 
     test('ветви идут от самой большой, почки в конце', () {
-      final branches = _demo300.branches;
+      final branches = demo300.branches;
       expect(
         branches,
-        hasLength(_demo300.nodes.where((n) => n.depth == 1).length),
+        hasLength(demo300.nodes.where((n) => n.depth == 1).length),
       );
       for (final branch in branches) {
-        expect(branch.further, _demo300.furtherInBranch(branch.id));
+        expect(branch.further, demo300.furtherInBranch(branch.id));
       }
       final sizes = [for (final b in branches) b.installed ? b.further : -1];
       expect(sizes, [...sizes]..sort((a, b) => b.compareTo(a)));
@@ -115,7 +110,7 @@ void main() {
       ('30 напрямую', _group(30)),
       ('40 через одного', _group(1, further: 40)),
       ('300 напрямую', _group(300)),
-      ('300 человек', _demo300),
+      ('300 человек', demo300),
     ]) {
       test('листья на холсте, ветки без ступенек: $name', () {
         _expectSound(TreeLayout(tree));
@@ -137,9 +132,7 @@ void main() {
 
     test('плод отходит от ствола и чужого листа', () {
       // Верхняя ветвь продолжает ствол: плод под её листом закрыл бы его.
-      final layout = TreeLayout(
-        InviteTree.demo(direct: 2, further: 1, buds: 2),
-      );
+      final layout = TreeLayout(demoTree(direct: 2, further: 1, buds: 2));
       final sharer = layout.people.singleWhere(
         (t) => t.stage == InviteStage.fruit,
       );
@@ -164,14 +157,14 @@ void main() {
     });
 
     test('новые люди не сдвигают прежние листья', () {
-      final before = TreeLayout(_demo300);
-      InviteTree tree = _demo300;
+      final before = TreeLayout(demo300);
+      InviteTree tree = demo300;
       for (int i = 0; i < 5; i++) {
         tree = tree.adding(parentId: i, installed: true);
       }
       final after = TreeLayout.update(before, tree);
       expect(after.people, hasLength(340));
-      final shift = _demo300.nodes
+      final shift = demo300.nodes
           .map((n) => (after.points[n.id]! - before.points[n.id]!).distance)
           .reduce(math.max);
       expect(shift, lessThan(12));
@@ -235,8 +228,8 @@ void main() {
     });
 
     test('места листьев переживают перезапуск', () {
-      final grown = _demo300.adding(parentId: 3, installed: true);
-      final layout = TreeLayout.update(TreeLayout(_demo300), grown);
+      final grown = demo300.adding(parentId: 3, installed: true);
+      final layout = TreeLayout.update(TreeLayout(demo300), grown);
       final json =
           jsonDecode(jsonEncode(layout.toJson())) as Map<String, Object?>;
       final restored = TreeLayout.fromJson(json, grown)!;
@@ -271,7 +264,7 @@ void main() {
       }
     }
 
-    for (final (name, tree) in [('300', _demo300), ('12', _group(9))]) {
+    for (final (name, tree) in [('300', demo300), ('12', _group(9))]) {
       test('остальные листья на местах: $name', () {
         InviteTree full = tree;
         for (int i = 0; i < 3; i++) {
@@ -342,7 +335,7 @@ void main() {
 
   group('анимация', () {
     test('к концу роста всё выросло', () {
-      final motion = TreeGrowth(TreeLayout(_demo300));
+      final motion = TreeGrowth(TreeLayout(demo300));
       for (final id in motion.target.twigs.keys) {
         final start = motion.twigAt(id, 0);
         final end = motion.twigAt(id, motion.duration);
@@ -352,7 +345,7 @@ void main() {
     });
 
     test('событие показывает только новое', () {
-      final tree = _demo300;
+      final tree = demo300;
       final before = TreeLayout(tree);
       final bud = tree.nodes.last;
       expect(bud.installed, isFalse);
@@ -367,8 +360,8 @@ void main() {
     });
 
     for (final (name, start) in [
-      ('30', InviteTree.demo(direct: 8, further: 22, buds: 1, furtherBuds: 3)),
-      ('300', _demo300),
+      ('30', demoTree(direct: 8, further: 22, buds: 1, furtherBuds: 3)),
+      ('300', demo300),
     ]) {
       test('событие во время другого продолжает с того же кадра: $name', () {
         final opened = start.adding(parentId: 0, installed: false);
@@ -427,7 +420,7 @@ void main() {
         many = many.adding(parentId: i % 8, installed: i.isEven);
       }
       for (final motion in <TreeMotion>[
-        TreeGrowth(TreeLayout(_demo300)),
+        TreeGrowth(TreeLayout(demo300)),
         TreeChange(
           before: before,
           from: before,
@@ -471,11 +464,11 @@ void main() {
     });
 
     test('много людей сразу — одна короткая анимация без приближения', () {
-      InviteTree tree = _demo300;
+      InviteTree tree = demo300;
       for (int i = 0; i < 15; i++) {
         tree = tree.adding(parentId: i, installed: true);
       }
-      final before = TreeLayout(_demo300);
+      final before = TreeLayout(demo300);
       final motion = TreeChange(
         before: before,
         from: before,

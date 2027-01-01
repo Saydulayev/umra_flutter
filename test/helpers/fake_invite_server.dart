@@ -1,4 +1,5 @@
 import 'package:umra_flutter/constants/app_constants.dart';
+import 'package:umra_flutter/models/invite_tree.dart';
 import 'package:umra_flutter/services/invite_service.dart';
 
 /// База приглашений в памяти: отвечает так же, как настоящая.
@@ -36,8 +37,8 @@ class FakeInviteServer {
   /// Прошло время: и на сервере, и на телефонах.
   void wait(Duration time) => _now = _now.add(time);
 
-  String _tick() {
-    _now = _now.add(const Duration(minutes: 1));
+  String _tick([Duration time = const Duration(minutes: 1)]) {
+    _now = _now.add(time);
     return _now.toIso8601String();
   }
 
@@ -49,8 +50,12 @@ class FakeInviteServer {
       (_people[code]!['installedAt']! as Map)['timestampValue'] != null;
 
   /// Ссылку [parent] открыл человек [code].
-  void open(String code, {required String parent}) {
-    final time = _tick();
+  void open(
+    String code, {
+    required String parent,
+    Duration after = const Duration(minutes: 1),
+  }) {
+    final time = _tick(after);
     final inviter = _people[parent]!;
     _people[code] = {
       'parent': {'stringValue': parent},
@@ -66,11 +71,29 @@ class FakeInviteServer {
     };
   }
 
-  void install(String code) {
-    final time = _tick();
+  void install(String code, {Duration after = const Duration(minutes: 1)}) {
+    final time = _tick(after);
     _people[code]!['installedAt'] = {'timestampValue': time};
     _people[code]!['changedAt'] = {'timestampValue': time};
   }
+
+  /// По ссылке [root] пришли все люди дерева [tree], начиная с [from]-го.
+  /// Приходят быстро, чтобы у первых из ста тысяч не вышел срок.
+  void plant(InviteTree tree, {required String root, int from = 0}) {
+    const after = Duration(milliseconds: 1);
+    for (final node in tree.nodes.skip(from)) {
+      final parent = node.parentId;
+      final code = personCode(node.id);
+      open(
+        code,
+        parent: parent == null ? root : personCode(parent),
+        after: after,
+      );
+      if (node.installed) install(code, after: after);
+    }
+  }
+
+  static String personCode(int id) => 'person$id';
 
   String _changedAt(Map<String, Object?> person) =>
       (person['changedAt']! as Map)['timestampValue']! as String;

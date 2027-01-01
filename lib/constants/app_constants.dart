@@ -52,11 +52,9 @@ class PrefsKeys {
 
   // Места листьев на дереве приглашений
   static const String inviteTreeLayout = 'inviteTreeLayout';
-  static const String inviteTreeDemoLayout = 'inviteTreeDemoLayout';
 
   // Личная ссылка и люди, которые по ней пришли
   static const String inviteAccount = 'inviteAccount';
-  static const String inviteFriendAccount = 'inviteFriendAccount';
 
   // Приглашение от Google Play; пустая строка — человек пришёл сам
   static const String playInvitation = 'playInvitation';

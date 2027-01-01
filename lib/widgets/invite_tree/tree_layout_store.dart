@@ -11,13 +11,10 @@ import 'tree_layout.dart';
 /// меняются, а новых людей можно показать отдельно. Хранится только на устройстве; имён и контактов в записи нет.
 class InviteTreeLayoutStore {
   final PreferencesRepository _preferences;
-  final String _key;
+  static const _key = PrefsKeys.inviteTreeLayout;
 
-  InviteTreeLayoutStore({
-    PreferencesRepository? preferences,
-    String key = PrefsKeys.inviteTreeLayout,
-  }) : _preferences = preferences ?? PreferencesRepository(),
-       _key = key;
+  InviteTreeLayoutStore({PreferencesRepository? preferences})
+    : _preferences = preferences ?? PreferencesRepository();
 
   Future<String?> read() => _preferences.getString(_key);
 

@@ -280,7 +280,7 @@ class _StepsScaffold extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
-        // Макет дерева приглашений: в release-сборку не попадает
+        // Дерево приглашений ещё не выпущено: в release-сборку не попадает
         leading: kReleaseMode
             ? null
             : IconButton(

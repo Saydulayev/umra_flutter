@@ -1,13 +1,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart' show CupertinoSlidingSegmentedControl;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../constants/app_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
@@ -27,15 +24,13 @@ import '../widgets/invite_share_sheet.dart';
 import '../widgets/invite_tree/tree_layout_store.dart';
 import '../widgets/invite_tree_view.dart';
 
-/// МАКЕТ: дерево людей, которые узнали о приложении от пользователя.
+/// Дерево людей, которые узнали о приложении от пользователя.
 ///
-/// Данные демонстрационные, кроме режима «Живое»: он показывает людей из
-/// пробной базы на компьютере разработчика (invite_server/start.sh). Тексты
-/// только на русском — в l10n попадут, когда вид будет одобрен. В
-/// release-сборке входа на этот экран нет (см. HomeScreen).
+/// Функция ещё не выпущена: в release-сборке входа на этот экран нет, см.
+/// HomeScreen.
 class InviteTreeScreen extends StatefulWidget {
-  /// Связь с пробной базой для режима «Живое»; в тестах подменяется.
-  final InviteService Function(String key)? createService;
+  /// Связь с сервером; в тестах подменяется.
+  final InviteService Function()? createService;
 
   const InviteTreeScreen({super.key, this.createService});
 
@@ -45,31 +40,20 @@ class InviteTreeScreen extends StatefulWidget {
 
 class _InviteTreeScreenState extends State<InviteTreeScreen>
     with WidgetsBindingObserver {
-  /// Вместо числа людей в переключателе макета: дерево из пробной базы.
-  static const _live = -1;
-
-  static final Map<int, InviteTree> _demo = {
-    0: InviteTree.empty,
-    3: InviteTree.demo(direct: 2, further: 1, buds: 2),
-    30: InviteTree.demo(direct: 8, further: 22, buds: 1, furtherBuds: 3),
-    300: InviteTree.demo(direct: 18, further: 282, buds: 9, furtherBuds: 26),
-    100000: InviteTree.demo(
-      direct: 40,
-      further: 99960,
-      buds: 10,
-      furtherBuds: 6190,
-    ),
-  };
+  /// Новых людей не ждут каждую секунду, а каждый запрос расходует дневной
+  /// лимит базы.
+  static const _refreshEvery = Duration(seconds: 30);
 
   final _store = InviteTreeLayoutStore();
-  late InviteTreeLayoutStore _demoStore = _demoStoreFor(_demoSize);
+  late final InviteService _service =
+      widget.createService?.call() ??
+      InviteService(server: InviteServer.current);
 
-  static InviteTreeLayoutStore _demoStoreFor(int size) =>
-      InviteTreeLayoutStore(key: '${PrefsKeys.inviteTreeDemoLayout}$size');
-  final _random = math.Random();
+  InviteTree _tree = InviteTree.empty;
 
-  int _demoSize = 30;
-  late InviteTree _tree = _demo[_demoSize]!;
+  /// Запись на устройстве прочитана. До этого дерева не видно: иначе на
+  /// мгновение показалось бы пустое.
+  bool _isLoaded = false;
   int? _selectedBranch;
 
   /// Что только что произошло на дереве. Держится несколько секунд.
@@ -80,33 +64,16 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   /// пришёл с тех пор: следующие люди добавляются к этому же числу.
   InviteTree? _seen;
 
-  /// Номер последнего переключения дерева: пока читали запись, могли нажать
-  /// ещё раз.
-  int _opening = 0;
-
-  late final _myService = _createService(PrefsKeys.inviteAccount);
-  late final _friendService = _createService(PrefsKeys.inviteFriendAccount);
-
-  /// Приложение притворяется телефоном друга, см. [_switchPerson].
-  bool _isFriend = false;
-
-  InviteService get _service => _isFriend ? _friendService : _myService;
-
-  InviteService _createService(String key) =>
-      widget.createService?.call(key) ??
-      InviteService(server: InviteServer.current, key: key);
-
   Timer? _refreshTimer;
   bool _isRefreshing = false;
   bool _isOffline = false;
   bool _isErasing = false;
 
-  bool get _isLive => _demoSize == _live;
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(_load());
   }
 
   @override
@@ -119,11 +86,11 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
 
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
-  // ─── Дерево из пробной базы ───────────────────────────────────────────────
+  // ─── Люди с сервера ───────────────────────────────────────────────────────
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (!_isLive) return;
+    if (!_isLoaded || _isErasing) return;
     if (state == AppLifecycleState.resumed) {
       _keepFresh();
     } else {
@@ -133,49 +100,32 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
 
   void _keepFresh() {
     _refreshTimer?.cancel();
-    _refreshTimer = Timer.periodic(
-      const Duration(seconds: 5),
-      (_) => unawaited(_refresh()),
-    );
+    _refreshTimer = Timer.periodic(_refreshEvery, (_) => unawaited(_refresh()));
     unawaited(_refresh());
   }
 
-  /// Открывает другое дерево. Сначала читаем запись: иначе на мгновение
-  /// показалось бы пустое дерево.
-  Future<void> _open({required int size, bool isFriend = false}) async {
-    final opening = ++_opening;
-    _refreshTimer?.cancel();
-    final isLive = size == _live;
-    final demoStore = _demoStoreFor(size);
-    InviteTree? saved;
-    if (isLive) {
-      saved = await (isFriend ? _friendService : _myService).saved();
-    } else {
-      // Макет смотрят ради роста: переключатель показывает его каждый раз.
-      await demoStore.clear();
-    }
-    if (!mounted || opening != _opening) return;
+  /// Показывает дерево, каким оно было в прошлый раз, и спрашивает новых людей.
+  Future<void> _load() async {
+    final saved = await _service.saved();
+    if (!mounted) return;
     _newsTimer?.cancel();
     setState(() {
-      _demoSize = size;
-      _demoStore = demoStore;
-      _isFriend = isFriend;
-      _tree = saved ?? _demo[size] ?? InviteTree.empty;
+      _tree = saved ?? InviteTree.empty;
+      _isLoaded = true;
       _selectedBranch = null;
       _news = null;
       _seen = null;
       _isOffline = false;
     });
-    if (isLive) _keepFresh();
+    _keepFresh();
   }
 
   Future<void> _refresh() async {
     if (_isRefreshing) return;
     _isRefreshing = true;
     try {
-      final service = _service;
-      final next = await service.refresh();
-      if (!mounted || !_isLive || service != _service) return;
+      final next = await _service.refresh();
+      if (!mounted || _isErasing) return;
       if (_isOffline) setState(() => _isOffline = false);
       final stayed = _tree.keeping(next);
       if (!identical(stayed, _tree)) {
@@ -193,7 +143,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
         _update(next);
       }
     } on Exception catch (error) {
-      AppLogger.e('Пробная база не ответила', error);
+      AppLogger.e('Сервер приглашений не ответил', error);
       if (mounted && !_isOffline) setState(() => _isOffline = true);
     } finally {
       _isRefreshing = false;
@@ -236,31 +186,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     return service.link;
   }
 
-  /// Открывает личную ссылку так, как будто её получил ещё один друг.
-  Future<void> _openAsFriend() async {
-    final link = await _linkToShare();
-    if (link == null) return;
-    await launchUrl(
-      link.replace(
-        queryParameters: {'friend': '${DateTime.now().millisecondsSinceEpoch}'},
-      ),
-      mode: LaunchMode.externalApplication,
-    );
-  }
-
-  /// Для проверки на одном телефоне: приложение ведёт себя так, как будто его
-  /// только что поставил друг, а потом возвращается к своему дереву.
-  Future<void> _switchPerson() async {
-    if (!_isFriend) await _friendService.forget();
-    if (!mounted) return;
-    await _open(size: _live, isFriend: !_isFriend);
-  }
-
   Future<void> _share() async {
-    if (!_isLive) {
-      _say('Это макет: личная ссылка есть в\u00A0режиме «Живое»');
-      return;
-    }
     final link = await _linkToShare();
     if (link == null || !mounted) return;
     final theme = Provider.of<ThemeProvider>(
@@ -272,7 +198,6 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
 
   /// Удаляет дерево с сервера и с телефона.
   Future<void> _erase() async {
-    final service = _service;
     final isSure = await showConfirmDialog(
       context,
       title: _l10n.inviteEraseTitle,
@@ -283,16 +208,16 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     _refreshTimer?.cancel();
     setState(() => _isErasing = true);
     try {
-      await service.erase();
-      if (!_isFriend) await _store.clear();
+      await _service.erase();
+      await _store.clear();
       if (!mounted) return;
-      await _open(size: _live, isFriend: _isFriend);
+      await _load();
       if (mounted) _say(_l10n.inviteErased);
     } on Exception catch (error) {
       AppLogger.e('Дерево не удалено', error);
       if (!mounted) return;
       _say(_l10n.inviteEraseFailed);
-      if (_isLive) _keepFresh();
+      _keepFresh();
     } finally {
       if (mounted) setState(() => _isErasing = false);
     }
@@ -352,55 +277,6 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   int _drawnLeaves(InviteTree tree) =>
       tree.firstPeople(InviteTreeView.maxPeople).installed;
 
-  // ─── События макета ───────────────────────────────────────────────────────
-
-  /// Чаще приглашают те, кто уже поделился.
-  int? _randomHost(InviteTree tree) {
-    final stages = tree.stages;
-    final sharers = [
-      for (final n in tree.nodes)
-        if (stages[n.id] == InviteStage.fruit) n.id,
-    ];
-    final people = [
-      for (final n in tree.nodes)
-        if (n.installed) n.id,
-    ];
-    if (people.isEmpty || _random.nextDouble() < 0.2) return null;
-    final hosts = sharers.isNotEmpty && _random.nextDouble() < 0.6
-        ? sharers
-        : people;
-    return hosts[_random.nextInt(hosts.length)];
-  }
-
-  void _demoOpenLink() =>
-      _update(_tree.adding(parentId: _randomHost(_tree), installed: false));
-
-  void _demoInstall() {
-    final waiting = _tree.nodes.where((n) => !n.installed);
-    _update(
-      waiting.isEmpty
-          ? _tree.adding(parentId: _randomHost(_tree), installed: true)
-          : _tree.installing(waiting.last.id),
-    );
-  }
-
-  /// Ещё один человек впервые привёл друга: завязался плод.
-  void _demoShare() {
-    final hosts = {for (final node in _tree.nodes) node.parentId};
-    for (final node in _tree.nodes.take(InviteTreeView.maxPeople)) {
-      if (!node.installed || hosts.contains(node.id)) continue;
-      return _update(_tree.adding(parentId: node.id, installed: true));
-    }
-  }
-
-  void _demoMany() {
-    InviteTree tree = _tree;
-    for (int i = 0; i < 15; i++) {
-      tree = tree.adding(parentId: _randomHost(tree), installed: true);
-    }
-    _update(tree);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Provider.of<ThemeProvider>(context).selectedTheme;
@@ -419,72 +295,71 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
         elevation: 0,
         iconTheme: IconThemeData(color: theme.primaryColor),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(
-          metrics.listScreenHPad,
-          8,
-          metrics.listScreenHPad,
-          MediaQuery.of(context).viewPadding.bottom + 24,
-        ),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: metrics.contentMaxWidth),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _demoSwitch(theme, type),
-                const SizedBox(height: 20),
-                _titleBlock(theme, type),
-                const SizedBox(height: 8),
-                _caption(theme, type),
-                const SizedBox(height: 4),
-                InviteTreeView(
-                  key: ValueKey((_demoSize, _isFriend)),
-                  store: _isFriend
-                      ? null
-                      : _isLive
-                      ? _store
-                      : _demoStore,
-                  tree: tree,
-                  theme: theme,
-                  selectedBranch: _selectedBranch,
-                  onBranchSelected: (branch) =>
-                      setState(() => _selectedBranch = branch),
-                  semanticsLabel: _l10n.inviteTreeDescription(
-                    tree.installed,
-                    tree.waiting,
-                    tree.shared,
+      body: !_isLoaded
+          ? null
+          : SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                metrics.listScreenHPad,
+                8,
+                metrics.listScreenHPad,
+                MediaQuery.of(context).viewPadding.bottom + 24,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: metrics.contentMaxWidth,
                   ),
-                  describeBranch: _aboutBranch,
-                  onGrownSince: _tellGrownSince,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 4),
+                      _titleBlock(theme, type),
+                      const SizedBox(height: 8),
+                      _caption(theme, type),
+                      const SizedBox(height: 4),
+                      InviteTreeView(
+                        store: _store,
+                        tree: tree,
+                        theme: theme,
+                        selectedBranch: _selectedBranch,
+                        onBranchSelected: (branch) =>
+                            setState(() => _selectedBranch = branch),
+                        semanticsLabel: _l10n.inviteTreeDescription(
+                          tree.installed,
+                          tree.waiting,
+                          tree.shared,
+                        ),
+                        describeBranch: _aboutBranch,
+                        onGrownSince: _tellGrownSince,
+                      ),
+                      if (tree.nodes.length > InviteTreeView.maxPeople) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          _l10n.inviteTreeTooBig,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: type.caption,
+                            height: 1.35,
+                            color: theme.secondaryTextColor,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 16),
+                      _Stats(tree: tree, theme: theme),
+                      if (_isOffline) _offlineButton(theme, type),
+                      const SizedBox(height: 20),
+                      _shareButton(theme, type),
+                      const SizedBox(height: 20),
+                      _Intention(theme: theme),
+                      if (_service.link != null) ...[
+                        const SizedBox(height: 8),
+                        _eraseButton(theme, type),
+                      ],
+                    ],
+                  ),
                 ),
-                if (tree.nodes.length > InviteTreeView.maxPeople) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    _l10n.inviteTreeTooBig,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: type.caption,
-                      height: 1.35,
-                      color: theme.secondaryTextColor,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                _Stats(tree: tree, theme: theme),
-                const SizedBox(height: 20),
-                _shareButton(theme, type),
-                const SizedBox(height: 20),
-                _Intention(theme: theme),
-                if (_isLive && _service.link != null) ...[
-                  const SizedBox(height: 8),
-                  _eraseButton(theme, type),
-                ],
-              ],
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 
@@ -725,76 +600,21 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
           ),
   );
 
-  Widget _demoSwitch(AppTheme theme, AppType type) => Column(
-    children: [
-      Text(
-        'Только для макета: сколько человек',
+  /// Сервер не ответил: на экране дерево, каким оно было в прошлый раз.
+  Widget _offlineButton(AppTheme theme, AppType type) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: TextButton(
+      onPressed: _refresh,
+      style: TextButton.styleFrom(
+        foregroundColor: theme.secondaryTextColor,
+        minimumSize: const Size.fromHeight(44),
+      ),
+      child: Text(
+        _l10n.inviteNoConnection,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: type.caption,
-          color: theme.secondaryTextColor,
-        ),
+        style: TextStyle(fontSize: type.caption),
       ),
-      const SizedBox(height: 8),
-      SizedBox(
-        width: double.infinity,
-        child: CupertinoSlidingSegmentedControl<int>(
-          groupValue: _demoSize,
-          backgroundColor: theme.textColor.withValues(alpha: 0.08),
-          thumbColor: theme.isDark
-              ? const Color(0xFF3A3A3C)
-              : theme.lightBackgroundColor,
-          onValueChanged: (value) {
-            if (value != null) unawaited(_open(size: value));
-          },
-          children: {
-            for (final size in [..._demo.keys, _live])
-              size: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    size == _live ? 'Живое' : _short(size),
-                    style: TextStyle(
-                      fontSize: type.caption,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textColor,
-                    ),
-                  ),
-                ),
-              ),
-          },
-        ),
-      ),
-      const SizedBox(height: 4),
-      Wrap(
-        alignment: WrapAlignment.center,
-        children: [
-          for (final (label, action) in [
-            if (_isLive && _isOffline)
-              ('База не запущена. Повторить', _refresh)
-            else if (_isLive) ...[
-              ('Открыть ссылку', _openAsFriend),
-              (_isFriend ? 'Вернуться к себе' : 'Стать другом', _switchPerson),
-            ] else ...[
-              ('Открыли ссылку', _demoOpenLink),
-              ('Скачали', _demoInstall),
-              ('Поделились', _demoShare),
-              ('Сразу 15', _demoMany),
-            ],
-          ])
-            TextButton(
-              onPressed: action,
-              style: TextButton.styleFrom(
-                foregroundColor: theme.primaryColor,
-                minimumSize: const Size(44, 44),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-              ),
-              child: Text(label, style: TextStyle(fontSize: type.caption)),
-            ),
-        ],
-      ),
-    ],
+    ),
   );
 }
 
