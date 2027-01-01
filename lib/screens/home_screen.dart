@@ -1,3 +1,5 @@
+import 'package:app_settings/app_settings.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -22,6 +24,7 @@ import '../screens/dua_book_screen.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
+import '../widgets/common/confirm_dialog.dart';
 import '../widgets/common/scrolled_title.dart';
 import '../constants/app_constants.dart';
 
@@ -34,6 +37,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _isCheckingReview = false;
+  bool _isOfferingNotifications = false;
   int _selectedTab = 0;
 
   /// У каждой вкладки своя прокрутка: общий контроллер маршрута двигал бы все
@@ -57,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Перепланируем уведомления при запуске: гарантирует актуальный язык
       // и пересчёт под сегодняшние времена намаза (на случай суточного сдвига).
       _refreshPrayerNotifications();
+      _offerNotificationPermission();
       Future.delayed(const Duration(seconds: 2), _checkAndShowReviewDialog);
     });
   }
@@ -77,6 +82,42 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       prayerCityFromString(context.read<UserPreferencesProvider>().prayerCity),
       PrayerNotificationTexts.of(l10n),
     );
+  }
+
+  /// По версию 4.4.5 включительно приложение на iPhone не спрашивало
+  /// разрешение: напоминания включались, но не приходили. Предлагает его таким
+  /// людям один раз.
+  Future<void> _offerNotificationPermission() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    final notifPrefs = context.read<NotificationPreferencesProvider>();
+    if (!await notifPrefs.shouldOfferPermission()) return;
+    final canAsk = await NotificationService.canAskPermission();
+    if (!mounted || context.read<UserPreferencesProvider>().isShowingDialog) {
+      return;
+    }
+    final l10n = AppLocalizations.of(context)!;
+    _isOfferingNotifications = true;
+    try {
+      await notifPrefs.markPermissionOffered();
+      if (!mounted) return;
+      final isAccepted = await showConfirmDialog(
+        context,
+        title: l10n.notificationsOfferTitle,
+        message: l10n.notificationsOfferBody,
+        actionLabel: canAsk ? l10n.notificationsAllow : l10n.qiblaOpenSettings,
+        cancelLabel: l10n.notificationsLater,
+        isDestructive: false,
+      );
+      if (!isAccepted) return;
+      if (canAsk) {
+        await NotificationService.requestPermission();
+        _refreshPrayerNotifications();
+      } else {
+        await AppSettings.openAppSettings(type: AppSettingsType.notification);
+      }
+    } finally {
+      _isOfferingNotifications = false;
+    }
   }
 
   @override
@@ -123,7 +164,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> _checkAndShowReviewDialog() async {
-    if (!mounted || _isCheckingReview) return;
+    if (!mounted || _isCheckingReview || _isOfferingNotifications) return;
     final prefsProvider = Provider.of<UserPreferencesProvider>(
       context,
       listen: false,

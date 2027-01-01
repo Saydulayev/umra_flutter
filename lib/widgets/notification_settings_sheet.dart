@@ -13,8 +13,20 @@ import '../widgets/app_card.dart';
 import '../theme/app_type.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 
-class NotificationSettingsSheet extends StatelessWidget {
+class NotificationSettingsSheet extends StatefulWidget {
   const NotificationSettingsSheet({super.key});
+
+  @override
+  State<NotificationSettingsSheet> createState() =>
+      _NotificationSettingsSheetState();
+}
+
+class _NotificationSettingsSheetState extends State<NotificationSettingsSheet> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<NotificationPreferencesProvider>().updatePermission();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,12 +101,11 @@ class NotificationSettingsSheet extends StatelessWidget {
                   children: [
                     _SwitchRow(
                       label: l10n.thirtyMinuteNotifications,
-                      value: notifs.beforeEnabled,
+                      value: notifs.beforeEnabled && notifs.isAllowed,
                       theme: theme,
                       isTablet: isTablet,
                       onChanged: (v) async {
-                        final granted = await _ensurePermission();
-                        if (!granted) return;
+                        if (v) await _askPermission(notifs);
                         await notifs.setBefore(
                           v,
                           city,
@@ -111,12 +122,11 @@ class NotificationSettingsSheet extends StatelessWidget {
                     ),
                     _SwitchRow(
                       label: l10n.prayerTimeNotifications,
-                      value: notifs.atTimeEnabled,
+                      value: notifs.atTimeEnabled && notifs.isAllowed,
                       theme: theme,
                       isTablet: isTablet,
                       onChanged: (v) async {
-                        final granted = await _ensurePermission();
-                        if (!granted) return;
+                        if (v) await _askPermission(notifs);
                         await notifs.setAtTime(
                           v,
                           city,
@@ -153,32 +163,34 @@ class NotificationSettingsSheet extends StatelessWidget {
                 horizontal: hPad,
                 vertical: isTablet ? 28 : 22,
               ),
-              child: GestureDetector(
-                onTap: () => _openSystemSettings(context),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        l10n.notificationSettingsLink,
-                        style: TextStyle(
-                          fontSize: type.callout,
-                          fontWeight: FontWeight.w500,
-                          color: theme.primaryColor,
-                        ),
-                        textAlign: TextAlign.center,
+              child: notifs.isBlocked
+                  ? _blockedNotice(l10n, theme, type)
+                  : GestureDetector(
+                      onTap: _openSystemSettings,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              l10n.notificationSettingsLink,
+                              style: TextStyle(
+                                fontSize: type.callout,
+                                fontWeight: FontWeight.w500,
+                                color: theme.primaryColor,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(
+                            PlatformIcons.settings,
+                            color: theme.primaryColor,
+                            size: isTablet ? 22 : 19,
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Icon(
-                      PlatformIcons.settings,
-                      color: theme.primaryColor,
-                      size: isTablet ? 22 : 19,
-                    ),
-                  ],
-                ),
-              ),
             ),
 
             // Divider + Close button
@@ -205,12 +217,35 @@ class NotificationSettingsSheet extends StatelessWidget {
     );
   }
 
-  Future<bool> _ensurePermission() async {
-    if (await NotificationService.hasPermission()) return true;
-    return await NotificationService.requestPermission();
+  /// Напоминания включены, но телефон их не показывает.
+  Widget _blockedNotice(AppLocalizations l10n, AppTheme theme, AppType type) =>
+      Column(
+        children: [
+          Text(
+            l10n.notificationsBlocked,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: type.callout, color: theme.textColor),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: _openSystemSettings,
+              child: Text(l10n.qiblaOpenSettings, textAlign: TextAlign.center),
+            ),
+          ),
+        ],
+      );
+
+  /// При отказе выбор всё равно сохраняется: если уведомления потом разрешат
+  /// в настройках телефона, напоминания включатся сами.
+  Future<void> _askPermission(NotificationPreferencesProvider notifs) async {
+    if (await NotificationService.hasPermission()) return;
+    if (await NotificationService.requestPermission()) return;
+    await notifs.markPermissionOffered();
   }
 
-  Future<void> _openSystemSettings(BuildContext context) async {
+  Future<void> _openSystemSettings() async {
     await AppSettings.openAppSettings(type: AppSettingsType.notification);
   }
 }

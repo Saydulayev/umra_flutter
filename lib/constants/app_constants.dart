@@ -54,6 +54,9 @@ class PrefsKeys {
   static const String notifAtTime = 'notifAtTime';
   static const String notifBefore = 'notifBefore';
   static const String notifSunrise = 'notifSunrise';
+
+  /// Человек уже ответил на предложение разрешить уведомления.
+  static const String notifPermissionOffered = 'notifPermissionOffered';
 }
 
 /// Размеры и отступы приложения

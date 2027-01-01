@@ -1215,6 +1215,23 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Pengingat tidak muncul: notifikasi aplikasi ini dimatikan di pengaturan ponsel.';
+
+  @override
+  String get notificationsOfferTitle => 'Pengingat sholat tidak muncul';
+
+  @override
+  String get notificationsOfferBody =>
+      'Anda sudah mengaktifkannya, tetapi ponsel belum mengizinkan aplikasi menampilkan notifikasi.';
+
+  @override
+  String get notificationsAllow => 'Izinkan';
+
+  @override
+  String get notificationsLater => 'Nanti saja';
+
+  @override
   String get qiblaTitle => 'Kiblat';
 
   @override

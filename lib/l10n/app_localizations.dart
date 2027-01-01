@@ -2198,6 +2198,36 @@ abstract class AppLocalizations {
   /// **'{prayer} in 30 minutes'**
   String notificationPrayerSoon(String prayer);
 
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders aren\'t arriving: notifications for this app are turned off in your phone\'s settings.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @notificationsOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer reminders aren\'t arriving'**
+  String get notificationsOfferTitle;
+
+  /// No description provided for @notificationsOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You turned them on, but your phone doesn\'t yet allow this app to show notifications.'**
+  String get notificationsOfferBody;
+
+  /// No description provided for @notificationsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get notificationsAllow;
+
+  /// No description provided for @notificationsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notificationsLater;
+
   /// No description provided for @qiblaTitle.
   ///
   /// In en, this message translates to:

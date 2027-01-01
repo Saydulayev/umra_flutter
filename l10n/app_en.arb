@@ -365,6 +365,11 @@
       }
     }
   },
+  "notificationsBlocked": "Reminders aren't arriving: notifications for this app are turned off in your phone's settings.",
+  "notificationsOfferTitle": "Prayer reminders aren't arriving",
+  "notificationsOfferBody": "You turned them on, but your phone doesn't yet allow this app to show notifications.",
+  "notificationsAllow": "Allow",
+  "notificationsLater": "Not now",
   "qiblaTitle": "Qibla",
   "qiblaDegreesFromNorth": "{degrees}° from North",
   "@qiblaDegreesFromNorth": {

@@ -1226,6 +1226,23 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get notificationsBlocked =>
+      'Erinnerungen kommen nicht an: Mitteilungen dieser App sind in den Einstellungen Ihres Telefons ausgeschaltet.';
+
+  @override
+  String get notificationsOfferTitle => 'Gebetserinnerungen kommen nicht an';
+
+  @override
+  String get notificationsOfferBody =>
+      'Sie haben sie eingeschaltet, aber Ihr Telefon erlaubt der App noch keine Mitteilungen.';
+
+  @override
+  String get notificationsAllow => 'Erlauben';
+
+  @override
+  String get notificationsLater => 'Nicht jetzt';
+
+  @override
   String get qiblaTitle => 'Qibla';
 
   @override
