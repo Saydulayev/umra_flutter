@@ -377,6 +377,15 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     );
   }
 
+  /// Ещё один человек впервые привёл друга: завязался плод.
+  void _demoShare() {
+    final hosts = {for (final node in _tree.nodes) node.parentId};
+    for (final node in _tree.nodes.take(InviteTreeView.maxPeople)) {
+      if (!node.installed || hosts.contains(node.id)) continue;
+      return _update(_tree.adding(parentId: node.id, installed: true));
+    }
+  }
+
   void _demoMany() {
     InviteTree tree = _tree;
     for (int i = 0; i < 15; i++) {
@@ -763,6 +772,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
             ] else ...[
               ('Открыли ссылку', _demoOpenLink),
               ('Скачали', _demoInstall),
+              ('Поделились', _demoShare),
               ('Сразу 15', _demoMany),
             ],
           ])

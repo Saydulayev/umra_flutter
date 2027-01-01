@@ -524,8 +524,11 @@ void main() {
   testWidgets('ветер сам затихает', (tester) async {
     await openInviteTree(tester);
     await tester.tap(find.text('3').first);
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 2900));
+    for (int i = 0; i < 10; i++) {
+      await tester.pump();
+    }
+    final growth = treePainter(tester).motion! as TreeGrowth;
+    await tester.pump(Duration(milliseconds: growth.duration.ceil()));
     await tester.pump(const Duration(seconds: 3));
     expect(treePainter(tester).sway, isNotNull);
     await tester.pump(const Duration(seconds: 8));

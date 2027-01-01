@@ -339,6 +339,56 @@ void main() {
       });
     }
 
+    test('листья, почки и плоды появляются по очереди', () {
+      InviteTree many = _group(8);
+      final before = TreeLayout(many);
+      for (int i = 0; i < 12; i++) {
+        many = many.adding(parentId: i % 8, installed: i.isEven);
+      }
+      for (final motion in <TreeMotion>[
+        TreeGrowth(TreeLayout(_demo300)),
+        TreeChange(
+          before: before,
+          from: before,
+          to: TreeLayout.update(before, many),
+        ),
+      ]) {
+        // Когда всё из шага `of` уже видно и когда появляется первое.
+        (double, double) step(
+          bool Function(TreeTwig) isIn,
+          double Function(TwigState) of,
+        ) {
+          final people = motion.target.people.where(isIn).toList();
+          expect(people, isNotEmpty);
+          double first = double.infinity, last = 0;
+          for (double ms = 0; ms <= motion.duration; ms += 10) {
+            for (final twig in people) {
+              final shown = of(motion.twigAt(twig.id, ms));
+              if (shown > 0) first = math.min(first, ms);
+              if (shown < 1) last = ms;
+            }
+          }
+          return (first, last);
+        }
+
+        final (_, leavesDone) = step(
+          (t) => t.stage != InviteStage.bud,
+          (s) => s.open,
+        );
+        final (budsStart, budsDone) = step(
+          (t) => t.stage == InviteStage.bud,
+          (s) => s.bud,
+        );
+        final (fruitsStart, fruitsDone) = step(
+          (t) => t.stage == InviteStage.fruit,
+          (s) => s.fruit,
+        );
+        expect(budsStart, greaterThan(leavesDone));
+        expect(fruitsStart, greaterThan(budsDone));
+        expect(fruitsDone, lessThan(motion.duration));
+      }
+    });
+
     test('много людей сразу — одна короткая анимация без приближения', () {
       InviteTree tree = _demo300;
       for (int i = 0; i < 15; i++) {

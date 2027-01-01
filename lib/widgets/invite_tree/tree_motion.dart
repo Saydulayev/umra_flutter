@@ -72,6 +72,9 @@ double _phase(
 
 /// Анимация дерева: состояние каждой ветки в момент `ms` от начала.
 abstract class TreeMotion {
+  /// Передышка между шагами: листья, потом почки, потом плоды.
+  static const double pause = 250;
+
   /// Каким дерево станет в конце.
   final TreeLayout target;
 
@@ -85,16 +88,24 @@ abstract class TreeMotion {
   double trunkAt(double ms) => 1;
   double seedLeavesAt(double ms) => 1;
   TwigState twigAt(int id, double ms);
+
+  /// Когда ветка человека уже целиком видна.
+  double shownAt(int id);
   TreeLayout layoutAt(double ms) => target;
   TreeCamera cameraAt(double ms) => TreeCamera.home;
 }
 
-/// Дерево вырастает целиком: ствол, ветви по уровням, листья, плоды.
+/// Дерево вырастает целиком: ствол и ветви с листьями, потом почки, потом плоды.
+/// Шаги идут по очереди, чтобы каждый было видно отдельно.
 class TreeGrowth extends TreeMotion {
   static const double _trunkDuration = 700;
+  static const double _seedLeavesStart = 600;
+  static const double _seedLeavesDuration = 1000;
 
   final _start = <int, double>{};
   late final double _twigDuration;
+  late final double _fruitStart;
+  late final double _duration;
 
   TreeGrowth(super.target) {
     final levels = math.max(1, target.maxLevel);
@@ -124,17 +135,45 @@ class TreeGrowth extends TreeMotion {
             : _trunkDuration + (start - _trunkDuration) * squash,
       );
     }
+
+    double end = _seedLeavesStart + _seedLeavesDuration;
+    final buds = <TreeTwig>[];
+    final fruits = <TreeTwig>[];
+    for (final twig in target.people) {
+      if (twig.stage == InviteStage.bud) {
+        buds.add(twig);
+        continue;
+      }
+      if (twig.stage == InviteStage.fruit) fruits.add(twig);
+      end = math.max(end, _start[twig.id]! + _twigDuration * 0.6 + 520);
+    }
+    if (buds.isNotEmpty) {
+      final start = end + TreeMotion.pause;
+      for (final bud in buds) {
+        _start[bud.id] = start + _scatter(bud.id);
+      }
+      end = start + 300 + _twigDuration;
+    }
+    _fruitStart = end + TreeMotion.pause;
+    if (fruits.isNotEmpty) {
+      end = _fruitStart + 300 + 450;
+    }
+    _duration = end;
   }
 
+  /// Почки и плоды появляются почти вместе, но не строем.
+  static double _scatter(int id) => (id.abs() * 53 % 300).toDouble();
+
   @override
-  double get duration => 2800;
+  double get duration => _duration;
 
   @override
   double trunkAt(double ms) =>
       _phase(ms, 0, _trunkDuration, Curves.easeOutCubic);
 
   @override
-  double seedLeavesAt(double ms) => _phase(ms, 600, 1000);
+  double seedLeavesAt(double ms) =>
+      _phase(ms, _seedLeavesStart, _seedLeavesDuration);
 
   @override
   TwigState twigAt(int id, double ms) {
@@ -143,13 +182,18 @@ class TreeGrowth extends TreeMotion {
       grow: _phase(ms, start, _twigDuration, Curves.easeOutCubic),
       bud: _phase(ms, start, 200, Curves.easeOutCubic),
       open: _phase(ms, start + _twigDuration * 0.6, 520, Curves.easeInOutCubic),
-      fruit: _phase(ms, 2050 + (id.abs() * 53 % 300), 450, Curves.easeOutBack),
+      fruit: target.twigs[id]!.stage == InviteStage.fruit
+          ? _phase(ms, _fruitStart + _scatter(id), 450, Curves.easeOutBack)
+          : 1,
     );
   }
+
+  @override
+  double shownAt(int id) => _start[id]! + _twigDuration;
 }
 
-/// На дереве что-то изменилось: появились почки, раскрылись листья, завязались
-/// плоды. Всё новое показывается одной анимацией, сколько бы людей ни пришло.
+/// На дереве что-то изменилось: раскрылись листья, появились почки, завязались
+/// плоды. Сколько бы людей ни пришло, каждый шаг показывается однажды.
 class TreeChange extends TreeMotion {
   /// Что было на экране в начале.
   final TreeLayout from;
@@ -204,24 +248,41 @@ class TreeChange extends TreeMotion {
         : 1000;
 
     double end = _layoutStart + _layoutDuration;
-    if (added.isNotEmpty) {
-      final firstLevel = added.map((t) => t.level).reduce(math.min);
-      final gap = math.min(25.0, 600 / added.length);
-      for (final (i, twig) in added.indexed) {
-        final start =
-            _layoutStart + 250 + (twig.level - firstLevel) * 180 + i * gap;
+    void bear(List<TreeTwig> people, double from, double lasts) {
+      if (people.isEmpty) return;
+      final firstLevel = people.map((t) => t.level).reduce(math.min);
+      final gap = math.min(25.0, 600 / people.length);
+      for (final (i, twig) in people.indexed) {
+        final start = from + (twig.level - firstLevel) * 180 + i * gap;
         _born[twig.id] = start;
-        final opens = twig.stage != InviteStage.bud;
-        end = math.max(end, start + (opens ? 1150 : 600));
+        end = math.max(end, start + lasts);
       }
     }
+
+    final buds = <TreeTwig>[];
+    final leaves = <TreeTwig>[];
+    for (final twig in added) {
+      (twig.stage == InviteStage.bud ? buds : leaves).add(twig);
+    }
+    bear(leaves, _layoutStart + 250, 1150);
     for (final twig in installed) {
-      final start = zooms ? 300.0 : 0.0;
+      // Почка, которую ещё не успели показать, сначала появляется.
+      final start = math.max(
+        zooms ? 300.0 : 0.0,
+        (running?.shownAt(twig.id) ?? 0) - runningMs,
+      );
       _opened[twig.id] = start;
       end = math.max(end, start + 1400);
     }
-    _fruitStart = end;
-    if (_ripened.isNotEmpty) end += 1250;
+    if (buds.isNotEmpty) {
+      final isAlone = leaves.isEmpty && installed.isEmpty;
+      final start = isAlone ? _layoutStart + 250 : end + TreeMotion.pause;
+      bear(buds, start, 600);
+    }
+    _fruitStart = end + TreeMotion.pause;
+    if (_ripened.isNotEmpty) {
+      end = _fruitStart + 1250;
+    }
     final stillGrows = running;
     if (stillGrows != null) {
       end = math.max(end, stillGrows.grownAt - runningMs);
@@ -278,6 +339,16 @@ class TreeChange extends TreeMotion {
       );
     }
     return camera;
+  }
+
+  @override
+  double shownAt(int id) {
+    final born = _born[id];
+    if (born != null) return born + 600;
+    final running = this.running;
+    return running != null && running.target.twigs.containsKey(id)
+        ? running.shownAt(id) - runningMs
+        : 0;
   }
 
   @override
