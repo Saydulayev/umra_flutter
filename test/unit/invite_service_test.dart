@@ -39,7 +39,7 @@ void main() {
       expect(url.host, endsWith('.googleapis.com'));
     }
     expect(web.project, isNot(InviteServer.local.project));
-    expect('${web.page}', 'https://${web.project}.web.app/i/');
+    expect('${web.page}', 'https://umraguide.web.app/i/');
   });
 
   test('пока человек не делится, приложение ничего не отправляет', () async {

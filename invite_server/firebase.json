@@ -7,6 +7,7 @@
   },
   "auth": { "providers": { "anonymous": true } },
   "hosting": {
+    "site": "umraguide",
     "public": "public",
     "rewrites": [{ "source": "/i/**", "destination": "/index.html" }],
     "headers": [

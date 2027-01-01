@@ -57,7 +57,7 @@ class InviteServer {
       refreshToken: Uri.parse('https://securetoken.googleapis.com/v1/token'),
       deleteUser: Uri.parse('$accounts:delete'),
       apiKey: options.apiKey,
-      page: Uri.parse('https://${options.projectId}.web.app/i/'),
+      page: Uri.parse('https://umraguide.web.app/i/'),
     );
   }();
 
