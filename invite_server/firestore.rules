@@ -78,6 +78,18 @@ service cloud.firestore {
           && after.viewers == before.viewers.removeAll([request.auth.uid]);
       }
 
+      // Человек открыл ссылку и за 30 дней так и не скачал приложение. Сам он
+      // удалить запись не может, поэтому её стирает приложение любого, на чьём
+      // дереве он растёт. Срок тот же, что в InviteService и на странице.
+      // Кто удаляет своё дерево, стирает и тех, кого больше никто не увидит.
+      function isPassing(data) {
+        return data.installedAt == null
+          && data.owner == null
+          && request.auth.uid in data.viewers
+          && (request.time >= data.openedAt + duration.value(30, 'd')
+            || data.viewers.size() == 1);
+      }
+
       // Одну запись видит тот, у кого есть её код; все сразу — никто, кроме
       // тех, на чьём дереве эти люди.
       allow get: if true;
@@ -89,7 +101,8 @@ service cloud.firestore {
         || isClaiming(resource.data, request.resource.data)
         || isLeaving(resource.data, request.resource.data);
       // Свою запись человек удаляет сам, и его ссылка перестаёт считать.
-      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null
+        && (resource.data.owner == request.auth.uid || isPassing(resource.data));
     }
 
     // Защита от накрутки: сколько новых людей пришло по ссылке {code} за час и

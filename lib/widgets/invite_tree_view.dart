@@ -222,7 +222,7 @@ class InviteTreeViewState extends State<InviteTreeView>
     final previous = _layout;
     final tree = widget.tree.firstPeople(InviteTreeView.maxPeople);
     final saved = previous == null ? await widget.store?.read() : null;
-    final (:layout, :seen) = await layoutInviteTree(
+    final (:layout, :seen, :seenCount) = await layoutInviteTree(
       tree,
       previous: previous,
       saved: saved,
@@ -233,7 +233,7 @@ class InviteTreeViewState extends State<InviteTreeView>
     if (_motion == null) _remember();
     // Сколько человек не поместилось на прежний рисунок, запись не знает.
     if (seen != null &&
-        seen.tree.nodes.length < InviteTreeView.maxPeople &&
+        seenCount < InviteTreeView.maxPeople &&
         _hasNews(seen.tree, layout.tree)) {
       widget.onGrownSince?.call(seen.tree);
     }
@@ -246,8 +246,9 @@ class InviteTreeViewState extends State<InviteTreeView>
     if (layout != null) unawaited(widget.store?.write(layout));
   }
 
+  /// Кто-то пришёл или скачал приложение. Исчезнувшая почка — не новость.
   static bool _hasNews(InviteTree before, InviteTree after) =>
-      before.nodes.length != after.nodes.length ||
+      before.keeping(after).nodes.length != after.nodes.length ||
       before.installed != after.installed;
 
   void _show(TreeLayout next, {TreeLayout? seen}) {
@@ -266,7 +267,9 @@ class InviteTreeViewState extends State<InviteTreeView>
     }
 
     final motion =
-        before == null || visible == null || !before.isStartOf(next.tree)
+        before == null ||
+            visible == null ||
+            !before.keeping(next.tree).isStartOf(next.tree)
         ? TreeGrowth(next)
         : TreeChange(
             before: before,

@@ -177,11 +177,18 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
       final next = await service.refresh();
       if (!mounted || !_isLive || service != _service) return;
       if (_isOffline) setState(() => _isOffline = false);
-      if (next.nodes.length < _tree.nodes.length) {
-        // Пробную базу очистили: дерево начинается заново.
-        setState(() => _tree = next);
-        _seen = null;
-      } else if (next.installed != _tree.installed ||
+      final stayed = _tree.keeping(next);
+      if (!identical(stayed, _tree)) {
+        // Чьей-то почке вышел срок или дерева на сервере больше нет.
+        setState(() {
+          _tree = stayed;
+          _seen = _seen?.keeping(next);
+          if (stayed.nodes.every((n) => n.id != _selectedBranch)) {
+            _selectedBranch = null;
+          }
+        });
+      }
+      if (next.installed != _tree.installed ||
           next.nodes.length != _tree.nodes.length) {
         _update(next);
       }

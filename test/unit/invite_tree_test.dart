@@ -259,6 +259,87 @@ void main() {
     });
   });
 
+  group('почка исчезла', () {
+    /// Дерево без [ids].
+    InviteTree without(InviteTree tree, Set<int> ids) =>
+        InviteTree([...tree.nodes.where((n) => !ids.contains(n.id))]);
+
+    void expectNoBareBoughs(TreeLayout layout) {
+      final hosts = {for (final a in layout.attachments) a.attach};
+      for (final twig in layout.twigs.values.where((t) => t.isBough)) {
+        expect(hosts, contains(twig.id), reason: 'голый сук ${twig.id}');
+      }
+    }
+
+    for (final (name, tree) in [('300', _demo300), ('12', _group(9))]) {
+      test('остальные листья на местах: $name', () {
+        InviteTree full = tree;
+        for (int i = 0; i < 3; i++) {
+          full = full.adding(parentId: null, installed: false);
+        }
+        final before = TreeLayout(full);
+        final buds = [
+          for (final n in full.nodes)
+            if (!n.installed) n.id,
+        ];
+        for (final gone in [
+          {buds.first},
+          {buds.last},
+          buds.take(3).toSet(),
+        ]) {
+          final less = without(full, gone);
+          final after = TreeLayout.update(before, less);
+          expect(after.isStartOf(less), isTrue);
+          expect(after.people, hasLength(less.nodes.length));
+          expectNoBareBoughs(after);
+          for (final n in less.nodes) {
+            expect(after.points[n.id], before.points[n.id]);
+          }
+
+          // Из записи — так же, и новый человек добавляется как обычно.
+          final json =
+              jsonDecode(jsonEncode(before.toJson())) as Map<String, Object?>;
+          final more = without(
+            full.adding(parentId: null, installed: true),
+            gone,
+          );
+          final seen = TreeLayout.fromJson(json, more)!;
+          expect(seen.tree.nodes, hasLength(less.nodes.length));
+          expect(
+            TreeLayout.update(seen, more).people,
+            hasLength(more.nodes.length),
+          );
+        }
+      });
+    }
+
+    test('все почки: крона собирается заново, росток остаётся ростком', () {
+      InviteTree tree = _group(4);
+      for (int i = 0; i < 20; i++) {
+        tree = tree.adding(parentId: null, installed: false);
+      }
+      final before = TreeLayout(tree);
+      final less = without(tree, {
+        for (final n in tree.nodes)
+          if (!n.installed) n.id,
+      });
+      final after = TreeLayout.update(before, less);
+      expect(after.settledCount, less.nodes.length);
+      expectNoBareBoughs(after);
+
+      final sprout = InviteTree.empty.adding(parentId: null, installed: false);
+      final empty = TreeLayout.update(TreeLayout(sprout), InviteTree.empty);
+      expect(empty.people, isEmpty);
+    });
+
+    test('исчез не только открывший ссылку — это другое дерево', () {
+      final before = TreeLayout(_group(9));
+      final json =
+          jsonDecode(jsonEncode(before.toJson())) as Map<String, Object?>;
+      expect(TreeLayout.fromJson(json, without(_group(9), {8})), isNull);
+    });
+  });
+
   group('анимация', () {
     test('к концу роста всё выросло', () {
       final motion = TreeGrowth(TreeLayout(_demo300));

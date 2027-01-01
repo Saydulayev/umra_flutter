@@ -253,5 +253,97 @@ void main() {
       await server.service().erase();
       expect(server.requests, 0);
     });
+
+    test('кого больше никто не увидит, исчезает сразу', () async {
+      final (_, me, _) = await chain();
+      final only = server.service('only');
+      await only.start();
+      server
+        ..open('onlyMine', parent: inviteCode(only))
+        ..open('installed', parent: inviteCode(only))
+        ..install('installed')
+        ..open('shared', parent: inviteCode(me));
+      await only.erase();
+      await me.erase();
+      expect(server.has('onlyMine'), isFalse);
+      expect(server.has('installed'), isTrue);
+      expect(server.has('shared'), isTrue, reason: 'его видит пригласивший');
+    });
+  });
+
+  group('почка живёт тридцать дней', () {
+    late InviteService service;
+
+    setUp(() async {
+      service = await started();
+      final me = inviteCode(service);
+      server
+        ..open('old', parent: me)
+        ..open('leaf', parent: me)
+        ..install('leaf')
+        ..wait(const Duration(days: 20))
+        ..open('young', parent: me);
+      await service.refresh();
+    });
+
+    test('и исчезает с дерева, остальные остаются на местах', () async {
+      server.wait(const Duration(days: 9));
+      expect((await service.saved())!.nodes, hasLength(3));
+      server.wait(const Duration(days: 1, hours: 2));
+      final left = [(1, null, true, 1), (2, null, false, 1)];
+      expect(_people(await server.service().saved()), left, reason: 'без сети');
+      expect(_people(await service.refresh()), left);
+
+      // Сервер ещё помнит её, но на дерево она не возвращается, а новый
+      // человек не занимает чужое место.
+      expect(server.has('old'), isTrue);
+      await service.refresh();
+      server.open('new', parent: inviteCode(service));
+      expect(_people(await service.refresh()), [...left, (3, null, false, 1)]);
+      expect(_people(await server.service().saved()), hasLength(3));
+    });
+
+    test('и стирается с сервера, даже если дерево не открывают', () async {
+      server.wait(const Duration(days: 10, hours: 2));
+      await server.service().erasePastBuds();
+      expect(server.has('old'), isFalse);
+      expect(server.has('leaf'), isTrue);
+      expect(server.has('young'), isTrue);
+
+      // Не чаще раза в сутки.
+      final requests = server.requests;
+      await server.service().erasePastBuds();
+      expect(server.requests, requests);
+      server.wait(const Duration(days: 20));
+      await server.service().erasePastBuds();
+      expect(server.has('young'), isFalse);
+      expect(server.has('leaf'), isTrue);
+    });
+
+    test('но вернувшийся человек остаётся', () async {
+      server
+        ..wait(const Duration(days: 10, hours: 2))
+        ..install('old');
+      expect((await service.refresh()).installed, 2);
+      await service.erasePastBuds();
+      expect(server.has('old'), isTrue);
+    });
+
+    test('без связи ждёт следующего раза', () async {
+      server
+        ..wait(const Duration(days: 31))
+        ..isDown = true;
+      await expectLater(server.service().erasePastBuds(), throwsException);
+      server.isDown = false;
+      await server.service().erasePastBuds();
+      expect(server.has('old'), isFalse);
+    });
+
+    test('без своего дерева приложение ничего не отправляет', () async {
+      await service.erase();
+      final requests = server.requests;
+      await server.service().erasePastBuds();
+      expect(server.requests, requests);
+    });
   });
 }

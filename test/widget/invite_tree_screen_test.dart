@@ -612,6 +612,69 @@ void main() {
     await unmountScreen(tester);
   });
 
+  testWidgets('почка, которой вышел срок, исчезает без повторного роста', (
+    tester,
+  ) async {
+    final server = FakeInviteServer();
+    final screen = InviteTreeVisits(tester);
+    await screen.start(createService: server.service);
+    final service = server.service();
+    await service.start();
+    final me = inviteCode(service);
+    server.open('old', parent: me);
+    for (final code in ['a', 'b', 'c', 'd', 'e', 'f']) {
+      server
+        ..open(code, parent: me)
+        ..install(code);
+    }
+    await screen.open(live: true);
+    await settleTree(tester);
+    expect(treePainter(tester).layout.people, hasLength(7));
+    final tips = {
+      for (final twig in treePainter(tester).layout.people) twig.id: twig.tip,
+    };
+
+    // Срок вышел, пока ветвь выбрана на открытом экране.
+    tester
+        .widget<InviteTreeView>(find.byType(InviteTreeView))
+        .onBranchSelected(0);
+    await settleTree(tester);
+    server.wait(const Duration(days: 31));
+    await tester.pump(const Duration(seconds: 5));
+    await settleTree(tester);
+    expect(tester.takeException(), isNull);
+    expect(treePainter(tester).layout.people, hasLength(6));
+    expect(
+      tester.widget<InviteTreeView>(find.byType(InviteTreeView)).selectedBranch,
+      isNull,
+    );
+    await screen.close();
+
+    // Ещё одна исчезла без нас, и один человек пришёл: растёт только он.
+    server.open('late', parent: me);
+    await screen.open(live: true);
+    await settleTree(tester);
+    await screen.close();
+    server.wait(const Duration(days: 31));
+    await screen.open(live: true);
+    expect(treePainter(tester).motion, isNull);
+    expect(find.textContaining('выросло'), findsNothing);
+    await settleTree(tester);
+    for (final twig in treePainter(tester).layout.people) {
+      expect((twig.tip - tips[twig.id]!).distance, lessThan(12));
+    }
+    await screen.close();
+    server
+      ..open('new', parent: me)
+      ..install('new');
+    await screen.open(live: true);
+    expect(treePainter(tester).motion, isA<TreeChange>());
+    expect(find.textContaining('+1'), findsOneWidget);
+    await settleTree(tester);
+    expect(treePainter(tester).layout.people, hasLength(7));
+    await unmountScreen(tester);
+  });
+
   for (final isLoaded in [false, true]) {
     testWidgets('растут только те, кто пришёл без нас, '
         '${isLoaded ? 'уже загружены' : 'ещё на сервере'}', (tester) async {

@@ -83,15 +83,23 @@ class InviteService {
   final PreferencesRepository _preferences;
   final String _key;
   final InviteTransport _send;
+  final DateTime Function() _now;
+
+  /// Столько живёт почка: кто за это время не скачал приложение, тот исчезает
+  /// с дерева, а его запись — с сервера. Срок тот же, что в правилах базы и на
+  /// странице приглашения.
+  static const budLife = Duration(days: 30);
 
   InviteService({
     required this.server,
     PreferencesRepository? preferences,
     String key = PrefsKeys.inviteAccount,
     InviteTransport? transport,
+    DateTime Function() now = DateTime.now,
   }) : _preferences = preferences ?? PreferencesRepository(),
        _key = key,
-       _send = transport ?? _post;
+       _send = transport ?? _post,
+       _now = now;
 
   _Account? _account;
   String? _token;
@@ -109,8 +117,11 @@ class InviteService {
   /// Дерево, каким оно было в прошлый раз. Сеть не нужна.
   Future<InviteTree?> saved() async {
     await _restore();
-    return _account?.tree;
+    return _account?.treeSince(_budsSince);
   }
+
+  /// Почки, которые появились раньше, уже исчезли.
+  DateTime get _budsSince => _now().subtract(budLife);
 
   /// Загружает новых людей и новые установки.
   Future<InviteTree> refresh() async {
@@ -165,8 +176,14 @@ class InviteService {
     ];
     // Пока ждали ответа, дерево удалили.
     if (!identical(_account, account)) return InviteTree.empty;
-    if (account.merge(changes)) await _save();
-    return account.tree;
+    final budsSince = _budsSince;
+    final isForgotten = account.forgetBuds(budsSince);
+    final isMerged = account.merge([
+      for (final person in changes)
+        if (!person.isPast(budsSince)) person,
+    ]);
+    if (isForgotten || isMerged) await _save();
+    return account.treeSince(budsSince);
   }
 
   static bool _isForgotten(InviteServerException error) =>
@@ -177,7 +194,7 @@ class InviteService {
 
   Future<void> _renewToken(_Account account) async {
     final expires = _tokenExpires;
-    if (expires != null && DateTime.now().isBefore(expires)) return;
+    if (expires != null && _now().isBefore(expires)) return;
     final response =
         await _send(_keyed(server.refreshToken), {
               'grant_type': 'refresh_token',
@@ -205,7 +222,11 @@ class InviteService {
             'owner': {'stringValue': uid},
           },
         },
-        'updateTransforms': _now(['openedAt', 'installedAt', 'changedAt']),
+        'updateTransforms': _serverTime([
+          'openedAt',
+          'installedAt',
+          'changedAt',
+        ]),
         'currentDocument': {'exists': false},
       },
     );
@@ -248,7 +269,7 @@ class InviteService {
         'updateMask': {
           'fieldPaths': ['owner'],
         },
-        'updateTransforms': _now([
+        'updateTransforms': _serverTime([
           // Приложение уже стоит, даже если кнопку магазина не отметили.
           if (!has('installedAt', 'timestampValue')) 'installedAt',
           'changedAt',
@@ -285,7 +306,8 @@ class InviteService {
 
   /// Удаляет своё дерево: запись со ссылкой, свой вход из записей всех, кого
   /// человек привёл, сам вход и память устройства. Записи других людей
-  /// остаются, их деревья растут дальше.
+  /// остаются, их деревья растут дальше. Кто только открыл ссылку и больше ни
+  /// на чьём дереве не растёт, исчезает сразу: потом стереть его было бы некому.
   ///
   /// Если связь прервалась, можно вызвать ещё раз: удалится остальное.
   Future<void> erase() async {
@@ -313,25 +335,28 @@ class InviteService {
       ]);
     }
     while (true) {
-      final names = await _peopleSeenBy(account.uid);
-      if (names.isEmpty) break;
+      final people = await _peopleSeenBy(account.uid);
+      if (people.isEmpty) break;
       await _commit([
-        for (final name in names)
-          {
-            'update': {'name': name},
-            'updateMask': {'fieldPaths': <String>[]},
-            'updateTransforms': [
-              {
-                'fieldPath': 'viewers',
-                'removeAllFromArray': {
-                  'values': [
-                    {'stringValue': account.uid},
-                  ],
+        for (final (:name, :isOnlyMine) in people)
+          if (isOnlyMine)
+            {'delete': name}
+          else
+            {
+              'update': {'name': name},
+              'updateMask': {'fieldPaths': <String>[]},
+              'updateTransforms': [
+                {
+                  'fieldPath': 'viewers',
+                  'removeAllFromArray': {
+                    'values': [
+                      {'stringValue': account.uid},
+                    ],
+                  },
                 },
-              },
-            ],
-            'currentDocument': {'exists': true},
-          },
+              ],
+              'currentDocument': {'exists': true},
+            },
       ]);
     }
     await _send(_keyed(server.deleteUser), {'idToken': _token});
@@ -340,28 +365,122 @@ class InviteService {
 
   /// Записи людей, на которых отмечен вход [uid]; не больше, чем база меняет
   /// за один раз.
-  Future<List<String>> _peopleSeenBy(String uid) async {
+  Future<List<({String name, bool isOnlyMine})>> _peopleSeenBy(
+    String uid,
+  ) async {
     final rows = await _send(_documents(':runQuery'), {
       'structuredQuery': {
         'select': {
           'fields': [
-            {'fieldPath': '__name__'},
+            {'fieldPath': 'viewers'},
+            {'fieldPath': 'installedAt'},
           ],
         },
         'from': [
           {'collectionId': _collection},
         ],
         'where': _filter('viewers', 'ARRAY_CONTAINS', {'stringValue': uid}),
-        'limit': 300,
+        'limit': _batch,
       },
     }, token: _token);
     return [
       for (final row in rows! as List<Object?>)
-        if ((row! as Map<String, Object?>)['document']
-            case final Map<String, Object?> document)
-          document['name']! as String,
+        if (row case {
+          'document': {
+            'name': final String name,
+            'fields': {
+              'viewers': {
+                'arrayValue': {'values': final List<Object?> viewers},
+              },
+              'installedAt': final Map<String, Object?> installedAt,
+            },
+          },
+        })
+          (
+            name: name,
+            isOnlyMine:
+                viewers.length == 1 && installedAt['timestampValue'] == null,
+          ),
     ];
   }
+
+  // ─── Почки, которым вышел срок ────────────────────────────────────────────
+
+  /// Стирает с сервера тех, кто открыл ссылку и за [budLife] так и не скачал
+  /// приложение: сами они этого сделать не могут. Спрашивает сервер не чаще
+  /// раза в сутки и только у того, у кого есть дерево.
+  ///
+  /// С устройства такие люди исчезают в [refresh]. Здесь запись о дереве не
+  /// меняется, поэтому вызывать можно и тогда, когда открыт его экран.
+  Future<void> erasePastBuds() async {
+    await _restore();
+    final account = _account;
+    if (account == null) return;
+    final last = DateTime.tryParse(
+      await _preferences.getString(_erasedKey) ?? '',
+    );
+    final now = _now();
+    if (last != null &&
+        !now.isBefore(last) &&
+        now.difference(last) < const Duration(days: 1)) {
+      return;
+    }
+    await _renewToken(account);
+    while (true) {
+      final rows = await _send(_documents(':runQuery'), {
+        'structuredQuery': {
+          'select': {
+            'fields': [
+              {'fieldPath': '__name__'},
+            ],
+          },
+          'from': [
+            {'collectionId': _collection},
+          ],
+          'where': {
+            'compositeFilter': {
+              'op': 'AND',
+              'filters': [
+                _filter('viewers', 'ARRAY_CONTAINS', {
+                  'stringValue': account.uid,
+                }),
+                {
+                  'unaryFilter': {
+                    'field': {'fieldPath': 'installedAt'},
+                    'op': 'IS_NULL',
+                  },
+                },
+                _filter('openedAt', 'LESS_THAN', {
+                  // С запасом: часы телефона могут спешить, а сервер сверяет
+                  // срок по своим.
+                  'timestampValue': _budsSince
+                      .subtract(const Duration(hours: 1))
+                      .toUtc()
+                      .toIso8601String(),
+                }),
+              ],
+            },
+          },
+          'limit': _batch,
+        },
+      }, token: _token);
+      final names = [
+        for (final row in rows! as List<Object?>)
+          if (row case {'document': {'name': final String name}}) name,
+      ];
+      if (names.isNotEmpty) {
+        await _commit([
+          for (final name in names) {'delete': name},
+        ]);
+      }
+      if (names.length < _batch) break;
+    }
+    // Пока ждали ответа, дерево могли удалить.
+    if (await _preferences.getString(_key) == null) return;
+    await _preferences.setString(_erasedKey, now.toIso8601String());
+  }
+
+  String get _erasedKey => '$_key.erasedBudsAt';
 
   Future<void> _commit(List<Object> writes) =>
       _send(_documents(':commit'), {'writes': writes}, token: _token);
@@ -372,12 +491,13 @@ class InviteService {
     _token = null;
     _tokenExpires = null;
     await _preferences.remove(_key);
+    await _preferences.remove(_erasedKey);
   }
 
   void _keepToken(String token) {
     _token = token;
     // Пропуск действует час; обновляем заранее.
-    _tokenExpires = DateTime.now().add(const Duration(minutes: 50));
+    _tokenExpires = _now().add(const Duration(minutes: 50));
   }
 
   static String _newCode() {
@@ -411,6 +531,9 @@ class InviteService {
   static const _collection = 'invites';
   static const _limits = 'limits';
 
+  /// Сколько записей меняем за один раз; база принимает до пятисот.
+  static const _batch = 300;
+
   String get _root =>
       'projects/${server.project}/databases/(default)/documents';
 
@@ -418,7 +541,7 @@ class InviteService {
 
   Uri _documents(String action) => server.database.resolve('$_root$action');
 
-  static List<Object> _now(List<String> fields) => [
+  static List<Object> _serverTime(List<String> fields) => [
     for (final field in fields)
       {'fieldPath': field, 'setToServerValue': 'REQUEST_TIME'},
   ];
@@ -495,6 +618,9 @@ class _Person {
     changedAt: DateTime.parse(json[4]! as String),
   );
 
+  /// Только открыл ссылку, и было это раньше [since].
+  bool isPast(DateTime since) => !installed && openedAt.isBefore(since);
+
   List<Object> toJson() => [
     code,
     parent,
@@ -510,25 +636,38 @@ class _Account {
   final String refreshToken;
 
   /// В порядке появления на этом устройстве: место в списке — это id человека
-  /// на дереве, поэтому оно не должно меняться.
-  final List<_Person> _people;
+  /// на дереве, поэтому оно не должно меняться. От исчезнувшей почки остаётся
+  /// пустое место.
+  final List<_Person?> _people;
 
   _Account({
     required this.code,
     required this.uid,
     required this.refreshToken,
-    List<_Person>? people,
+    List<_Person?>? people,
   }) : _people = people ?? [];
 
   /// Когда произошло последнее известное изменение.
-  DateTime? get since => _people.isEmpty
-      ? null
-      : _people.map((p) => p.changedAt).reduce((a, b) => a.isAfter(b) ? a : b);
+  DateTime? get since => _people.nonNulls
+      .map((p) => p.changedAt)
+      .fold(null, (a, b) => a != null && a.isAfter(b) ? a : b);
+
+  /// Забывает почки, которые появились раньше [since]; `false` — таких нет.
+  bool forgetBuds(DateTime since) {
+    bool isChanged = false;
+    for (final (index, person) in _people.indexed) {
+      if (person == null || !person.isPast(since)) continue;
+      _people[index] = null;
+      isChanged = true;
+    }
+    return isChanged;
+  }
 
   /// Запоминает [changes]; `false` — нового в них нет.
   bool merge(List<_Person> changes) {
     final places = {
-      for (final (index, person) in _people.indexed) person.code: index,
+      for (final (index, person) in _people.indexed)
+        if (person != null) person.code: index,
     };
     bool isChanged = false;
     final added = <_Person>[];
@@ -536,7 +675,7 @@ class _Account {
       final place = places[person.code];
       if (place == null) {
         added.add(person);
-      } else if (person.changedAt.isAfter(_people[place].changedAt)) {
+      } else if (person.changedAt.isAfter(_people[place]!.changedAt)) {
         _people[place] = person;
         isChanged = true;
       }
@@ -547,9 +686,11 @@ class _Account {
     return isChanged || added.isNotEmpty;
   }
 
-  InviteTree get tree {
+  /// Дерево без почек, которые появились раньше [since].
+  InviteTree treeSince(DateTime since) {
     final nodes = <String, InviteNode>{};
     for (final (index, person) in _people.indexed) {
+      if (person == null || person.isPast(since)) continue;
       final parent = nodes[person.parent];
       nodes[person.code] = InviteNode(
         id: index,
@@ -567,14 +708,14 @@ class _Account {
     refreshToken: json['refreshToken']! as String,
     people: [
       for (final person in json['people']! as List<Object?>)
-        _Person.fromJson(person! as List<Object?>),
+        person == null ? null : _Person.fromJson(person as List<Object?>),
     ],
   );
 
-  Map<String, Object> toJson() => {
+  Map<String, Object?> toJson() => {
     'code': code,
     'uid': uid,
     'refreshToken': refreshToken,
-    'people': [for (final person in _people) person.toJson()],
+    'people': [for (final person in _people) person?.toJson()],
   };
 }

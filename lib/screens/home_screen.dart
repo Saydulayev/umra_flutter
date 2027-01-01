@@ -12,6 +12,7 @@ import '../widgets/common/banner_chevron.dart';
 import '../providers/user_preferences_provider.dart';
 import '../providers/notification_preferences_provider.dart';
 import '../services/notification_service.dart';
+import '../services/invite_service.dart';
 import '../services/play_invitation.dart';
 import '../services/prayer_time_service.dart';
 import '../services/app_usage_tracker.dart';
@@ -24,6 +25,7 @@ import '../screens/settings_screen.dart';
 import '../screens/invite_tree_screen.dart';
 import '../screens/prayer_time_screen.dart';
 import '../screens/dua_book_screen.dart';
+import '../utils/app_logger.dart';
 import '../utils/responsive_metrics.dart';
 import '../theme/app_type.dart';
 import '../widgets/app_card.dart';
@@ -64,8 +66,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _refreshPrayerNotifications();
       // Дерево приглашений пока есть только в отладочных сборках.
       if (!kReleaseMode) unawaited(PlayInvitation().remember());
+      unawaited(_erasePastBuds());
       Future.delayed(const Duration(seconds: 2), _checkAndShowReviewDialog);
     });
+  }
+
+  /// Стирает с сервера записи тех, кто давно открыл ссылку пользователя и не
+  /// скачал приложение. Здесь, а не на экране дерева: его могут не открывать.
+  Future<void> _erasePastBuds() async {
+    if (kReleaseMode) return;
+    try {
+      await InviteService(server: InviteServer.local).erasePastBuds();
+    } on Exception catch (error) {
+      AppLogger.e('Записи с вышедшим сроком не стёрты', error);
+    }
   }
 
   /// Перепланирует уведомления о намазе с актуальными языком, городом и
@@ -122,6 +136,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       AppUsageTracker().resumeTracking();
       _refreshPrayerNotifications();
       _checkAndShowReviewDialog();
+      unawaited(_erasePastBuds());
     } else if (state == AppLifecycleState.paused) {
       // Уходим в фон — фиксируем время сессии и глушим 30-сек таймер,
       // чтобы не писать в SharedPreferences и не накручивать время в фоне.

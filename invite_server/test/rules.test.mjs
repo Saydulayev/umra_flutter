@@ -230,6 +230,61 @@ test('чужое не удалить', async () => {
   assert.equal(await commit([leave(guestCode, stranger.uid)], stranger.token), 403, 'не на своём дереве');
 });
 
+/** Переносит открытие ссылки в прошлое в обход правил. */
+const age = async (code, days) => assert.equal(await commit([change(`invites/${code}`, {
+  openedAt: { timestampValue: new Date(Date.now() - days * 86400e3).toISOString() },
+}, { now: [], mask: ['openedAt'] })], 'owner'), 200);
+
+test('кто только открыл ссылку, стирается через 30 дней', async () => {
+  const person = await signIn();
+  const [friendCode, fresh, past, installed, claimed] = Array.from({ length: 5 }, newCode);
+  const viewers = [me.uid, person.uid];
+  await open(friendCode, root, [me.uid]);
+  await claim(friendCode, person);
+  for (const code of [fresh, past, installed, claimed]) {
+    assert.equal(await open(code, friendCode, viewers), 200);
+  }
+  await install(installed);
+  await claim(claimed, friend);
+  await age(fresh, 29.9);
+  for (const code of [past, installed, claimed]) await age(code, 30.1);
+
+  const erase = (code, token) => commit([remove(`invites/${code}`)], token);
+  assert.equal(await erase(fresh, me.token), 403, 'срок не вышел');
+  assert.equal(await erase(installed, me.token), 403, 'скачал');
+  assert.equal(await erase(claimed, me.token), 403, 'сам делится');
+  assert.equal(await erase(past), 403, 'без входа');
+  assert.equal(await erase(past, stranger.token), 403, 'чужое дерево');
+
+  // Тот же запрос, что в InviteService.
+  const { json } = await call(`${DB}:runQuery`, { structuredQuery: {
+    select: { fields: [{ fieldPath: '__name__' }] },
+    from: [{ collectionId: 'invites' }],
+    where: { compositeFilter: { op: 'AND', filters: [
+      { fieldFilter: { field: { fieldPath: 'viewers' }, op: 'ARRAY_CONTAINS', value: text(person.uid) } },
+      { unaryFilter: { field: { fieldPath: 'installedAt' }, op: 'IS_NULL' } },
+      { fieldFilter: { field: { fieldPath: 'openedAt' }, op: 'LESS_THAN', value: { timestampValue: new Date(Date.now() - 30 * 86400e3).toISOString() } } },
+    ] } },
+    limit: 300,
+  } }, person.token);
+  assert.deepEqual(json.map((row) => row.document?.name.split('/').pop()), [past]);
+  assert.equal(await erase(past, me.token), 200, 'стирает любой, на чьём дереве он рос');
+});
+
+test('уходя, человек стирает тех, кого больше никто не увидит', async () => {
+  const { code, viewers } = await newLink();
+  const guestCode = newCode();
+  await open(guestCode, code, viewers);
+  assert.equal(await commit([remove(`invites/${guestCode}`)], stranger.token), 403);
+  const person = await signIn(), mine = newCode(), bud = newCode(), leaf = newCode();
+  await start(mine, person);
+  await open(bud, mine, [person.uid]);
+  await open(leaf, mine, [person.uid]);
+  await install(leaf);
+  assert.equal(await commit([remove(`invites/${leaf}`)], person.token), 403, 'скачавшего не стереть');
+  assert.equal(await commit([remove(`invites/${bud}`)], person.token), 200);
+});
+
 test('накрутка: счётчик не сбросить отдельно от ссылки', async () => {
   const person = await signIn(), code = newCode();
   await start(code, person);

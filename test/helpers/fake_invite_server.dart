@@ -26,7 +26,15 @@ class FakeInviteServer {
   String? since;
 
   InviteService service([String key = PrefsKeys.inviteAccount]) =>
-      InviteService(server: InviteServer.local, key: key, transport: _answer);
+      InviteService(
+        server: InviteServer.local,
+        key: key,
+        transport: _answer,
+        now: () => _now,
+      );
+
+  /// Прошло время: и на сервере, и на телефонах.
+  void wait(Duration time) => _now = _now.add(time);
 
   String _tick() {
     _now = _now.add(const Duration(minutes: 1));
@@ -89,7 +97,7 @@ class FakeInviteServer {
         final writes = (json['writes']! as List).cast<Map>();
         for (final write in writes) {
           if (write['delete'] case final String name) {
-            if (name.contains('/invites/')) {
+            if (name.contains('invites/')) {
               _people.remove(name.split('/').last);
             }
           } else if (write['updateTransforms'] case [
@@ -133,6 +141,23 @@ class FakeInviteServer {
         final where = (json['structuredQuery']! as Map)['where'] as Map;
         final filters =
             (where['compositeFilter'] as Map?)?['filters'] as List? ?? [where];
+        if ('$filters'.contains('IS_NULL')) {
+          final before =
+              (((filters[2] as Map)['fieldFilter'] as Map)['value']
+                      as Map)['timestampValue']
+                  as String;
+          return [
+            for (final MapEntry(:key, :value) in _people.entries)
+              if ('${_viewers(value)}'.contains(token!) &&
+                  !isInstalled(key) &&
+                  ((value['openedAt']! as Map)['timestampValue'] as String)
+                          .compareTo(before) <
+                      0)
+                {
+                  'document': {'name': 'documents/invites/$key'},
+                },
+          ];
+        }
         since = filters.length < 2
             ? null
             : (((filters[1] as Map)['fieldFilter'] as Map)['value']

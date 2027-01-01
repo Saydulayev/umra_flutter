@@ -23,8 +23,18 @@
   // Для проверки: каждый ?friend=… — как будто другой телефон.
   const friend = new URLSearchParams(location.search).get('friend') ?? '';
   const memory = `invite:${inviter}:${friend}`;
-  const remembered = () => { try { return localStorage.getItem(memory); } catch { return null; } };
-  const remember = (code) => { try { localStorage.setItem(memory, code); } catch { /* частный режим */ } };
+  // Кто только открыл ссылку, того база через 30 дней забывает, и страница
+  // тоже: вернувшийся позже считается заново. После кнопки магазина срока нет.
+  const LIFE = 30 * 86400e3;
+  const remembered = () => {
+    try {
+      const [code, openedAt] = (localStorage.getItem(memory) ?? '').split(' ');
+      return code && !(Date.now() - openedAt >= LIFE) ? code : null;
+    } catch { return null; }
+  };
+  const remember = (...parts) => {
+    try { localStorage.setItem(memory, parts.join(' ')); } catch { /* частный режим */ }
+  };
 
   function newCode() {
     const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
@@ -120,7 +130,7 @@
       try {
         const code = await tryOpen();
         if (!code) throw new Error('ссылка не засчитывается');
-        remember(code);
+        remember(code, Date.now());
         return code;
       } catch (error) {
         // 403 и 409: кто-то открыл ту же ссылку в тот же миг, пробуем ещё.
@@ -177,7 +187,11 @@
       event.preventDefault();
       copyInvitation();
       const marked = visit
-        .then(install)
+        .then(async (code) => {
+          // 403: отмечено в прошлый раз.
+          await install(code).catch((error) => { if (error.message !== '403') throw error; });
+          remember(code);
+        })
         .catch(() => { /* уже отмечено или нет связи: в магазин всё равно пускаем */ });
       // Магазин важнее отметки: дольше секунды человека не держим.
       await Promise.race([marked, pause(1000)]);

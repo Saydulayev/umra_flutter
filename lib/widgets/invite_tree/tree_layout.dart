@@ -546,6 +546,7 @@ class TreeLayout {
   /// примерно на треть или [previous] — от другого дерева.
   static TreeLayout update(TreeLayout? previous, InviteTree tree) {
     final count = tree.nodes.length;
+    previous = previous?.keeping(tree);
     if (previous == null || !previous.isStartOf(tree)) return TreeLayout(tree);
 
     final settled = previous.settledCount;
@@ -589,6 +590,39 @@ class TreeLayout {
       forks: forks,
       settledCount: settledCount,
     );
+  }
+
+  /// Эта же крона без почек, которых в [other] больше нет: прежние листья
+  /// остаются на местах. Если исчез не только тот, кто открыл ссылку, это
+  /// другое дерево, и раскладка возвращается как есть.
+  TreeLayout keeping(InviteTree other) {
+    final stayed = tree.keeping(other);
+    if (identical(stayed, tree)) return this;
+    if (stayed.installed != tree.installed) return this;
+    final count = stayed.nodes.length;
+    if (count <= 3) return TreeLayout(stayed);
+
+    // Сук, на котором никого не осталось, убираем: голых веток на дереве нет.
+    final used = {for (final n in stayed.nodes) n.id};
+    final kept = <TreeAttachment>[];
+    for (final a in attachments.reversed) {
+      if (!used.contains(a.id)) continue;
+      kept.add(a);
+      if (a.attach case final host?) used.add(host);
+    }
+    final trimmed = TreeLayout._build(
+      tree: stayed,
+      params: params,
+      trunk: trunk,
+      attachments: kept.reversed.toList(),
+      points: {for (final a in kept) a.id: points[a.id]!},
+      forks: {for (final a in kept) a.id: forks[a.id]!},
+      settledCount: settledCount,
+    );
+    // Без многих почек крона стала бы редкой: собираем её заново.
+    return count * 1.35 < settledCount
+        ? TreeLayout(stayed)._facing(trimmed)
+        : trimmed;
   }
 
   /// [other] — это же дерево, на котором могли появиться новые люди.
@@ -850,22 +884,27 @@ class TreeLayout {
       (value * precision).round() / precision;
 
   /// Восстанавливает раскладку такой, какой она была записана: без тех, кто
-  /// появился в [tree] позже. Если запись не от этого дерева — `null`.
+  /// появился в [tree] позже, и без исчезнувших почек. Если запись не от этого
+  /// дерева — `null`.
   static TreeLayout? fromJson(Map<String, Object?> json, InviteTree tree) {
     if (json['v'] != _format) return null;
     final people = (json['people']! as List).cast<List>();
-    if (people.length > tree.nodes.length) return null;
+    final known = {for (final n in tree.nodes) n.id: n};
+    final depths = <int?, int>{null: 0};
     final nodes = <InviteNode>[];
-    for (final (i, person) in people.indexed) {
-      final node = tree.nodes[i];
-      if (person[0] != node.id || person[1] != node.parentId) return null;
+    for (final person in people) {
+      final id = person[0] as int;
+      final parentId = person[1] as int?;
+      // В старых записях не отмечено, кто уже скачал приложение.
+      final wasInstalled = person.length < 3 || person[2] == 1;
+      final node = known[id];
+      if (node == null ? wasInstalled : node.parentId != parentId) return null;
       nodes.add(
         InviteNode(
-          id: node.id,
-          parentId: node.parentId,
-          // В старых записях не отмечено, кто уже скачал приложение.
-          installed: node.installed && (person.length < 3 || person[2] == 1),
-          depth: node.depth,
+          id: id,
+          parentId: parentId,
+          installed: wasInstalled && node!.installed,
+          depth: depths[id] = depths[parentId]! + 1,
         ),
       );
     }
@@ -883,7 +922,7 @@ class TreeLayout {
       );
       forks[id] = (twig[4] as num).toDouble();
     }
-    return TreeLayout._build(
+    final layout = TreeLayout._build(
       tree: InviteTree(nodes),
       params: params,
       trunk: settled > 2 ? _trunkCurve(params) : _sproutStem(settled),
@@ -891,7 +930,8 @@ class TreeLayout {
       points: points,
       forks: forks,
       settledCount: settled,
-    );
+    ).keeping(tree);
+    return layout.isStartOf(tree) ? layout : null;
   }
 }
 

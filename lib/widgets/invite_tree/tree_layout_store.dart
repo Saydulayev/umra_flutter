@@ -33,7 +33,8 @@ const int _backgroundFrom = 60;
 
 /// Раскладка для [tree] и `seen` — дерево из записи [saved], если она от него
 /// же. Прежние листья остаются на местах — из [previous] или из записи.
-Future<({TreeLayout layout, TreeLayout? seen})> layoutInviteTree(
+/// `seenCount` — сколько людей было в записи вместе с исчезнувшими почками.
+Future<({TreeLayout layout, TreeLayout? seen, int seenCount})> layoutInviteTree(
   InviteTree tree, {
   TreeLayout? previous,
   String? saved,
@@ -44,7 +45,7 @@ Future<({TreeLayout layout, TreeLayout? seen})> layoutInviteTree(
       : compute(_layout, job);
 }
 
-({TreeLayout layout, TreeLayout? seen}) _layout(
+({TreeLayout layout, TreeLayout? seen, int seenCount}) _layout(
   ({InviteTree tree, TreeLayout? previous, String? saved}) j,
 ) {
   final saved = j.saved;
@@ -53,12 +54,20 @@ Future<({TreeLayout layout, TreeLayout? seen})> layoutInviteTree(
       final json = jsonDecode(saved) as Map<String, Object?>;
       final seen = TreeLayout.fromJson(json, j.tree);
       if (seen != null) {
-        return (layout: TreeLayout.update(seen, j.tree), seen: seen);
+        return (
+          layout: TreeLayout.update(seen, j.tree),
+          seen: seen,
+          seenCount: (json['people']! as List).length,
+        );
       }
     } on Object catch (error) {
       // Испорченная запись — не повод не показать дерево: разложим заново.
       debugPrint('Раскладка дерева не прочиталась: $error');
     }
   }
-  return (layout: TreeLayout.update(j.previous, j.tree), seen: null);
+  return (
+    layout: TreeLayout.update(j.previous, j.tree),
+    seen: null,
+    seenCount: 0,
+  );
 }

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
-/// Стадия человека на дереве. Назад стадии не идут: дерево только растёт.
+/// Стадия человека на дереве. Назад стадии не идут. Исчезнуть может только
+/// почка, см. `InviteService.budLife`.
 enum InviteStage {
   /// Открыл ссылку, но установка (пока) не засчитана.
   bud,
@@ -124,6 +125,13 @@ class InviteTree {
   /// связи не рвутся.
   InviteTree firstPeople(int count) =>
       nodes.length <= count ? this : InviteTree(nodes.sublist(0, count));
+
+  /// Это же дерево без тех, кого в [other] больше нет.
+  InviteTree keeping(InviteTree other) {
+    final left = {for (final n in other.nodes) n.id};
+    final stayed = nodes.where((n) => left.contains(n.id)).toList();
+    return stayed.length == nodes.length ? this : InviteTree(stayed);
+  }
 
   /// Дерево, на котором появился ещё один человек.
   InviteTree adding({required int? parentId, required bool installed}) {
