@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../theme/app_type.dart';
 import '../utils/app_logger.dart';
@@ -12,21 +13,17 @@ import '../utils/system_share.dart';
 
 /// Текст, который получит друг. Ссылка всегда последняя: так мессенджеры
 /// показывают под ней карточку сайта.
-String inviteMessage(Uri link) => '$_greeting\n$link';
-
-const _greeting =
-    'Ас-саляму алейкум! Советую бесплатный путеводитель по умре и хаджу: '
-    'обряды по шагам, дуа со звуком и время намаза.';
+String inviteText(String message, Uri link) => '$message\n$link';
 
 /// Адреса открывают само приложение, а если его нет — страницу мессенджера.
 /// Пробелы кодируются как %20: «+» мессенджеры показывают в тексте.
-Uri whatsAppInvite(Uri link) => Uri.parse(
-  'https://wa.me/?text=${Uri.encodeComponent(inviteMessage(link))}',
+Uri whatsAppInvite(String message, Uri link) => Uri.parse(
+  'https://wa.me/?text=${Uri.encodeComponent(inviteText(message, link))}',
 );
 
-Uri telegramInvite(Uri link) => Uri.parse(
+Uri telegramInvite(String message, Uri link) => Uri.parse(
   'https://t.me/share/url?url=${Uri.encodeComponent('$link')}'
-  '&text=${Uri.encodeComponent(_greeting)}',
+  '&text=${Uri.encodeComponent(message)}',
 );
 
 Future<void> showInviteShareSheet(
@@ -71,16 +68,20 @@ class _InviteShareSheetState extends State<InviteShareSheet> {
     super.dispose();
   }
 
-  Future<void> _openMessenger(Uri url) async {
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
+
+  Future<void> _openMessenger(Uri Function(String, Uri) invite) async {
+    final url = invite(_l10n.inviteMessage, widget.link);
     try {
       if (await widget.open(url)) return;
     } on PlatformException catch (error) {
       AppLogger.e('Мессенджер не открылся', error);
     }
-    await _shareElsewhere();
+    if (mounted) await _shareElsewhere();
   }
 
-  Future<void> _shareElsewhere() => shareText(inviteMessage(widget.link));
+  Future<void> _shareElsewhere() =>
+      shareText(inviteText(_l10n.inviteMessage, widget.link));
 
   Future<void> _copy() async {
     await Clipboard.setData(ClipboardData(text: '${widget.link}'));
@@ -95,13 +96,14 @@ class _InviteShareSheetState extends State<InviteShareSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = _l10n;
     final theme = widget.theme;
     final type = AppType.of(context);
     final buttons = [
-      _button('WhatsApp', () => _openMessenger(whatsAppInvite(widget.link))),
-      _button('Telegram', () => _openMessenger(telegramInvite(widget.link))),
-      _button('Другое', _shareElsewhere),
-      _button(_isCopied ? 'Скопировано' : 'Скопировать', _copy),
+      _button('WhatsApp', () => _openMessenger(whatsAppInvite)),
+      _button('Telegram', () => _openMessenger(telegramInvite)),
+      _button(l10n.inviteShareOther, _shareElsewhere),
+      _button(_isCopied ? l10n.inviteShareCopied : l10n.inviteShareCopy, _copy),
     ];
     // С крупным шрифтом две кнопки в ряд не помещаются.
     final isNarrow = MediaQuery.textScalerOf(context).scale(1) > 1.3;
@@ -115,7 +117,7 @@ class _InviteShareSheetState extends State<InviteShareSheet> {
             Semantics(
               header: true,
               child: Text(
-                'Отправьте вашу ссылку',
+                l10n.inviteShareTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: type.scaled(22),
@@ -145,7 +147,7 @@ class _InviteShareSheetState extends State<InviteShareSheet> {
                 ),
             const SizedBox(height: 14),
             Text(
-              'Друг рядом? Пусть наведёт камеру на\u00A0код',
+              l10n.inviteShareQrHint,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: type.callout,
@@ -194,7 +196,7 @@ class _QrCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     image: true,
-    label: 'QR-код с\u00A0вашей ссылкой',
+    label: AppLocalizations.of(context)!.inviteShareQrLabel,
     child: Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(

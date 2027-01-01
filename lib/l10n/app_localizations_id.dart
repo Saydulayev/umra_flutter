@@ -1851,4 +1851,179 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Kecepatan';
+
+  @override
+  String get inviteTreeTitle => 'Pohon Saya';
+
+  @override
+  String get inviteTreeEmpty => 'Pohon Anda menanti\ncabang pertama';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kuncup-kuncup pertama\ndi pohon Anda',
+      one: 'Kuncup pertama\ndi pohon Anda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'Daun pertama\ndi pohon Anda';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sekitar $number orang\ndatang lewat tautan Anda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Pohon Anda bertumbuh: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'Unduhan baru: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Seseorang membuka tautan Anda';
+
+  @override
+  String get inviteTreeFriendLinkOpened =>
+      'Seseorang membuka tautan teman Anda';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Kirim tautan kepada yang akan berangkat umrah atau haji';
+
+  @override
+  String get inviteTreeTapHint => 'Ketuk cabang untuk melihat detailnya';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'Tautan sudah dibuka di sini, tetapi aplikasi belum diunduh';
+
+  @override
+  String get inviteTreeBranchStarting => 'Cabang ini baru mulai tumbuh';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cabang ini menjangkau sekitar $number orang lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Pohon Anda sudah begitu besar sehingga gambar tidak memuat semua orang';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Pohon undangan. Sudah mengunduh: $installed, hanya melihat: $waiting, membagikan lagi: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'Belum ada cabang yang dipilih';
+
+  @override
+  String get inviteTreeBranchHint => 'Pilih cabang untuk melihat detailnya';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'Cabang $number dari $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'melihat';
+
+  @override
+  String get inviteTreeDownloaded => 'sudah unduh';
+
+  @override
+  String get inviteTreeShared => 'membagikan';
+
+  @override
+  String get inviteTreeViewedFull => 'membuka tautan, tetapi belum mengunduh';
+
+  @override
+  String get inviteTreeDownloadedFull => 'sudah mengunduh aplikasi';
+
+  @override
+  String get inviteTreeSharedFull => 'membagikannya lagi';
+
+  @override
+  String get inviteTreeShareApp => 'Bagikan aplikasi';
+
+  @override
+  String get inviteTreeHadith =>
+      '“Siapa yang menunjukkan pada kebaikan, baginya pahala yang semisal dengan pahala orang yang melakukannya”';
+
+  @override
+  String get inviteTreeHadithSource => 'Hadis, Muslim 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Bagikanlah demi rida Allah, bukan demi angka. Pohon ini hanya memberi gambaran kasar, dan hanya Allah yang mengetahui seluruh kebaikan.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Hanya Anda yang dapat melihat pohon ini. Tidak ada nama atau kontak di dalamnya.';
+
+  @override
+  String get inviteNoConnection => 'Tidak ada koneksi. Silakan coba lagi.';
+
+  @override
+  String get inviteQuestionTitle => 'Apakah seseorang mengundang Anda?';
+
+  @override
+  String get inviteQuestionBody =>
+      'Jika Anda datang lewat tautan teman, ketuk tombol di bawah. Orang yang Anda ajak akan ikut melanjutkan cabangnya. Tidak ada yang akan melihat nama.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Undangan tidak ditemukan. Buka lagi tautan teman Anda, ketuk tombol App Store di halaman itu, lalu kembali ke sini.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'Undangan ini sudah dipakai orang lain untuk berbagi. Anda dapat melewati langkah ini.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'Agar tombol berfungsi, buka lagi tautan teman Anda dan ketuk tombol App Store di halaman itu.';
+
+  @override
+  String get inviteQuestionSkip => 'Lewati';
+
+  @override
+  String get inviteShareTitle => 'Kirim tautan Anda';
+
+  @override
+  String get inviteShareOther => 'Lainnya';
+
+  @override
+  String get inviteShareCopy => 'Salin';
+
+  @override
+  String get inviteShareCopied => 'Disalin';
+
+  @override
+  String get inviteShareQrHint =>
+      'Teman ada di dekat Anda? Minta ia mengarahkan kamera ke kode';
+
+  @override
+  String get inviteShareQrLabel => 'Kode QR dengan tautan Anda';
+
+  @override
+  String get inviteMessage =>
+      'Assalamu’alaikum! Saya merekomendasikan panduan umrah dan haji gratis ini: tata cara langkah demi langkah, doa dengan audio, dan waktu shalat.';
 }

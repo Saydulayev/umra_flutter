@@ -6,37 +6,26 @@ import 'package:flutter/foundation.dart'
     show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/models/invite_tree.dart';
-import 'package:umra_flutter/screens/invite_tree_screen.dart';
-import 'package:umra_flutter/services/invite_service.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_layout.dart';
 import 'package:umra_flutter/widgets/invite_tree/tree_motion.dart';
-import 'package:umra_flutter/widgets/invite_tree/tree_painter.dart';
 import 'package:umra_flutter/widgets/invite_tree_view.dart';
 
 import '../helpers/fake_invite_server.dart';
+import '../helpers/invite_tree_harness.dart';
 import '../helpers/screen_harness.dart';
 
 const _most = '100\u00A0тыс.';
 const _hint = 'Нажмите на ветвь, чтобы узнать о ней';
 
-InviteTreePainter _painter(WidgetTester tester) => tester
-    .widgetList<CustomPaint>(
-      find.descendant(
-        of: find.byType(InviteTreeView),
-        matching: find.byType(CustomPaint),
-      ),
-    )
-    .map((paint) => paint.painter)
-    .whereType<InviteTreePainter>()
-    .single;
-
 /// Где на экране сейчас видна точка дерева [point].
 Offset _onScreen(WidgetTester tester, Offset point) {
-  final painter = _painter(tester);
+  final painter = treePainter(tester);
   final camera = painter.motion?.cameraAt(painter.ms) ?? TreeCamera.home;
   final box = tester.getRect(find.byType(InviteTreeView));
   final middle = TreeLayout.size.center(Offset.zero);
@@ -44,39 +33,18 @@ Offset _onScreen(WidgetTester tester, Offset point) {
   return box.topLeft + onCanvas * (box.width / TreeLayout.size.width);
 }
 
-/// Большое дерево раскладывается в изоляте: ждём его по-настоящему.
-Future<void> _settle(WidgetTester tester) async {
-  for (int i = 0; i < 100; i++) {
-    await tester.pump();
-    final view = tester.state<InviteTreeViewState>(find.byType(InviteTreeView));
-    if (view.layout?.tree.nodes.length == view.widget.tree.nodes.length) break;
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 20)),
-    );
-  }
-  await tester.pumpAndSettle();
-}
-
-Future<void> _open(
-  WidgetTester tester, {
-  double textScale = 1,
-  InviteService Function(String key)? createService,
-}) async {
-  usePhoneViewport(tester);
-  stubNotificationsChannel(tester);
-  await pumpScreen(
-    tester,
-    InviteTreeScreen(createService: createService),
-    locale: const Locale('ru'),
-    textScale: textScale,
-  );
-  await _settle(tester);
+/// Google Play, который передаёт приложению [referrer].
+void _playAnswers(WidgetTester tester, String? referrer) {
+  const channel = MethodChannel('umra/install_referrer');
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(channel, (_) async => referrer);
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 }
 
 void main() {
   for (final textScale in [1.0, 1.3, 2.0]) {
     testWidgets('все состояния макета, шрифт ×$textScale', (tester) async {
-      await _open(tester, textScale: textScale);
+      await openInviteTree(tester, textScale: textScale);
       for (final (size, title) in [
         ('0', 'Ваше дерево\nждёт первой ветви'),
         ('300', 'По вашей ссылке пришли\nпримерно 300 человек'),
@@ -86,9 +54,9 @@ void main() {
       ]) {
         // Переключатель стоит выше чисел под деревом.
         await tester.tap(find.text(size).first);
-        await _settle(tester);
+        await settleTree(tester);
         expect(find.text(title), findsOneWidget);
-        expect(_painter(tester).motion, isNull);
+        expect(treePainter(tester).motion, isNull);
         expect(tester.takeException(), isNull);
       }
       await unmountScreen(tester);
@@ -99,7 +67,7 @@ void main() {
     testWidgets('тексты не двигают дерево: $width, шрифт ×$textScale', (
       tester,
     ) async {
-      await _open(tester, textScale: textScale);
+      await openInviteTree(tester, textScale: textScale);
       tester.view.physicalSize =
           Size(width, 874) * tester.view.devicePixelRatio;
       await tester.pumpAndSettle();
@@ -110,7 +78,7 @@ void main() {
               .dy;
 
       await tester.tap(find.text('0').first);
-      await _settle(tester);
+      await settleTree(tester);
       final before = top();
       for (final event in [
         'Открыли ссылку',
@@ -122,7 +90,7 @@ void main() {
         await tester.tap(find.text(event).first);
         await tester.pump(const Duration(milliseconds: 400));
         expect(top(), before, reason: event);
-        await _settle(tester);
+        await settleTree(tester);
         expect(top(), before, reason: event);
       }
       await tester.pump(const Duration(seconds: 6));
@@ -132,7 +100,7 @@ void main() {
       // Самые длинные тексты — у самого большого дерева.
       await tester.ensureVisible(find.text(_most).first);
       await tester.tap(find.text(_most).first);
-      await _settle(tester);
+      await settleTree(tester);
       expect(top(), before);
       await tester.ensureVisible(find.text('Сразу 15'));
       await tester.tap(find.text('Сразу 15'));
@@ -152,19 +120,19 @@ void main() {
   }
 
   testWidgets('выше выбранной ветви ствол бледнеет плавно', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('300'));
-    await _settle(tester);
-    expect(_painter(tester).dimAlong(null, 1), 0);
+    await settleTree(tester);
+    expect(treePainter(tester).dimAlong(null, 1), 0);
 
     // Ветвь, которая отходит от ствола ниже верхушки.
-    final layout = _painter(tester).layout;
+    final layout = treePainter(tester).layout;
     final branch = layout.twigs.values.firstWhere(
       (t) => t.attach == null && !t.isBough && t.forkAt < 0.7,
     );
     await tester.tapAt(_onScreen(tester, branch.tip));
     await tester.pumpAndSettle();
-    final painter = _painter(tester);
+    final painter = treePainter(tester);
     expect(painter.highlightOf(branch.id), 1);
     expect(painter.dimAlong(null, branch.forkAt), 0);
     expect(painter.dimAlong(null, 1), 1);
@@ -180,41 +148,41 @@ void main() {
   });
 
   testWidgets('нажатие выделяет ветвь, повторное — снимает', (tester) async {
-    await _open(tester);
-    final painter = _painter(tester);
+    await openInviteTree(tester);
+    final painter = treePainter(tester);
     final leaf = painter.layout.people.firstWhere((t) => t.depth == 2);
     final position = _onScreen(tester, leaf.tip);
 
     await tester.tapAt(position);
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Эта ветвь дошла ещё примерно до'),
+      find.textContaining('Эта ветвь дошла ещё примерно до').hitTestable(),
       findsOneWidget,
     );
-    expect(_painter(tester).highlightOf(leaf.branch!), 1);
+    expect(treePainter(tester).highlightOf(leaf.branch!), 1);
 
     await tester.tapAt(position);
     await tester.pumpAndSettle();
-    expect(find.text(_hint), findsOneWidget);
+    expect(find.text(_hint).hitTestable(), findsOneWidget);
     await unmountScreen(tester);
   });
 
   testWidgets('события: почка, лист и сразу 15 человек', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('Открыли ссылку'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.textContaining('Кто-то открыл').hitTestable(), findsOneWidget);
-    await _settle(tester);
+    await settleTree(tester);
 
     await tester.tap(find.text('Скачали').first);
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Ваше дерево выросло: +1'), findsOneWidget);
-    await _settle(tester);
+    await settleTree(tester);
 
     await tester.tap(find.text('Сразу 15'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Ваше дерево выросло: +15'), findsOneWidget);
-    await _settle(tester);
+    await settleTree(tester);
     expect(
       find.text('По вашей ссылке пришли\nпримерно 46 человек'),
       findsOneWidget,
@@ -222,12 +190,12 @@ void main() {
 
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
-    expect(find.text(_hint), findsOneWidget);
+    expect(find.text(_hint).hitTestable(), findsOneWidget);
     await unmountScreen(tester);
   });
 
   testWidgets('под кнопкой сказано, ради чего делиться', (tester) async {
-    await _open(tester, textScale: 2);
+    await openInviteTree(tester, textScale: 2);
     final hadith = find.textContaining('Кто указал на');
     await tester.ensureVisible(hadith);
     await tester.pumpAndSettle();
@@ -243,9 +211,9 @@ void main() {
   });
 
   testWidgets('первого человека встречают свои слова', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('0').first);
-    await _settle(tester);
+    await settleTree(tester);
     for (final (event, title) in [
       ('Открыли ссылку', 'На вашем дереве\nпервая почка'),
       ('Открыли ссылку', 'На вашем дереве\nпервые почки'),
@@ -255,12 +223,12 @@ void main() {
       await tester.tap(find.text(event).first);
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text(title), findsOneWidget);
-      await _settle(tester);
+      await settleTree(tester);
     }
     // Слова согласуются с числом.
     for (int count = 3; count <= 22; count++) {
       await tester.tap(find.text('Скачали').first);
-      await _settle(tester);
+      await settleTree(tester);
       final title = switch (count) {
         3 || 4 || 22 => 'По вашей ссылке пришли\nпримерно $count человека',
         21 => 'По вашей ссылке пришёл\nпримерно $count человек',
@@ -276,10 +244,10 @@ void main() {
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    await _open(tester);
+    await openInviteTree(tester);
     for (final (label, spoken) in [
       ('посмотрели', '4\nоткрыли ссылку, но ещё не скачали'),
-      ('скачивают', '30\nскачивают приложение'),
+      ('скачали', '30\nскачали приложение'),
       ('поделились', '10\nподелились дальше'),
     ]) {
       expect(tester.getSemantics(find.text(label)).label, spoken);
@@ -288,10 +256,57 @@ void main() {
     await unmountScreen(tester);
   });
 
+  testWidgets('незрячий переходит по ветвям и слышит о каждой', (tester) async {
+    final handle = tester.ensureSemantics();
+    await openInviteTree(tester);
+    final tree = find.semantics.byLabel(RegExp('^Дерево приглашений'));
+    SemanticsData data() => tree.evaluate().single.getSemanticsData();
+    bool can(SemanticsAction action) => data().hasAction(action);
+
+    final branches = treePainter(
+      tester,
+    ).layout.people.map((twig) => twig.branch!).toSet();
+    expect(data().value, 'Ветвь не выбрана');
+    expect(can(SemanticsAction.decrease), isFalse);
+
+    final heard = <int>{};
+    for (int i = 1; i <= branches.length; i++) {
+      final promised = data().increasedValue;
+      tester.semantics.increase(tree);
+      await tester.pumpAndSettle();
+      expect(data().value, promised);
+      expect(data().value, startsWith('Ветвь $i из ${branches.length}. '));
+      // На экране подсвечена та же ветвь и написано то же самое.
+      final about = data().value.split('. ').last;
+      expect(find.text(about).hitTestable(), findsOneWidget);
+      final painter = treePainter(tester);
+      heard.add(branches.singleWhere((b) => painter.highlightOf(b) == 1));
+      if (i == 1) expect(about, startsWith('Эта ветвь дошла'));
+      if (i == branches.length) expect(about, startsWith('Здесь открыли'));
+    }
+    expect(heard, branches);
+    expect(can(SemanticsAction.increase), isFalse);
+
+    for (int i = 0; i < branches.length; i++) {
+      tester.semantics.decrease(tree);
+      await tester.pumpAndSettle();
+    }
+    expect(data().value, 'Ветвь не выбрана');
+
+    // На пустом дереве переключать нечего.
+    await tester.tap(find.text('0').first);
+    await settleTree(tester);
+    expect(data().value, isEmpty);
+    expect(can(SemanticsAction.increase), isFalse);
+    expect(tester.takeException(), isNull);
+    handle.dispose();
+    await unmountScreen(tester);
+  });
+
   testWidgets('когда на рисунке видны не все, об этом сказано', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('300'));
-    await _settle(tester);
+    await settleTree(tester);
     final note = find.textContaining('Дерево стало таким большим');
     // 335 человек с почками, после первых пятнадцати — ровно предел.
     await tester.tap(find.text('Сразу 15'));
@@ -302,7 +317,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(note, findsOneWidget);
     // Новых листьев на рисунке нет, и новость этого не обещает.
-    expect(find.text('Приложение скачивают ещё: +15'), findsOneWidget);
+    expect(find.text('Приложение скачали ещё: +15'), findsOneWidget);
     expect(
       find.text('По вашей ссылке пришли\nпримерно 330 человек'),
       findsOneWidget,
@@ -312,9 +327,9 @@ void main() {
   });
 
   testWidgets('два события подряд не дёргают камеру', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     double zoom() {
-      final painter = _painter(tester);
+      final painter = treePainter(tester);
       return painter.motion?.cameraAt(painter.ms).zoom ?? 1;
     }
 
@@ -324,7 +339,7 @@ void main() {
     double last = zoom();
     expect(last, greaterThan(1.4));
     await tester.tap(find.text('Скачали').first);
-    while (_painter(tester).motion != null) {
+    while (treePainter(tester).motion != null) {
       await tester.pump(const Duration(milliseconds: 16));
       expect((zoom() - last).abs(), lessThan(0.06));
       last = zoom();
@@ -335,12 +350,12 @@ void main() {
   });
 
   testWidgets('во время события выбирается ветвь под пальцем', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('300'));
-    await _settle(tester);
+    await settleTree(tester);
     await tester.tap(find.text('Открыли ссылку'));
     await tester.pump();
-    for (int i = 0; i < 100 && _painter(tester).motion == null; i++) {
+    for (int i = 0; i < 100 && treePainter(tester).motion == null; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
@@ -348,7 +363,7 @@ void main() {
     }
     await tester.pump(const Duration(milliseconds: 1000));
 
-    final painter = _painter(tester);
+    final painter = treePainter(tester);
     final camera = painter.motion!.cameraAt(painter.ms);
     expect(camera.zoom, greaterThan(2));
     final nearest = painter.layout.people.reduce(
@@ -359,7 +374,7 @@ void main() {
     );
     await tester.tapAt(_onScreen(tester, nearest.tip));
     await tester.pumpAndSettle();
-    expect(_painter(tester).highlightOf(nearest.branch!), 1);
+    expect(treePainter(tester).highlightOf(nearest.branch!), 1);
     await unmountScreen(tester);
   });
 
@@ -370,9 +385,9 @@ void main() {
     ('30', 'Сразу 15'),
   ]) {
     testWidgets('событие не обрывает ветер: $size, $event', (tester) async {
-      await _open(tester);
+      await openInviteTree(tester);
       await tester.tap(find.text('3').first);
-      await _settle(tester);
+      await settleTree(tester);
       await tester.tap(find.text(size).first);
       for (int i = 0; i < 5; i++) {
         await tester.pump();
@@ -380,13 +395,13 @@ void main() {
       // Ждём, пока дерево вырастет и заметно качнётся.
       for (int i = 0; i < 100; i++) {
         await tester.pump(const Duration(milliseconds: 100));
-        final sway = _painter(tester).sway;
+        final sway = treePainter(tester).sway;
         if (sway != null && sway(0).abs() > 0.01) break;
       }
 
       // Где листья и верхушка ствола видны на самом деле, вместе с наклоном.
       Map<int, Offset> visible() {
-        final painter = _painter(tester);
+        final painter = treePainter(tester);
         final layout = painter.layout;
         final isSprout = layout.params.wood < 1;
         Offset tilted(Offset p, Offset pivot, int group) {
@@ -411,15 +426,15 @@ void main() {
       }
 
       final before = visible();
-      expect(_painter(tester).sway!(0).abs(), greaterThan(0.01));
+      expect(treePainter(tester).sway!(0).abs(), greaterThan(0.01));
       await tester.tap(find.text(event).first);
       await tester.pump();
-      expect(_painter(tester).motion, isNotNull);
+      expect(treePainter(tester).motion, isNotNull);
       final after = visible();
       for (final MapEntry(:key, :value) in before.entries) {
         expect((after[key]! - value).distance, lessThan(0.2), reason: '$key');
       }
-      await _settle(tester);
+      await settleTree(tester);
       await tester.pump(const Duration(seconds: 11));
       await unmountScreen(tester);
     });
@@ -439,6 +454,9 @@ void main() {
     late StateSetter update;
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('ru'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: Center(
           child: SizedBox(
             width: 390,
@@ -451,6 +469,7 @@ void main() {
                   selectedBranch: selected,
                   onBranchSelected: (_) {},
                   semanticsLabel: '',
+                  describeBranch: (_) => '',
                 );
               },
             ),
@@ -466,7 +485,7 @@ void main() {
       final frames = <Uint8List>[];
       for (int i = 0; i < 18; i++) {
         final recorder = ui.PictureRecorder();
-        _painter(tester).paint(Canvas(recorder), TreeLayout.size);
+        treePainter(tester).paint(Canvas(recorder), TreeLayout.size);
         final picture = recorder.endRecording();
         await tester.runAsync(() async {
           final image = await picture.toImage(390, 404);
@@ -493,24 +512,56 @@ void main() {
   });
 
   testWidgets('ветер сам затихает', (tester) async {
-    await _open(tester);
+    await openInviteTree(tester);
     await tester.tap(find.text('3').first);
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pump(const Duration(milliseconds: 2900));
     await tester.pump(const Duration(seconds: 3));
-    expect(_painter(tester).sway, isNotNull);
+    expect(treePainter(tester).sway, isNotNull);
     await tester.pump(const Duration(seconds: 8));
     await tester.pump(const Duration(seconds: 3));
-    expect(_painter(tester).sway, isNull);
+    expect(treePainter(tester).sway, isNull);
     expect(tester.binding.hasScheduledFrame, isFalse);
     await unmountScreen(tester);
   });
 
-  testWidgets('живое дерево растёт, когда приходят люди', (tester) async {
+  testWidgets('друг из Google Play продолжает ветвь пригласившего', (
+    tester,
+  ) async {
+    const guest = 'Guest1234567';
     final server = FakeInviteServer();
-    await _open(tester, createService: server.service);
+    final inviter = server.service('inviter');
+    await inviter.start();
+    server.open(guest, parent: inviteCode(inviter));
+    _playAnswers(tester, 'invite-$guest');
+
+    await openInviteTree(tester, createService: server.service);
     await tester.tap(find.text('Живое'));
-    await _settle(tester);
+    await settleTree(tester);
+    final requests = server.requests;
+    final share = find.text('Поделиться приложением');
+    await tester.ensureVisible(share);
+    expect(server.requests, requests);
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(find.text('Вас кто-то пригласил?'), findsNothing);
+    expect(find.text('Отправьте вашу ссылку'), findsOneWidget);
+
+    final friend = server.service();
+    await friend.saved();
+    expect(inviteCode(friend), guest);
+    expect(server.isInstalled(guest), isTrue);
+    server.open('next', parent: guest);
+    expect((await inviter.refresh()).nodes, hasLength(2));
+    await unmountScreen(tester);
+  });
+
+  testWidgets('живое дерево растёт, когда приходят люди', (tester) async {
+    _playAnswers(tester, null);
+    final server = FakeInviteServer();
+    await openInviteTree(tester, createService: server.service);
+    await tester.tap(find.text('Живое'));
+    await settleTree(tester);
     expect(find.text('Ваше дерево\nждёт первой ветви'), findsOneWidget);
     expect(server.requests, 0);
 
@@ -554,7 +605,7 @@ void main() {
     await tester.ensureVisible(find.text('3').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('3').first);
-    await _settle(tester);
+    await settleTree(tester);
     final requests = server.requests;
     await tester.pump(const Duration(seconds: 20));
     expect(server.requests, requests);
@@ -603,7 +654,11 @@ void main() {
       const question = 'Вас кто-то пригласил?';
       const guest = 'Guest1234567';
       final server = FakeInviteServer();
-      await _open(tester, textScale: textScale, createService: server.service);
+      await openInviteTree(
+        tester,
+        textScale: textScale,
+        createService: server.service,
+      );
       Future<void> tap(String text) async {
         await tester.ensureVisible(find.text(text));
         await tester.pumpAndSettle();
@@ -640,7 +695,7 @@ void main() {
       await tap('Стать другом');
       clipboard = '';
       await tap('Поделиться приложением');
-      expect(find.textContaining('Чтобы кнопка «Вставить»'), findsOneWidget);
+      expect(find.textContaining('Чтобы кнопка заработала'), findsOneWidget);
       await paste('что-то другое');
       expect(find.textContaining('Приглашение не нашлось'), findsOneWidget);
       server.isDown = true;

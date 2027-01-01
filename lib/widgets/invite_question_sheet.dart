@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
 import '../services/invite_service.dart';
@@ -42,17 +43,7 @@ class _InviteQuestionSheet extends StatefulWidget {
 
 class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
     with WidgetsBindingObserver {
-  static const _notFound =
-      'Приглашение не нашлось. Откройте ссылку друга ещё раз, нажмите '
-      'на\u00A0странице кнопку App\u00A0Store и\u00A0вернитесь сюда.';
-  static const _taken =
-      'По этому приглашению уже делится другой человек. Этот шаг можно '
-      'пропустить.';
-  static const _noConnection = 'Нет связи. Попробуйте ещё раз.';
-
-  static const _nothingToPaste =
-      'Чтобы кнопка «Вставить» заработала, откройте ссылку друга ещё раз '
-      'и\u00A0нажмите на\u00A0странице кнопку App\u00A0Store.';
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
   bool _isBusy = false;
   bool _canPaste = true;
@@ -93,7 +84,8 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
       problem = await action();
     } on Exception catch (error) {
       AppLogger.e('Личная ссылка не создана', error);
-      problem = _noConnection;
+      if (!mounted) return;
+      problem = _l10n.inviteNoConnection;
     }
     if (!mounted) return;
     if (problem == null) {
@@ -106,12 +98,14 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
     });
   }
 
-  Future<String?> _join(String invitation) async =>
-      switch (await widget.service.join(invitation)) {
-        InviteJoin.joined => null,
-        InviteJoin.notFound => _notFound,
-        InviteJoin.taken => _taken,
-      };
+  Future<String?> _join(String invitation) async {
+    final l10n = _l10n;
+    return switch (await widget.service.join(invitation)) {
+      InviteJoin.joined => null,
+      InviteJoin.notFound => l10n.inviteQuestionNotFound,
+      InviteJoin.taken => l10n.inviteQuestionTaken,
+    };
+  }
 
   Future<String?> _skip() async {
     await widget.service.start();
@@ -141,7 +135,7 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
             Semantics(
               header: true,
               child: Text(
-                'Вас кто-то пригласил?',
+                _l10n.inviteQuestionTitle,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: type.scaled(22),
@@ -153,9 +147,7 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
             ),
             const SizedBox(height: 10),
             Text(
-              'Если вы пришли по\u00A0ссылке друга, нажмите «Вставить». '
-              'Тогда ваши люди продолжат и\u00A0его ветвь. Имён никто '
-              'не\u00A0увидит.',
+              _l10n.inviteQuestionBody,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: type.callout,
@@ -181,7 +173,7 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
             ] else if (!_canPaste) ...[
               const SizedBox(height: 14),
               Text(
-                _nothingToPaste,
+                _l10n.inviteQuestionNothingToPaste,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: type.caption,
@@ -212,7 +204,7 @@ class _InviteQuestionSheetState extends State<_InviteQuestionSheet>
                 minimumSize: const Size.fromHeight(48),
               ),
               child: Text(
-                'Пропустить',
+                _l10n.inviteQuestionSkip,
                 style: TextStyle(fontSize: type.callout),
               ),
             ),

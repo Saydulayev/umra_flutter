@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,6 +12,7 @@ import '../widgets/common/banner_chevron.dart';
 import '../providers/user_preferences_provider.dart';
 import '../providers/notification_preferences_provider.dart';
 import '../services/notification_service.dart';
+import '../services/play_invitation.dart';
 import '../services/prayer_time_service.dart';
 import '../services/app_usage_tracker.dart';
 import '../models/step_model.dart';
@@ -59,6 +62,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Перепланируем уведомления при запуске: гарантирует актуальный язык
       // и пересчёт под сегодняшние времена намаза (на случай суточного сдвига).
       _refreshPrayerNotifications();
+      // Дерево приглашений пока есть только в отладочных сборках.
+      if (!kReleaseMode) unawaited(PlayInvitation().remember());
       Future.delayed(const Duration(seconds: 2), _checkAndShowReviewDialog);
     });
   }
@@ -265,7 +270,7 @@ class _StepsScaffold extends StatelessWidget {
             ? null
             : IconButton(
                 icon: Icon(PlatformIcons.tree, color: theme.textColor),
-                tooltip: 'Моё дерево',
+                tooltip: l10n.inviteTreeTitle,
                 onPressed: () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const InviteTreeScreen()),

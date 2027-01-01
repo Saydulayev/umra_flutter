@@ -58,6 +58,9 @@ class PrefsKeys {
   static const String inviteAccount = 'inviteAccount';
   static const String inviteFriendAccount = 'inviteFriendAccount';
 
+  // Приглашение от Google Play; пустая строка — человек пришёл сам
+  static const String playInvitation = 'playInvitation';
+
   // Настройки уведомлений намаза
   static const String notifAtTime = 'notifAtTime';
   static const String notifBefore = 'notifBefore';

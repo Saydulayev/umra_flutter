@@ -203,11 +203,14 @@ class InviteService {
   /// Личная ссылка для того, кого пригласили: его люди продолжат ветвь друга.
   /// [invitation] — текст, который скопировала страница приглашения.
   Future<InviteJoin> join(String invitation) async {
+    final code = _invitation.firstMatch(invitation)?.group(1);
+    return code == null ? InviteJoin.notFound : joinByCode(code);
+  }
+
+  /// То же для приглашения, которое передал Google Play.
+  Future<InviteJoin> joinByCode(String code) async {
     await _restore();
     assert(_account == null, 'Личная ссылка уже есть');
-    final code = _invitation.firstMatch(invitation)?.group(1);
-    if (code == null) return InviteJoin.notFound;
-
     final rows =
         await _send(_documents(':batchGet'), {
               'documents': [_name(code)],

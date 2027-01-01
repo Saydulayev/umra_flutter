@@ -106,4 +106,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    // Приглашение, с которым приложение скачали из Google Play.
+    implementation("com.android.installreferrer:installreferrer:2.2")
 }

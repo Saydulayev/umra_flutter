@@ -3265,6 +3265,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Speed'**
   String get playerSpeed;
+
+  /// No description provided for @inviteTreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Tree'**
+  String get inviteTreeTitle;
+
+  /// No description provided for @inviteTreeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree awaits\nits first branch'**
+  String get inviteTreeEmpty;
+
+  /// No description provided for @inviteTreeFirstBuds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your tree has\nits first bud} other{Your tree has\nits first buds}}'**
+  String inviteTreeFirstBuds(int count);
+
+  /// No description provided for @inviteTreeFirstLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree has\nits first leaf'**
+  String get inviteTreeFirstLeaf;
+
+  /// No description provided for @inviteTreeCame.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{About {number} people\ncame through your link}}'**
+  String inviteTreeCame(int count, String number);
+
+  /// No description provided for @inviteTreeGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree has grown: {added}'**
+  String inviteTreeGrown(String added);
+
+  /// No description provided for @inviteTreeMoreDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'More app downloads: {added}'**
+  String inviteTreeMoreDownloads(String added);
+
+  /// No description provided for @inviteTreeLinkOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone opened your link'**
+  String get inviteTreeLinkOpened;
+
+  /// No description provided for @inviteTreeFriendLinkOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone opened a friend’s link'**
+  String get inviteTreeFriendLinkOpened;
+
+  /// No description provided for @inviteTreeSendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link to someone planning Umrah or Hajj'**
+  String get inviteTreeSendHint;
+
+  /// No description provided for @inviteTreeTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a branch to learn about it'**
+  String get inviteTreeTapHint;
+
+  /// No description provided for @inviteTreeBranchWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The link was opened here, but the app hasn’t been downloaded yet'**
+  String get inviteTreeBranchWaiting;
+
+  /// No description provided for @inviteTreeBranchStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'This branch is just beginning'**
+  String get inviteTreeBranchStarting;
+
+  /// No description provided for @inviteTreeBranchReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This branch has reached about 1 more person} other{This branch has reached about {number} more people}}'**
+  String inviteTreeBranchReached(int count, String number);
+
+  /// No description provided for @inviteTreeTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tree has grown so big that the picture can’t show everyone'**
+  String get inviteTreeTooBig;
+
+  /// No description provided for @inviteTreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation tree. Downloaded: {installed}, only viewed: {waiting}, shared further: {shared}'**
+  String inviteTreeDescription(int installed, int waiting, int shared);
+
+  /// No description provided for @inviteTreeNoBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'No branch selected'**
+  String get inviteTreeNoBranch;
+
+  /// No description provided for @inviteTreeBranchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a branch to learn about it'**
+  String get inviteTreeBranchHint;
+
+  /// No description provided for @inviteTreeBranchPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch {number} of {total}. {about}'**
+  String inviteTreeBranchPosition(int number, int total, String about);
+
+  /// No description provided for @inviteTreeViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'viewed'**
+  String get inviteTreeViewed;
+
+  /// No description provided for @inviteTreeDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'downloaded'**
+  String get inviteTreeDownloaded;
+
+  /// No description provided for @inviteTreeShared.
+  ///
+  /// In en, this message translates to:
+  /// **'shared'**
+  String get inviteTreeShared;
+
+  /// No description provided for @inviteTreeViewedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'opened the link but haven’t downloaded yet'**
+  String get inviteTreeViewedFull;
+
+  /// No description provided for @inviteTreeDownloadedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'downloaded the app'**
+  String get inviteTreeDownloadedFull;
+
+  /// No description provided for @inviteTreeSharedFull.
+  ///
+  /// In en, this message translates to:
+  /// **'shared it further'**
+  String get inviteTreeSharedFull;
+
+  /// No description provided for @inviteTreeShareApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the app'**
+  String get inviteTreeShareApp;
+
+  /// No description provided for @inviteTreeHadith.
+  ///
+  /// In en, this message translates to:
+  /// **'“Whoever guides to a good deed will get the same reward as the doer of that deed”'**
+  String get inviteTreeHadith;
+
+  /// No description provided for @inviteTreeHadithSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith, Muslim 1893'**
+  String get inviteTreeHadithSource;
+
+  /// No description provided for @inviteTreeIntention.
+  ///
+  /// In en, this message translates to:
+  /// **'Share for the pleasure of Allah, not for the number. The tree shows only a rough picture, and only Allah knows all the good.'**
+  String get inviteTreeIntention;
+
+  /// No description provided for @inviteTreePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see the tree. It has no names or contacts.'**
+  String get inviteTreePrivacy;
+
+  /// No description provided for @inviteNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Please try again.'**
+  String get inviteNoConnection;
+
+  /// No description provided for @inviteQuestionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Did someone invite you?'**
+  String get inviteQuestionTitle;
+
+  /// No description provided for @inviteQuestionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you came through a friend’s link, tap the button below. The people you bring will then extend your friend’s branch too. No one will see any names.'**
+  String get inviteQuestionBody;
+
+  /// No description provided for @inviteQuestionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation not found. Open your friend’s link again, tap the App Store button on the page and come back here.'**
+  String get inviteQuestionNotFound;
+
+  /// No description provided for @inviteQuestionTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else is already sharing with this invitation. You can skip this step.'**
+  String get inviteQuestionTaken;
+
+  /// No description provided for @inviteQuestionNothingToPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'To make the button work, open your friend’s link again and tap the App Store button on the page.'**
+  String get inviteQuestionNothingToPaste;
+
+  /// No description provided for @inviteQuestionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get inviteQuestionSkip;
+
+  /// No description provided for @inviteShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send your link'**
+  String get inviteShareTitle;
+
+  /// No description provided for @inviteShareOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get inviteShareOther;
+
+  /// No description provided for @inviteShareCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get inviteShareCopy;
+
+  /// No description provided for @inviteShareCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get inviteShareCopied;
+
+  /// No description provided for @inviteShareQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend nearby? Let them point their camera at the code'**
+  String get inviteShareQrHint;
+
+  /// No description provided for @inviteShareQrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code with your link'**
+  String get inviteShareQrLabel;
+
+  /// No description provided for @inviteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'As-salamu alaykum! I recommend this free guide to Umrah and Hajj: the rites step by step, du’as with audio and prayer times.'**
+  String get inviteMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
 import 'invite_tree/tree_layout.dart';
@@ -102,6 +103,9 @@ class InviteTreeView extends StatefulWidget {
   final ValueChanged<int?> onBranchSelected;
   final String semanticsLabel;
 
+  /// Рассказ о ветви для VoiceOver и TalkBack.
+  final String Function(InviteBranch branch) describeBranch;
+
   /// Где помнить места листьев между запусками.
   final InviteTreeLayoutStore? store;
 
@@ -112,6 +116,7 @@ class InviteTreeView extends StatefulWidget {
     required this.selectedBranch,
     required this.onBranchSelected,
     required this.semanticsLabel,
+    required this.describeBranch,
     this.store,
   });
 
@@ -146,6 +151,7 @@ class InviteTreeViewState extends State<InviteTreeView>
   Map<int, double> _highlightFrom = const {};
   int? _selected;
 
+  List<InviteBranch>? _branches;
   int _request = 0;
   bool _calm = false;
 
@@ -179,7 +185,10 @@ class InviteTreeViewState extends State<InviteTreeView>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.theme != widget.theme) _pictures.clear();
     if (oldWidget.selectedBranch != widget.selectedBranch) _select();
-    if (!identical(oldWidget.tree, widget.tree)) unawaited(_load());
+    if (!identical(oldWidget.tree, widget.tree)) {
+      _branches = null;
+      unawaited(_load());
+    }
   }
 
   @override
@@ -298,10 +307,55 @@ class InviteTreeViewState extends State<InviteTreeView>
     widget.onBranchSelected(branch == widget.selectedBranch ? null : branch);
   }
 
+  /// Ветви, которые есть на рисунке: остальные подсветить нельзя.
+  List<InviteBranch> _drawnBranches() {
+    final drawn = {
+      for (final node in widget.tree.nodes.take(InviteTreeView.maxPeople))
+        if (node.parentId == null) node.id,
+    };
+    return [
+      for (final branch in widget.tree.branches)
+        if (drawn.contains(branch.id)) branch,
+    ];
+  }
+
+  /// Незрячий не может нажать на ветвь, поэтому для него дерево — один
+  /// переключатель: смахивание вверх или вниз выбирает соседнюю ветвь.
+  Widget _accessible({required Widget child}) {
+    final l10n = AppLocalizations.of(context)!;
+    final branches = _branches ??= _drawnBranches();
+    final current = branches.indexWhere((b) => b.id == widget.selectedBranch);
+    // Перед первой ветвью — дерево целиком, когда ни одна не выбрана.
+    String describe(int index) => index < 0
+        ? l10n.inviteTreeNoBranch
+        : l10n.inviteTreeBranchPosition(
+            index + 1,
+            branches.length,
+            widget.describeBranch(branches[index]),
+          );
+    final hasNext = current + 1 < branches.length;
+    final hasPrevious = current >= 0;
+    return Semantics(
+      label: widget.semanticsLabel,
+      image: true,
+      hint: branches.isEmpty ? null : l10n.inviteTreeBranchHint,
+      value: branches.isEmpty ? null : describe(current),
+      increasedValue: hasNext ? describe(current + 1) : null,
+      onIncrease: hasNext
+          ? () => widget.onBranchSelected(branches[current + 1].id)
+          : null,
+      decreasedValue: hasPrevious ? describe(current - 1) : null,
+      onDecrease: hasPrevious
+          ? () => widget.onBranchSelected(
+              current == 0 ? null : branches[current - 1].id,
+            )
+          : null,
+      child: child,
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: widget.semanticsLabel,
-    image: true,
+  Widget build(BuildContext context) => _accessible(
     child: AspectRatio(
       aspectRatio: TreeLayout.size.aspectRatio,
       child: LayoutBuilder(

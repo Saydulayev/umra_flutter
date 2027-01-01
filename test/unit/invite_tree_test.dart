@@ -86,6 +86,20 @@ void main() {
           .fold(0, (sum, n) => sum + _demo300.furtherInBranch(n.id));
       expect(byBranches, 282);
     });
+
+    test('ветви идут от самой большой, почки в конце', () {
+      final branches = _demo300.branches;
+      expect(
+        branches,
+        hasLength(_demo300.nodes.where((n) => n.depth == 1).length),
+      );
+      for (final branch in branches) {
+        expect(branch.further, _demo300.furtherInBranch(branch.id));
+      }
+      final sizes = [for (final b in branches) b.installed ? b.further : -1];
+      expect(sizes, [...sizes]..sort((a, b) => b.compareTo(a)));
+      expect(InviteTree.empty.branches, isEmpty);
+    });
   });
 
   group('раскладка', () {

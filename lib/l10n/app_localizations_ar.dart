@@ -1767,4 +1767,182 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'السرعة';
+
+  @override
+  String get inviteTreeTitle => 'شجرتي';
+
+  @override
+  String get inviteTreeEmpty => 'شجرتك تنتظر\nغصنها الأول';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'على شجرتك\nأولى البراعم',
+      one: 'على شجرتك\nأول برعم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'على شجرتك\nأول ورقة';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وصل عبر رابطك\nنحو $number شخص',
+      many: 'وصل عبر رابطك\nنحو $number شخصًا',
+      few: 'وصل عبر رابطك\nنحو $number أشخاص',
+      two: 'وصل عبر رابطك\nشخصان تقريبًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'نمت شجرتك: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'تنزيلات جديدة: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'فتح أحدهم رابطك';
+
+  @override
+  String get inviteTreeFriendLinkOpened => 'فتح أحدهم رابط صديقك';
+
+  @override
+  String get inviteTreeSendHint => 'أرسل الرابط إلى من ينوي العمرة أو الحج';
+
+  @override
+  String get inviteTreeTapHint => 'المس غصنًا لتعرف عنه أكثر';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'فُتح الرابط هنا، لكن التطبيق لم يُنزَّل بعد';
+
+  @override
+  String get inviteTreeBranchStarting => 'هذا الغصن ما زال في بدايته';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وصل هذا الغصن إلى نحو $number شخص آخر',
+      many: 'وصل هذا الغصن إلى نحو $number شخصًا آخر',
+      few: 'وصل هذا الغصن إلى نحو $number أشخاص آخرين',
+      two: 'وصل هذا الغصن إلى شخصين آخرين تقريبًا',
+      one: 'وصل هذا الغصن إلى شخص آخر تقريبًا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig => 'كبرت شجرتك حتى لم يعد الرسم يُظهر الجميع';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'شجرة الدعوات. نزّلوا التطبيق: $installed، شاهدوا فقط: $waiting، شاركوا مع غيرهم: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'لم يُحدَّد أي غصن';
+
+  @override
+  String get inviteTreeBranchHint => 'اختر غصنًا لتعرف عنه أكثر';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'الغصن $number من $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'شاهدوا';
+
+  @override
+  String get inviteTreeDownloaded => 'نزّلوا';
+
+  @override
+  String get inviteTreeShared => 'شاركوا';
+
+  @override
+  String get inviteTreeViewedFull => 'فتحوا الرابط ولم ينزّلوا التطبيق بعد';
+
+  @override
+  String get inviteTreeDownloadedFull => 'نزّلوا التطبيق';
+
+  @override
+  String get inviteTreeSharedFull => 'شاركوه مع غيرهم';
+
+  @override
+  String get inviteTreeShareApp => 'مشاركة التطبيق';
+
+  @override
+  String get inviteTreeHadith =>
+      '«مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ»';
+
+  @override
+  String get inviteTreeHadithSource => 'رواه مسلم (1893)';
+
+  @override
+  String get inviteTreeIntention =>
+      'شارك ابتغاء مرضاة الله، لا من أجل العدد. الشجرة تعطي صورة تقريبية فقط، والخير كله لا يعلمه إلا الله.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'لا يرى الشجرة أحد من الناس غيرك، وليس فيها أسماء ولا جهات اتصال.';
+
+  @override
+  String get inviteNoConnection => 'لا يوجد اتصال. حاول مرة أخرى.';
+
+  @override
+  String get inviteQuestionTitle => 'هل دعاك أحد؟';
+
+  @override
+  String get inviteQuestionBody =>
+      'إذا جئت عبر رابط صديق فالمس الزر أدناه. عندها يمتد غصنه أيضًا بمن تدعوهم أنت. ولن يرى أحد أي أسماء.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'لم يُعثر على الدعوة. افتح رابط صديقك مرة أخرى، والمس زر App Store في الصفحة، ثم عد إلى هنا.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'هناك شخص آخر يشارك بهذه الدعوة بالفعل. يمكنك تخطي هذه الخطوة.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'ليعمل الزر، افتح رابط صديقك مرة أخرى والمس زر App Store في الصفحة.';
+
+  @override
+  String get inviteQuestionSkip => 'تخطٍّ';
+
+  @override
+  String get inviteShareTitle => 'أرسل رابطك';
+
+  @override
+  String get inviteShareOther => 'أخرى';
+
+  @override
+  String get inviteShareCopy => 'نسخ';
+
+  @override
+  String get inviteShareCopied => 'تم النسخ';
+
+  @override
+  String get inviteShareQrHint => 'صديقك بجانبك؟ دعه يوجّه الكاميرا إلى الرمز';
+
+  @override
+  String get inviteShareQrLabel => 'رمز QR لرابطك';
+
+  @override
+  String get inviteMessage =>
+      'السلام عليكم! أنصحك بهذا الدليل المجاني للعمرة والحج: المناسك خطوة بخطوة، والأدعية بالصوت، وأوقات الصلاة.';
 }

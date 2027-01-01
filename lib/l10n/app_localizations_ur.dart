@@ -1801,4 +1801,179 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'رفتار';
+
+  @override
+  String get inviteTreeTitle => 'میرا درخت';
+
+  @override
+  String get inviteTreeEmpty => 'آپ کا درخت\nپہلی شاخ کا منتظر ہے';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آپ کے درخت پر\nپہلی کلیاں',
+      one: 'آپ کے درخت پر\nپہلی کلی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'آپ کے درخت پر\nپہلا پتا';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آپ کے لنک سے تقریباً\n$number افراد آئے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'آپ کا درخت بڑھا: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'نئے ڈاؤن لوڈ: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'کسی نے آپ کا لنک کھولا';
+
+  @override
+  String get inviteTreeFriendLinkOpened => 'کسی نے آپ کے دوست کا لنک کھولا';
+
+  @override
+  String get inviteTreeSendHint =>
+      'لنک اسے بھیجیں جو عمرے یا حج کا ارادہ رکھتا ہو';
+
+  @override
+  String get inviteTreeTapHint => 'شاخ کے بارے میں جاننے کے لیے اس پر ٹیپ کریں';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'یہاں لنک کھولا گیا، مگر ایپ ابھی ڈاؤن لوڈ نہیں ہوئی';
+
+  @override
+  String get inviteTreeBranchStarting => 'یہ شاخ ابھی شروع ہوئی ہے';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'یہ شاخ تقریباً مزید $number افراد تک پہنچی',
+      one: 'یہ شاخ تقریباً مزید ایک فرد تک پہنچی',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'آپ کا درخت اتنا بڑا ہو گیا ہے کہ تصویر میں سب نظر نہیں آتے';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'دعوتوں کا درخت۔ ڈاؤن لوڈ کیا: $installed، صرف دیکھا: $waiting، آگے شیئر کیا: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'کوئی شاخ منتخب نہیں';
+
+  @override
+  String get inviteTreeBranchHint =>
+      'شاخ کے بارے میں جاننے کے لیے اسے منتخب کریں';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return '$total میں سے شاخ $number۔ $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'دیکھا';
+
+  @override
+  String get inviteTreeDownloaded => 'ڈاؤن لوڈ کیا';
+
+  @override
+  String get inviteTreeShared => 'شیئر کیا';
+
+  @override
+  String get inviteTreeViewedFull => 'نے لنک کھولا مگر ابھی ڈاؤن لوڈ نہیں کیا';
+
+  @override
+  String get inviteTreeDownloadedFull => 'نے ایپ ڈاؤن لوڈ کی';
+
+  @override
+  String get inviteTreeSharedFull => 'نے آگے شیئر کیا';
+
+  @override
+  String get inviteTreeShareApp => 'ایپ شیئر کریں';
+
+  @override
+  String get inviteTreeHadith =>
+      '”جس نے نیکی کی طرف رہنمائی کی تو اس کو اس نیکی کا کام کرنے والے کے برابر اجر ملے گا۔“';
+
+  @override
+  String get inviteTreeHadithSource => 'حدیث، مسلم 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'تعداد کے لیے نہیں، اللہ کی رضا کے لیے شیئر کریں۔ درخت صرف ایک اندازہ دکھاتا ہے، اور ساری بھلائی کو صرف اللہ جانتا ہے۔';
+
+  @override
+  String get inviteTreePrivacy =>
+      'یہ درخت صرف آپ دیکھ سکتے ہیں۔ اس میں نہ نام ہیں نہ رابطے۔';
+
+  @override
+  String get inviteNoConnection => 'کنکشن نہیں ہے۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get inviteQuestionTitle => 'کیا کسی نے آپ کو دعوت دی؟';
+
+  @override
+  String get inviteQuestionBody =>
+      'اگر آپ کسی دوست کے لنک سے آئے ہیں تو نیچے کا بٹن دبائیں۔ پھر آپ کے لائے ہوئے لوگ اس کی شاخ بھی آگے بڑھائیں گے۔ نام کوئی نہیں دیکھے گا۔';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'دعوت نہیں ملی۔ دوست کا لنک دوبارہ کھولیں، صفحے پر App Store کا بٹن دبائیں اور یہاں واپس آئیں۔';
+
+  @override
+  String get inviteQuestionTaken =>
+      'اس دعوت سے پہلے ہی کوئی اور شیئر کر رہا ہے۔ آپ یہ مرحلہ چھوڑ سکتے ہیں۔';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'بٹن فعال کرنے کے لیے دوست کا لنک دوبارہ کھولیں اور صفحے پر App Store کا بٹن دبائیں۔';
+
+  @override
+  String get inviteQuestionSkip => 'چھوڑیں';
+
+  @override
+  String get inviteShareTitle => 'اپنا لنک بھیجیں';
+
+  @override
+  String get inviteShareOther => 'دیگر';
+
+  @override
+  String get inviteShareCopy => 'کاپی کریں';
+
+  @override
+  String get inviteShareCopied => 'کاپی ہو گیا';
+
+  @override
+  String get inviteShareQrHint => 'دوست پاس ہے؟ وہ اپنا کیمرا کوڈ پر کرے';
+
+  @override
+  String get inviteShareQrLabel => 'آپ کے لنک کا QR کوڈ';
+
+  @override
+  String get inviteMessage =>
+      'السلام علیکم! عمرہ اور حج کی یہ مفت رہنما ایپ ضرور دیکھیں: مناسک قدم بہ قدم، آواز کے ساتھ دعائیں اور نماز کے اوقات۔';
 }

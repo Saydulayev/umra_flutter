@@ -8,10 +8,12 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../constants/app_constants.dart';
+import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
 import '../providers/theme_provider.dart';
 import '../services/invite_service.dart';
+import '../services/play_invitation.dart';
 import '../theme/app_type.dart';
 import '../utils/app_logger.dart';
 import '../utils/platform_icons.dart';
@@ -101,6 +103,8 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     super.dispose();
   }
 
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
+
   // ─── Дерево из пробной базы ───────────────────────────────────────────────
 
   @override
@@ -166,10 +170,16 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
         await askWhoInvited(context, service: service, theme: theme);
       } else {
         try {
-          await service.start();
+          // Google Play сам передаёт приглашение. Если его нет или по нему уже
+          // делится другой человек, дерево начинается с самого начала.
+          final code = await PlayInvitation().code();
+          final isJoined =
+              code != null &&
+              await service.joinByCode(code) == InviteJoin.joined;
+          if (!isJoined) await service.start();
         } on Exception catch (error) {
           AppLogger.e('Личная ссылка не создана', error);
-          _say('Нет связи. Попробуйте ещё раз.');
+          if (mounted) _say(_l10n.inviteNoConnection);
         }
       }
     }
@@ -237,14 +247,14 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
           ? (
               stage: InviteStage.leaf,
               text: isDrawn
-                  ? 'Ваше дерево выросло: +${shortCount(grown)}'
-                  : 'Приложение скачивают ещё: +${shortCount(grown)}',
+                  ? _l10n.inviteTreeGrown(_added(grown))
+                  : _l10n.inviteTreeMoreDownloads(_added(grown)),
             )
           : (
               stage: InviteStage.bud,
               text: link.parentId == null
-                  ? 'Кто-то открыл вашу ссылку'
-                  : _friendNews,
+                  ? _l10n.inviteTreeLinkOpened
+                  : _l10n.inviteTreeFriendLinkOpened,
             );
       _tree = next;
       _selectedBranch = null;
@@ -310,7 +320,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
       backgroundColor: theme.backgroundColor,
       appBar: AppBar(
         title: Text(
-          'Моё дерево',
+          _l10n.inviteTreeTitle,
           style: TextStyle(fontWeight: FontWeight.w600, color: theme.textColor),
         ),
         backgroundColor: theme.backgroundColor,
@@ -348,16 +358,17 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
                   selectedBranch: _selectedBranch,
                   onBranchSelected: (branch) =>
                       setState(() => _selectedBranch = branch),
-                  semanticsLabel:
-                      'Дерево приглашений. Скачивают: ${tree.installed}, '
-                      'только посмотрели: ${tree.waiting}, '
-                      'поделились дальше: ${tree.shared}',
+                  semanticsLabel: _l10n.inviteTreeDescription(
+                    tree.installed,
+                    tree.waiting,
+                    tree.shared,
+                  ),
+                  describeBranch: _aboutBranch,
                 ),
                 if (tree.nodes.length > InviteTreeView.maxPeople) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Дерево стало таким большим, что\u00A0на\u00A0рисунке '
-                    'видны не\u00A0все',
+                    _l10n.inviteTreeTooBig,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: type.caption,
@@ -379,6 +390,9 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
       ),
     );
   }
+
+  /// Самые длинные числа: «99,9 тыс.» и «999 тыс.» переносятся по-разному.
+  static const _widest = [99999, 999999];
 
   /// Занимает место самого большого из [variants], чтобы дерево не прыгало,
   /// когда текст над ним меняется.
@@ -413,7 +427,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     // иначе он стал бы мельче, чем просил человек.
     if (MediaQuery.textScalerOf(context).scale(10) >= 12) {
       return _reserved(
-        variants: [title('По вашей ссылке пришли\nпримерно 99,9 тыс. человек')],
+        variants: [for (final count in _widest) title(_came(count))],
         child: title(_title(_tree)),
       );
     }
@@ -424,22 +438,25 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
   }
 
   String _title(InviteTree tree) {
-    if (tree.nodes.isEmpty) return 'Ваше дерево\nждёт первой ветви';
+    if (tree.nodes.isEmpty) return _l10n.inviteTreeEmpty;
     if (tree.installed == 0) {
-      return tree.waiting == 1
-          ? 'На вашем дереве\nпервая почка'
-          : 'На вашем дереве\nпервые почки';
+      return _l10n.inviteTreeFirstBuds(tree.waiting);
     }
-    if (tree.installed == 1) return 'На вашем дереве\nпервый лист';
+    if (tree.installed == 1) return _l10n.inviteTreeFirstLeaf;
     // Точного числа мы не знаем: считаем нажатия кнопки магазина, и один
     // человек может открыть ссылку в двух браузерах.
-    final count = tree.installed;
-    final isShort = count >= 10000;
-    final ones = count % 100 ~/ 10 == 1 || isShort ? 0 : count % 10;
-    final verb = ones == 1 ? 'пришёл' : 'пришли';
-    final people = ones >= 2 && ones <= 4 ? 'человека' : 'человек';
-    return 'По вашей ссылке $verb\nпримерно ${shortCount(count)} $people';
+    return _came(tree.installed);
   }
+
+  String _came(int count) => _l10n.inviteTreeCame(_forms(count), _short(count));
+
+  /// Число, по которому выбирается склонение. Сокращённое склоняется как
+  /// круглое: «12,5 тыс. человек», даже если на самом деле их 12 542.
+  int _forms(int count) => math.min(count, 10000);
+
+  String _short(int count) => shortCount(count, locale: _l10n.localeName);
+
+  String _added(int count) => addedCount(count, locale: _l10n.localeName);
 
   /// Строка над деревом: новость, рассказ о выбранной ветви или подсказка.
   Widget _caption(AppTheme theme, AppType type) {
@@ -447,14 +464,29 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     final showsNews = _selectedBranch == null && news != null;
     final text = _subtitle();
     return Semantics(
-      liveRegion: true,
+      // О выбранной ветви VoiceOver уже рассказал у самого дерева.
+      liveRegion: showsNews,
       child: _reserved(
         variants: [
-          _captionText(_inviteHint, theme, type),
-          _captionText(_waitingHint, theme, type, isStrong: true),
-          _newsChip((stage: InviteStage.bud, text: _friendNews), theme, type),
+          for (final text in [
+            _l10n.inviteTreeSendHint,
+            _l10n.inviteTreeTapHint,
+            _l10n.inviteTreeBranchWaiting,
+            _l10n.inviteTreeBranchStarting,
+            for (final count in _widest)
+              _l10n.inviteTreeBranchReached(_forms(count), _short(count)),
+          ])
+            _captionText(text, theme, type, isStrong: true),
           _newsChip(
-            (stage: InviteStage.leaf, text: 'Приложение скачивают ещё: +888'),
+            (stage: InviteStage.bud, text: _l10n.inviteTreeFriendLinkOpened),
+            theme,
+            type,
+          ),
+          _newsChip(
+            (
+              stage: InviteStage.leaf,
+              text: _l10n.inviteTreeMoreDownloads(_added(888)),
+            ),
             theme,
             type,
           ),
@@ -526,33 +558,26 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
     ),
   );
 
-  static const _inviteHint =
-      'Отправьте ссылку тому, кто собирается в\u00A0умру или\u00A0хадж';
-  static const _waitingHint =
-      'Здесь открыли ссылку, но ещё не скачали приложение';
-  static const _friendNews = 'Кто-то открыл ссылку друга';
-
   String _subtitle() {
     if (_tree.nodes.isEmpty) {
-      return _inviteHint;
+      return _l10n.inviteTreeSendHint;
     }
     final branch = _selectedBranch;
-    if (branch == null) return 'Нажмите на ветвь, чтобы узнать о ней';
+    if (branch == null) return _l10n.inviteTreeTapHint;
     final person = _tree.nodes.firstWhere((n) => n.id == branch);
-    if (!person.installed) {
-      return _waitingHint;
-    }
-    final further = _tree.furtherInBranch(branch);
-    return further == 0
-        ? 'Эта ветвь только начинается'
-        : 'Эта ветвь дошла ещё примерно до ${_people(further)}';
+    return _aboutBranch((
+      id: branch,
+      installed: person.installed,
+      further: _tree.furtherInBranch(branch),
+    ));
   }
 
-  /// Родительный падеж: «до 1 человека», «до 3 человек», «до 21 человека»,
-  /// «до 10 тыс. человек».
-  String _people(int count) {
-    final single = count < 10000 && count % 10 == 1 && count % 100 != 11;
-    return '${shortCount(count)} ${single ? 'человека' : 'человек'}';
+  String _aboutBranch(InviteBranch branch) {
+    if (!branch.installed) return _l10n.inviteTreeBranchWaiting;
+    final further = branch.further;
+    return further == 0
+        ? _l10n.inviteTreeBranchStarting
+        : _l10n.inviteTreeBranchReached(_forms(further), _short(further));
   }
 
   Widget _shareButton(AppTheme theme, AppType type) => ElevatedButton(
@@ -571,7 +596,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
         const SizedBox(width: 10),
         Flexible(
           child: Text(
-            'Поделиться приложением',
+            _l10n.inviteTreeShareApp,
             style: TextStyle(
               fontSize: type.callout,
               fontWeight: FontWeight.w600,
@@ -621,7 +646,7 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    size == _live ? 'Живое' : shortCount(size),
+                    size == _live ? 'Живое' : _short(size),
                     style: TextStyle(
                       fontSize: type.caption,
                       fontWeight: FontWeight.w600,
@@ -667,7 +692,8 @@ class _InviteTreeScreenState extends State<InviteTreeScreen>
 /// Ради чего делиться. Награду приложение не считает и от себя не обещает:
 /// о ней говорит только хадис.
 ///
-/// Перед выпуском хадис, перевод и слова о намерении должен проверить
+/// Переводы хадиса, кроме русского, взяты дословно из HadeethEnc (№ 5354).
+/// Перед выпуском хадис, переводы и слова о намерении должен проверить
 /// знающий человек.
 class _Intention extends StatelessWidget {
   final AppTheme theme;
@@ -676,6 +702,7 @@ class _Intention extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final type = AppType.of(context);
     Widget line(String text) => Text(
       text,
@@ -698,8 +725,7 @@ class _Intention extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    '«Кто указал на\u00A0благое, тому награда, подобная '
-                    'награде совершившего его»',
+                    l10n.inviteTreeHadith,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: type.callout,
@@ -709,20 +735,14 @@ class _Intention extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  line('Хадис, Муслим\u00A01893'),
+                  line(l10n.inviteTreeHadithSource),
                 ],
               ),
             ),
             const SizedBox(height: 14),
-            line(
-              'Делитесь ради довольства Аллаха, а\u00A0не\u00A0ради числа. '
-              'Дерево показывает лишь примерную картину, '
-              'а\u00A0всё добро знает только Аллах.',
-            ),
+            line(l10n.inviteTreeIntention),
             const SizedBox(height: 10),
-            line(
-              'Дерево видите только вы. В\u00A0нём нет имён и\u00A0контактов.',
-            ),
+            line(l10n.inviteTreePrivacy),
           ],
         ),
       ),
@@ -744,10 +764,11 @@ class _Stats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final items = [
-      (tree.waiting, 'посмотрели', InviteStage.bud),
-      (tree.installed, 'скачивают', InviteStage.leaf),
-      (tree.shared, 'поделились', InviteStage.fruit),
+      (tree.waiting, l10n.inviteTreeViewed, InviteStage.bud),
+      (tree.installed, l10n.inviteTreeDownloaded, InviteStage.leaf),
+      (tree.shared, l10n.inviteTreeShared, InviteStage.fruit),
     ];
     // С крупным системным шрифтом три столбца не помещаются: ставим строками.
     final isLarge = MediaQuery.textScalerOf(context).scale(10) >= 12;
@@ -780,7 +801,7 @@ class _Stats extends StatelessWidget {
       InviteStageIcon(stage: stage, theme: theme),
       const SizedBox(width: 6),
       Text(
-        shortCount(value),
+        shortCount(value, locale: AppLocalizations.of(context)!.localeName),
         style: TextStyle(
           fontSize: AppType.of(context).scaled(_hasLongNumbers ? 18 : 24),
           fontWeight: FontWeight.w700,
@@ -791,15 +812,16 @@ class _Stats extends StatelessWidget {
   );
 
   /// На слух значка не видно, поэтому VoiceOver читает подпись целиком.
-  static const _spoken = {
-    InviteStage.bud: 'открыли ссылку, но ещё не скачали',
-    InviteStage.leaf: 'скачивают приложение',
-    InviteStage.fruit: 'поделились дальше',
-  };
+  static String _spoken(AppLocalizations l10n, InviteStage stage) =>
+      switch (stage) {
+        InviteStage.bud => l10n.inviteTreeViewedFull,
+        InviteStage.leaf => l10n.inviteTreeDownloadedFull,
+        InviteStage.fruit => l10n.inviteTreeSharedFull,
+      };
 
   Widget _label(BuildContext context, String label, InviteStage stage) => Text(
     label,
-    semanticsLabel: _spoken[stage],
+    semanticsLabel: _spoken(AppLocalizations.of(context)!, stage),
     style: TextStyle(
       fontSize: AppType.of(context).caption,
       height: 1.2,

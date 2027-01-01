@@ -36,6 +36,10 @@ class InviteNode {
   });
 }
 
+/// Ветвь первого уровня: её начало, скачал ли этот человек приложение и
+/// сколько человек пришло через него.
+typedef InviteBranch = ({int id, bool installed, int further});
+
 /// Дерево приглашений пользователя.
 ///
 /// В [nodes] родитель всегда стоит раньше своих детей.
@@ -88,6 +92,32 @@ class InviteTree {
     return nodes
         .where((n) => n.installed && n.depth > 1 && branches[n.id] == branchId)
         .length;
+  }
+
+  /// Все ветви: самые большие впереди, почки в конце.
+  List<InviteBranch> get branches {
+    final branches = branchOf;
+    final further = <int, int>{};
+    for (final node in nodes) {
+      if (node.installed && node.depth > 1) {
+        further.update(branches[node.id]!, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    int order(InviteBranch a, InviteBranch b) {
+      if (a.installed != b.installed) return a.installed ? -1 : 1;
+      final size = b.further.compareTo(a.further);
+      return size != 0 ? size : a.id.compareTo(b.id);
+    }
+
+    return [
+      for (final node in nodes)
+        if (node.parentId == null)
+          (
+            id: node.id,
+            installed: node.installed,
+            further: further[node.id] ?? 0,
+          ),
+    ]..sort(order);
   }
 
   /// Первые [count] человек. Родитель всегда стоит раньше детей, поэтому

@@ -1861,4 +1861,184 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Geschwindigkeit';
+
+  @override
+  String get inviteTreeTitle => 'Mein Baum';
+
+  @override
+  String get inviteTreeEmpty => 'Ihr Baum wartet\nauf den ersten Zweig';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ihr Baum hat\ndie ersten Knospen',
+      one: 'Ihr Baum hat\ndie erste Knospe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'Ihr Baum hat\ndas erste Blatt';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Über Ihren Link kamen\netwa $number Personen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Ihr Baum ist gewachsen: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'Weitere Downloads: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Jemand hat Ihren Link geöffnet';
+
+  @override
+  String get inviteTreeFriendLinkOpened =>
+      'Jemand hat den Link eines Freundes geöffnet';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Senden Sie den Link jemandem, der Umrah oder Hajj plant';
+
+  @override
+  String get inviteTreeTapHint =>
+      'Tippen Sie auf einen Zweig, um mehr zu erfahren';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'Hier wurde der Link geöffnet, die App aber noch nicht geladen';
+
+  @override
+  String get inviteTreeBranchStarting => 'Dieser Zweig beginnt gerade erst';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dieser Zweig hat etwa $number weitere Personen erreicht',
+      one: 'Dieser Zweig hat etwa eine weitere Person erreicht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Ihr Baum ist so groß geworden, dass das Bild nicht mehr alle zeigt';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Einladungsbaum. Geladen: $installed, nur angesehen: $waiting, weiter geteilt: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'Kein Zweig ausgewählt';
+
+  @override
+  String get inviteTreeBranchHint =>
+      'Wählen Sie einen Zweig, um mehr zu erfahren';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'Zweig $number von $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'angesehen';
+
+  @override
+  String get inviteTreeDownloaded => 'geladen';
+
+  @override
+  String get inviteTreeShared => 'geteilt';
+
+  @override
+  String get inviteTreeViewedFull =>
+      'haben den Link geöffnet, aber noch nicht geladen';
+
+  @override
+  String get inviteTreeDownloadedFull => 'haben die App geladen';
+
+  @override
+  String get inviteTreeSharedFull => 'haben sie weiter geteilt';
+
+  @override
+  String get inviteTreeShareApp => 'App weiterempfehlen';
+
+  @override
+  String get inviteTreeHadith =>
+      '„Wer auf Gutes hinweist, erhält den gleichen Lohn wie derjenige, der es tut“';
+
+  @override
+  String get inviteTreeHadithSource => 'Hadith, Muslim 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Teilen Sie um des Wohlgefallens Allahs willen, nicht der Zahl wegen. Der Baum zeigt nur ein ungefähres Bild, und alles Gute kennt nur Allah.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Den Baum sehen nur Sie. Er enthält keine Namen und keine Kontakte.';
+
+  @override
+  String get inviteNoConnection =>
+      'Keine Verbindung. Bitte versuchen Sie es noch einmal.';
+
+  @override
+  String get inviteQuestionTitle => 'Hat Sie jemand eingeladen?';
+
+  @override
+  String get inviteQuestionBody =>
+      'Wenn Sie über den Link eines Freundes kamen, tippen Sie auf die Taste unten. Dann wächst mit Ihren Leuten auch sein Zweig weiter. Namen sieht niemand.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Einladung nicht gefunden. Öffnen Sie den Link Ihres Freundes noch einmal, tippen Sie auf der Seite auf App Store und kehren Sie hierher zurück.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'Mit dieser Einladung teilt bereits jemand anderes. Sie können diesen Schritt überspringen.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'Damit die Taste funktioniert, öffnen Sie den Link Ihres Freundes noch einmal und tippen Sie auf der Seite auf App Store.';
+
+  @override
+  String get inviteQuestionSkip => 'Überspringen';
+
+  @override
+  String get inviteShareTitle => 'Senden Sie Ihren Link';
+
+  @override
+  String get inviteShareOther => 'Andere';
+
+  @override
+  String get inviteShareCopy => 'Kopieren';
+
+  @override
+  String get inviteShareCopied => 'Kopiert';
+
+  @override
+  String get inviteShareQrHint =>
+      'Freund in der Nähe? Einfach die Kamera auf den Code richten';
+
+  @override
+  String get inviteShareQrLabel => 'QR-Code mit Ihrem Link';
+
+  @override
+  String get inviteMessage =>
+      'As-salamu alaikum! Ich empfehle diesen kostenlosen Begleiter für Umrah und Hajj: die Riten Schritt für Schritt, Duas mit Ton und Gebetszeiten.';
 }

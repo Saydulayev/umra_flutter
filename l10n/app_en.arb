@@ -549,5 +549,116 @@
   "playerPlay": "Play",
   "playerPause": "Pause",
   "playerRepeat": "Repeat",
-  "playerSpeed": "Speed"
+  "playerSpeed": "Speed",
+  "inviteTreeTitle": "My Tree",
+  "inviteTreeEmpty": "Your tree awaits\nits first branch",
+  "inviteTreeFirstBuds": "{count, plural, =1{Your tree has\nits first bud} other{Your tree has\nits first buds}}",
+  "@inviteTreeFirstBuds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteTreeFirstLeaf": "Your tree has\nits first leaf",
+  "inviteTreeCame": "{count, plural, other{About {number} people\ncame through your link}}",
+  "@inviteTreeCame": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTreeGrown": "Your tree has grown: {added}",
+  "@inviteTreeGrown": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTreeMoreDownloads": "More app downloads: {added}",
+  "@inviteTreeMoreDownloads": {
+    "placeholders": {
+      "added": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTreeLinkOpened": "Someone opened your link",
+  "inviteTreeFriendLinkOpened": "Someone opened a friend’s link",
+  "inviteTreeSendHint": "Send the link to someone planning Umrah or Hajj",
+  "inviteTreeTapHint": "Tap a branch to learn about it",
+  "inviteTreeBranchWaiting": "The link was opened here, but the app hasn’t been downloaded yet",
+  "inviteTreeBranchStarting": "This branch is just beginning",
+  "inviteTreeBranchReached": "{count, plural, =1{This branch has reached about 1 more person} other{This branch has reached about {number} more people}}",
+  "@inviteTreeBranchReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTreeTooBig": "Your tree has grown so big that the picture can’t show everyone",
+  "inviteTreeDescription": "Invitation tree. Downloaded: {installed}, only viewed: {waiting}, shared further: {shared}",
+  "@inviteTreeDescription": {
+    "placeholders": {
+      "installed": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      },
+      "shared": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteTreeNoBranch": "No branch selected",
+  "inviteTreeBranchHint": "Choose a branch to learn about it",
+  "inviteTreeBranchPosition": "Branch {number} of {total}. {about}",
+  "@inviteTreeBranchPosition": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "about": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteTreeViewed": "viewed",
+  "inviteTreeDownloaded": "downloaded",
+  "inviteTreeShared": "shared",
+  "inviteTreeViewedFull": "opened the link but haven’t downloaded yet",
+  "inviteTreeDownloadedFull": "downloaded the app",
+  "inviteTreeSharedFull": "shared it further",
+  "inviteTreeShareApp": "Share the app",
+  "inviteTreeHadith": "“Whoever guides to a good deed will get the same reward as the doer of that deed”",
+  "inviteTreeHadithSource": "Hadith, Muslim 1893",
+  "inviteTreeIntention": "Share for the pleasure of Allah, not for the number. The tree shows only a rough picture, and only Allah knows all the good.",
+  "inviteTreePrivacy": "Only you can see the tree. It has no names or contacts.",
+  "inviteNoConnection": "No connection. Please try again.",
+  "inviteQuestionTitle": "Did someone invite you?",
+  "inviteQuestionBody": "If you came through a friend’s link, tap the button below. The people you bring will then extend your friend’s branch too. No one will see any names.",
+  "inviteQuestionNotFound": "Invitation not found. Open your friend’s link again, tap the App Store button on the page and come back here.",
+  "inviteQuestionTaken": "Someone else is already sharing with this invitation. You can skip this step.",
+  "inviteQuestionNothingToPaste": "To make the button work, open your friend’s link again and tap the App Store button on the page.",
+  "inviteQuestionSkip": "Skip",
+  "inviteShareTitle": "Send your link",
+  "inviteShareOther": "Other",
+  "inviteShareCopy": "Copy",
+  "inviteShareCopied": "Copied",
+  "inviteShareQrHint": "Friend nearby? Let them point their camera at the code",
+  "inviteShareQrLabel": "QR code with your link",
+  "inviteMessage": "As-salamu alaykum! I recommend this free guide to Umrah and Hajj: the rites step by step, du’as with audio and prayer times."
 }

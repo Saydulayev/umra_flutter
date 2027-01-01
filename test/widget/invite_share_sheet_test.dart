@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/l10n/app_localizations.dart';
+import 'package:umra_flutter/l10n/app_localizations_ru.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/widgets/invite_share_sheet.dart';
 
 void main() {
   final link = Uri.parse('https://example.com/i/Guest1234567');
+  final message = AppLocalizationsRu().inviteMessage;
 
   test('мессенджеры получают текст и ссылку без искажений', () {
-    final whatsApp = whatsAppInvite(link);
+    final whatsApp = whatsAppInvite(message, link);
     expect(whatsApp.host, 'wa.me');
-    expect(whatsApp.queryParameters, {'text': inviteMessage(link)});
-    final telegram = telegramInvite(link);
+    expect(whatsApp.queryParameters, {'text': inviteText(message, link)});
+    final telegram = telegramInvite(message, link);
     expect('${telegram.host}${telegram.path}', 't.me/share/url');
     expect(telegram.queryParameters['url'], '$link');
-    expect('${telegram.queryParameters['text']}\n$link', inviteMessage(link));
+    expect(telegram.queryParameters['text'], message);
     expect('$whatsApp$telegram', isNot(contains('+')));
   });
 
@@ -37,6 +40,9 @@ void main() {
       var hasMessenger = true;
       await tester.pumpWidget(
         MaterialApp(
+          locale: const Locale('ru'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: MediaQuery(
             data: MediaQueryData(
               size: Size(width, 700),
@@ -63,14 +69,17 @@ void main() {
 
       await tap('WhatsApp');
       await tap('Telegram');
-      expect(opened, [whatsAppInvite(link), telegramInvite(link)]);
+      expect(opened, [
+        whatsAppInvite(message, link),
+        telegramInvite(message, link),
+      ]);
       expect(shared, isEmpty);
 
       await tap('Другое');
       // Мессенджер не открылся: остаётся системное окно.
       hasMessenger = false;
       await tap('WhatsApp');
-      expect(shared, [inviteMessage(link), inviteMessage(link)]);
+      expect(shared, [inviteText(message, link), inviteText(message, link)]);
 
       final code = find.bySemanticsLabel(RegExp('^QR-код'));
       await tester.ensureVisible(code);

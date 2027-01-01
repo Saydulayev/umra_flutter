@@ -4,6 +4,8 @@ import android.content.Intent
 import android.hardware.GeomagneticField
 import android.os.Bundle
 import androidx.core.view.WindowCompat
+import com.android.installreferrer.api.InstallReferrerClient
+import com.android.installreferrer.api.InstallReferrerStateListener
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -53,5 +55,48 @@ class MainActivity : FlutterActivity() {
                 startActivity(Intent.createChooser(send, null))
                 result.success(null)
             }
+        // Приглашение от Google Play, см. PlayInvitation.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "umra/install_referrer")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "read") readInstallReferrer(result) else result.notImplemented()
+            }
+    }
+
+    private fun readInstallReferrer(result: MethodChannel.Result) {
+        val client = InstallReferrerClient.newBuilder(this).build()
+        var isAnswered = false
+        fun answer(send: () -> Unit) {
+            if (isAnswered) return
+            isAnswered = true
+            send()
+        }
+        val listener = object : InstallReferrerStateListener {
+            override fun onInstallReferrerSetupFinished(code: Int) {
+                try {
+                    when (code) {
+                        InstallReferrerClient.InstallReferrerResponse.OK -> {
+                            val referrer = client.installReferrer.installReferrer
+                            answer { result.success(referrer) }
+                        }
+                        // Магазина нет или он слишком старый: спрашивать снова незачем.
+                        InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED ->
+                            answer { result.success(null) }
+                        else -> answer { result.error("unavailable", "code $code", null) }
+                    }
+                } catch (error: Exception) {
+                    answer { result.error("unavailable", error.message, null) }
+                } finally {
+                    client.endConnection()
+                }
+            }
+
+            override fun onInstallReferrerServiceDisconnected() =
+                answer { result.error("unavailable", "disconnected", null) }
+        }
+        try {
+            client.startConnection(listener)
+        } catch (error: Exception) {
+            answer { result.error("unavailable", error.message, null) }
+        }
     }
 }

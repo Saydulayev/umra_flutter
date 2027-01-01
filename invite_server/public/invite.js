@@ -151,6 +151,13 @@
     (error) => console.warn('Приглашение не отмечено:', error.message),
   );
 
+  // Google Play передаст это приложению после установки, см. PlayInvitation.
+  visit.then((code) => {
+    for (const button of document.querySelectorAll('.play')) {
+      button.href += `&referrer=invite-${code}`;
+    }
+  }, () => { /* уже сообщили выше */ });
+
   /**
    * App Store не передаёт приложению, по какой ссылке пришёл человек. Поэтому
    * на iPhone копируем приглашение: приложение попросит вставить его, если

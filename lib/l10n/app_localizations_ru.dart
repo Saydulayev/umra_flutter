@@ -1844,4 +1844,183 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Скорость';
+
+  @override
+  String get inviteTreeTitle => 'Моё дерево';
+
+  @override
+  String get inviteTreeEmpty => 'Ваше дерево\nждёт первой ветви';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'На вашем дереве\nпервые почки',
+      one: 'На вашем дереве\nпервая почка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'На вашем дереве\nпервый лист';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'По вашей ссылке пришли\nпримерно $number человек',
+      many: 'По вашей ссылке пришли\nпримерно $number человек',
+      few: 'По вашей ссылке пришли\nпримерно $number человека',
+      one: 'По вашей ссылке пришёл\nпримерно $number человек',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Ваше дерево выросло: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'Приложение скачали ещё: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Кто-то открыл вашу ссылку';
+
+  @override
+  String get inviteTreeFriendLinkOpened => 'Кто-то открыл ссылку друга';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Отправьте ссылку тому, кто собирается в умру или хадж';
+
+  @override
+  String get inviteTreeTapHint => 'Нажмите на ветвь, чтобы узнать о ней';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'Здесь открыли ссылку, но ещё не скачали приложение';
+
+  @override
+  String get inviteTreeBranchStarting => 'Эта ветвь только начинается';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Эта ветвь дошла ещё примерно до $number человек',
+      many: 'Эта ветвь дошла ещё примерно до $number человек',
+      few: 'Эта ветвь дошла ещё примерно до $number человек',
+      one: 'Эта ветвь дошла ещё примерно до $number человека',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Дерево стало таким большим, что на рисунке видны не все';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Дерево приглашений. Скачали: $installed, только посмотрели: $waiting, поделились дальше: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'Ветвь не выбрана';
+
+  @override
+  String get inviteTreeBranchHint => 'Выбирайте ветви, чтобы узнать о каждой';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'Ветвь $number из $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'посмотрели';
+
+  @override
+  String get inviteTreeDownloaded => 'скачали';
+
+  @override
+  String get inviteTreeShared => 'поделились';
+
+  @override
+  String get inviteTreeViewedFull => 'открыли ссылку, но ещё не скачали';
+
+  @override
+  String get inviteTreeDownloadedFull => 'скачали приложение';
+
+  @override
+  String get inviteTreeSharedFull => 'поделились дальше';
+
+  @override
+  String get inviteTreeShareApp => 'Поделиться приложением';
+
+  @override
+  String get inviteTreeHadith =>
+      '«Кто указал на благое, тому награда, подобная награде совершившего его»';
+
+  @override
+  String get inviteTreeHadithSource => 'Хадис, Муслим 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Делитесь ради довольства Аллаха, а не ради числа. Дерево показывает лишь примерную картину, а всё добро знает только Аллах.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Дерево видите только вы. В нём нет имён и контактов.';
+
+  @override
+  String get inviteNoConnection => 'Нет связи. Попробуйте ещё раз.';
+
+  @override
+  String get inviteQuestionTitle => 'Вас кто-то пригласил?';
+
+  @override
+  String get inviteQuestionBody =>
+      'Если вы пришли по ссылке друга, нажмите кнопку ниже. Тогда ваши люди продолжат и его ветвь. Имён никто не увидит.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Приглашение не нашлось. Откройте ссылку друга ещё раз, нажмите на странице кнопку App Store и вернитесь сюда.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'По этому приглашению уже делится другой человек. Этот шаг можно пропустить.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'Чтобы кнопка заработала, откройте ссылку друга ещё раз и нажмите на странице кнопку App Store.';
+
+  @override
+  String get inviteQuestionSkip => 'Пропустить';
+
+  @override
+  String get inviteShareTitle => 'Отправьте вашу ссылку';
+
+  @override
+  String get inviteShareOther => 'Другое';
+
+  @override
+  String get inviteShareCopy => 'Скопировать';
+
+  @override
+  String get inviteShareCopied => 'Скопировано';
+
+  @override
+  String get inviteShareQrHint => 'Друг рядом? Пусть наведёт камеру на код';
+
+  @override
+  String get inviteShareQrLabel => 'QR-код с вашей ссылкой';
+
+  @override
+  String get inviteMessage =>
+      'Ас-саляму алейкум! Советую бесплатный путеводитель по умре и хаджу: обряды по шагам, дуа со звуком и время намаза.';
 }

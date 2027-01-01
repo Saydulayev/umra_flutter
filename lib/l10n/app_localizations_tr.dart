@@ -1841,4 +1841,179 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Hız';
+
+  @override
+  String get inviteTreeTitle => 'Ağacım';
+
+  @override
+  String get inviteTreeEmpty => 'Ağacınız\nilk dalını bekliyor';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ağacınızda\nilk tomurcuklar',
+      one: 'Ağacınızda\nilk tomurcuk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'Ağacınızda\nilk yaprak';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bağlantınızla yaklaşık\n$number kişi geldi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Ağacınız büyüdü: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'Yeni indirmeler: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Biri bağlantınızı açtı';
+
+  @override
+  String get inviteTreeFriendLinkOpened =>
+      'Biri bir arkadaşınızın bağlantısını açtı';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Bağlantıyı umreye veya hacca gidecek birine gönderin';
+
+  @override
+  String get inviteTreeTapHint => 'Bilgi almak için bir dala dokunun';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'Burada bağlantı açıldı ama uygulama henüz indirilmedi';
+
+  @override
+  String get inviteTreeBranchStarting => 'Bu dal daha yeni başlıyor';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bu dal yaklaşık $number kişiye daha ulaştı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Ağacınız o kadar büyüdü ki çizimde herkes görünmüyor';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Davet ağacı. İndiren: $installed, yalnızca bakan: $waiting, başkalarıyla paylaşan: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'Dal seçilmedi';
+
+  @override
+  String get inviteTreeBranchHint => 'Bilgi almak için bir dal seçin';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return '$total dal içinden $number. dal. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'bakan';
+
+  @override
+  String get inviteTreeDownloaded => 'indiren';
+
+  @override
+  String get inviteTreeShared => 'paylaşan';
+
+  @override
+  String get inviteTreeViewedFull => 'bağlantıyı açtı ama henüz indirmedi';
+
+  @override
+  String get inviteTreeDownloadedFull => 'uygulamayı indirdi';
+
+  @override
+  String get inviteTreeSharedFull => 'başkalarıyla paylaştı';
+
+  @override
+  String get inviteTreeShareApp => 'Uygulamayı paylaş';
+
+  @override
+  String get inviteTreeHadith =>
+      '“Kim bir hayra (iyiliğe) vesile olursa o kimseye hayrı yapan kimsenin ecri gibi ecir vardır”';
+
+  @override
+  String get inviteTreeHadithSource => 'Hadis, Müslim 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Sayı için değil, Allah rızası için paylaşın. Ağaç yalnızca yaklaşık bir tablo gösterir, bütün hayrı ise ancak Allah bilir.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Ağacı yalnızca siz görürsünüz. İçinde isim veya iletişim bilgisi yoktur.';
+
+  @override
+  String get inviteNoConnection => 'Bağlantı yok. Lütfen tekrar deneyin.';
+
+  @override
+  String get inviteQuestionTitle => 'Sizi biri mi davet etti?';
+
+  @override
+  String get inviteQuestionBody =>
+      'Bir arkadaşınızın bağlantısıyla geldiyseniz aşağıdaki düğmeye dokunun. Böylece sizin getirdiğiniz kişiler onun dalını da uzatır. İsimleri kimse görmez.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Davet bulunamadı. Arkadaşınızın bağlantısını yeniden açın, sayfadaki App Store düğmesine dokunun ve buraya dönün.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'Bu davetle zaten başka biri paylaşım yapıyor. Bu adımı atlayabilirsiniz.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'Düğmenin çalışması için arkadaşınızın bağlantısını yeniden açıp sayfadaki App Store düğmesine dokunun.';
+
+  @override
+  String get inviteQuestionSkip => 'Atla';
+
+  @override
+  String get inviteShareTitle => 'Bağlantınızı gönderin';
+
+  @override
+  String get inviteShareOther => 'Diğer';
+
+  @override
+  String get inviteShareCopy => 'Kopyala';
+
+  @override
+  String get inviteShareCopied => 'Kopyalandı';
+
+  @override
+  String get inviteShareQrHint =>
+      'Arkadaşınız yanınızda mı? Kamerasını koda tutsun';
+
+  @override
+  String get inviteShareQrLabel => 'Bağlantınızın QR kodu';
+
+  @override
+  String get inviteMessage =>
+      'Selamün aleyküm! Bu ücretsiz umre ve hac rehberini tavsiye ederim: adım adım ibadetler, sesli dualar ve namaz vakitleri.';
 }

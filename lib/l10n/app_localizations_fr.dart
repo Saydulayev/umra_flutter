@@ -1862,4 +1862,181 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Vitesse';
+
+  @override
+  String get inviteTreeTitle => 'Mon arbre';
+
+  @override
+  String get inviteTreeEmpty => 'Votre arbre attend\nsa première branche';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Votre arbre a\nses premiers bourgeons',
+      one: 'Votre arbre a\nson premier bourgeon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'Votre arbre a\nsa première feuille';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Environ $number personnes\nsont venues par votre lien',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Votre arbre a grandi : $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'Nouveaux téléchargements : $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Quelqu’un a ouvert votre lien';
+
+  @override
+  String get inviteTreeFriendLinkOpened =>
+      'Quelqu’un a ouvert le lien d’un ami';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Envoyez le lien à quelqu’un qui prépare la Omra ou le Hajj';
+
+  @override
+  String get inviteTreeTapHint => 'Touchez une branche pour en savoir plus';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'Ici, le lien a été ouvert, mais l’application n’est pas encore téléchargée';
+
+  @override
+  String get inviteTreeBranchStarting => 'Cette branche commence à peine';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cette branche a touché environ $number autres personnes',
+      one: 'Cette branche a touché environ une autre personne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Votre arbre est devenu si grand que le dessin ne montre plus tout le monde';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Arbre des invitations. Ont téléchargé : $installed, ont seulement regardé : $waiting, ont partagé à leur tour : $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'Aucune branche sélectionnée';
+
+  @override
+  String get inviteTreeBranchHint =>
+      'Choisissez une branche pour en savoir plus';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'Branche $number sur $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'ont regardé';
+
+  @override
+  String get inviteTreeDownloaded => 'ont téléchargé';
+
+  @override
+  String get inviteTreeShared => 'ont partagé';
+
+  @override
+  String get inviteTreeViewedFull =>
+      'ont ouvert le lien, mais n’ont pas encore téléchargé';
+
+  @override
+  String get inviteTreeDownloadedFull => 'ont téléchargé l’application';
+
+  @override
+  String get inviteTreeSharedFull => 'ont partagé à leur tour';
+
+  @override
+  String get inviteTreeShareApp => 'Partager l’application';
+
+  @override
+  String get inviteTreeHadith =>
+      '« Quiconque indique un bien a la même récompense que celui qui l’accomplit »';
+
+  @override
+  String get inviteTreeHadithSource => 'Hadith, Mouslim 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Partagez pour l’agrément d’Allah, et non pour le nombre. L’arbre ne donne qu’une image approximative, et seul Allah connaît tout le bien.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Cet arbre n’est visible que par vous. Il ne contient ni noms ni contacts.';
+
+  @override
+  String get inviteNoConnection => 'Pas de connexion. Veuillez réessayer.';
+
+  @override
+  String get inviteQuestionTitle => 'Avez-vous reçu une invitation ?';
+
+  @override
+  String get inviteQuestionBody =>
+      'Si vous arrivez par le lien d’un ami, touchez le bouton ci-dessous. Les personnes que vous inviterez prolongeront aussi sa branche. Personne ne verra de noms.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Invitation introuvable. Ouvrez à nouveau le lien de votre ami, touchez le bouton App Store sur la page, puis revenez ici.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'Une autre personne partage déjà avec cette invitation. Vous pouvez passer cette étape.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'Pour activer le bouton, ouvrez à nouveau le lien de votre ami et touchez le bouton App Store sur la page.';
+
+  @override
+  String get inviteQuestionSkip => 'Passer';
+
+  @override
+  String get inviteShareTitle => 'Envoyez votre lien';
+
+  @override
+  String get inviteShareOther => 'Autre';
+
+  @override
+  String get inviteShareCopy => 'Copier';
+
+  @override
+  String get inviteShareCopied => 'Copié';
+
+  @override
+  String get inviteShareQrHint => 'Un ami est là ? Il peut scanner ce code';
+
+  @override
+  String get inviteShareQrLabel => 'Code QR avec votre lien';
+
+  @override
+  String get inviteMessage =>
+      'As-salamou alaykoum ! Je vous recommande ce guide gratuit de la Omra et du Hajj : les rites étape par étape, les douas avec audio et les horaires de prière.';
 }

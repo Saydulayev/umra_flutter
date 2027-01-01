@@ -1851,4 +1851,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerSpeed => 'Speed';
+
+  @override
+  String get inviteTreeTitle => 'My Tree';
+
+  @override
+  String get inviteTreeEmpty => 'Your tree awaits\nits first branch';
+
+  @override
+  String inviteTreeFirstBuds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Your tree has\nits first buds',
+      one: 'Your tree has\nits first bud',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeFirstLeaf => 'Your tree has\nits first leaf';
+
+  @override
+  String inviteTreeCame(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $number people\ncame through your link',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inviteTreeGrown(String added) {
+    return 'Your tree has grown: $added';
+  }
+
+  @override
+  String inviteTreeMoreDownloads(String added) {
+    return 'More app downloads: $added';
+  }
+
+  @override
+  String get inviteTreeLinkOpened => 'Someone opened your link';
+
+  @override
+  String get inviteTreeFriendLinkOpened => 'Someone opened a friend’s link';
+
+  @override
+  String get inviteTreeSendHint =>
+      'Send the link to someone planning Umrah or Hajj';
+
+  @override
+  String get inviteTreeTapHint => 'Tap a branch to learn about it';
+
+  @override
+  String get inviteTreeBranchWaiting =>
+      'The link was opened here, but the app hasn’t been downloaded yet';
+
+  @override
+  String get inviteTreeBranchStarting => 'This branch is just beginning';
+
+  @override
+  String inviteTreeBranchReached(int count, String number) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This branch has reached about $number more people',
+      one: 'This branch has reached about 1 more person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get inviteTreeTooBig =>
+      'Your tree has grown so big that the picture can’t show everyone';
+
+  @override
+  String inviteTreeDescription(int installed, int waiting, int shared) {
+    return 'Invitation tree. Downloaded: $installed, only viewed: $waiting, shared further: $shared';
+  }
+
+  @override
+  String get inviteTreeNoBranch => 'No branch selected';
+
+  @override
+  String get inviteTreeBranchHint => 'Choose a branch to learn about it';
+
+  @override
+  String inviteTreeBranchPosition(int number, int total, String about) {
+    return 'Branch $number of $total. $about';
+  }
+
+  @override
+  String get inviteTreeViewed => 'viewed';
+
+  @override
+  String get inviteTreeDownloaded => 'downloaded';
+
+  @override
+  String get inviteTreeShared => 'shared';
+
+  @override
+  String get inviteTreeViewedFull =>
+      'opened the link but haven’t downloaded yet';
+
+  @override
+  String get inviteTreeDownloadedFull => 'downloaded the app';
+
+  @override
+  String get inviteTreeSharedFull => 'shared it further';
+
+  @override
+  String get inviteTreeShareApp => 'Share the app';
+
+  @override
+  String get inviteTreeHadith =>
+      '“Whoever guides to a good deed will get the same reward as the doer of that deed”';
+
+  @override
+  String get inviteTreeHadithSource => 'Hadith, Muslim 1893';
+
+  @override
+  String get inviteTreeIntention =>
+      'Share for the pleasure of Allah, not for the number. The tree shows only a rough picture, and only Allah knows all the good.';
+
+  @override
+  String get inviteTreePrivacy =>
+      'Only you can see the tree. It has no names or contacts.';
+
+  @override
+  String get inviteNoConnection => 'No connection. Please try again.';
+
+  @override
+  String get inviteQuestionTitle => 'Did someone invite you?';
+
+  @override
+  String get inviteQuestionBody =>
+      'If you came through a friend’s link, tap the button below. The people you bring will then extend your friend’s branch too. No one will see any names.';
+
+  @override
+  String get inviteQuestionNotFound =>
+      'Invitation not found. Open your friend’s link again, tap the App Store button on the page and come back here.';
+
+  @override
+  String get inviteQuestionTaken =>
+      'Someone else is already sharing with this invitation. You can skip this step.';
+
+  @override
+  String get inviteQuestionNothingToPaste =>
+      'To make the button work, open your friend’s link again and tap the App Store button on the page.';
+
+  @override
+  String get inviteQuestionSkip => 'Skip';
+
+  @override
+  String get inviteShareTitle => 'Send your link';
+
+  @override
+  String get inviteShareOther => 'Other';
+
+  @override
+  String get inviteShareCopy => 'Copy';
+
+  @override
+  String get inviteShareCopied => 'Copied';
+
+  @override
+  String get inviteShareQrHint =>
+      'Friend nearby? Let them point their camera at the code';
+
+  @override
+  String get inviteShareQrLabel => 'QR code with your link';
+
+  @override
+  String get inviteMessage =>
+      'As-salamu alaykum! I recommend this free guide to Umrah and Hajj: the rites step by step, du’as with audio and prayer times.';
 }

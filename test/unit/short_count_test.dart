@@ -20,7 +20,22 @@ void main() {
       (123900000, '123 млн'),
     ]) {
       // Число не отрывается от «тыс.» при переносе строки.
-      expect(shortCount(count), text.replaceAll(' ', '\u00A0'));
+      expect(shortCount(count, locale: 'ru'), text.replaceAll(' ', '\u00A0'));
     }
+  });
+
+  test('на каждом языке число пишется по-своему', () {
+    for (final (locale, count, text) in [
+      ('en', 12540, '12.5K'),
+      ('de', 1250, '1.250'),
+      ('de', 12540, '12.500'),
+      ('de', 1260000, '1,2 Mio.'),
+      ('ar', 12540, '12.5 ألف'),
+    ]) {
+      final short = shortCount(count, locale: locale);
+      expect(short.replaceAll('\u00A0', ' '), text);
+    }
+    expect(addedCount(15, locale: 'ru'), '+15');
+    expect(addedCount(15, locale: 'ar'), '\u200E+15');
   });
 }
