@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
+
 import '../constants/app_constants.dart';
 import '../firebase_options.dart';
 import '../models/invite_tree.dart';
@@ -61,12 +63,19 @@ class InviteServer {
     );
   }();
 
-  /// Сервер этой сборки. Без `--dart-define=INVITE_SERVER=firebase` — пробная
-  /// база на компьютере.
-  static InviteServer get current =>
-      const String.fromEnvironment('INVITE_SERVER') == 'firebase'
-      ? firebase
-      : local;
+  /// Сервер этой сборки, см. [forBuild].
+  static InviteServer get current => forBuild(
+    release: kReleaseMode,
+    override: const String.fromEnvironment('INVITE_SERVER'),
+  );
+
+  /// Сборка для магазина всегда работает с базой в интернете. Остальные — с
+  /// пробной базой на компьютере, если не собраны с
+  /// `--dart-define=INVITE_SERVER=firebase`.
+  static InviteServer forBuild({
+    required bool release,
+    required String override,
+  }) => release || override == 'firebase' ? firebase : local;
 }
 
 /// Сервер ответил отказом.

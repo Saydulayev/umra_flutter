@@ -26,8 +26,23 @@ void main() {
     return service;
   }
 
-  test('сервер в интернете — только по отдельному указанию', () {
+  test('сборка для магазина всегда работает с базой в интернете', () {
+    InviteServer server({required bool release, String override = ''}) =>
+        InviteServer.forBuild(release: release, override: override);
+    expect(server(release: true), same(InviteServer.firebase));
+    expect(
+      server(release: true, override: 'local'),
+      same(InviteServer.firebase),
+    );
+    expect(server(release: false), same(InviteServer.local));
+    expect(
+      server(release: false, override: 'firebase'),
+      same(InviteServer.firebase),
+    );
     expect(InviteServer.current, same(InviteServer.local));
+  });
+
+  test('адреса сервера в интернете', () {
     final web = InviteServer.firebase;
     for (final url in [
       web.database,
