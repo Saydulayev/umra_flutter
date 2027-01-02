@@ -95,13 +95,12 @@ iOS and Android both derive their version from it.
 ## 8. Store metadata & compliance
 
 - [ ] Privacy policy URL live and reachable (`docs/privacy-policy.html`).
-- [ ] **(blocker, next version) App Store privacy policy links.** They can only be
-      changed together with a new version. After creating it and **before
-      submitting for review**, open App Privacy in App Store Connect and paste
-      `https://saydulayev.github.io/umra_flutter/privacy-policy.html` for
-      **Arabic, English (US), German, Turkish, French, Indonesian**.
-      Russian and Urdu are already correct. (Checked 2027-01-02: five of them
-      lead to unavailable Facebook posts, Arabic to an outdated page.)
+- [ ] App Store privacy policy links: all 8 languages must point to
+      `https://saydulayev.github.io/umra_flutter/privacy-policy.html`. They can
+      only be changed together with a new version, before submitting it for
+      review. (Fixed for all languages in 4.4.6.)
+- [ ] **(blocker, first version with «Моё дерево»)** The published privacy policy
+      contains section 5 about the tree, and both store data forms mention it.
 - [ ] Data-safety / App Privacy forms completed on both stores.
 - [ ] Screenshots, descriptions, and what's-new notes updated.
 - [ ] App icons present for all required sizes (verified: iOS + Android).
