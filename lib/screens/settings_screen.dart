@@ -2,8 +2,8 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../utils/app_logger.dart';
 import '../utils/platform_icons.dart';
+import '../utils/privacy_policy.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/app_review_service.dart';
 import 'package:provider/provider.dart';
@@ -148,17 +148,6 @@ class SettingsScreen extends StatelessWidget {
     await AppReviewService().openStoreListing();
   }
 
-  Future<void> _openPrivacyPolicy() async {
-    try {
-      await launchUrl(
-        Uri.parse(AppStrings.privacyPolicyUrl),
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (e) {
-      AppLogger.e('Политика конфиденциальности не открылась', e);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
@@ -298,7 +287,7 @@ class SettingsScreen extends StatelessWidget {
                             context,
                             icon: PlatformIcons.privacy,
                             title: l10n.settingsPrivacyPolicy,
-                            onTap: _openPrivacyPolicy,
+                            onTap: openPrivacyPolicy,
                             theme: theme,
                           ),
                         ],

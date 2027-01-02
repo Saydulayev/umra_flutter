@@ -1939,7 +1939,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'رمز عشوائي، والتواريخ، والرابط الذي جاء كل شخص عن طريقه.';
+      'رمز عشوائي، والتواريخ، والرابط الذي جاء كل شخص عن طريقه. تُحفظ البيانات على خوادم Google.';
 
   @override
   String get inviteConsentNotStoredLabel => 'ما لا يُحفظ';

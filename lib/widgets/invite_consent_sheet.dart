@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../models/app_theme.dart';
 import '../models/invite_tree.dart';
 import '../theme/app_type.dart';
+import '../utils/privacy_policy.dart';
 import 'invite_tree_view.dart';
 
 /// Что человек выбрал, прежде чем приложение отправит о нём хоть что-то.
@@ -111,7 +112,30 @@ class InviteConsentSheet extends StatelessWidget {
                   ),
                 ),
               ),
-            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Semantics(
+                link: true,
+                child: TextButton(
+                  onPressed: openPrivacyPolicy,
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.primaryColor,
+                    // Текст стоит вровень с абзацами, а нажимать удобно.
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(48, 48),
+                  ),
+                  child: Text(
+                    l10n.settingsPrivacyPolicy,
+                    style: TextStyle(
+                      fontSize: type.callout,
+                      decoration: TextDecoration.underline,
+                      decorationColor: theme.primaryColor,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
             FilledButton(
               onPressed: () => close(InviteConsent.agreed),
               style: FilledButton.styleFrom(

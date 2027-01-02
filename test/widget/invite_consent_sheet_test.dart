@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/constants/app_constants.dart';
 import 'package:umra_flutter/l10n/app_localizations.dart';
 import 'package:umra_flutter/models/app_theme.dart';
 import 'package:umra_flutter/widgets/common/confirm_dialog.dart';
@@ -23,6 +25,16 @@ void main() {
             ..padding = const FakeViewPadding(top: 40)
             ..devicePixelRatio = 1;
           addTearDown(tester.view.reset);
+          final opened = <Object?>[];
+          tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/url_launcher'),
+            (call) async {
+              if (call.method == 'launch') {
+                opened.add((call.arguments as Map)['url']);
+              }
+              return true;
+            },
+          );
           late BuildContext context;
           await tester.pumpWidget(
             MaterialApp(
@@ -66,6 +78,14 @@ void main() {
               greaterThanOrEqualTo(40),
             );
             if (button == null) {
+              // Политику читают до ответа: окно остаётся открытым.
+              final policy = find.text(l10n.settingsPrivacyPolicy);
+              await tester.ensureVisible(policy);
+              await tester.pumpAndSettle();
+              await tester.tap(policy);
+              await tester.pumpAndSettle();
+              expect(opened, [AppStrings.privacyPolicyUrl]);
+              expect(isClosed, isFalse);
               Navigator.of(context).pop();
             } else {
               await tester.ensureVisible(find.text(button));

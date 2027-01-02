@@ -567,7 +567,7 @@
   "inviteConsentTitle": "Создать вашу личную ссылку?",
   "inviteConsentIntro": "По ней видно, что человек пришёл от вас, и на вашем дереве вырастает лист.",
   "inviteConsentStoredLabel": "Что хранится на сервере",
-  "inviteConsentStored": "Случайный код, даты и то, по чьей ссылке пришёл человек.",
+  "inviteConsentStored": "Случайный код, даты и то, по чьей ссылке пришёл человек. Данные хранятся на серверах Google.",
   "inviteConsentNotStoredLabel": "Чего там нет",
   "inviteConsentNotStored": "Имени, номера телефона и контактов.",
   "inviteConsentSeenLabel": "Кто это видит",

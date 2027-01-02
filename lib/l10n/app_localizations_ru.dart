@@ -2017,7 +2017,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'Случайный код, даты и то, по чьей ссылке пришёл человек.';
+      'Случайный код, даты и то, по чьей ссылке пришёл человек. Данные хранятся на серверах Google.';
 
   @override
   String get inviteConsentNotStoredLabel => 'Чего там нет';

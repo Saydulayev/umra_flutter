@@ -567,7 +567,7 @@
   "inviteConsentTitle": "Créer votre lien personnel ?",
   "inviteConsentIntro": "Il indique qu’une personne est venue grâce à vous, et une feuille pousse sur votre arbre.",
   "inviteConsentStoredLabel": "Ce qui est conservé sur le serveur",
-  "inviteConsentStored": "Un code aléatoire, des dates et le lien par lequel chaque personne est venue.",
+  "inviteConsentStored": "Un code aléatoire, des dates et le lien par lequel chaque personne est venue. Les données sont hébergées sur les serveurs de Google.",
   "inviteConsentNotStoredLabel": "Ce qui n’est pas conservé",
   "inviteConsentNotStored": "Votre nom, votre numéro de téléphone et vos contacts.",
   "inviteConsentSeenLabel": "Qui peut le voir",

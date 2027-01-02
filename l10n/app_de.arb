@@ -567,7 +567,7 @@
   "inviteConsentTitle": "Ihren persönlichen Link erstellen?",
   "inviteConsentIntro": "Er zeigt, dass jemand durch Sie gekommen ist, und an Ihrem Baum wächst ein Blatt.",
   "inviteConsentStoredLabel": "Was auf dem Server gespeichert wird",
-  "inviteConsentStored": "Ein zufälliger Code, Datum und Uhrzeit sowie über wessen Link jemand kam.",
+  "inviteConsentStored": "Ein zufälliger Code, Datum und Uhrzeit sowie über wessen Link jemand kam. Die Daten liegen auf Servern von Google.",
   "inviteConsentNotStoredLabel": "Was nicht gespeichert wird",
   "inviteConsentNotStored": "Ihr Name, Ihre Telefonnummer und Ihre Kontakte.",
   "inviteConsentSeenLabel": "Wer es sieht",

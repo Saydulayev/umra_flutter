@@ -567,7 +567,7 @@
   "inviteConsentTitle": "هل تريد إنشاء رابطك الشخصي؟",
   "inviteConsentIntro": "يبيّن الرابط أن شخصًا جاء عن طريقك، فتنمو ورقة على شجرتك.",
   "inviteConsentStoredLabel": "ما يُحفظ على الخادم",
-  "inviteConsentStored": "رمز عشوائي، والتواريخ، والرابط الذي جاء كل شخص عن طريقه.",
+  "inviteConsentStored": "رمز عشوائي، والتواريخ، والرابط الذي جاء كل شخص عن طريقه. تُحفظ البيانات على خوادم Google.",
   "inviteConsentNotStoredLabel": "ما لا يُحفظ",
   "inviteConsentNotStored": "اسمك ورقم هاتفك وجهات اتصالك.",
   "inviteConsentSeenLabel": "من يرى ذلك",

@@ -1970,7 +1970,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'ایک بے ترتیب کوڈ، تاریخیں، اور یہ کہ کوئی کس کے لنک سے آیا۔';
+      'ایک بے ترتیب کوڈ، تاریخیں، اور یہ کہ کوئی کس کے لنک سے آیا۔ ڈیٹا Google کے سرورز پر رکھا جاتا ہے۔';
 
   @override
   String get inviteConsentNotStoredLabel => 'کیا محفوظ نہیں ہوتا';

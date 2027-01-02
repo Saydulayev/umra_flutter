@@ -567,7 +567,7 @@
   "inviteConsentTitle": "کیا آپ اپنا ذاتی لنک بنانا چاہتے ہیں؟",
   "inviteConsentIntro": "اس سے معلوم ہوتا ہے کہ کوئی آپ کے ذریعے آیا ہے، اور آپ کے درخت پر ایک پتا اگ آتا ہے۔",
   "inviteConsentStoredLabel": "سرور پر کیا محفوظ ہوتا ہے",
-  "inviteConsentStored": "ایک بے ترتیب کوڈ، تاریخیں، اور یہ کہ کوئی کس کے لنک سے آیا۔",
+  "inviteConsentStored": "ایک بے ترتیب کوڈ، تاریخیں، اور یہ کہ کوئی کس کے لنک سے آیا۔ ڈیٹا Google کے سرورز پر رکھا جاتا ہے۔",
   "inviteConsentNotStoredLabel": "کیا محفوظ نہیں ہوتا",
   "inviteConsentNotStored": "آپ کا نام، فون نمبر اور رابطے۔",
   "inviteConsentSeenLabel": "یہ کون دیکھ سکتا ہے",

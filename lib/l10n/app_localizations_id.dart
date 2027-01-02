@@ -2019,7 +2019,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'Kode acak, tanggal, dan melalui tautan siapa seseorang datang.';
+      'Kode acak, tanggal, dan melalui tautan siapa seseorang datang. Data disimpan di server Google.';
 
   @override
   String get inviteConsentNotStoredLabel => 'Yang tidak disimpan';

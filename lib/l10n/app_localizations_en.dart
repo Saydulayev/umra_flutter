@@ -2020,7 +2020,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'A random code, dates, and whose link each person came through.';
+      'A random code, dates, and whose link each person came through. The data is kept on Google servers.';
 
   @override
   String get inviteConsentNotStoredLabel => 'What is not stored';

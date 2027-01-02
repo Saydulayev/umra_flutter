@@ -2034,7 +2034,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'Ein zufälliger Code, Datum und Uhrzeit sowie über wessen Link jemand kam.';
+      'Ein zufälliger Code, Datum und Uhrzeit sowie über wessen Link jemand kam. Die Daten liegen auf Servern von Google.';
 
   @override
   String get inviteConsentNotStoredLabel => 'Was nicht gespeichert wird';

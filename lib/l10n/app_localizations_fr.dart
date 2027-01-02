@@ -2033,7 +2033,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'Un code aléatoire, des dates et le lien par lequel chaque personne est venue.';
+      'Un code aléatoire, des dates et le lien par lequel chaque personne est venue. Les données sont hébergées sur les serveurs de Google.';
 
   @override
   String get inviteConsentNotStoredLabel => 'Ce qui n’est pas conservé';

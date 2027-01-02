@@ -3515,7 +3515,7 @@ abstract class AppLocalizations {
   /// No description provided for @inviteConsentStored.
   ///
   /// In en, this message translates to:
-  /// **'A random code, dates, and whose link each person came through.'**
+  /// **'A random code, dates, and whose link each person came through. The data is kept on Google servers.'**
   String get inviteConsentStored;
 
   /// No description provided for @inviteConsentNotStoredLabel.

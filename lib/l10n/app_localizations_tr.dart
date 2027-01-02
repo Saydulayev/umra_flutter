@@ -2009,7 +2009,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inviteConsentStored =>
-      'Rastgele bir kod, tarihler ve kişinin kimin bağlantısıyla geldiği.';
+      'Rastgele bir kod, tarihler ve kişinin kimin bağlantısıyla geldiği. Veriler Google sunucularında tutulur.';
 
   @override
   String get inviteConsentNotStoredLabel => 'Ne saklanmaz';

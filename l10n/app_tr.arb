@@ -567,7 +567,7 @@
   "inviteConsentTitle": "Kişisel bağlantınız oluşturulsun mu?",
   "inviteConsentIntro": "Bu bağlantı, birinin sizin aracılığınızla geldiğini gösterir ve ağacınızda bir yaprak çıkar.",
   "inviteConsentStoredLabel": "Sunucuda ne saklanır",
-  "inviteConsentStored": "Rastgele bir kod, tarihler ve kişinin kimin bağlantısıyla geldiği.",
+  "inviteConsentStored": "Rastgele bir kod, tarihler ve kişinin kimin bağlantısıyla geldiği. Veriler Google sunucularında tutulur.",
   "inviteConsentNotStoredLabel": "Ne saklanmaz",
   "inviteConsentNotStored": "Adınız, telefon numaranız ve kişileriniz.",
   "inviteConsentSeenLabel": "Kim görür",

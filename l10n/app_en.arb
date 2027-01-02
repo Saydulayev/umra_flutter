@@ -665,7 +665,7 @@
   "inviteConsentTitle": "Create your personal link?",
   "inviteConsentIntro": "It shows that someone came from you, and a leaf grows on your tree.",
   "inviteConsentStoredLabel": "What is stored on the server",
-  "inviteConsentStored": "A random code, dates, and whose link each person came through.",
+  "inviteConsentStored": "A random code, dates, and whose link each person came through. The data is kept on Google servers.",
   "inviteConsentNotStoredLabel": "What is not stored",
   "inviteConsentNotStored": "Your name, phone number or contacts.",
   "inviteConsentSeenLabel": "Who can see it",

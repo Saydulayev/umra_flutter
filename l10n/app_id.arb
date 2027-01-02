@@ -567,7 +567,7 @@
   "inviteConsentTitle": "Buat tautan pribadi Anda?",
   "inviteConsentIntro": "Tautan ini menunjukkan bahwa seseorang datang melalui Anda, lalu sehelai daun tumbuh di pohon Anda.",
   "inviteConsentStoredLabel": "Yang disimpan di server",
-  "inviteConsentStored": "Kode acak, tanggal, dan melalui tautan siapa seseorang datang.",
+  "inviteConsentStored": "Kode acak, tanggal, dan melalui tautan siapa seseorang datang. Data disimpan di server Google.",
   "inviteConsentNotStoredLabel": "Yang tidak disimpan",
   "inviteConsentNotStored": "Nama, nomor telepon, dan kontak Anda.",
   "inviteConsentSeenLabel": "Siapa yang melihatnya",
