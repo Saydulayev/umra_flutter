@@ -1,0 +1,4 @@
+• More reliable prayer reminders on iPhone: the app now asks for permission to send notifications
+• Additional guidance for Tawaf
+• The privacy policy can now be opened from Settings
+• Minor fixes
