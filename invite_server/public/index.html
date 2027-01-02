@@ -38,6 +38,8 @@
   .icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 14px; }
   .name { font-size: 17px; font-weight: 600; color: var(--green); }
   h1 { margin-top: 8px; font-size: 26px; line-height: 1.22; font-weight: 700; text-wrap: balance; }
+  /* Урду пишут наклонным письмом, ему нужно больше места между строками. */
+  h1:lang(ur) { line-height: 1.9; }
   .stores {
     margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;
     justify-content: center; align-items: center;
@@ -66,6 +68,8 @@
   }
   @media (min-width: 700px) { .shots { justify-content: center; } }
   footer { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  footer a { display: inline-block; padding: 12px; color: inherit; }
+  footer a:focus-visible { outline: 3px solid var(--green); }
 </style>
 </head>
 <body>
@@ -91,7 +95,10 @@
   <img data-shot="prayer" width="440" height="891">
 </div>
 
-<footer data-text="privacy"></footer>
+<footer>
+  <p data-text="privacy"></p>
+  <a data-text="policy" href="https://saydulayev.github.io/umra_flutter/privacy-policy.html"></a>
+</footer>
 
 <script>fillTexts();</script>
 <script src="/invite.js"></script>
