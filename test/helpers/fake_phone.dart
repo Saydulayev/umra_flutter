@@ -25,6 +25,10 @@ class FakePhone {
   /// Что человек ответит на системный запрос.
   bool answer;
 
+  /// Системный запрос на экране, пока это не завершат.
+  Completer<void>? prompt;
+  bool _isPrompting = false;
+
   /// Планирование падает не из-за разрешения.
   bool isBroken = false;
 
@@ -44,7 +48,7 @@ class FakePhone {
       );
     }
 
-    on('dexterous.com/flutter/local_notifications', (call) {
+    on('dexterous.com/flutter/local_notifications', (call) async {
       switch (call.method) {
         case 'initialize':
           return true;
@@ -63,8 +67,14 @@ class FakePhone {
               key: isAllowed ?? false,
           };
         case 'requestPermissions' || 'requestNotificationsPermission':
+          if (_isPrompting) {
+            throw PlatformException(code: 'permissionRequestInProgress');
+          }
           if (isAllowed == null) {
             prompts++;
+            _isPrompting = true;
+            await prompt?.future;
+            _isPrompting = false;
             isAllowed = answer;
           }
           return isAllowed;

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umra_flutter/constants/app_constants.dart';
@@ -21,6 +23,32 @@ void main() {
     expect(blocked, findsOneWidget);
     await unmountScreen(tester);
   });
+
+  for (final answer in [true, false]) {
+    testWidgets('Android: два переключателя подряд — один запрос, ответ '
+        '${answer ? '«Разрешить»' : '«Не разрешать»'}', (tester) async {
+      final phone = FakePhone(tester, answer: answer)
+        ..prompt = Completer<void>();
+      await openNotificationSheet(tester);
+      await tester.tap(notificationSwitch(l10n.thirtyMinuteNotifications));
+      await tester.tap(notificationSwitch(l10n.prayerTimeNotifications));
+      await tester.pumpAndSettle();
+      phone.prompt!.complete();
+      await tester.pumpAndSettle();
+
+      expect(phone.prompts, 1);
+      expect(phone.reported, isEmpty);
+      expect(isSwitchOn(tester, l10n.thirtyMinuteNotifications), answer);
+      expect(isSwitchOn(tester, l10n.prayerTimeNotifications), answer);
+      // Выбраны оба напоминания; до восхода напоминания за 30 минут нет.
+      expect(phone.scheduled, {
+        for (int i = 0; i <= 5; i++) 100 + i,
+        for (int i = 0; i <= 5; i++)
+          if (i != 1) 200 + i,
+      });
+      await unmountScreen(tester);
+    });
+  }
 
   testWidgets('Android: с разрешением всё планируется', (tester) async {
     final phone = FakePhone(tester, isAllowed: true);

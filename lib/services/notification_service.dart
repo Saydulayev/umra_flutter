@@ -78,8 +78,16 @@ class NotificationService {
     _initialized = true;
   }
 
+  static Future<bool>? _permissionRequest;
+
   /// Request system notification permission. Returns true if granted.
-  static Future<bool> requestPermission() async {
+  ///
+  /// Пока человек не ответил, второй вызов ждёт того же ответа: на повторный
+  /// запрос Android отвечает ошибкой permissionRequestInProgress.
+  static Future<bool> requestPermission() => _permissionRequest ??=
+      _requestPermission().whenComplete(() => _permissionRequest = null);
+
+  static Future<bool> _requestPermission() async {
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
