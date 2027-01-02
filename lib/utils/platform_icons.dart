@@ -75,6 +75,8 @@ class PlatformIcons {
   /// Одно и то же дерево на обеих платформах: в наборе Material есть только
   /// ёлки и круг на палочке.
   static const IconData tree = CupertinoIcons.tree;
+  static IconData get privacy =>
+      _isIOS ? CupertinoIcons.lock_shield : Icons.privacy_tip_outlined;
   static IconData get copy => _isIOS ? CupertinoIcons.doc_on_doc : Icons.copy;
   static IconData get expandMore =>
       _isIOS ? CupertinoIcons.chevron_down : Icons.expand_more;

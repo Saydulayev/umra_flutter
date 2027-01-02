@@ -114,6 +114,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsIllustrations => 'Иллюстрации';
 
   @override
+  String get settingsPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
   String get themeHeavenly => 'Светлая';
 
   @override

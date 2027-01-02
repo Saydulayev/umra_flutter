@@ -114,6 +114,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsIllustrations => 'Resimler';
 
   @override
+  String get settingsPrivacyPolicy => 'Gizlilik Politikası';
+
+  @override
   String get themeHeavenly => 'Açık';
 
   @override
