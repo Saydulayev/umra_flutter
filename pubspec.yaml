@@ -135,6 +135,9 @@ flutter:
     - assets/audio/
     - assets/fonts/
     - assets/icons/
+    # Системный символ Apple: в сборку для Android не попадает.
+    - path: assets/icons/ios/tree.png
+      platforms: [ios]
   
   # Начертания сокращены до реально используемых в коде:
   # UI-шрифт — Lato (400/700/900 + Italic 400), выбираемые пользователем

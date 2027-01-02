@@ -72,9 +72,12 @@ class PlatformIcons {
   static IconData get share =>
       _isIOS ? CupertinoIcons.share : Icons.share_outlined;
 
-  /// Одно и то же дерево на обеих платформах: в наборе Material есть только
-  /// ёлки и круг на палочке.
-  static const IconData tree = CupertinoIcons.tree;
+  /// Дерево приглашений. На iPhone — контурный системный символ «tree»
+  /// (SF Symbols). Apple разрешает его только на своих устройствах, поэтому на
+  /// Android остаётся залитое дерево: в наборе Material есть только ёлки.
+  static Widget tree({required Color color}) => _isIOS
+      ? ImageIcon(const AssetImage('assets/icons/ios/tree.png'), color: color)
+      : Icon(CupertinoIcons.tree, color: color);
   static IconData get privacy =>
       _isIOS ? CupertinoIcons.lock_shield : Icons.privacy_tip_outlined;
   static IconData get copy => _isIOS ? CupertinoIcons.doc_on_doc : Icons.copy;

@@ -324,7 +324,7 @@ class _StepsScaffold extends StatelessWidget {
         leading: kReleaseMode
             ? null
             : IconButton(
-                icon: Icon(PlatformIcons.tree, color: theme.textColor),
+                icon: PlatformIcons.tree(color: theme.textColor),
                 tooltip: l10n.inviteTreeTitle,
                 onPressed: () => Navigator.push(
                   context,
