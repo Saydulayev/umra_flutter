@@ -114,6 +114,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsIllustrations => 'تصاویر';
 
   @override
+  String get settingsPrivacyPolicy => 'رازداری کی پالیسی';
+
+  @override
   String get themeHeavenly => 'روشن';
 
   @override

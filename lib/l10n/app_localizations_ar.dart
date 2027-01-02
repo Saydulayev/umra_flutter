@@ -114,6 +114,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsIllustrations => 'الرسومات';
 
   @override
+  String get settingsPrivacyPolicy => 'سياسة الخصوصية';
+
+  @override
   String get themeHeavenly => 'فاتح';
 
   @override

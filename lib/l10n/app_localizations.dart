@@ -320,6 +320,12 @@ abstract class AppLocalizations {
   /// **'Illustrations'**
   String get settingsIllustrations;
 
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacyPolicy;
+
   /// No description provided for @themeHeavenly.
   ///
   /// In en, this message translates to:

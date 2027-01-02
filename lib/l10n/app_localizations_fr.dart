@@ -114,6 +114,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsIllustrations => 'Illustrations';
 
   @override
+  String get settingsPrivacyPolicy => 'Politique de confidentialité';
+
+  @override
   String get themeHeavenly => 'Claire';
 
   @override

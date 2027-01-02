@@ -114,6 +114,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsIllustrations => 'Ilustrasi';
 
   @override
+  String get settingsPrivacyPolicy => 'Kebijakan Privasi';
+
+  @override
   String get themeHeavenly => 'Terang';
 
   @override

@@ -86,6 +86,11 @@ class AppStrings {
   // Контакты
   static const String contactEmail = 'saydulayev.wien@gmail.com';
 
+  /// Политика конфиденциальности, docs/privacy-policy.html. Тот же адрес
+  /// указан в магазинах.
+  static const String privacyPolicyUrl =
+      'https://saydulayev.github.io/umra_flutter/privacy-policy.html';
+
   // Google Play (Android)
   static const String playStoreUrl =
       'https://play.google.com/store/apps/details?id=saydulayev.wien_gmail.com.umra';
