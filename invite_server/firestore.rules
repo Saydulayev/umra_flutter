@@ -81,13 +81,14 @@ service cloud.firestore {
       // Человек открыл ссылку и за 30 дней так и не скачал приложение. Сам он
       // удалить запись не может, поэтому её стирает приложение любого, на чьём
       // дереве он растёт. Срок тот же, что в InviteService и на странице.
-      // Кто удаляет своё дерево, стирает и тех, кого больше никто не увидит.
+      // Кто удаляет своё дерево, стирает и тех, кого больше никто не увидит, —
+      // и почки, и листья. Записи тех, кто делится сам, не трогает никто.
       function isPassing(data) {
-        return data.installedAt == null
-          && data.owner == null
+        return data.owner == null
           && request.auth.uid in data.viewers
-          && (request.time >= data.openedAt + duration.value(30, 'd')
-            || data.viewers.size() == 1);
+          && (data.viewers.size() == 1
+            || (data.installedAt == null
+              && request.time >= data.openedAt + duration.value(30, 'd')));
       }
 
       // Одну запись видит тот, у кого есть её код; все сразу — никто, кроме

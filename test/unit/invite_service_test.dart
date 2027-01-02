@@ -293,11 +293,16 @@ void main() {
         ..open('onlyMine', parent: inviteCode(only))
         ..open('installed', parent: inviteCode(only))
         ..install('installed')
-        ..open('shared', parent: inviteCode(me));
+        ..open('Sharing12345', parent: inviteCode(only))
+        ..open('shared', parent: inviteCode(me))
+        ..install('shared');
+      final sharing = server.service('sharing');
+      await sharing.joinByCode('Sharing12345');
       await only.erase();
       await me.erase();
       expect(server.has('onlyMine'), isFalse);
-      expect(server.has('installed'), isTrue);
+      expect(server.has('installed'), isFalse);
+      expect(server.has('Sharing12345'), isTrue, reason: 'делится сам');
       expect(server.has('shared'), isTrue, reason: 'его видит пригласивший');
     });
   });

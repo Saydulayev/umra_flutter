@@ -338,8 +338,8 @@ class InviteService {
 
   /// Удаляет своё дерево: запись со ссылкой, свой вход из записей всех, кого
   /// человек привёл, сам вход и память устройства. Записи других людей
-  /// остаются, их деревья растут дальше. Кто только открыл ссылку и больше ни
-  /// на чьём дереве не растёт, исчезает сразу: потом стереть его было бы некому.
+  /// остаются, их деревья растут дальше. Кто сам не делился и больше ни на чьём
+  /// дереве не растёт, исчезает сразу: потом стереть его было бы некому.
   ///
   /// Если связь прервалась, можно вызвать ещё раз: удалится остальное.
   Future<void> erase() async {
@@ -405,7 +405,7 @@ class InviteService {
         'select': {
           'fields': [
             {'fieldPath': 'viewers'},
-            {'fieldPath': 'installedAt'},
+            {'fieldPath': 'owner'},
           ],
         },
         'from': [
@@ -424,14 +424,13 @@ class InviteService {
               'viewers': {
                 'arrayValue': {'values': final List<Object?> viewers},
               },
-              'installedAt': final Map<String, Object?> installedAt,
+              'owner': final Map<String, Object?> owner,
             },
           },
         })
           (
             name: name,
-            isOnlyMine:
-                viewers.length == 1 && installedAt['timestampValue'] == null,
+            isOnlyMine: viewers.length == 1 && owner['stringValue'] == null,
           ),
     ];
   }

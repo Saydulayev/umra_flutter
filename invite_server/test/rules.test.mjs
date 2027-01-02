@@ -276,13 +276,17 @@ test('уходя, человек стирает тех, кого больше н
   const guestCode = newCode();
   await open(guestCode, code, viewers);
   assert.equal(await commit([remove(`invites/${guestCode}`)], stranger.token), 403);
-  const person = await signIn(), mine = newCode(), bud = newCode(), leaf = newCode();
+  const person = await signIn();
+  const [mine, bud, leaf, sharing] = Array.from({ length: 4 }, newCode);
   await start(mine, person);
   await open(bud, mine, [person.uid]);
   await open(leaf, mine, [person.uid]);
   await install(leaf);
-  assert.equal(await commit([remove(`invites/${leaf}`)], person.token), 403, 'скачавшего не стереть');
-  assert.equal(await commit([remove(`invites/${bud}`)], person.token), 200);
+  await open(sharing, mine, [person.uid]);
+  await claim(sharing, await signIn());
+  assert.equal(await commit([remove(`invites/${leaf}`)], stranger.token), 403, 'чужое дерево');
+  assert.equal(await commit([remove(`invites/${sharing}`)], person.token), 403, 'сам делится');
+  assert.equal(await commit([remove(`invites/${bud}`), remove(`invites/${leaf}`)], person.token), 200);
 });
 
 test('накрутка: счётчик не сбросить отдельно от ссылки', async () => {
