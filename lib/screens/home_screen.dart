@@ -16,6 +16,7 @@ import '../services/notification_service.dart';
 import '../services/invite_service.dart';
 import '../services/play_invitation.dart';
 import '../services/prayer_time_service.dart';
+import '../services/tree_switch.dart';
 import '../services/app_usage_tracker.dart';
 import '../models/step_model.dart';
 import '../models/app_theme.dart';
@@ -46,6 +47,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _isOfferingNotifications = false;
   int _selectedTab = 0;
 
+  /// Показывать ли «Моё дерево», см. [TreeSwitch].
+  bool _hasTree = false;
+  DateTime? _treeCheckedAt;
+
   /// У каждой вкладки своя прокрутка: общий контроллер маршрута двигал бы все
   /// четыре списка сразу.
   final _tabScrolls = List.generate(4, (_) => ScrollController());
@@ -67,18 +72,39 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // Перепланируем уведомления при запуске: гарантирует актуальный язык
       // и пересчёт под сегодняшние времена намаза (на случай суточного сдвига).
       _refreshPrayerNotifications();
-      // Дерево приглашений пока есть только в отладочных сборках.
-      if (!kReleaseMode) unawaited(PlayInvitation().remember());
+      if (TreeSwitch.isReleased) unawaited(PlayInvitation().remember());
+      unawaited(_checkTree());
       unawaited(_erasePastBuds());
       _offerNotificationPermission();
       Future.delayed(const Duration(seconds: 2), _checkAndShowReviewDialog);
     });
   }
 
+  /// Показывает или прячет дерево: сразу по прошлому ответу выключателя, затем
+  /// по новому. Возвращаются в приложение часто, спрашивать чаще раза в час
+  /// незачем.
+  Future<void> _checkTree() async {
+    if (!TreeSwitch.isReleased) return;
+    final now = DateTime.now();
+    final checkedAt = _treeCheckedAt;
+    if (checkedAt != null &&
+        now.difference(checkedAt).abs() < const Duration(hours: 1)) {
+      return;
+    }
+    _treeCheckedAt = now;
+    final treeSwitch = TreeSwitch();
+    for (final answer in [treeSwitch.isOn, treeSwitch.refresh]) {
+      final isOn = await answer();
+      if (!mounted) return;
+      if (isOn != _hasTree) setState(() => _hasTree = isOn);
+    }
+  }
+
   /// Стирает с сервера записи тех, кто давно открыл ссылку пользователя и не
-  /// скачал приложение. Здесь, а не на экране дерева: его могут не открывать.
+  /// скачал приложение. Здесь, а не на экране дерева: его могут не открывать,
+  /// а срок действует и тогда, когда дерево выключено.
   Future<void> _erasePastBuds() async {
-    if (kReleaseMode) return;
+    if (!TreeSwitch.isReleased) return;
     try {
       await InviteService(server: InviteServer.current).erasePastBuds();
     } on Exception catch (error) {
@@ -176,6 +202,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       AppUsageTracker().resumeTracking();
       _refreshPrayerNotifications();
       _checkAndShowReviewDialog();
+      unawaited(_checkTree());
       unawaited(_erasePastBuds());
     } else if (state == AppLifecycleState.paused) {
       // Уходим в фон — фиксируем время сессии и глушим 30-сек таймер,
@@ -219,11 +246,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       _StepsScaffold(
         theme: theme,
         title: l10n.umra,
+        hasTree: _hasTree,
         body: _UmraTabBody(theme: theme, l10n: l10n),
       ),
       _StepsScaffold(
         theme: theme,
         title: l10n.hajj,
+        hasTree: _hasTree,
         body: _HajjTabBody(theme: theme, l10n: l10n),
       ),
       const DuaBookScreen(embedded: true),
@@ -302,11 +331,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 class _StepsScaffold extends StatelessWidget {
   final AppTheme theme;
   final String title;
+  final bool hasTree;
   final Widget body;
 
   const _StepsScaffold({
     required this.theme,
     required this.title,
+    required this.hasTree,
     required this.body,
   });
 
@@ -320,8 +351,7 @@ class _StepsScaffold extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
-        // Дерево приглашений ещё не выпущено: в release-сборку не попадает
-        leading: kReleaseMode
+        leading: !hasTree
             ? null
             : IconButton(
                 icon: PlatformIcons.tree(color: theme.textColor),

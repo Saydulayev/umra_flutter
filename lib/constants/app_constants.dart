@@ -50,6 +50,9 @@ class PrefsKeys {
   // Город для расчёта времени намаза (mecca / medina)
   static const String prayerCity = 'prayerCity';
 
+  // Последний ответ выключателя дерева, см. TreeSwitch
+  static const String isTreeOn = 'isTreeOn';
+
   // Места листьев на дереве приглашений
   static const String inviteTreeLayout = 'inviteTreeLayout';
 

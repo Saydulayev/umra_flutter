@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:umra_flutter/constants/app_constants.dart';
 import 'package:umra_flutter/screens/home_screen.dart';
 import 'package:umra_flutter/screens/invite_tree_screen.dart';
 import 'package:umra_flutter/widgets/common/scrolled_title.dart';
@@ -58,6 +59,26 @@ void main() {
       await unmountScreen(tester);
     });
   }
+
+  testWidgets('дерево выключено: кнопки нет, настройки на месте', (
+    tester,
+  ) async {
+    usePhoneViewport(tester);
+    stubNotificationsChannel(tester);
+    await pumpScreen(
+      tester,
+      const HomeScreen(),
+      locale: ru,
+      preferences: {PrefsKeys.isTreeOn: false},
+    );
+    for (final index in [0, 1]) {
+      await tester.tap(tab(index));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Моё дерево', skipOffstage: false), findsNothing);
+      expect(find.byTooltip('Настройки').hitTestable(), findsOneWidget);
+    }
+    await unmountScreen(tester);
+  });
 
   testWidgets('Кааба на вкладке хаджа: контур, а при выборе заливка', (
     tester,

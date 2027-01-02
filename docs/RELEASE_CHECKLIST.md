@@ -101,6 +101,15 @@ iOS and Android both derive their version from it.
       review. (Fixed for all languages in 4.4.6.)
 - [ ] **(blocker, first version with «Моё дерево»)** The published privacy policy
       contains section 5 about the tree, and both store data forms mention it.
+- [ ] **(blocker, first version with «Моё дерево»)** `TreeSwitch.isReleased` is
+      `true`; until then store builds hide the tree completely.
+- [ ] **(blocker, first version with «Моё дерево»)**
+      `https://umraguide.web.app/app.json` answers `{"tree": true}`. To hide the
+      tree for everyone without a new version, change it to `false` in
+      `invite_server/public/app.json`, then run in `invite_server`:
+      `firebase deploy --project umra-guide-8ba28 --only hosting`.
+      It publishes the whole `public` folder. Phones notice it at the next
+      launch, or within an hour of use when returning to the app.
 - [ ] Data-safety / App Privacy forms completed on both stores.
 - [ ] Screenshots, descriptions, and what's-new notes updated.
 - [ ] App icons present for all required sizes (verified: iOS + Android).
